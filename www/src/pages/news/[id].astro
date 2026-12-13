@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getNews, fmtDate } from '../../lib/cms.js';
+export async function getStaticPaths() {
+  return (await getNews()).map((n) => ({ params: { id: n.id }, props: { n } }));
+}
+const { n } = Astro.props;
+const cat = Array.isArray(n.category) ? n.category[0] : n.category;
+---
+<Base title={n.title} current="/news">
+  <div class="site-wrap">
+    <header class="nt-pagetitle"><ol class="nt-crumb"><li><a href="/">トップ</a></li><li><a href="/news">おしらせ</a></li><li aria-current="page">{n.title}</li></ol><h1>{n.title}</h1><span class="nt-en"><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time>{cat && `　${cat}`}</span></header>
+    <section class="nt-split nt-grid site-section">
+      <div class="nt-side"><span class="nt-label">おしらせ</span><span class="nt-word">news</span></div>
+      <div class="nt-main site-prose">
+        <div set:html={n.body} />
+        {n.link && <p><a class="nt-link" href={n.link} target={n.link.startsWith('http') ? '_blank' : undefined} rel="noopener">{n.linkLabel || '詳しく見る'}</a></p>}
+        <p><a class="nt-link" href="/news">おしらせの一覧</a></p>
+      </div>
+    </section>
+  </div>
+</Base>

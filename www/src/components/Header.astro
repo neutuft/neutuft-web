@@ -1,0 +1,37 @@
+---
+import { nav, lang } from '../data/site.js';
+const { current = '' } = Astro.props;
+const isCur = (href) => current === href || current.startsWith(href + '/');
+---
+<header class="nt-header site-pc">
+  <a class="nt-logo" href="/"><img src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"><span>Neutuft</span></a>
+  <nav aria-label="メイン">
+    <ul class="nt-nav">
+      {nav.map((item) => (
+        <li class={item.sub ? 'nt-has-sub' : undefined}>
+          <a href={item.href} aria-current={isCur(item.href) ? 'page' : undefined}>{item.label}</a>
+          {item.sub && (
+            <ul class="nt-subnav">
+              {item.sub.map((s) => <li><a href={s.href} aria-current={current === s.href ? 'page' : undefined}>{s.label}</a></li>)}
+            </ul>
+          )}
+        </li>
+      ))}
+      <li><a class="nt-lang" href={lang.href} lang="en">{lang.label}</a></li>
+    </ul>
+  </nav>
+</header>
+<details class="nt-mmenu site-sp">
+  <summary>
+    <span class="site-mm-logo"><img src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"><span>Neutuft</span></span>
+    <span class="nt-mm-label"><span class="nt-vh">メニューを開く</span></span>
+  </summary>
+  <ul>
+    <li><a href="/">トップ</a></li>
+    {nav.flatMap((item) => [
+      <li><a href={item.href}>{item.label}</a></li>,
+      ...(item.sub || []).map((s) => <li class="nt-mm-sub"><a href={s.href}>{s.label}</a></li>),
+    ])}
+    <li><a href={lang.href} lang="en">{lang.label}</a></li>
+  </ul>
+</details>

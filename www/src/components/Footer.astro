@@ -1,0 +1,26 @@
+---
+import { footer } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="nt-footer nt-grid">
+  <div class="nt-side"><a class="nt-logo" href="/" aria-label="Neutuft トップ"><img src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"></a></div>
+  <div class="nt-main nt-foot-map">
+    <nav class="nt-foot-site" aria-label="このサイト">
+      {footer.columns.map((col) => (
+        <ul class="nt-foot-nav">
+          {col.flatMap((item) => [
+            <li><a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener' : undefined}>{item.label}</a></li>,
+            ...(item.sub || []).map((s) => <li class="nt-foot-sub"><a href={s.href}>{s.label}</a></li>),
+          ])}
+        </ul>
+      ))}
+    </nav>
+    <div class="nt-foot-ext">
+      <p class="nt-foot-label">関連サイト</p>
+      {footer.related.map((r) => (
+        <div><p class="nt-foot-exth"><a href={r.href} target="_blank" rel="noopener">{r.label} ↗</a></p></div>
+      ))}
+    </div>
+  </div>
+  <small class="nt-main">© {year} Neutuft</small>
+</footer>

@@ -1,0 +1,23 @@
+/* Site-level glue on top of the design system (bundle.css). Keep this small:
+   anything reusable belongs in the design system itself. */
+.site-sp { display: none; }
+@media (max-width: 959px) {
+  .site-pc { display: none; }
+  .site-sp { display: block; }
+}
+.site-mm-logo { display: flex; align-items: center; gap: var(--space-3); }
+.site-mm-logo img { width: 24px; height: 24px; }
+.site-mm-logo span { font-size: 16px; font-weight: 500; letter-spacing: .04em; }
+.site-main { border-top: var(--border-accent) solid transparent; }
+.site-wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-5); box-sizing: border-box; }
+@media (min-width: 1280px) { .site-wrap { padding: 0 var(--space-8); max-width: calc(var(--container-max) + var(--space-8) * 2); } }
+.site-section { padding: var(--space-9) 0; }
+@media (min-width: 960px) { .site-section { padding: var(--space-10) 0; } }
+.site-stack { display: flex; flex-direction: column; gap: var(--space-6); }
+.site-prose > * + * { margin-top: var(--space-4); }
+.site-prose { max-width: var(--container-text); }
+.nt-split .nt-label { display: block; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: .06em; }
+.nt-split .nt-word { display: block; font-size: 16px; line-height: 1.5; color: var(--ink-muted); }
+.nt-h3 { font-size: 18px; font-weight: 500; line-height: 1.7; letter-spacing: .04em; }
+.nt-split > .site-stack > .nt-card:first-child { border-top: 0; padding-top: 0; }
+@media (max-width: 639px) { .nt-card > .nt-card-media, .nt-card > .nt-card-body { grid-column: 1 / -1 !important; } .nt-card { row-gap: var(--space-4); } }

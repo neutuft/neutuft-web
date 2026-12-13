@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { getProjects, fmtMonth } from '../lib/cms.js';
+const projects = (await getProjects()).filter((p) => p.showOnTop ?? true).slice(0, 3);
+---
+<Base current="/">
+  <div class="site-wrap">
+    <section class="nt-hero nt-grid is-media">
+      <div class="nt-hero-text">
+        <div class="nt-hero-head"><span>文京区のタフティングワークショップ</span><span>ワークショップ・デザイン</span></div>
+        <p class="nt-hero-en">Neutuft</p>
+        <h1>“つくってみる”から<br>はじめよう。</h1>
+        <p class="nt-muted" style="margin:0">“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
+        <div class="nt-hero-action"><a class="nt-btn" href="/workshop">ワークショップを見る</a></div>
+      </div>
+      <div class="nt-hero-media nt-ph">写真：タフティングの作品・制作風景</div>
+    </section>
+
+    <section class="nt-split nt-grid site-section">
+      <div class="nt-side"><span class="nt-label">ワークショップ・教室</span><span class="nt-word">workshop</span></div>
+      <div class="nt-main site-stack">
+        <article class="nt-card nt-grid">
+          <div class="nt-card-media nt-ph" style="grid-column:1 / span 5">写真：チェアラグ</div>
+          <div class="nt-card-body" style="grid-column:6 / span 7">
+            <ul class="nt-chips"><li class="nt-chip is-accent">受付中</li><li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
+            <h3>絨毯作りの技法で座布団をつくるワークショップ</h3>
+            <p>初めての方向けの3〜4時間程度の入門ワークショップです。デザインは専用のシミュレーターで作成するため、事前の準備はいりません。</p>
+            <a class="nt-link" href="/workshop/chairrug">詳しくはこちら</a>
+          </div>
+        </article>
+        <article class="nt-card nt-grid">
+          <div class="nt-card-media nt-ph" style="grid-column:1 / span 5">写真：自由制作の作品</div>
+          <div class="nt-card-body" style="grid-column:6 / span 7">
+            <ul class="nt-chips"><li class="nt-chip">2回目以降の方限定</li><li class="nt-chip">テストマーケ中</li></ul>
+            <h3>自由なデザインで作品づくり</h3>
+            <p>オリジナルデザインでの制作のほか、グッズや贈り物の制作、思い出づくりなど、さまざまな目的でご活用ください。</p>
+            <a class="nt-link" href="/workshop/freedesign">詳しくはこちら</a>
+          </div>
+        </article>
+        <p style="margin:0"><a class="nt-link" href="/workshop">ワークショップ・教室の一覧</a></p>
+      </div>
+    </section>
+
+    <section class="nt-split nt-grid site-section">
+      <div class="nt-side"><span class="nt-label">プロジェクト</span><span class="nt-word">project</span></div>
+      <div class="nt-main site-stack">
+        <div class="nt-pgrid">
+          {projects.map((p) => (
+            <a class="nt-pcard" href={`/project/${p.id}`}>
+              {p.cover ? <img class="nt-pcard-media" src={`${p.cover.url}?w=800&fm=webp`} alt="" loading="lazy" /> : <div class="nt-pcard-media nt-ph">写真</div>}
+              <h3>{p.title}</h3>
+              <div class="nt-pcard-meta"><span>{p.role}</span><span>{fmtMonth(p.date)}</span></div>
+            </a>
+          ))}
+        </div>
+        <p style="margin:0"><a class="nt-link" href="/project">プロジェクト一覧</a></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="nt-band" data-theme="paper">
+    <div class="site-wrap">
+      <section class="nt-split nt-grid site-section">
+        <div class="nt-side"><span class="nt-label">Neutuftについて</span><span class="nt-word">about</span></div>
+        <div class="nt-main site-prose">
+          <h2 class="nt-h3" style="margin:0">“つくってみる”からはじめよう。</h2>
+          <p>Neutuft（ノイタフト）は、“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。ワークショップの企画・運営からデザインの受託制作まで、横断的なものづくりのプロジェクトとして活動しています。</p>
+          <p><a class="nt-link" href="/about">Neutuftとは</a></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="site-wrap">
+    <section class="nt-split nt-grid site-section">
+      <div class="nt-side"><span class="nt-label">アクセス</span><span class="nt-word">access</span></div>
+      <div class="nt-main site-prose">
+        <h2 class="nt-h3" style="margin:0">文京区の工作室 もくもくはりねずみ</h2>
+        <p>〒112-0005 東京都文京区水道2丁目3-21 久保田マンション B1F<br>江戸川橋駅から徒歩10分／飯田橋駅から徒歩15分</p>
+        <p><a class="nt-link" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E6%B0%B4%E9%81%932-3-21" target="_blank" rel="noopener">Google Map</a>　<a class="nt-link" href="https://mokuhari.com/" target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></p>
+      </div>
+    </section>
+  </div>
+</Base>
