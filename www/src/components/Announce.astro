@@ -1,8 +1,8 @@
 ---
 import { getNews, fmtDate } from '../lib/cms.js';
-// The newest news item flagged showInBanner (or simply the newest, while on sample data).
+// The newest news item, shown at the top of every page.
 const news = await getNews();
-const item = news.find((n) => n.showInBanner) ?? news[0];
+const item = news[0];
 ---
 {item && (
   <a class="nt-announce" href={`/news/${item.id}`}><time datetime={item.publishedAt.slice(0, 10)}>{fmtDate(item.publishedAt)}</time><span>{item.title}</span></a>
