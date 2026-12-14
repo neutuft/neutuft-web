@@ -19,7 +19,7 @@
       "redirects": [
         {
           "source": "/guide",
-          "destination": "/workshop#guide",
+          "destination": "/workshop#faq",
           "type": 301
         },
         {
@@ -49,7 +49,7 @@
         },
         {
           "source": "/workshop/guide",
-          "destination": "/workshop#guide",
+          "destination": "/workshop#faq",
           "type": 301
         },
         {

@@ -39,19 +39,20 @@ import { line, lineId, venue } from '../data/site.js';
         <li>定員は1回4名です。</li>
         <li>進み方には個人差があるため、終わる時間が前後することがあります。</li>
         <li>仕上げ作業はワークショップの時間に含みません。</li>
-        <li>中学生以下の方の参加は、<a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a>でご相談ください。</li>
         <li>画面によって、デザインの色の見え方が実物と違うことがあります。</li>
         <li>当日にデザインを変更することはできません。</li>
       </ul>
     </Section>
-    <Section label="参加案内" word="guide" id="guide">
-      <div class="nt-subblock"><h5>お申し込み内容</h5><p>お名前・ご住所・電話番号などは正しく入力してください。事実と異なる内容でのお申し込みは、参加をお断りすることがあります。</p></div>
-      <div class="nt-subblock"><h5>事故・けが</h5><p>電動工具や刃物を使うため、十分ご注意ください。ワークショップ中に起きた事故やけがについては、責任を負いかねます。</p></div>
-      <div class="nt-subblock"><h5>服装・髪型</h5><p>汚れてもよく、動きやすい服装・髪型でお越しください。制作中の衣服の破損や汚れについては、責任を負いかねます。</p></div>
-      <div class="nt-subblock"><h5>会場</h5><p>会場にお手洗いはありません。近くのコンビニエンスストアなどをご利用ください。会場はシェアスペースのため、ほかの利用者が作業していることがあります。</p></div>
-      <div class="nt-subblock"><h5>遅刻・欠席</h5><p>遅刻や欠席の際は必ずご連絡ください。開始時間に大幅に遅れた場合、ワークショップを中止することがあります。その場合、返金や日程の振替はできません。</p></div>
-      <div class="nt-subblock"><h5>撮影</h5><p>ワークショップの様子や作品を写真・動画で撮影し、報道や広報などに使わせていただくことがあります。</p></div>
-      <div class="nt-subblock"><h5>中止・返金・振替</h5><p>天災などやむを得ない理由でワークショップを中止することがあります。返金や日程の振替は、その都度ご相談します。</p></div>
+    <Section label="よくあるご質問" word="faq" id="faq" prose={false}>
+      <div class="nt-faq">
+        <details><summary>どんな服装で行けばいいですか？</summary><div class="nt-a">汚れてもよく、動きやすい服装・髪型でお越しください。制作中の衣服の破損や汚れについては、責任を負いかねます。</div></details>
+        <details><summary>会場にお手洗いはありますか？</summary><div class="nt-a">会場にお手洗いはありません。近くのコンビニエンスストアなどをご利用ください。</div></details>
+        <details><summary>ほかの人も会場にいますか？</summary><div class="nt-a">会場はシェアスペースのため、ワークショップの参加者以外の方が作業していることがあります。</div></details>
+        <details><summary>遅れそうなとき、行けなくなったときは？</summary><div class="nt-a">必ず<a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a>でご連絡ください。開始時間に大幅に遅れた場合はワークショップを中止することがあり、その場合は返金や日程の振替はできません。お休みの場合は<a class="nt-link" href="#cancellation">キャンセル規定</a>をご確認ください。</div></details>
+        <details><summary>子どもも参加できますか？</summary><div class="nt-a">中学生以下の方の参加は、<a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a>で個別にご相談ください。</div></details>
+        <details><summary>写真や動画を撮られることはありますか？</summary><div class="nt-a">ワークショップの様子や作品を写真・動画で撮影し、報道や広報などに使わせていただくことがあります。</div></details>
+        <details><summary>ワークショップが中止になることはありますか？</summary><div class="nt-a">天災などやむを得ない理由で中止することがあります。返金や日程の振替は、その都度ご相談します。</div></details>
+      </div>
     </Section>
     <Section label="キャンセル規定" word="cancellation" id="cancellation">
       <table class="nt-table">
