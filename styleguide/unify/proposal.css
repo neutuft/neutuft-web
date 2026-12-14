@@ -40,6 +40,7 @@
 .u-lead { margin: 0; max-width: var(--container-text); font-size: 16px; line-height: 1.9; color: var(--ink-muted); }
 /* カード：1つのカード × カラム数（1・2・3）。中身には左右されない。2・3カラムは等幅で、置かれた場所の幅いっぱいに広げる。 */
 .u-cards { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-7) var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
+.u-cards-head { margin: 0 0 var(--space-5); padding-top: var(--space-3); border-top: var(--border-hairline) solid var(--line); font-size: 16px; font-weight: 500; line-height: 1.6; letter-spacing: .06em; }
 .u-cards.is-1 { --cols: 1; } .u-cards.is-2 { --cols: 2; } .u-cards.is-3 { --cols: 3; }
 .u-card { display: flex; flex-direction: column; gap: var(--space-3); height: 100%; text-decoration: none; color: var(--ink); }
 .u-card img { display: block; width: 100%; height: auto; object-fit: cover; background: var(--surface-sunken); }
