@@ -442,3 +442,6 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .pt-kv { background: var(--brand-olive); color: #ffffff; border-bottom: 0; }
 .pt-kv .nt-hero-en, .pt-kv p.pt-kv-catch, .pt-kv .nt-hero-text p.pt-kv-kana { color: #ffffff; }
 .pt-kv p { color: rgba(255,255,255,.78); }
+
+/* project photos */
+.nt-pcard img.nt-pcard-media { display: block; width: 100%; height: auto; object-fit: cover; }
