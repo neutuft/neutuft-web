@@ -10,15 +10,16 @@ export const footer = {
   columns: [
     [nav[0]],
     [nav[1], nav[2], { label: 'English', href: '/en' }],
-    [
-      { label: '特定商取引法に基づく表示', href: '/legal/tradelaw' },
-      { label: 'サイトポリシー', href: '/legal/sitepolicy' },
-    ],
   ],
   // SNS: shown as icons in their own area (Hisato 2026-12-15).
   sns: [
     { label: 'LINE公式アカウント', icon: 'line', href: 'https://lin.ee/ZUmjWSy' },
     { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/neutuft/' },
+  ],
+  // Legal links: small, next to the copyright, set apart from the main links.
+  legal: [
+    { label: '特定商取引法に基づく表示', href: '/legal/tradelaw' },
+    { label: 'サイトポリシー', href: '/legal/sitepolicy' },
   ],
   related: [
     { label: 'Neutuft 事業案内', href: 'https://works.neutuft.jp/' },

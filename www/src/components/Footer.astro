@@ -35,5 +35,8 @@ const year = new Date().getFullYear();
       ))}
     </div>
   </div>
-  <small class="nt-main">© {year} Neutuft</small>
+  <div class="nt-main site-foot-bottom">
+    <ul class="site-foot-legal">{footer.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    <small>© {year} Neutuft</small>
+  </div>
 </footer>
