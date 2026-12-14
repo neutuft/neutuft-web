@@ -128,7 +128,7 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
   <h1>Neutuft スタイルガイド</h1>
   <p>www（ワークショップサイト）・works（事業案内）・store（Neutuft Store）で使っているモジュールの一覧です。どのモジュールにも、3サイト共通の ID がついています。</p>
   <p>ページの構成を考えるときは、「H-04 ページタイトル → S-02 セクション（見出し左）→ C-07 手順」のように ID で指定してください。同じデザインはサイトが違っても同じ ID です。</p>
-  <p>見本は実際のページから撮っています（${today} 時点）。works のページの HTML には <code>data-module="C-09"</code> のように同じ ID が入っています。</p>
+  <p>見本は実際のページから撮っています（${today} 時点）。www と works のページの HTML には <code>data-module="C-09"</code> のように同じ ID が入っています。</p>
 </div>
 <nav class="toc" aria-label="モジュール一覧"><ul>${toc}</ul></nav>
 ${body}

@@ -5,4 +5,4 @@
 - `build.mjs`：www と works の見本を実際のページから撮り、`works/public/styleguide/index.html` を作る。
 
 更新するとき：`npm run build`（www を build）→ `node styleguide/build.mjs`（playwright と google-chrome が必要）。
-works のページの HTML には `data-module="C-09"` のように同じ ID を入れている。新しいモジュールを作ったら、`modules.json` に ID を足してから使う。
+www と works のページの HTML には `data-module="C-09"` のように同じ ID を入れている。新しいモジュールを作ったら、`modules.json` に ID を足してから使う。

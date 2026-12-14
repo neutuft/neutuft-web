@@ -254,6 +254,11 @@
    "note": "ブロックの最初に置く、少し大きめの文。",
    "use": [
     {
+     "site": "www",
+     "page": "index.html",
+     "sel": "[data-module=C-02]"
+    },
+    {
      "site": "works",
      "page": "index.html",
      "sel": "[data-module=C-02]"
@@ -582,6 +587,11 @@
    "name": "テキストリンク",
    "note": "下線つきのリンク。",
    "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "[data-module=A-03]"
+    },
     {
      "site": "works",
      "page": "index.html",
