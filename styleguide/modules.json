@@ -21,9 +21,19 @@
    "note": "構造の中に入れる中身。"
   },
   {
+   "key": "F",
+   "name": "フォーム",
+   "note": "入力と送信の部品。まだどのサイトでも使っていない。"
+  },
+  {
    "key": "P",
    "name": "商品",
    "note": "store（BASE）の商品まわり。"
+  },
+  {
+   "key": "M",
+   "name": "SNS・印刷物",
+   "note": "ウェブページの外で使う型。"
   },
   {
    "key": "A",
@@ -51,6 +61,9 @@
      "site": "store",
      "fragment": "store/fragments.html"
     }
+   ],
+   "ds": [
+    "Header"
    ]
   },
   {
@@ -74,6 +87,9 @@
      "site": "store",
      "fragment": "store/fragments.html"
     }
+   ],
+   "ds": [
+    "MobileMenu"
    ]
   },
   {
@@ -95,6 +111,9 @@
      "site": "store",
      "fragment": "store/fragments.html"
     }
+   ],
+   "ds": [
+    "Footer"
    ]
   },
   {
@@ -107,6 +126,18 @@
      "page": "index.html",
      "sel": "a.nt-announce"
     }
+   ],
+   "ds": [
+    "AnnouncementBar"
+   ]
+  },
+  {
+   "id": "L-05",
+   "name": "ページの先頭へ",
+   "note": "長いページの最後に置く、先頭へ戻るリンク。",
+   "use": [],
+   "ds": [
+    "BackToTop"
    ]
   },
   {
@@ -119,6 +150,9 @@
      "page": "index.html",
      "sel": "section.nt-hero.is-media"
     }
+   ],
+   "ds": [
+    "Hero"
    ]
   },
   {
@@ -131,6 +165,9 @@
      "page": "index.html",
      "sel": "[data-module=H-02]"
     }
+   ],
+   "ds": [
+    "Hero"
    ]
   },
   {
@@ -143,6 +180,9 @@
      "page": "workshop.html",
      "sel": "section.site-pagehero"
     }
+   ],
+   "ds": [
+    "Hero"
    ]
   },
   {
@@ -155,6 +195,18 @@
      "page": "tufting.html",
      "sel": "header.nt-pagetitle"
     }
+   ],
+   "ds": [
+    "PageTitle"
+   ]
+  },
+  {
+   "id": "H-05",
+   "name": "見つからないページ",
+   "note": "404 のときに出すページの頭。",
+   "use": [],
+   "ds": [
+    "NotFound"
    ]
   },
   {
@@ -167,6 +219,10 @@
      "page": "index.html",
      "sel": "#about"
     }
+   ],
+   "ds": [
+    "ParentSection",
+    "SectionHeader"
    ]
   },
   {
@@ -186,6 +242,9 @@
      "sel": "#company",
      "row": true
     }
+   ],
+   "ds": [
+    "SplitSection"
    ]
   },
   {
@@ -199,6 +258,9 @@
      "sel": "#lecture",
      "row": true
     }
+   ],
+   "ds": [
+    "ParentSection"
    ]
   },
   {
@@ -216,6 +278,9 @@
      "page": "index.html",
      "sel": "#lecture [data-module=S-04]"
     }
+   ],
+   "ds": [
+    "ParentSection"
    ]
   },
   {
@@ -228,6 +293,9 @@
      "page": "index.html",
      "sel": ".site-band"
     }
+   ],
+   "ds": [
+    "LightBand"
    ]
   },
   {
@@ -246,6 +314,9 @@
      "page": "index.html",
      "sel": "[data-module=C-01]"
     }
+   ],
+   "ds": [
+    "Prose"
    ]
   },
   {
@@ -263,6 +334,9 @@
      "page": "index.html",
      "sel": "[data-module=C-02]"
     }
+   ],
+   "ds": [
+    "Prose"
    ]
   },
   {
@@ -275,7 +349,8 @@
      "page": "index.html",
      "sel": "[data-module=C-03]"
     }
-   ]
+   ],
+   "ds": []
   },
   {
    "id": "C-04",
@@ -287,6 +362,9 @@
      "page": "index.html",
      "sel": "#business h2.nt-h3"
     }
+   ],
+   "ds": [
+    "SectionHeader"
    ]
   },
   {
@@ -299,6 +377,9 @@
      "page": "index.html",
      "sel": "[data-module=C-05]"
     }
+   ],
+   "ds": [
+    "FeatureRows"
    ]
   },
   {
@@ -311,6 +392,9 @@
      "page": "workshop.html",
      "sel": "ol.site-points"
     }
+   ],
+   "ds": [
+    "NumberedList"
    ]
   },
   {
@@ -324,6 +408,9 @@
      "sel": "ol.nt-numlist",
      "nth": 0
     }
+   ],
+   "ds": [
+    "NumberedList"
    ]
   },
   {
@@ -336,7 +423,8 @@
      "page": "index.html",
      "sel": "[data-module=C-08]"
     }
-   ]
+   ],
+   "ds": []
   },
   {
    "id": "C-09",
@@ -348,6 +436,9 @@
      "page": "index.html",
      "sel": "#creative .pt-projects"
     }
+   ],
+   "ds": [
+    "ProjectCard"
    ]
   },
   {
@@ -360,6 +451,9 @@
      "page": "index.html",
      "sel": "article.nt-card"
     }
+   ],
+   "ds": [
+    "WorkshopCard"
    ]
   },
   {
@@ -372,6 +466,9 @@
      "page": "index.html",
      "sel": "#news"
     }
+   ],
+   "ds": [
+    "NewsList"
    ]
   },
   {
@@ -384,6 +481,9 @@
      "page": "index.html",
      "sel": "[data-module=C-12]"
     }
+   ],
+   "ds": [
+    "Prose"
    ]
   },
   {
@@ -397,7 +497,8 @@
      "sel": "p.nt-muted",
      "nth": 0
     }
-   ]
+   ],
+   "ds": []
   },
   {
    "id": "C-14",
@@ -410,7 +511,8 @@
      "sel": "[data-module=C-14]",
      "nth": 1
     }
-   ]
+   ],
+   "ds": []
   },
   {
    "id": "C-15",
@@ -423,6 +525,9 @@
      "sel": "table.nt-table",
      "nth": 0
     }
+   ],
+   "ds": [
+    "Table"
    ]
   },
   {
@@ -435,6 +540,9 @@
      "page": "workshop.html",
      "sel": ".nt-faq"
     }
+   ],
+   "ds": [
+    "Faq"
    ]
   },
   {
@@ -447,6 +555,9 @@
      "page": "index.html",
      "sel": "[data-module=C-17]"
     }
+   ],
+   "ds": [
+    "SpecList"
    ]
   },
   {
@@ -459,6 +570,9 @@
      "page": "index.html",
      "sel": "[data-module=C-18]"
     }
+   ],
+   "ds": [
+    "Timeline"
    ]
   },
   {
@@ -471,7 +585,8 @@
      "page": "index.html",
      "sel": "[data-module=C-19]"
     }
-   ]
+   ],
+   "ds": []
   },
   {
    "id": "C-20",
@@ -483,6 +598,9 @@
      "page": "index.html",
      "sel": "#contact .pt-parent-body"
     }
+   ],
+   "ds": [
+    "CtaSection"
    ]
   },
   {
@@ -495,6 +613,9 @@
      "page": "index.html",
      "sel": "footer .site-sns"
     }
+   ],
+   "ds": [
+    "SocialLinks"
    ]
   },
   {
@@ -507,6 +628,9 @@
      "page": "index.html",
      "sel": "[data-module=C-22]"
     }
+   ],
+   "ds": [
+    "SocialLinks"
    ]
   },
   {
@@ -520,6 +644,9 @@
      "sel": "dialog.nt-lightbox",
      "open": "dialog"
     }
+   ],
+   "ds": [
+    "Lightbox"
    ]
   },
   {
@@ -533,6 +660,171 @@
      "sel": "iframe.site-map",
      "noshot": true
     }
+   ],
+   "ds": [
+    "Embed"
+   ]
+  },
+  {
+   "id": "C-25",
+   "name": "目次",
+   "note": "長いページの冒頭に置く、ページ内の見出しへのリンク。",
+   "use": [],
+   "ds": [
+    "PageToc"
+   ]
+  },
+  {
+   "id": "C-26",
+   "name": "ページ送り",
+   "note": "一覧を複数ページに分けるときの番号つきリンク。",
+   "use": [],
+   "ds": [
+    "Pagination"
+   ]
+  },
+  {
+   "id": "C-27",
+   "name": "前後のリンク",
+   "note": "おしらせの詳細などで、前後の記事へ移るリンク。",
+   "use": [],
+   "ds": [
+    "PrevNext"
+   ]
+  },
+  {
+   "id": "C-28",
+   "name": "サービスカード",
+   "note": "事業やサービスへ案内する、面全体がリンクのカード。",
+   "use": [],
+   "ds": [
+    "ServiceCard"
+   ]
+  },
+  {
+   "id": "C-29",
+   "name": "対応範囲表",
+   "note": "対応できる仕事の範囲を表で示す。",
+   "use": [],
+   "ds": [
+    "CapabilityMatrix"
+   ]
+  },
+  {
+   "id": "C-30",
+   "name": "絞り込み",
+   "note": "一覧をカテゴリで絞り込むリンクの並び。",
+   "use": [],
+   "ds": [
+    "FilterBar"
+   ]
+  },
+  {
+   "id": "C-31",
+   "name": "引用",
+   "note": "参加者の声などの引用。",
+   "use": [],
+   "ds": [
+    "Quote"
+   ]
+  },
+  {
+   "id": "C-32",
+   "name": "日程リスト",
+   "note": "開催日・時間・残席と予約ボタンの並び。",
+   "use": [],
+   "ds": [
+    "ScheduleList"
+   ]
+  },
+  {
+   "id": "C-33",
+   "name": "注意ブロック",
+   "note": "枠で囲んだ補足や注意。重要なものは danger の枠。",
+   "use": [],
+   "ds": [
+    "Notice"
+   ]
+  },
+  {
+   "id": "C-34",
+   "name": "空の状態",
+   "note": "一覧に表示するものがないときの案内。",
+   "use": [],
+   "ds": [
+    "EmptyState"
+   ]
+  },
+  {
+   "id": "C-35",
+   "name": "ギャラリー",
+   "note": "写真を格子状に並べる。",
+   "use": [],
+   "ds": [
+    "Gallery"
+   ]
+  },
+  {
+   "id": "C-36",
+   "name": "縦組みキャッチ",
+   "note": "キャッチコピーを縦組みで置く。1ページに1つまで。",
+   "use": [],
+   "ds": [
+    "VerticalCatch"
+   ]
+  },
+  {
+   "id": "F-01",
+   "name": "入力欄",
+   "note": "ラベルつきの1行の入力欄。",
+   "use": [],
+   "ds": [
+    "FormField"
+   ]
+  },
+  {
+   "id": "F-02",
+   "name": "選択肢",
+   "note": "チェックボックスとラジオボタン。",
+   "use": [],
+   "ds": [
+    "Choice"
+   ]
+  },
+  {
+   "id": "F-03",
+   "name": "セレクト",
+   "note": "選択肢の多いときのプルダウン。",
+   "use": [],
+   "ds": [
+    "Select"
+   ]
+  },
+  {
+   "id": "F-04",
+   "name": "複数行の入力欄",
+   "note": "お問い合わせ内容などの長い入力。",
+   "use": [],
+   "ds": [
+    "TextArea"
+   ]
+  },
+  {
+   "id": "F-05",
+   "name": "フォームの組み方",
+   "note": "入力欄を並べたフォーム全体。",
+   "use": [],
+   "ds": [
+    "FormLayout"
+   ]
+  },
+  {
+   "id": "F-06",
+   "name": "送信結果",
+   "note": "送信できた／できなかったの知らせ。",
+   "use": [],
+   "ds": [
+    "FormStatus"
    ]
   },
   {
@@ -544,6 +836,9 @@
      "site": "store",
      "fragment": "store/fragments.html"
     }
+   ],
+   "ds": [
+    "ProductCard"
    ]
   },
   {
@@ -555,6 +850,34 @@
      "site": "store",
      "fragment": "store/fragments.html"
     }
+   ],
+   "ds": []
+  },
+  {
+   "id": "M-01",
+   "name": "SNS投稿",
+   "note": "Instagram の告知投稿の型。地は brand-olive。",
+   "use": [],
+   "ds": [
+    "SnsPost"
+   ]
+  },
+  {
+   "id": "M-02",
+   "name": "OGP画像",
+   "note": "リンクを共有したときに出る画像。",
+   "use": [],
+   "ds": [
+    "OgpImage"
+   ]
+  },
+  {
+   "id": "M-03",
+   "name": "表紙",
+   "note": "冊子や資料の表紙。",
+   "use": [],
+   "ds": [
+    "Cover"
    ]
   },
   {
@@ -568,6 +891,9 @@
      "sel": "a.nt-btn",
      "nth": 0
     }
+   ],
+   "ds": [
+    "Button"
    ]
   },
   {
@@ -580,6 +906,9 @@
      "page": "index.html",
      "sel": "[data-module=A-02]"
     }
+   ],
+   "ds": [
+    "Button"
    ]
   },
   {
@@ -598,6 +927,9 @@
      "sel": "[data-module=A-03]",
      "nth": 0
     }
+   ],
+   "ds": [
+    "TextLink"
    ]
   },
   {
@@ -616,6 +948,9 @@
      "sel": "[data-module=A-04]",
      "nth": 0
     }
+   ],
+   "ds": [
+    "Tag"
    ]
   },
   {
@@ -629,6 +964,9 @@
      "sel": "[data-module=A-05]",
      "nth": 0
     }
+   ],
+   "ds": [
+    "Figure"
    ]
   },
   {
@@ -640,6 +978,63 @@
      "site": "store",
      "fragment": "store/fragments.html"
     }
+   ],
+   "ds": [
+    "ProductCard"
+   ]
+  },
+  {
+   "id": "A-07",
+   "name": "区切り線",
+   "note": "内容の区切りに置く 1px の線。",
+   "use": [],
+   "ds": [
+    "Divider"
+   ]
+  },
+  {
+   "id": "A-08",
+   "name": "パンくず",
+   "note": "下層ページの頭に置く、上の階層へのリンク。",
+   "use": [
+    {
+     "site": "www",
+     "page": "tufting.html",
+     "sel": ".nt-crumb"
+    }
+   ],
+   "ds": [
+    "Breadcrumb"
+   ]
+  },
+  {
+   "id": "A-09",
+   "name": "言語切替",
+   "note": "日本語と英語のページを切り替えるリンク。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "a.nt-lang"
+    }
+   ],
+   "ds": [
+    "LanguageSwitch"
+   ]
+  },
+  {
+   "id": "A-10",
+   "name": "写真枠",
+   "note": "写真が決まるまで置く灰色の枠。左下に用途を書く。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": ".nt-card-media.nt-ph"
+    }
+   ],
+   "ds": [
+    "PictureSlot"
    ]
   }
  ]
