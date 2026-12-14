@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { line } from '../data/site.js';
+import { getNews, fmtDate } from '../lib/cms.js';
+const news = (await getNews()).slice(0, 5);
 ---
 <Base current="/">
   <div class="site-wrap">
@@ -30,6 +32,16 @@ import { line } from '../data/site.js';
       </div>
     </section>
 
+    <section class="nt-split nt-grid site-section" id="news">
+      <div class="nt-side"><span class="nt-label">おしらせ</span><span class="nt-word">news</span></div>
+      <div class="nt-main site-stack">
+        <div class="site-more"><a class="nt-link" href="/news">おしらせ一覧</a></div>
+        <ul class="nt-news">
+          {news.map((n) => <li><a href={`/news/${n.id}`}><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time><span>{n.title}</span></a></li>)}
+        </ul>
+      </div>
+    </section>
+
     <section class="nt-split nt-grid site-section" id="business">
       <div class="nt-side"><span class="nt-label">法人・団体の方へ</span><span class="nt-word">for business</span></div>
       <div class="nt-main site-prose">
@@ -42,7 +54,7 @@ import { line } from '../data/site.js';
 
   </div>
 
-  <div class="site-band" data-theme="olive">
+  <div class="site-band" data-theme="paper">
     <div class="site-wrap">
       <section class="nt-split nt-grid site-section" id="about">
         <div class="nt-side"><span class="nt-label">Neutuftについて</span><span class="nt-word">about</span></div>
