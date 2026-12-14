@@ -449,3 +449,12 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 /* contact: mail */
 .pt-mail { align-items: center; margin: var(--space-6) 0; }
 .pt-mail p { margin: 0; font-size: 14px; color: var(--ink-muted); letter-spacing: .04em; }
+
+/* A-11 モード切替：ヘッダーは brand-olive の地なので白で組む */
+.pt-head-desktop { align-items: center; }
+.pt-head-desktop > nav { margin-left: auto; }
+.pt-head-desktop .nt-mode-switch { margin-left: var(--space-6); font-family: var(--font-sans); font-size: 12px; }
+.pt-head .nt-mode-switch button, .pt-head .nt-mode-switch span.sep { color: #ffffff; }
+.pt-head .nt-mode-switch span.sep { opacity: .5; }
+.pt-mm-mode { padding: var(--space-4) 0 0; }
+.pt-mm-mode .nt-mode-switch { font-family: var(--font-sans); font-size: 14px; }

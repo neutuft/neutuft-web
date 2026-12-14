@@ -2,7 +2,7 @@
 <html lang="ja" data-theme="paper">
 <head>
 <meta charset="utf-8">
-<script>(function(){var m=matchMedia("(prefers-color-scheme: dark)");function s(){document.documentElement.setAttribute("data-theme",m.matches?"olive":"paper")}s();m.addEventListener("change",s)})();</script>
+<script>(function(){var m=matchMedia("(prefers-color-scheme: dark)");function s(){var p=localStorage.getItem("nt-mode")||"auto";var d=p==="dark"||(p==="auto"&&m.matches);document.documentElement.setAttribute("data-theme",d?"olive":"paper")}s();m.addEventListener("change",s);window.ntSetMode=function(p){localStorage.setItem("nt-mode",p);s()}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neutuft（ノイタフト）事業案内</title>
 <meta name="claude:search" content="個人事業 Neutuft の事業案内サイトの下書き。タフティングワークショップ、クリエイティブ支援、講師の3事業の下層ページ、代表者と事業者情報、お問い合わせ。生成りの紙色の地と明朝の文字、細い罫線で静かに組んでいる。">
@@ -30,6 +30,7 @@
           <li><a href="#contact">お問い合わせ</a></li>
         </ul>
       </nav>
+      <span class="nt-mode-switch" role="group" aria-label="表示モード" data-module="A-11"><button type="button" data-mode="auto" aria-pressed="true">自動</button><span class="sep">/</span><button type="button" data-mode="light" aria-pressed="false">ライト</button><span class="sep">/</span><button type="button" data-mode="dark" aria-pressed="false">ダーク</button></span>
     </header>
     <details class="nt-mmenu" data-module="L-02">
       <summary><span class="pt-mark">Neutuft</span><span class="nt-mm-label"><span class="pt-vh">メニューを開く</span></span></summary>
@@ -42,6 +43,7 @@
           <li class="pt-mm-sub"><a href="#company">事業者情報</a></li>
           <li><a href="#contact">お問い合わせ</a></li>
         </ul>
+        <div class="pt-mm-mode"><span class="nt-mode-switch" role="group" aria-label="表示モード" data-module="A-11"><button type="button" data-mode="auto" aria-pressed="true">自動</button><span class="sep">/</span><button type="button" data-mode="light" aria-pressed="false">ライト</button><span class="sep">/</span><button type="button" data-mode="dark" aria-pressed="false">ダーク</button></span></div>
       </nav>
     </details>
   </div>
@@ -286,6 +288,14 @@
 </main>
 
 <script>
+  (function () {
+    var cur = localStorage.getItem('nt-mode') || 'auto';
+    function mark() { document.querySelectorAll('.nt-mode-switch button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === cur); }); }
+    document.querySelectorAll('.nt-mode-switch button').forEach(function (b) {
+      b.addEventListener('click', function () { cur = b.getAttribute('data-mode'); window.ntSetMode(cur); mark(); });
+    });
+    mark();
+  })();
   document.querySelectorAll('.nt-mmenu a').forEach(function (a) {
     a.addEventListener('click', function () { a.closest('details').removeAttribute('open'); });
   });
