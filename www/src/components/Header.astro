@@ -1,7 +1,6 @@
 ---
 import { nav, lang } from '../data/site.js';
 import SnsIcons from './SnsIcons.astro';
-import ModeSwitch from './ModeSwitch.astro';
 const { current = '' } = Astro.props;
 const isCur = (href) => current === href || current.startsWith(href + '/');
 ---
@@ -21,7 +20,6 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
       ))}
       <li><a class="nt-lang" href={lang.href} lang="en">{lang.label}</a></li>
       <li><SnsIcons size={20} class="site-sns is-nav" /></li>
-      <li><ModeSwitch /></li>
     </ul>
   </nav>
 </header>
@@ -39,5 +37,4 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
     <li><a href={lang.href} lang="en">{lang.label}</a></li>
   </ul>
   <SnsIcons class="site-sns is-mm" />
-  <div class="site-mm-mode"><ModeSwitch /></div>
 </details>

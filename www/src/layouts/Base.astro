@@ -12,7 +12,7 @@ const staging = import.meta.env.PUBLIC_STAGING === 'true';
 <html lang={lang} data-theme="olive">
 <head>
   <meta charset="utf-8">
-  <script is:inline>(function(){var K="nt-mode",m=matchMedia("(prefers-color-scheme: dark)");function g(){try{return localStorage.getItem(K)||"auto"}catch(e){return"auto"}}function s(){var mode=g(),d=mode==="dark"||(mode==="auto"&&m.matches);document.documentElement.setAttribute("data-theme",d?"olive":"paper");document.querySelectorAll("[data-invert]").forEach(function(e){e.setAttribute("data-theme",d?"paper":"olive")});document.querySelectorAll(".nt-mode-switch button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-mode")===mode)})}s();document.addEventListener("DOMContentLoaded",s);m.addEventListener("change",s);document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".nt-mode-switch button");if(!b)return;try{localStorage.setItem(K,b.getAttribute("data-mode"))}catch(x){}s()})})();</script>
+  <script is:inline>(function(){var m=matchMedia("(prefers-color-scheme: dark)");function s(){var d=m.matches;document.documentElement.setAttribute("data-theme",d?"olive":"paper");document.querySelectorAll("[data-invert]").forEach(function(e){e.setAttribute("data-theme",d?"paper":"olive")})}s();document.addEventListener("DOMContentLoaded",s);m.addEventListener("change",s)})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
