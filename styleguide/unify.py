@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """統合案の見比べページを作る：works/public/unify.html と works/public/unify/。
 build.py を先に実行しておく（/design-assets を使う）。"""
+import hashlib
 import shutil
 from pathlib import Path
 from bs4 import BeautifulSoup
@@ -8,7 +9,9 @@ import build as B
 
 SRC = B.SG / "unify"
 OUT = B.PUB / "unify"
-CSS = ["/design-assets/ds/tokens.css", "/design-assets/ds/bundle.css", "/unify/proposal.css"]
+VER = hashlib.md5((Path(__file__).parent / "unify" / "proposal.css").read_bytes()).hexdigest()[:8]
+CSS = ["/design-assets/ds/tokens.css", "/design-assets/ds/bundle.css", f"/unify/proposal.css?v={VER}"]
+VER2 = hashlib.md5((Path(__file__).parent / "unify" / "samples.html").read_bytes() + VER.encode()).hexdigest()[:8]
 
 # 項目：(id, 見出し, 今の見本ID（design-assets/sg のファイル名）, 案の見本, 説明)
 ITEMS = [
@@ -63,7 +66,7 @@ def main():
     for iid, title, now, plan, note in ITEMS:
         nav.append((2, iid, title))
         now_f = "".join(B.frame(f"/design-assets/sg/{s}.html", s, s in sg_mobile, "今：" + B.SITE_LABEL[s.rsplit("-", 1)[1]]) for s in now)
-        plan_f = "".join(B.frame(f"/unify/{p}.html", "U-" + p, mobile[p], "案：" + LBL.get(p.split("-", 1)[-1], p)) for p in plan)
+        plan_f = "".join(B.frame(f"/unify/{p}.html?v={VER2}", "U-" + p, mobile[p], "案：" + LBL.get(p.split("-", 1)[-1], p)) for p in plan)
         cols = f'<div class="u-cols"><div><h4 class="u-h">今</h4><div class="mod-frames">{now_f}</div></div>' + \
                (f'<div><h4 class="u-h is-plan">案</h4><div class="mod-frames">{plan_f}</div></div>' if plan_f else "") + "</div>"
         body.append(f'<article class="mod" id="{iid}" data-mode="olive"><header class="mod-head" style="grid-template-columns:1fr"><h4 style="font-size:20px">{B.esc(title)}</h4><p>{B.esc(note)}</p></header>{tabs}{cols}</article>')
