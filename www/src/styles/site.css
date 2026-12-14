@@ -28,3 +28,4 @@
 .site-section + .site-section { padding-top: 0; }
 .nt-split > .site-stack > .nt-numlist:first-child, .nt-split > .site-stack > .nt-faq:first-child { border-top: 0; }
 .nt-split > .site-prose > .nt-table:first-child, .nt-split > .site-prose > p:first-child + .nt-table { margin-top: var(--space-4); }
+.site-staging { background: #c0392b; color: #fff; font-family: var(--font-sans); font-size: 12px; text-align: center; padding: 4px; }

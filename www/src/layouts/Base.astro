@@ -6,6 +6,7 @@ import '../styles/site.css';
 const { title, description = '文京区のタフティングワークショップ。初めての方向けの入門ワークショップを毎月開いています。', current = '', noindex = false, lang = 'ja' } = Astro.props;
 const fullTitle = title ? `${title}｜Neutuft（ノイタフト）` : 'Neutuft（ノイタフト）｜文京区のタフティングワークショップ';
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const staging = import.meta.env.PUBLIC_STAGING === 'true';
 ---
 <!doctype html>
 <html lang={lang}>
@@ -15,7 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
-  {noindex && <meta name="robots" content="noindex">}
+  {(noindex || staging) && <meta name="robots" content="noindex">}
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
@@ -27,6 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <link rel="stylesheet" href="/ds/bundle.css">
 </head>
 <body>
+  {staging && <div class="site-staging">テスト環境　公開前の確認用です</div>}
   <Announce />
   <Header current={current} />
   <main class="site-main">

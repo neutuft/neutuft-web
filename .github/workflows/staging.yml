@@ -1,0 +1,38 @@
+# Test environment: every push to a branch other than main builds the site and deploys it
+# to the Firebase preview channel "test" (fixed URL, not indexed, expires 30 days after the last deploy).
+# The live site (main) is only updated after Hisato approves and the branch is merged.
+name: staging
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+concurrency:
+  group: staging
+  cancel-in-progress: true
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: www/package-lock.json
+      - run: npm ci --prefix www
+      - run: npm run build
+        env:
+          MICROCMS_SERVICE_DOMAIN: ${{ secrets.MICROCMS_SERVICE_DOMAIN }}
+          MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
+          PUBLIC_STAGING: 'true'
+      - name: Deploy to the test channel (www)
+        id: deploy
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: test
+          expires: 30d
+          target: www
+          projectId: neutuft-web
+      - run: echo "Test URL ${{ steps.deploy.outputs.details_url }}"
