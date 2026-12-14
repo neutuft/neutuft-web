@@ -409,7 +409,7 @@ def render(reg, samples, comps, tokens):
                '<td>文書の構成（もくじ）</td><td>はじめに／ガイダンス／基本デザイン／コンポーネント／リソースの順を、このページの構成にそのまま使っています。</td></tr>'
                '<tr><td>デザインシステムとローカルデザインシステムの役割分担</td><td>全体で共通のルールと部品を「デザインシステム」、3つのサイトへの当てはめを「ローカルデザインシステム（スタイルガイド）」として分けています。</td></tr>'
                '<tr><td>基本デザインの項目</td><td>カラー、タイポグラフィ、アイコン、レイアウト、リンクテキスト、余白、角の形状、エレベーションの見出しを借りています。中身は Neutuft で決めているものだけを書き、無理に埋めていません。</td></tr>'
-               '<tr><td>コンポーネントの一覧</td><td>足りない部品を洗い出すための点検表として使っています。2026年12月に、ここからイメージスライダーやタブなど12個を足しました。まだ無いものは「コンポーネント」の末尾に一覧にしています。</td></tr>'
+               '<tr><td>コンポーネントの一覧</td><td>足りない部品を洗い出すための点検表として使っています。2026年12月に、ここからイメージスライダーやタブなど12個を足しました。ほかは、必要になったときに足します。</td></tr>'
                '<tr><td rowspan="3"><a href="https://francfranc.io/design-system-guidelines/design-system/" target="_blank" rel="noopener">Francfranc のデザインシステム</a></td>'
                '<td>扱う範囲の取り方</td><td>ウェブの部品だけでなく、ブランドそのものの表現を扱う考え方を取り入れ、紙・SNS・映像も範囲に入れています（「媒体ごとの使い方」）。</td></tr>'
                '<tr><td>ブランドの考え方を先に置く構成</td><td>部品より先に「ブランド」（アイデンティティ、ブランドイメージ、言葉づかい）を置き、見た目の判断の拠りどころにしています。</td></tr>'
@@ -528,9 +528,6 @@ def render(reg, samples, comps, tokens):
             tabs = '<div class="mod-tabs" role="tablist" aria-label="モード"><button type="button" role="tab" data-mode="olive" aria-selected="true">ダーク</button><button type="button" role="tab" data-mode="paper" aria-selected="false">ライト</button></div>'
             out.append(f'<article class="mod" id="{m["id"]}" data-mode="olive"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><div class="mod-sites">{tags}</div><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
-    out.append(h3("missing", "デジタル庁デザインシステムにあって、まだないもの"))
-    gap = "".join(f'<tr><td>{esc(n)}</td><td>{esc(note) or "—"}</td></tr>' for n, note in DADS_GAP)
-    out.append(f'<div class="dg-text"><p>デジタル庁デザインシステムのコンポーネント49個と比べて、対応するものがない {len(DADS_GAP)}個。必要になったときにIDを振って足します（2026-12-15 に12個を足しました）。</p></div><table class="tk gap"><thead><tr><th>コンポーネント</th><th>メモ</th></tr></thead><tbody>{gap}</tbody></table>')
 
     # ---- 媒体ごとの使い方 ----
     out.append(h2("application", "媒体ごとの使い方"))
