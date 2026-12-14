@@ -19,12 +19,17 @@
       "redirects": [
         {
           "source": "/workshop/chairrug",
-          "destination": "/workshop/chair-rug",
+          "destination": "/workshop",
           "type": 301
         },
         {
           "source": "/workshop/freedesign",
-          "destination": "/workshop/free-tufting",
+          "destination": "/workshop",
+          "type": 301
+        },
+        {
+          "source": "/workshop/chair-rug",
+          "destination": "/workshop",
           "type": 301
         },
         {

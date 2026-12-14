@@ -3,8 +3,6 @@ export const nav = [
   {
     label: 'ワークショップ', href: '/workshop',
     sub: [
-      { label: 'はじめてのチェアラグ', href: '/workshop/chair-rug' },
-      { label: '自由制作（2回目以降）', href: '/workshop/free-tufting' },
       { label: '参加案内', href: '/guide' },
       { label: '会場・アクセス', href: '/access' },
     ],
