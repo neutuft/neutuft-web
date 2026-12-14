@@ -62,3 +62,6 @@
 /* Workshop hero (is-text + video): stack on small screens */
 @media (max-width: 959px) { .nt-hero.is-text .nt-hero-text, .nt-hero.is-text .nt-hero-media { grid-column: 1 / -1; } }
 @media (max-width: 959px) { .nt-hero.is-text .nt-hero-media { margin-top: var(--space-6); } }
+
+/* Links never sit inside a sentence (Hisato 2026-12-15): they go on their own line after the text */
+.site-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) 0 0; }
