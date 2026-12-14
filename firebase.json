@@ -18,6 +18,11 @@
       ],
       "redirects": [
         {
+          "source": "/about",
+          "destination": "/#about",
+          "type": 301
+        },
+        {
           "source": "/workshop/chairrug",
           "destination": "/workshop",
           "type": 301
