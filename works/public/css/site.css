@@ -16,7 +16,6 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 /* header: full nav from bp-md, details menu below */
 .pt-head-desktop { display: none; }
 .pt-head-desktop.nt-header { padding: 0; border-bottom: 0; }
-.pt-head { border-bottom: var(--border-hairline) solid var(--line); }
 .nt-mmenu { border-bottom: 0; }
 .nt-mmenu summary { padding: 0; }
 .nt-mmenu ul { padding: 0 0 var(--space-5); }
@@ -328,8 +327,8 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .pt-services .pt-more { margin-top: auto; padding-top: var(--space-3); align-self: flex-start; }
 
 /* KV fills exactly one screen together with the header (svh, with vh fallback) */
-:root { --pt-head-h: 60px; }            /* mobile: 56px menu + 3px accent + 1px line */
-@media (min-width: 960px) { :root { --pt-head-h: calc(var(--header-height) + 4px); } }
+:root { --pt-head-h: 57px; }            /* mobile: 56px menu + 1px line */
+@media (min-width: 960px) { :root { --pt-head-h: calc(var(--header-height) + 1px); } }
 .pt-kv { min-height: calc(100vh - var(--pt-head-h)); min-height: calc(100svh - var(--pt-head-h)); }
 @media (min-width: 960px) { .pt-kv { min-height: calc(100vh - var(--pt-head-h)); min-height: calc(100svh - var(--pt-head-h)); } }
 .pt-kv p.pt-kv-catch { color: #ffffff; font-size: 20px; font-weight: 500; line-height: 1.6; letter-spacing: .08em; margin-top: var(--space-2); }
@@ -373,7 +372,6 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .nt-mmenu li.pt-mm-sub a { padding-left: var(--space-5); font-size: 14px; }
 
 /* KV v3: Paper background (header too); horizontal one-column layout */
-.pt-head { background: var(--surface); color: var(--ink); border-top: var(--border-accent) solid var(--accent); border-bottom: var(--border-hairline) solid var(--line-soft); }
 .pt-kv { background: var(--surface); color: var(--ink); border-bottom: var(--border-hairline) solid var(--line-soft); }
 .pt-kv .nt-hero-en { color: var(--ink); }
 .pt-kv p { color: var(--ink-muted); }
@@ -430,15 +428,7 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .pt-biz .pt-intro + .nt-ph + .pt-catch { margin-top: 0; }
 @media (max-width: 959px) { .pt-biz > h4 { font-size: 18px; padding-top: var(--space-3); border-top: var(--border-hairline) solid var(--line); margin-bottom: var(--space-5); } }
 
-/* header + KV on Olive (2026-12-13 22:40) */
-.pt-head { background: var(--brand-olive); color: #ffffff; border-bottom-color: rgba(255,255,255,.18); }
-.pt-head a, .pt-head .pt-mark, .pt-head summary { color: #ffffff; }
-.pt-head .nt-nav a:hover { color: rgba(255,255,255,.72); }
-.pt-head .nt-mmenu li a { border-top-color: rgba(255,255,255,.18); }
-.pt-head .nt-mmenu summary .nt-mm-label, .pt-head .nt-mmenu summary .nt-mm-label::after, .pt-head .nt-mmenu summary .nt-mm-label::before { border-color: #ffffff; }
-.pt-head .nt-mmenu[open] summary .nt-mm-label { border-color: transparent; }
-.pt-sub-nav { background: var(--brand-olive); border-color: rgba(255,255,255,.3); }
-.pt-sub-nav a { color: #ffffff; }
+/* KV on Olive (2026-12-13 22:40). Header follows the mode (2026-12-15 統合). */
 .pt-kv { background: var(--brand-olive); color: #ffffff; border-bottom: 0; }
 .pt-kv .nt-hero-en, .pt-kv p.pt-kv-catch, .pt-kv .nt-hero-text p.pt-kv-kana { color: #ffffff; }
 .pt-kv p { color: rgba(255,255,255,.78); }
@@ -449,3 +439,6 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 /* contact: mail */
 .pt-mail { align-items: center; margin: var(--space-6) 0; }
 .pt-mail p { margin: 0; font-size: 14px; color: var(--ink-muted); letter-spacing: .04em; }
+.pt-parent.nt-cta .pt-parent-body > .nt-btn { align-self: flex-start; }
+.pt-parent.nt-cta .nt-cta-title { font-size: 20px; line-height: 1.7; letter-spacing: .04em; }
+.pt-parent.nt-cta .nt-cta-note { margin: 0; font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); }

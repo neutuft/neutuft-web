@@ -452,7 +452,7 @@
     {
      "site": "works",
      "page": "index.html",
-     "sel": "#creative .pt-projects"
+     "sel": "#creative .nt-cards"
     }
    ],
    "ds": [
@@ -640,13 +640,7 @@
    "id": "C-22",
    "name": "SNSテキストリンク（廃止）",
    "note": "2026-12-15 廃止：C-21 SNSアイコンを使う。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=C-22]"
-    }
-   ],
+   "use": [],
    "ds": [
     "SocialLinks"
    ]
