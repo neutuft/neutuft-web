@@ -445,3 +445,7 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 
 /* project photos */
 .nt-pcard img.nt-pcard-media { display: block; width: 100%; height: auto; object-fit: cover; }
+
+/* contact: mail */
+.pt-mail { align-items: center; margin: var(--space-6) 0; }
+.pt-mail p { margin: 0; font-size: 14px; color: var(--ink-muted); letter-spacing: .04em; }
