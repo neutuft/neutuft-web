@@ -4,8 +4,8 @@ import SnsIcons from './SnsIcons.astro';
 const { current = '' } = Astro.props;
 const isCur = (href) => current === href || current.startsWith(href + '/');
 ---
-<header class="nt-header site-pc" data-module="L-01" data-theme="olive">
-  <a class="nt-logo" href="/"><img src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"><span>Neutuft</span></a>
+<header class="nt-header site-pc" data-module="L-01">
+  <a class="nt-logo" href="/"><img class="nt-only-dark" src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"><img class="nt-only-light" src="/ds/logos/neutuft-symbol-ink.svg" alt="" width="24" height="24"><span>Neutuft</span></a>
   <nav aria-label="メイン">
     <ul class="nt-nav">
       {nav.map((item) => (
@@ -23,9 +23,9 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
     </ul>
   </nav>
 </header>
-<details class="nt-mmenu site-sp" data-module="L-02" data-theme="olive">
+<details class="nt-mmenu site-sp" data-module="L-02">
   <summary>
-    <span class="site-mm-logo"><img src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"><span>Neutuft</span></span>
+    <span class="site-mm-logo"><img class="nt-only-dark" src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"><img class="nt-only-light" src="/ds/logos/neutuft-symbol-ink.svg" alt="" width="24" height="24"><span>Neutuft</span></span>
     <span class="nt-mm-label"><span class="nt-vh">メニューを開く</span></span>
   </summary>
   <ul>
