@@ -32,3 +32,11 @@
 /* Paper is the main theme (html[data-theme=paper]); header, mobile menu, footer and accent bands switch to Olive. */
 [data-theme="olive"].nt-header, [data-theme="olive"].nt-mmenu, [data-theme="olive"].nt-footer, .site-band[data-theme] { background: var(--surface); color: var(--ink); }
 .nt-footer[data-theme="olive"] { margin-top: 0; }
+/* Simulator popup */
+.site-sim { width: min(1100px, 100vw - 32px); height: min(820px, 100dvh - 32px); max-width: none; max-height: none; border: 0; padding: var(--space-3) var(--space-4); }
+.site-sim:not([open]) { display: none; }
+.site-sim[open] { display: grid; }
+.site-sim::backdrop { background: rgba(0, 0, 0, .6); }
+.site-sim iframe { width: 100%; height: 100%; border: 0; }
+.site-sim .nt-lb-foot a { color: inherit; }
+@media (max-width: 639px) { .site-sim { width: 100vw; height: 100dvh; padding: var(--space-2) var(--space-3); } }

@@ -1,10 +1,11 @@
 ---
 import Section from './Section.astro';
+import Simulator from './Simulator.astro';
 import { line, simulator } from '../data/site.js';
 ---
 <Section label="お申し込み" word="apply" id="apply" prose={false}>
   <ol class="nt-numlist">
-    <li><span class="nt-n">1</span><span class="nt-t">デザインを選ぶ</span><span class="nt-d">デザインシミュレーターで、つくりたいデザインと配色を選びます。<br><a class="nt-link" href={simulator} target="_blank" rel="noopener">デザインシミュレーター</a></span></li>
+    <li><span class="nt-n">1</span><span class="nt-t">デザインを選ぶ</span><span class="nt-d">デザインシミュレーターで、つくりたいデザインと配色を選びます。<br><a class="nt-link" href={simulator} data-open-simulator>デザインシミュレーターを開く</a></span></li>
     <li><span class="nt-n">2</span><span class="nt-t">LINEで申し込む</span><span class="nt-d">LINE公式アカウントを友だち登録すると、最新の開催日程とお申し込み手順が自動で届きます。<br><a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></span></li>
   </ol>
   <ul class="nt-muted" style="margin:0;padding-left:1.5em;font-size:14px">
@@ -12,4 +13,5 @@ import { line, simulator } from '../data/site.js';
     <li>電動工具や刃物を使います。ワークショップ中に起きた事故やけがについては、責任を負いかねます。</li>
     <li>お申し込みの前に<a class="nt-link" href="#faq">よくあるご質問</a>と<a class="nt-link" href="#cancellation">キャンセル規定</a>をご確認ください。</li>
   </ul>
+  <Simulator />
 </Section>

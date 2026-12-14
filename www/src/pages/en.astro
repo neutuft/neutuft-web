@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import Simulator from '../components/Simulator.astro';
 import { venue, simulator, email } from '../data/site.js';
 const form = 'https://forms.gle/7fQby88iL293GsfQ8';
 ---
@@ -29,7 +30,7 @@ const form = 'https://forms.gle/7fQby88iL293GsfQ8';
     </Section>
     <Section label="How to book" word="booking" prose={false}>
       <ol class="nt-numlist">
-        <li><span class="nt-n">1</span><span class="nt-t">Choose your design</span><span class="nt-d">Use the online simulator to create your tufting pattern.<br><a class="nt-link" href={simulator} target="_blank" rel="noopener">Design simulator</a></span></li>
+        <li><span class="nt-n">1</span><span class="nt-t">Choose your design</span><span class="nt-d">Use the online simulator to create your tufting pattern.<br><a class="nt-link" href={simulator} data-open-simulator>Open the design simulator</a></span></li>
         <li><span class="nt-n">2</span><span class="nt-t">Send the form</span><span class="nt-d">Fill in the form with your preferred date and the required information.<br><a class="nt-link" href={form} target="_blank" rel="noopener">Workshop booking form</a></span></li>
       </ol>
     </Section>
@@ -53,4 +54,5 @@ const form = 'https://forms.gle/7fQby88iL293GsfQ8';
       <p><a class="nt-link" href={`mailto:${email}`}>Email</a>　<a class="nt-link" href="https://www.instagram.com/neutuft/" target="_blank" rel="noopener">Instagram</a></p>
     </Section>
   </div>
+  <Simulator en />
 </Base>

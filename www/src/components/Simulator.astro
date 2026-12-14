@@ -1,0 +1,26 @@
+---
+// Design simulator in a popup (<dialog>). Any element with [data-open-simulator] opens it.
+// Without JavaScript the trigger link still goes to the simulator page.
+import { simulator } from '../data/site.js';
+const { en = false } = Astro.props;
+---
+<dialog class="nt-lightbox site-sim" id="simulator" aria-label={en ? 'Design simulator' : 'デザインシミュレーター'}>
+  <div class="nt-lb-bar"><span>{en ? 'Design simulator' : 'デザインシミュレーター'}</span><button type="button" data-close-simulator>{en ? 'Close' : '閉じる'} ×</button></div>
+  <iframe class="nt-lb-media" data-src={simulator} title={en ? 'Design simulator' : 'デザインシミュレーター'}></iframe>
+  <div class="nt-lb-foot"><a href={simulator} target="_blank" rel="noopener">{en ? 'Open in a new tab' : '別のタブで開く'} ↗</a></div>
+</dialog>
+<script>
+  const dlg = document.getElementById('simulator') as HTMLDialogElement | null;
+  if (dlg) {
+    const frame = dlg.querySelector('iframe')!;
+    document.querySelectorAll('[data-open-simulator]').forEach((el) =>
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!frame.src) frame.src = frame.dataset.src!;
+        dlg.showModal();
+      }),
+    );
+    dlg.querySelector('[data-close-simulator]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+</script>
