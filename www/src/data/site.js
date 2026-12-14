@@ -1,12 +1,6 @@
 // Site-wide navigation and shared facts. URL structure decided 2026-12-15 (old STUDIO URLs are 301-redirected in firebase.json).
 export const nav = [
-  {
-    label: 'ワークショップ', href: '/workshop',
-    sub: [
-      { label: '参加案内', href: '/guide' },
-      { label: '会場・アクセス', href: '/access' },
-    ],
-  },
+  { label: 'ワークショップ', href: '/workshop' },
   { label: 'タフティングとは', href: '/tufting' },
   { label: 'おしらせ', href: '/news' },
 ];

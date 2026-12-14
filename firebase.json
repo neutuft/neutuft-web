@@ -18,6 +18,16 @@
       ],
       "redirects": [
         {
+          "source": "/guide",
+          "destination": "/workshop#guide",
+          "type": 301
+        },
+        {
+          "source": "/access",
+          "destination": "/workshop#access",
+          "type": 301
+        },
+        {
           "source": "/about",
           "destination": "/#about",
           "type": 301
@@ -39,7 +49,7 @@
         },
         {
           "source": "/workshop/guide",
-          "destination": "/guide",
+          "destination": "/workshop#guide",
           "type": 301
         },
         {

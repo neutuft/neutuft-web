@@ -1,9 +1,0 @@
----
-import Section from './Section.astro';
-import { venue } from '../data/site.js';
----
-<Section label="会場・アクセス" word="access">
-  <h2 class="nt-h3" style="margin:0">{venue.name}</h2>
-  <p>{venue.zip} {venue.address}<br>{venue.stations.join('／')}</p>
-  <p><a class="nt-link" href="/access">会場・アクセスの詳細</a>　<a class="nt-link" href={venue.map} target="_blank" rel="noopener">Google Map</a></p>
-</Section>
