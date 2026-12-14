@@ -5,3 +5,4 @@ www/public/ds
 design-system/tokens.css
 .env
 .firebase
+styleguide/node_modules/

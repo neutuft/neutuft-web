@@ -1,0 +1,636 @@
+{
+ "groups": [
+  {
+   "key": "L",
+   "name": "レイアウト",
+   "note": "ページの外枠。どのページにも置く。"
+  },
+  {
+   "key": "H",
+   "name": "ページの頭",
+   "note": "ページの最初に1つだけ置く。"
+  },
+  {
+   "key": "S",
+   "name": "構造",
+   "note": "見出しの階層。セクションの中にサブブロックを入れる。"
+  },
+  {
+   "key": "C",
+   "name": "コンテンツ",
+   "note": "構造の中に入れる中身。"
+  },
+  {
+   "key": "P",
+   "name": "商品",
+   "note": "store（BASE）の商品まわり。"
+  },
+  {
+   "key": "A",
+   "name": "部品",
+   "note": "コンテンツの中で使う最小の部品。"
+  }
+ ],
+ "modules": [
+  {
+   "id": "L-01",
+   "name": "ヘッダー",
+   "note": "ロゴとナビ。www・works はオリーブ背景に白文字、store は Paper 背景。works は「事業内容」にドロップダウン。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "header.nt-header.site-pc"
+    },
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=L-01]"
+    },
+    {
+     "site": "store",
+     "img": "store-L-01.png"
+    }
+   ]
+  },
+  {
+   "id": "L-02",
+   "name": "モバイルメニュー",
+   "note": "スマホ幅のメニュー。3本線のアイコンで開き、×で閉じる。下層の項目は字下げ。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "details.nt-mmenu",
+     "mobile": true
+    },
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": ".pt-head",
+     "mobile": true
+    },
+    {
+     "site": "store",
+     "img": "store-L-02.png"
+    }
+   ]
+  },
+  {
+   "id": "L-03",
+   "name": "フッター",
+   "note": "このサイトのリンクと関連サイト（↗つき）。最下部に ©。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "footer.nt-footer"
+    },
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=L-03]"
+    },
+    {
+     "site": "store",
+     "img": "store-L-03.png"
+    }
+   ]
+  },
+  {
+   "id": "L-04",
+   "name": "おしらせ帯",
+   "note": "ページ最上部の緑の帯。最新のおしらせを1件だけ出す。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "a.nt-announce"
+    }
+   ]
+  },
+  {
+   "id": "H-01",
+   "name": "ヒーロー（写真つき）",
+   "note": "トップページの最初。左に文字、右に写真。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "section.nt-hero.is-media"
+    }
+   ]
+  },
+  {
+   "id": "H-02",
+   "name": "ヒーロー（文字だけ）",
+   "note": "読みがな・欧文ロゴ・キャッチ・一覧。オリーブ背景で画面の高さいっぱい。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=H-02]"
+    }
+   ]
+  },
+  {
+   "id": "H-03",
+   "name": "ページヒーロー（動画つき）",
+   "note": "下層ページの最初。パンくず・タイトル・要点・ボタン、右に縦長の動画。（動画は見本には写りません）",
+   "use": [
+    {
+     "site": "www",
+     "page": "workshop.html",
+     "sel": "section.site-pagehero"
+    }
+   ]
+  },
+  {
+   "id": "H-04",
+   "name": "ページタイトル",
+   "note": "下層ページの最初。パンくずとタイトル（日本語＋英語）。",
+   "use": [
+    {
+     "site": "www",
+     "page": "tufting.html",
+     "sel": "header.nt-pagetitle"
+    }
+   ]
+  },
+  {
+   "id": "S-01",
+   "name": "セクション（見出し上）",
+   "note": "大見出し（日本語＋英語）と上の罫線。ページを大きく区切る。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "#about"
+    }
+   ]
+  },
+  {
+   "id": "S-02",
+   "name": "セクション（見出し左）",
+   "note": "見出し（日本語＋英語）が左の列、中身が右の列。スマホでは縦に並ぶ。",
+   "use": [
+    {
+     "site": "www",
+     "page": "tufting.html",
+     "sel": "section.site-section",
+     "nth": 0
+    },
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "#company",
+     "row": true
+    }
+   ]
+  },
+  {
+   "id": "S-03",
+   "name": "事業ブロック",
+   "note": "番号・事業名・英語名の見出しが左の列。works の事業ごとに使う。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "#lecture",
+     "row": true
+    }
+   ]
+  },
+  {
+   "id": "S-04",
+   "name": "サブブロック",
+   "note": "小見出しと下線。セクションの中を区切る。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": ".site-band .nt-subblock"
+    },
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "#lecture [data-module=S-04]"
+    }
+   ]
+  },
+  {
+   "id": "S-05",
+   "name": "帯",
+   "note": "背景色を変えて、まとまりを目立たせる。www のトップでは Paper の帯。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": ".site-band"
+    }
+   ]
+  },
+  {
+   "id": "C-01",
+   "name": "本文",
+   "note": "標準の本文。",
+   "use": [
+    {
+     "site": "www",
+     "page": "tufting.html",
+     "sel": ".site-prose > p",
+     "nth": 0
+    },
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=C-01]"
+    }
+   ]
+  },
+  {
+   "id": "C-02",
+   "name": "導入文",
+   "note": "ブロックの最初に置く、少し大きめの文。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=C-02]"
+    }
+   ]
+  },
+  {
+   "id": "C-03",
+   "name": "キャッチ",
+   "note": "短い一文を強調する。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=C-03]"
+    }
+   ]
+  },
+  {
+   "id": "C-04",
+   "name": "中見出し",
+   "note": "セクションの中の見出し。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "#business h2.nt-h3"
+    }
+   ]
+  },
+  {
+   "id": "C-05",
+   "name": "特徴リスト（なぜつき）",
+   "note": "番号つきの特徴。それぞれに「なぜ」の補足をつける。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=C-05]"
+    }
+   ]
+  },
+  {
+   "id": "C-06",
+   "name": "特徴3カラム",
+   "note": "番号・見出し・説明を3列で並べる。スマホでは縦に並ぶ。",
+   "use": [
+    {
+     "site": "www",
+     "page": "workshop.html",
+     "sel": "ol.site-points"
+    }
+   ]
+  },
+  {
+   "id": "C-07",
+   "name": "手順",
+   "note": "番号つきで手順を並べる。",
+   "use": [
+    {
+     "site": "www",
+     "page": "workshop.html",
+     "sel": "ol.nt-numlist",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "id": "C-08",
+   "name": "スキル一覧",
+   "note": "分類ごとの項目を3列で並べる。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=C-08]"
+    }
+   ]
+  },
+  {
+   "id": "C-09",
+   "name": "プロジェクトカード",
+   "note": "区分・名前・説明・媒体と相手・写真。2列で並べる。写真は省略できる。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "#creative .pt-projects"
+    }
+   ]
+  },
+  {
+   "id": "C-10",
+   "name": "ワークショップカード",
+   "note": "写真・状態のチップ・名前・説明・ボタン。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "article.nt-card"
+    }
+   ]
+  },
+  {
+   "id": "C-11",
+   "name": "おしらせ一覧",
+   "note": "日付と見出しを新しい順に並べる。右上に「おしらせ一覧」。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "#news"
+    }
+   ]
+  },
+  {
+   "id": "C-12",
+   "name": "箇条書き",
+   "note": "短い項目を並べる。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=C-12]"
+    }
+   ]
+  },
+  {
+   "id": "C-13",
+   "name": "注記",
+   "note": "補足や注意の小さめの文。",
+   "use": [
+    {
+     "site": "www",
+     "page": "workshop.html",
+     "sel": "p.nt-muted",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "id": "C-14",
+   "name": "リンクリスト",
+   "note": "ページへのリンクを縦に並べる。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=C-14]",
+     "nth": 1
+    }
+   ]
+  },
+  {
+   "id": "C-15",
+   "name": "表",
+   "note": "料金などの表。",
+   "use": [
+    {
+     "site": "www",
+     "page": "workshop.html",
+     "sel": "table.nt-table",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "id": "C-16",
+   "name": "よくある質問",
+   "note": "質問をクリックすると答えが開く。",
+   "use": [
+    {
+     "site": "www",
+     "page": "workshop.html",
+     "sel": ".nt-faq"
+    }
+   ]
+  },
+  {
+   "id": "C-17",
+   "name": "項目リスト",
+   "note": "項目名と内容の組。事業者情報などに使う。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=C-17]"
+    }
+   ]
+  },
+  {
+   "id": "C-18",
+   "name": "経歴タイムライン",
+   "note": "期間・所属・役割・内容を時系列で並べる。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=C-18]"
+    }
+   ]
+  },
+  {
+   "id": "C-19",
+   "name": "氏名",
+   "note": "日本語の氏名と英語表記。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=C-19]"
+    }
+   ]
+  },
+  {
+   "id": "C-20",
+   "name": "お問い合わせ（メール）",
+   "note": "呼びかけと、宛先・件名入りのメールを開くボタン。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "#contact .pt-parent-body"
+    }
+   ]
+  },
+  {
+   "id": "C-21",
+   "name": "SNSアイコン",
+   "note": "SNSへのアイコンリンク。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "footer .site-sns"
+    }
+   ]
+  },
+  {
+   "id": "C-22",
+   "name": "SNSテキストリンク",
+   "note": "SNSへの文字のリンク。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=C-22]"
+    }
+   ]
+  },
+  {
+   "id": "C-23",
+   "name": "モーダル",
+   "note": "画面の上に開く窓。www ではデザインシミュレーターを開く。",
+   "use": [
+    {
+     "site": "www",
+     "page": "workshop.html",
+     "sel": "dialog.nt-lightbox",
+     "open": "dialog"
+    }
+   ]
+  },
+  {
+   "id": "C-24",
+   "name": "地図",
+   "note": "Google マップの埋め込み。",
+   "use": [
+    {
+     "site": "www",
+     "page": "workshop.html",
+     "sel": "iframe.site-map",
+     "noshot": true
+    }
+   ]
+  },
+  {
+   "id": "P-01",
+   "name": "商品一覧",
+   "note": "商品カードを並べる。",
+   "use": [
+    {
+     "site": "store",
+     "img": "store-P-01.png"
+    }
+   ]
+  },
+  {
+   "id": "P-02",
+   "name": "商品詳細",
+   "note": "左に商品画像、右に名前・価格・送料・数量・カートに入れるボタン・説明。",
+   "use": [
+    {
+     "site": "store",
+     "img": "store-P-02.png"
+    }
+   ]
+  },
+  {
+   "id": "A-01",
+   "name": "ボタン（線）",
+   "note": "標準のボタン。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "a.nt-btn",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "id": "A-02",
+   "name": "ボタン（塗り）",
+   "note": "いちばん押してほしい操作に使う。1つの画面に1つまで。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=A-02]"
+    }
+   ]
+  },
+  {
+   "id": "A-03",
+   "name": "テキストリンク",
+   "note": "下線つきのリンク。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=A-03]",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "id": "A-04",
+   "name": "チップ",
+   "note": "状態や区分を表す小さなラベル。緑は「受付中」など目立たせたいとき。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": "ul.nt-chips"
+    },
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=A-04]",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "id": "A-05",
+   "name": "写真",
+   "note": "比率 2000：1242（カード）。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "[data-module=A-05]",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "id": "A-06",
+   "name": "売り切れラベル",
+   "note": "在庫のない商品に出す。",
+   "use": [
+    {
+     "site": "store",
+     "img": "store-A-06.png"
+    }
+   ]
+  }
+ ]
+}
