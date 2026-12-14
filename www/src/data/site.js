@@ -13,7 +13,6 @@ export const footer = {
   ],
   // SNS: shown as icons in their own area (Hisato 2026-12-15).
   sns: [
-    { label: 'LINE公式アカウント', icon: 'line', href: 'https://lin.ee/ZUmjWSy' },
     { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/neutuft/' },
   ],
   // Legal links: small, next to the copyright, set apart from the main links.
