@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { email, line } from '../data/site.js';
 ---
 <Base current="/">
   <div class="site-wrap">
@@ -26,6 +27,17 @@ import Base from '../layouts/Base.astro';
             <a class="nt-link" href="/workshop">詳しくはこちら</a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="nt-split nt-grid site-section" id="business">
+      <div class="nt-side"><span class="nt-label">法人・団体の方へ</span><span class="nt-word">for business</span></div>
+      <div class="nt-main site-prose">
+        <h2 class="nt-h3" style="margin:0">出張ワークショップ・企画のご相談</h2>
+        <p>企業や自治体のイベント、店舗、学校、福利厚生など、タフティングをはじめとしたものづくりのワークショップを、会場への出張も含めてお引き受けしています。</p>
+        <p>ご予算や参加される方、目的をうかがったうえで、内容をご提案します。まずはお気軽にご相談ください。</p>
+        <p><a class="nt-btn" href={`mailto:${email}?subject=${encodeURIComponent('ワークショップのご相談')}`}>メールで相談する</a></p>
+        <p class="nt-muted">{email}　／　<a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a>からも受け付けています。</p>
       </div>
     </section>
 
