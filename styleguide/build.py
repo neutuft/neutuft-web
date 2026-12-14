@@ -55,6 +55,14 @@ REPORT = """<script>
   if(window.ResizeObserver) new ResizeObserver(h).observe(document.body);
   document.addEventListener('click',function(e){var a=e.target.closest('a,button[type=submit]'); if(a) e.preventDefault();},true);
   document.addEventListener('submit',function(e){e.preventDefault();},true);
+  var orig=null;
+  addEventListener('message',function(e){
+    var m=e.data&&e.data.sgMode; if(!m) return;
+    var els=[document.documentElement].concat([].slice.call(document.querySelectorAll('[data-theme]')));
+    if(!orig) orig=els.map(function(x){return x.getAttribute('data-theme');});
+    els.forEach(function(x,i){ if(m==='site'){ if(orig[i]===null) x.removeAttribute('data-theme'); else x.setAttribute('data-theme',orig[i]); } else x.setAttribute('data-theme',m); });
+    setTimeout(h,50);
+  });
 })();
 </script>"""
 
@@ -254,14 +262,22 @@ def esc(s):
     return html.escape(str(s))
 
 
+STATUS = {"案": "is-draft", "未定": "is-open", "確定": "is-ready"}
+
+
+def badge(h):
+    return re.sub(r"〔(案|未定|確定)〕", lambda m: f'<span class="st-badge {STATUS[m.group(1)]}">{m.group(1)}</span>', h)
+
+
 def md(s):
-    return markdown.markdown(s, extensions=["tables", "fenced_code"])
+    s = re.sub(r"^### (.*)$", r"#### \1", s, flags=re.M)
+    return badge(markdown.markdown(s, extensions=["tables", "fenced_code"]))
 
 
 def frame(src, sid, mobile=False, label=""):
     cls = "sg-frame is-mobile" if mobile else "sg-frame"
     cap = f'<figcaption>{esc(label)}{"（スマホ幅）" if mobile else ""}</figcaption>' if label else ""
-    return f'<figure class="{cls}">{cap}<iframe src="{src}" data-sg="{sid}" title="{esc(sid)}" loading="lazy" height="160"></iframe></figure>'
+    return f'<figure class="{cls}">{cap}<div class="sg-box"><iframe src="{src}" data-sg="{sid}" title="{esc(sid)}" loading="lazy" height="160"></iframe></div></figure>'
 
 
 # デジタル庁デザインシステムのコンポーネントのうち、まだ Neutuft にないもの（2026-12-15 時点）
@@ -305,7 +321,7 @@ def render(reg, samples, comps, tokens):
 
     def h3(i, t):
         toc.append((2, i, t))
-        return f'<h3 class="dg-h3" id="{i}">{esc(t)}</h3>'
+        return f'<h3 class="dg-h3" id="{i}">{badge(esc(t))}</h3>'
 
     out = []
     # ---- はじめに ----
@@ -328,20 +344,29 @@ def render(reg, samples, comps, tokens):
         for m in reg["modules"])
     out.append(f'<details class="dg-fold"><summary>IDの一覧を開く（{len(reg["modules"])}個）</summary><table class="sg-index"><thead><tr><th>ID</th><th>名前</th><th>原本の名前</th><th>使っているサイト</th></tr></thead><tbody>{idx}</tbody></table></details>')
     out.append(h3("local-design-system", "ローカルデザインシステム（スタイルガイド）"))
-    out.append('<div class="dg-text"><p>3つのサイトでの使い分けと、ブランドとしての決まりごと。</p></div>')
-    for t in ["使う場所とテーマ", "言葉づかい", "写真", "ロゴ", "サイトとの違い"]:
-        if t in sec:
-            out.append(f'<h4 class="dg-h4">{esc(t)}</h4><div class="dg-text">{md(sec[t])}</div>')
-            if t == "ロゴ":
-                out.append('<div class="logos">' + "".join(
-                    f'<figure class="logo {cls}"><img src="{A}/ds/logos/{fn}" alt="" width="64" height="64"><figcaption>{fn}</figcaption></figure>'
-                    for fn, cls in [("neutuft-symbol-ink.svg", "on-paper"), ("neutuft-symbol-white.svg", "on-olive")]) + '</div>')
+    out.append('<div class="dg-text"><p>このシステムを、3つのサイトに当てはめたものです。どのサイトも同じ部品と同じIDで組み、サイトごとの見本は「コンポーネント」の使用例に載せています。</p>'
+               '<table class="tk"><tr><td>www.neutuft.jp</td><td>ワークショップのサイト</td></tr><tr><td>works.neutuft.jp</td><td>事業案内（1ページ）</td></tr><tr><td>store.neutuft.jp</td><td>オンラインストア（BASE のテーマ）</td></tr></table>'
+               '<p>ウェブ以外の媒体での使い方は「媒体ごとの使い方」にまとめています。</p></div>')
+
+    # ---- ブランド ----
+    out.append(h2("brand", "ブランド"))
+    out.append(h3("identity", "アイデンティティ"))
+    out.append(f'<div class="dg-text">{md(sec["アイデンティティ"])}</div>')
+    out.append('<div class="logos">' + "".join(
+        f'<figure class="logo {cls}"><img src="{A}/ds/logos/{fn}" alt="" width="64" height="64"><figcaption>{fn}</figcaption></figure>'
+        for fn, cls in [("neutuft-symbol-ink.svg", "on-paper"), ("neutuft-symbol-white.svg", "on-olive")]) + '</div>')
+    out.append(h3("brand-image", "ブランドイメージ"))
+    out.append(f'<div class="dg-text">{md(sec["ブランドイメージ"])}</div>')
+    out.append(h3("voice", "言葉づかい"))
+    out.append(f'<div class="dg-text">{md(sec["言葉づかい"])}</div>')
 
     # ---- 基本デザイン ----
     out.append(h2("foundations", "基本デザイン"))
     themes = tokens["color"]["themes"]
+    out.append(h3("mode", "モード"))
+    out.append(f'<div class="dg-text">{md(sec["モード"])}<p>このページの右上の切り替えで、ページと見本をどちらのモードでも表示できます。</p></div>')
     out.append(h3("color", "カラー"))
-    out.append(f'<div class="dg-text">{md(sec["色"])}<p>テーマは {" / ".join(esc(t["name"]) for t in themes)}。それぞれのテーマでの値を並べています。</p></div>')
+    out.append(f'<div class="dg-text">{md(sec["色"])}<p>左がダークモード、右がライトモードでの値です。</p></div>')
     sw = []
     for t in tokens["color"]["tokens"]:
         cells = "".join(
@@ -437,6 +462,14 @@ def render(reg, samples, comps, tokens):
     gap = "".join(f'<tr><td>{esc(n)}</td><td>{esc(note) or "—"}</td></tr>' for n, note in DADS_GAP)
     out.append(f'<div class="dg-text"><p>デジタル庁デザインシステムのコンポーネント49個と比べて、対応するものがない {len(DADS_GAP)}個。必要になったときにIDを振って足します。</p></div><table class="tk gap"><thead><tr><th>コンポーネント</th><th>メモ</th></tr></thead><tbody>{gap}</tbody></table>')
 
+    # ---- 媒体ごとの使い方 ----
+    out.append(h2("application", "媒体ごとの使い方"))
+    out.append('<div class="dg-text"><p>ウェブ以外も含めて、媒体ごとの決まりです。〔案〕はたたき台、〔未定〕はまだ決めていないものです。</p></div>')
+    for j, part in enumerate(re.split(r"^### ", sec["媒体ごとの使い方"], flags=re.M)[1:]):
+        head, _, body = part.partition("\n")
+        out.append(h3(f"media-{j + 1}", head.strip()))
+        out.append(f'<div class="dg-text">{md(body)}</div>')
+
     # ---- リソース ----
     out.append(h2("resources", "リソース"))
     out.append('<div class="dg-text"><ul>'
@@ -451,7 +484,7 @@ def render(reg, samples, comps, tokens):
 
     nav = []
     for lv, i, t in toc:
-        nav.append(f'<li class="lv{lv}"><a href="#{i}">{esc(t)}</a></li>')
+        nav.append(f'<li class="lv{lv}"><a href="#{i}">{esc(re.sub(r"〔[^〕]*〕", "", t))}</a></li>')
     return PAGE.format(A=A, nav="".join(nav), body="".join(out))
 
 
@@ -483,7 +516,13 @@ main{{padding:32px 0 160px;min-width:0}}
 .dg-h2{{font-size:24px;font-weight:500;margin:96px 0 24px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:72px}}
 .dg-h2:first-child{{margin-top:0}}
 .dg-h3{{font-size:20px;font-weight:500;margin:64px 0 16px;scroll-margin-top:72px}}
-.dg-h4{{font-size:16px;font-weight:500;margin:32px 0 8px}}
+.dg-h4,.dg-text h4{{font-size:16px;font-weight:500;margin:32px 0 8px}}
+.st-badge{{display:inline-block;font-family:var(--font-sans);font-size:11px;font-weight:400;line-height:1;padding:4px 6px;margin-right:8px;vertical-align:.2em;border:1px solid var(--line-soft);letter-spacing:.04em}}
+.st-badge.is-draft{{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}} .st-badge.is-open{{color:var(--ink-subtle)}}
+.dg-mode{{margin-left:auto;display:flex;align-items:center;gap:0;font-family:var(--font-sans);font-size:12px}}
+.dg-mode span{{margin-right:8px;opacity:.75}}
+.dg-mode button{{all:unset;cursor:pointer;padding:4px 10px;border:1px solid rgba(255,255,255,.45);margin-left:-1px;color:#fff}}
+.dg-mode button[aria-pressed=true]{{background:#fff;color:#42443f}}
 .dg-text{{max-width:720px;font-size:15px;line-height:1.9}} .dg-text ul{{padding-left:1.2em}} .dg-text li{{margin:4px 0}}
 .dg-text code,.tk code{{font-family:ui-monospace,monospace;font-size:.86em;background:var(--surface-sunken);padding:1px 4px}}
 details.dg-fold{{margin:16px 0}} details.dg-fold > summary{{cursor:pointer;font-family:var(--font-sans);font-size:14px;color:var(--ink-muted)}}
@@ -499,8 +538,9 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;max-width:900px}
 .logos{{display:flex;gap:16px;margin-top:16px}} .logo{{margin:0;padding:32px;display:grid;justify-items:center;gap:12px;font-size:12px;font-family:var(--font-sans)}} .logo.on-paper{{background:var(--surface-raised);border:1px solid var(--line-soft)}} .logo.on-olive{{background:var(--brand-olive);color:#fff}}
 .g-note{{margin:-8px 0 16px;color:var(--ink-muted);font-size:14px}}
 .sg-frame{{margin:0}} .sg-frame figcaption{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle);margin:0 0 6px;letter-spacing:.04em}}
-.sg-frame iframe{{display:block;width:100%;border:1px solid var(--line-soft);background:#fff}}
-.sg-frame.is-mobile iframe{{width:390px;max-width:100%}}
+.sg-box{{position:relative;overflow:hidden;border:1px solid var(--line-soft);background:#fff;height:160px}}
+.sg-box iframe{{display:block;width:1280px;border:0;transform-origin:0 0}}
+.sg-frame.is-mobile .sg-box{{width:390px;max-width:100%}} .sg-frame.is-mobile iframe{{width:390px}}
 .mod{{border-top:1px solid var(--line);padding:24px 0 40px;scroll-margin-top:64px}}
 .mod-head{{display:grid;grid-template-columns:72px 1fr;gap:4px 16px;align-items:baseline;margin-bottom:16px}}
 .mod-id{{font-family:"EB Garamond",serif;font-size:28px;color:var(--ink);text-decoration:none;grid-row:span 3}}
@@ -509,13 +549,13 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;max-width:900px}
 .mod-sites{{display:flex;gap:6px;min-height:4px}}
 .mod-head p{{margin:4px 0 0;font-size:14px;color:var(--ink-muted);max-width:720px}}
 .mod-ref{{font-size:13px;color:var(--ink-subtle);font-family:var(--font-sans);margin:8px 0}}
-.mod-orig{{display:grid;gap:12px;margin-bottom:24px}}
+.mod-orig{{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:24px}}
 .site-tag{{font-family:var(--font-sans);font-size:11px;padding:1px 8px;border:1px solid var(--line-soft);letter-spacing:.04em}}
-.site-tag.is-www{{background:#42443f;color:#fff;border-color:#42443f}} .site-tag.is-store{{background:#fff}}
-.mod-frames{{display:grid;gap:24px}}
+.site-tag.is-www{{background:#42443f;color:#fff;border-color:#42443f}} .site-tag.is-store{{background:var(--surface-raised)}}
+.mod-frames{{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}} .sg-frame{{min-width:0}}
 .sg-index{{border-collapse:collapse;font-size:14px;width:100%;max-width:760px;margin-top:12px}} .sg-index td,.sg-index th{{border-top:1px solid var(--line-soft);padding:6px 12px 6px 0;text-align:left;font-weight:400}} .sg-index th{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .sg-index td:first-child a{{font-family:"EB Garamond",serif;font-size:16px}} .sg-index .en{{font-family:"EB Garamond",serif;color:var(--ink-muted)}} .sg-index .st{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}}
 @media (max-width:959px){{
- .dg-wrap{{grid-template-columns:1fr;gap:0}} .dg-top span{{display:none}} .dg-top b{{white-space:nowrap}} .mod-head{{grid-template-columns:1fr}} .mod-id{{grid-row:auto}}
+ .dg-wrap{{grid-template-columns:1fr;gap:0}} .dg-top b + span{{display:none}} .dg-mode span{{display:none}} .dg-top b{{white-space:nowrap}} .mod-head{{grid-template-columns:1fr}} .mod-id{{grid-row:auto}}
  .dg-navbtn{{display:block;margin-left:auto;all:unset;cursor:pointer;margin-left:auto;font-family:var(--font-sans);font-size:13px;padding:6px 10px;border:1px solid rgba(255,255,255,.5)}}
  .dg-nav{{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:9;background:var(--surface);padding:16px 24px 64px;max-height:none}}
  body.nav-open .dg-nav{{display:block}}
@@ -524,7 +564,7 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;max-width:900px}
 </style>
 </head>
 <body>
-<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・works・store 共通</span><button class="dg-navbtn" type="button" aria-expanded="false">目次</button></div></div>
+<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・works・store・SNS・紙・映像</span><div class="dg-mode" role="group" aria-label="表示モード"><span>モード</span><button type="button" data-mode="site" aria-pressed="true">サイトのまま</button><button type="button" data-mode="olive" aria-pressed="false">ダーク</button><button type="button" data-mode="paper" aria-pressed="false">ライト</button></div><button class="dg-navbtn" type="button" aria-expanded="false">目次</button></div></div>
 <div class="dg-wrap">
 <nav class="dg-nav" aria-label="目次"><ul>{nav}</ul></nav>
 <main>{body}</main>
@@ -536,12 +576,28 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;max-width:900px}
   document.querySelectorAll('.dg-nav a').forEach(function(a){{a.addEventListener('click',function(){{document.body.classList.remove('nav-open');btn.setAttribute('aria-expanded','false');}});}});
   if(location.hash==='#ds') history.replaceState(null,'','#introduction');
   if(location.hash==='#sg') {{ history.replaceState(null,'','#components'); setTimeout(function(){{document.getElementById('components').scrollIntoView();}},50); }}
+  var mode='site';
+  function setMode(m){{
+    mode=m; document.documentElement.setAttribute('data-theme', m==='site'?'paper':m);
+    document.querySelectorAll('.dg-mode button').forEach(function(b){{b.setAttribute('aria-pressed', b.getAttribute('data-mode')===m);}});
+    document.querySelectorAll('iframe[data-sg]').forEach(function(f){{ try{{f.contentWindow.postMessage({{sgMode:m}},'*'); if(f.contentDocument&&f.contentDocument.readyState==='complete'&&f.contentDocument.URL!=='about:blank') told.set(f.contentWindow,m);}}catch(e){{}} }});
+  }}
+  document.querySelectorAll('.dg-mode button').forEach(function(b){{b.addEventListener('click',function(){{setMode(b.getAttribute('data-mode'));}});}});
+  var told=new Map();
   addEventListener('message',function(e){{
     var d=e.data; if(!d||!d.sg) return;
+    if(e.source && told.get(e.source)!==mode && (mode!=='site'||told.has(e.source))){{ told.set(e.source,mode); e.source.postMessage({{sgMode:mode}},'*'); }}
     document.querySelectorAll('iframe[data-sg="'+d.sg+'"]').forEach(function(f){{
       var h=Math.min(Math.max(d.h,40),4000); if(Math.abs((+f.getAttribute('height'))-h)>2) f.setAttribute('height',h);
+      fit(f);
     }});
   }});
+  function fit(f){{
+    var box=f.parentNode, mob=box.parentNode.classList.contains('is-mobile');
+    var w=mob?390:1280, k=Math.min(1,box.clientWidth/w);
+    f.style.transform=k<1?'scale('+k+')':''; box.style.height=Math.ceil((+f.getAttribute('height'))*k)+'px';
+  }}
+  addEventListener('resize',function(){{document.querySelectorAll('iframe[data-sg]').forEach(fit);}});
   var links=[].slice.call(document.querySelectorAll('.dg-nav a'));
   var heads=links.map(function(a){{return document.getElementById(a.getAttribute('href').slice(1));}});
   function spy(){{var cur=0;heads.forEach(function(h,i){{if(h&&h.getBoundingClientRect().top<120)cur=i;}});links.forEach(function(a,i){{a.classList.toggle('is-on',i===cur);}});}}
