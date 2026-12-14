@@ -1,5 +1,5 @@
 // Generates design-system/tokens.css from design-system/tokens.json.
-// Olive is the default theme (:root); Paper applies under [data-theme="paper"].
+// Olive is the default theme (:root); each theme also has a [data-theme="id"] block so sections can switch back and forth.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../design-system/', import.meta.url));
@@ -18,7 +18,7 @@ for (const [fam, body] of Object.entries(t)) {
   for (const tok of body.tokens) rootVars.push(`  --${tok.name}: ${tok.value};`);
 }
 lines.push(':root {', ...rootVars, '}');
-for (const th of rest) {
+for (const th of [first, ...rest]) {
   lines.push(`[data-theme="${th}"] {`, ...t.color.tokens.map(tok => `  --${tok.name}: ${colorVal(tok, th)};`), '}');
 }
 writeFileSync(root + 'tokens.css', lines.join('\n') + '\n');

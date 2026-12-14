@@ -9,7 +9,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const staging = import.meta.env.PUBLIC_STAGING === 'true';
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="paper">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
