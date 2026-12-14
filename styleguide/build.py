@@ -194,6 +194,7 @@ def main():
     (OUT / "sg").mkdir(parents=True)
     (OUT / "dsc").mkdir(parents=True)
     copytree(WWW / "ds", OUT / "ds")
+    shutil.copy(ROOT / "design-system" / "bundle.css", OUT / "ds" / "bundle.css")  # このブランチの原本を使う
     (OUT / "www").mkdir()
     base_css = next((WWW / "_astro").glob("Base.*.css"))
     (OUT / "www" / "base.css").write_text(base_css.read_text(encoding="utf-8").replace("/ds/", f"{A}/ds/"), encoding="utf-8")
@@ -282,21 +283,9 @@ def frame(src, sid, mobile=False, label=""):
 
 # デジタル庁デザインシステムのコンポーネントのうち、まだ Neutuft にないもの（2026-12-15 時点）
 DADS_GAP = [
-    ("イメージスライダー", "store の商品詳細（P-02）で BASE の機能として使っているが、部品として定めていない。"),
-    ("カルーセル", ""),
     ("緊急時バナー", "おしらせ帯（L-04）はあるが、休講などの緊急用の型はない。"),
-    ("検索ボックス", "store の商品検索は BASE の機能のまま。"),
-    ("コンボボックス", ""),
-    ("スイッチ", ""),
-    ("ステップナビゲーション", "手順（C-07）は内容の説明で、画面の進み具合を示すものではない。"),
-    ("タブ", ""),
     ("テーブルコントロール", ""),
-    ("ドロワー", "モバイルメニュー（L-02）は下に開く形で、横から出るドロワーではない。"),
-    ("日付ピッカー／カレンダー", "予約は LINE で受けるため、今は不要。"),
-    ("ファイルアップロード／ドロップエリア", ""),
-    ("プログレスインジケーター", ""),
     ("ボトムナビゲーション", ""),
-    ("メガメニュー", "works のヘッダー（L-01）のドロップダウンが近いが、メガメニューではない。"),
     ("メニューリストボックス", ""),
     ("ユーティリティリンク", ""),
     ("リソースリスト", "リンクリスト（C-14）が近い。"),
@@ -461,7 +450,7 @@ def render(reg, samples, comps, tokens):
 
     out.append(h3("missing", "デジタル庁デザインシステムにあって、まだないもの"))
     gap = "".join(f'<tr><td>{esc(n)}</td><td>{esc(note) or "—"}</td></tr>' for n, note in DADS_GAP)
-    out.append(f'<div class="dg-text"><p>デジタル庁デザインシステムのコンポーネント49個と比べて、対応するものがない {len(DADS_GAP)}個。必要になったときにIDを振って足します。</p></div><table class="tk gap"><thead><tr><th>コンポーネント</th><th>メモ</th></tr></thead><tbody>{gap}</tbody></table>')
+    out.append(f'<div class="dg-text"><p>デジタル庁デザインシステムのコンポーネント49個と比べて、対応するものがない {len(DADS_GAP)}個。必要になったときにIDを振って足します（2026-12-15 に12個を足しました）。</p></div><table class="tk gap"><thead><tr><th>コンポーネント</th><th>メモ</th></tr></thead><tbody>{gap}</tbody></table>')
 
     # ---- 媒体ごとの使い方 ----
     out.append(h2("application", "媒体ごとの使い方"))

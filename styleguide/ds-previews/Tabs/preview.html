@@ -1,0 +1,11 @@
+<!-- @dsCard group="Navigation" height=200 -->
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>Tabs — preview</title></head>
+<body>
+<div class="nt-stage col"><div class="nt-tabs"><div role="tablist" aria-label="料金"><button role="tab" id="t1" aria-selected="true" aria-controls="p1">ひとりで</button><button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ふたりで</button><button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">法人・団体</button></div>
+<div role="tabpanel" id="p1" aria-labelledby="t1"><p style="margin:0">13,000円。材料費・道具の使用料を含みます。</p></div><div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p style="margin:0">ひとり 12,000円。同じ日にお申し込みください。</p></div><div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p style="margin:0">人数と内容に合わせてお見積もりします。</p></div></div></div>
+<script>document.querySelectorAll('.nt-tabs').forEach(function(w){var tabs=[].slice.call(w.querySelectorAll('[role=tab]'));function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});t.focus();}
+tabs.forEach(function(t,i){t.onclick=function(){sel(t);};t.onkeydown=function(e){if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i-1+tabs.length)%tabs.length]);};});});</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja" data-theme="olive" data-sg-id="ds-Tabs">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>ds-Tabs</title>
+<link rel="stylesheet" href="/design-assets/ds/tokens.css">
+<link rel="stylesheet" href="/design-assets/ds/bundle.css">
+
+<style>
+html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
+.nt-hero.is-type,.pt-kv{min-height:420px!important}
+.nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
+dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
+.site-staging{display:none!important}
+</style>
+</head>
+<body >
+<div id="sg-root" style="display:flow-root">
+
+<div class="nt-stage col"><div class="nt-tabs"><div aria-label="料金" role="tablist"><button aria-controls="p1" aria-selected="true" id="t1" role="tab">ひとりで</button><button aria-controls="p2" aria-selected="false" id="t2" role="tab" tabindex="-1">ふたりで</button><button aria-controls="p3" aria-selected="false" id="t3" role="tab" tabindex="-1">法人・団体</button></div>
+<div aria-labelledby="t1" id="p1" role="tabpanel"><p style="margin:0">13,000円。材料費・道具の使用料を含みます。</p></div><div aria-labelledby="t2" hidden="" id="p2" role="tabpanel"><p style="margin:0">ひとり 12,000円。同じ日にお申し込みください。</p></div><div aria-labelledby="t3" hidden="" id="p3" role="tabpanel"><p style="margin:0">人数と内容に合わせてお見積もりします。</p></div></div></div>
+<script>document.querySelectorAll('.nt-tabs').forEach(function(w){var tabs=[].slice.call(w.querySelectorAll('[role=tab]'));function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});t.focus();}
+tabs.forEach(function(t,i){t.onclick=function(){sel(t);};t.onkeydown=function(e){if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i-1+tabs.length)%tabs.length]);};});});</script>
+
+</div>
+<script>
+(function(){
+  var id=document.documentElement.getAttribute('data-sg-id');
+  function h(){
+    var r=document.getElementById('sg-root'); if(!r) return;
+    var b=r.getBoundingClientRect(); var cs=getComputedStyle(r);
+    var v=Math.ceil(b.bottom+window.scrollY+parseFloat(cs.marginBottom||0));
+    parent.postMessage({sg:id,h:v},'*');
+  }
+  addEventListener('load',h); setTimeout(h,300); setTimeout(h,1500);
+  if(window.ResizeObserver) new ResizeObserver(h).observe(document.body);
+  document.addEventListener('click',function(e){var a=e.target.closest('a,button[type=submit]'); if(a) e.preventDefault();},true);
+  document.addEventListener('submit',function(e){e.preventDefault();},true);
+  var orig=null;
+  addEventListener('message',function(e){
+    var m=e.data&&e.data.sgMode; if(!m) return;
+    var els=[document.documentElement].concat([].slice.call(document.querySelectorAll('[data-theme]')));
+    if(!orig) orig=els.map(function(x){return x.getAttribute('data-theme');});
+    els.forEach(function(x,i){ if(m==='site'){ if(orig[i]===null) x.removeAttribute('data-theme'); else x.setAttribute('data-theme',orig[i]); } else x.setAttribute('data-theme',m); });
+    setTimeout(h,50);
+  });
+})();
+</script>
+</body>
+</html>
