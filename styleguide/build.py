@@ -266,8 +266,9 @@ BRAND_PHOTOS = [
     ("pile-extra.webp", "個展「Pile EXTRA」の展示"),
     ("bcf2023.webp", "文京クラフトフェスティバル2023のワークショップ"),
 ]
-CONTACT_NOTE = ('使用の際は、メール（<a href="mailto:info@neutuft.jp">info@neutuft.jp</a>）または '
-                '<a href="https://lin.ee/ZUmjWSy" target="_blank" rel="noopener">LINE</a> でご連絡ください。')
+CONTACT_NOTE = ('<p class="ba-note">使用の際は、メールまたは LINE でご連絡ください。</p>'
+                '<ul class="ba-links"><li><a href="mailto:info@neutuft.jp">info@neutuft.jp にメールする</a></li>'
+                '<li><a href="https://lin.ee/ZUmjWSy" target="_blank" rel="noopener">LINE で連絡する ↗</a></li></ul>')
 
 
 def make_brand():
@@ -310,14 +311,14 @@ def brand_html():
         f'<p class="ba-body" id="bt-{x["id"]}">{esc(x["text"]).replace(chr(10), "<br>")}</p></div>' for x in t["texts"])
     return badge(
         '<div class="dg-text"><p>Neutuft を紹介するときに使える素材です。協業パートナーの方や、取材・イベントでご紹介いただく方は、ここからダウンロードしてください。</p>'
-        f'<p class="ba-note">{CONTACT_NOTE}</p>'
+        f'{CONTACT_NOTE}'
         f'<p><a class="nt-btn nt-btn-primary" href="{B}/neutuft-brand-assets.zip" download>すべてまとめてダウンロード（zip）</a></p></div>'
         '<h4 class="ba-h">ロゴ</h4><div class="dg-text"><p>形と比率は変えずに使ってください。色はオリーブと白の2つです。明るい背景にはオリーブ、暗い背景や写真の上には白を使います。</p></div>'
         f'<div class="ba-grid">{"".join(logos)}</div>'
         '<h4 class="ba-h">写真</h4><div class="dg-text"><p>写真に文字やフィルターを重ねず、そのまま使ってください。ワークショップの写真は、これから追加します。</p></div>'
         f'<div class="ba-grid">{photos}</div>'
-        '<h4 class="ba-h">紹介テキスト 〔案〕</h4><div class="dg-text"><p>用途と長さに合わせて選んでください。文の一部を変えたいときは、ご相談ください。'
-        f' <a href="{B}/neutuft-texts.txt" download>テキストファイルでダウンロード</a></p>'
+        '<h4 class="ba-h">紹介テキスト 〔案〕</h4><div class="dg-text"><p>用途と長さに合わせて選んでください。文の一部を変えたいときは、ご相談ください。</p>'
+        f'<ul class="ba-links"><li><a href="{B}/neutuft-texts.txt" download>テキストファイルでダウンロード</a></li></ul>'
         f'<table class="tk">{names}</table></div><div class="ba-texts">{texts}</div>'
         '<script>document.querySelectorAll(".ba-copy").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.dataset.target).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent="コピーしました";setTimeout(function(){b.textContent="コピー"},1500)})})});</script>'
     )
@@ -467,6 +468,7 @@ def render(reg, samples, comps, tokens):
 
     out.append(h3("link-text", "リンクテキスト"))
     out.append('<div class="dg-text"><p>ガイドラインの中から、リンクに関する決まりを集めたもの。</p><ul>'
+               '<li>〔確定〕文中リンクは使いません。リンクは文から切り離し、それだけで1行（リンクの一覧やボタン）にします。文の中では、リンク先の名前を地の文で書くだけにします。</li>'
                '<li>リンクは下線と「→」で示します（アイコンは使いません）。</li>'
                '<li>緑を文字に使うのは、リンクのホバーと「必須」表示（<code>accent-ink</code>）だけです。</li>'
                '<li>別のサイトを別タブで開くリンクには「↗」を添えます。</li>'
@@ -512,7 +514,7 @@ def render(reg, samples, comps, tokens):
                 if n not in comp_src:
                     continue
                 if n in shown:
-                    orig.append(f'<p class="mod-ref">原本 {esc(n)} は <a href="#{shown[n]}">{shown[n]}</a> に載せています。</p>')
+                    orig.append(f'<p class="mod-ref"><a href="#{shown[n]}">原本 {esc(n)} を見る（{shown[n]}）</a></p>')
                 else:
                     shown[n] = m["id"]
                     src, sid = comp_src[n]
@@ -590,7 +592,7 @@ main{{padding:32px 0 160px;min-width:0}}
 .dg-h4,.dg-text h4{{font-size:16px;font-weight:500;margin:32px 0 8px}}
 .st-badge{{display:inline-block;font-family:var(--font-sans);font-size:11px;font-weight:400;line-height:1;padding:4px 6px;margin-right:8px;vertical-align:.2em;border:1px solid var(--line-soft);letter-spacing:.04em}}
 .st-badge.is-draft{{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}} .st-badge.is-open{{color:var(--ink-subtle)}}
-.ba-note{{padding:12px 16px;border:1px solid var(--line);font-size:14px}} .ba-h{{font-size:16px;font-weight:500;margin:40px 0 8px}} .ba-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin:16px 0 8px}} .ba-grid figure{{margin:0}} .ba-logo div{{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px solid var(--line-soft)}} .ba-logo img{{max-width:60%;max-height:40%}} .ba-photo img{{display:block;width:100%;height:auto}} .ba-grid figcaption{{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding-top:8px;color:var(--ink-muted)}} .ba-grid figcaption span{{display:flex;gap:12px;font-family:var(--font-sans);white-space:nowrap}} .ba-texts{{display:grid;gap:16px;max-width:720px}} .ba-text{{border-top:1px solid var(--line-soft);padding-top:12px}} .ba-text-head{{display:flex;align-items:baseline;gap:12px}} .ba-text-head span{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .ba-copy{{margin-left:auto;font:12px var(--font-sans);background:none;color:var(--ink);border:1px solid var(--line-soft);padding:2px 10px;cursor:pointer}} .ba-use{{margin:4px 0;font-size:13px;color:var(--ink-muted)}} .ba-body{{margin:8px 0 0;font-size:15px;line-height:1.9}}
+.ba-note{{padding:12px 16px;border:1px solid var(--line);font-size:14px}} .ba-links{{list-style:none;padding:0!important;margin:8px 0 16px;display:flex;flex-wrap:wrap;gap:8px 24px}} .ba-links a::after{{content:none}} .ba-h{{font-size:16px;font-weight:500;margin:40px 0 8px}} .ba-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin:16px 0 8px}} .ba-grid figure{{margin:0}} .ba-logo div{{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px solid var(--line-soft)}} .ba-logo img{{max-width:60%;max-height:40%}} .ba-photo img{{display:block;width:100%;height:auto}} .ba-grid figcaption{{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding-top:8px;color:var(--ink-muted)}} .ba-grid figcaption span{{display:flex;gap:12px;font-family:var(--font-sans);white-space:nowrap}} .ba-texts{{display:grid;gap:16px;max-width:720px}} .ba-text{{border-top:1px solid var(--line-soft);padding-top:12px}} .ba-text-head{{display:flex;align-items:baseline;gap:12px}} .ba-text-head span{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .ba-copy{{margin-left:auto;font:12px var(--font-sans);background:none;color:var(--ink);border:1px solid var(--line-soft);padding:2px 10px;cursor:pointer}} .ba-use{{margin:4px 0;font-size:13px;color:var(--ink-muted)}} .ba-body{{margin:8px 0 0;font-size:15px;line-height:1.9}}
 .dg-text{{max-width:720px;font-size:15px;line-height:1.9}} .dg-text ul{{padding-left:1.2em}} .dg-text li{{margin:4px 0}}
 .dg-text code,.tk code{{font-family:ui-monospace,monospace;font-size:.86em;background:var(--surface-sunken);padding:1px 4px}}
 details.dg-fold{{margin:16px 0}} details.dg-fold > summary{{cursor:pointer;font-family:var(--font-sans);font-size:14px;color:var(--ink-muted)}}
