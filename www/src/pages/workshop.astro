@@ -46,7 +46,7 @@ import { line, lineId, venue } from '../data/site.js';
     <Section label="よくあるご質問" word="faq" id="faq" prose={false}>
       <div class="nt-faq">
         <details><summary>どんな服装で行けばいいですか？</summary><div class="nt-a">汚れてもよく、動きやすい服装・髪型でお越しください。制作中の衣服の破損や汚れについては、責任を負いかねます。</div></details>
-        <details><summary>会場にお手洗いはありますか？</summary><div class="nt-a">会場にお手洗いはありません。近くのコンビニエンスストアなどをご利用ください。</div></details>
+        <details><summary>会場にお手洗いはありますか？</summary><div class="nt-a">はい、会場にお手洗いがあります。</div></details>
         <details><summary>ほかの人も会場にいますか？</summary><div class="nt-a">会場はシェアスペースのため、ワークショップの参加者以外の方が作業していることがあります。</div></details>
         <details><summary>遅れそうなとき、行けなくなったときは？</summary><div class="nt-a">必ず<a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a>でご連絡ください。開始時間に大幅に遅れた場合はワークショップを中止することがあり、その場合は返金や日程の振替はできません。お休みの場合は<a class="nt-link" href="#cancellation">キャンセル規定</a>をご確認ください。</div></details>
         <details><summary>子どもも参加できますか？</summary><div class="nt-a">中学生以下の方の参加は、<a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a>で個別にご相談ください。</div></details>
@@ -76,7 +76,7 @@ import { line, lineId, venue } from '../data/site.js';
       <h2 class="nt-h3" style="margin:0">{venue.name}</h2>
       <p>{venue.zip} {venue.address}</p>
       <ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
-      <p>入口は建物の地下1階です。会場にお手洗いはありません。</p>
+      <p>入口は建物の地下1階です。</p>
       <p><a class="nt-link" href={venue.map} target="_blank" rel="noopener">Google Map</a>　<a class="nt-link" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></p>
     </Section>
     <Section label="地図" word="map" prose={false}>
