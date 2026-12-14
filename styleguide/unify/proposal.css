@@ -38,18 +38,29 @@
 .u-footer small { font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); letter-spacing: .04em; }
 /* 導入文 */
 .u-lead { margin: 0; max-width: var(--container-text); font-size: 16px; line-height: 1.9; color: var(--ink-muted); }
-/* カード */
-.u-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7) var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
-.u-card { display: flex; flex-direction: column; gap: var(--space-3); text-decoration: none; color: var(--ink); }
+/* カード：1つのカード ×（見出しエリアの有無 2 × カラム数 3）= 6パターン。中身（プロジェクト・商品・ワークショップ）とは切り離す。 */
+.u-cards { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-7) var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
+.u-cards.is-1 { --cols: 1; } .u-cards.is-2 { --cols: 2; } .u-cards.is-3 { --cols: 3; }
+.u-card { display: flex; flex-direction: column; gap: var(--space-3); height: 100%; text-decoration: none; color: var(--ink); }
 .u-card img { display: block; width: 100%; height: auto; object-fit: cover; background: var(--surface-sunken); }
-.u-card .nt-chips { margin-top: var(--space-1); }
+.u-card-body { display: flex; flex-direction: column; gap: var(--space-3); flex: 1; }
 .u-card h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; letter-spacing: .04em; }
 .u-card p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
-.u-card .u-card-meta { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: auto; padding-top: var(--space-2); border-top: var(--border-hairline) solid var(--line-soft); font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
+.u-card .u-card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-top: auto; padding-top: var(--space-2); border-top: var(--border-hairline) solid var(--line-soft); font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
 .u-card .u-card-meta .u-price { font-family: var(--font-serif); font-size: 18px; color: var(--ink); }
-.u-card.is-row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
-.u-card.is-row > img { grid-column: 1 / span 4; }
-.u-card.is-row > .u-card-body { grid-column: 5 / span 5; display: flex; flex-direction: column; gap: var(--space-3); }
+/* 1カラムのときは写真と文を横に並べる（見出しなし：12列のうち 5＋7、見出しあり：9列のうち 4＋5） */
+.u-cards.is-1 .u-card { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+.u-cards.is-1 .u-card > img { grid-column: 1 / span 5; }
+.u-cards.is-1 .u-card > .u-card-body { grid-column: 6 / span 7; }
+.nt-main .u-cards.is-1 .u-card { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.nt-main .u-cards.is-1 .u-card > img { grid-column: 1 / span 4; }
+.nt-main .u-cards.is-1 .u-card > .u-card-body { grid-column: 5 / span 5; }
+/* スマホ：3カラム→2、2カラム・1カラム→縦に1つずつ */
+@media (max-width: 959px) {
+  .u-cards.is-3 { --cols: 2; } .u-cards.is-2, .u-cards.is-1 { --cols: 1; }
+  .u-cards.is-1 .u-card { display: flex; }
+  .nt-grid > .nt-side + .nt-main .u-cards { margin-top: var(--space-5); }
+}
 /* お問い合わせ */
 .u-cta { padding: var(--space-7) 0; }
 .u-cta .nt-main { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
