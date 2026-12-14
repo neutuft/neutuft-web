@@ -6,18 +6,41 @@
       "cleanUrls": true,
       "trailingSlash": false,
       "headers": [
-        { "source": "/ds/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+        {
+          "source": "/ds/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=604800"
+            }
+          ]
+        }
       ],
       "redirects": [
-        { "source": "/project", "destination": "https://works.neutuft.jp/#creative", "type": 301 },
-        { "source": "/project/**", "destination": "https://works.neutuft.jp/#creative", "type": 301 }
+        {
+          "source": "/project",
+          "destination": "https://works.neutuft.jp/#creative",
+          "type": 301
+        },
+        {
+          "source": "/project/**",
+          "destination": "https://works.neutuft.jp/#creative",
+          "type": 301
+        }
       ]
     },
     {
       "target": "works",
       "public": "works/public",
       "cleanUrls": true,
-      "trailingSlash": false
+      "trailingSlash": false,
+      "redirects": [
+        {
+          "source": "/styleguide{,/**}",
+          "destination": "/design#sg",
+          "type": 301
+        }
+      ]
     }
   ]
 }

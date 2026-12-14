@@ -1,8 +1,12 @@
-# スタイルガイド（www / works / store 共通）
+# デザインシステム＋スタイルガイド（www / works / store 共通）
+
+見る場所：works のテスト環境 `/design`（タブで「デザインシステム」「スタイルガイド」を切り替え）。noindex。
 
 - `modules.json`：モジュールの一覧（ID・名前・説明・どのサイトのどの要素か）。ID はこの3サイトで共通。
-- `img/store-*.png`：store（BASE）の見本。BASE のページは手で撮って置く。
-- `build.mjs`：www と works の見本を実際のページから撮り、`works/public/styleguide/index.html` を作る。
+- `store/fragments.html`・`store/store.css`：store（BASE）の見本の HTML と、テーマから抜き出した CSS。BASE は外から読めないので手で写している。
+- `ds-previews/`・`ds-README.md`：デザインシステム（Claude の Artifact「Neutuftデザインシステム」）の部品見本とガイドラインの写し。
+- `build.py`：上のものと www の build 結果・works のページから、`works/public/design.html` と `works/public/design-assets/` を作る。
+  モジュールは画面写真ではなく、実サイトの HTML と CSS をそのまま iframe で表示する。写真は placehold.jp のダミーに置き換える。
 
-更新するとき：`npm run build`（www を build）→ `node styleguide/build.mjs`（playwright と google-chrome が必要）。
+更新するとき：www を build（`cd www && npm run build`）→ `python3 styleguide/build.py www/dist`（bs4 と markdown が必要）。
 www と works のページの HTML には `data-module="C-09"` のように同じ ID を入れている。新しいモジュールを作ったら、`modules.json` に ID を足してから使う。

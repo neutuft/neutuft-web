@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja" data-theme="paper" data-sg-id="L-02-works">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>L-02-works</title>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/neutuft.css">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
+.nt-hero.is-type,.pt-kv{min-height:560px!important}
+.nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
+dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
+.site-staging{display:none!important}
+</style>
+</head>
+<body >
+<div id="sg-root" style="display:flow-root">
+<div class="pt-head" data-module="L-01">
+<div class="pt-wrap">
+<header class="nt-header pt-head-desktop">
+<a class="pt-mark" href="#top">Neutuft</a>
+<nav aria-label="ページ内">
+<ul class="nt-nav">
+<li class="pt-has-sub"><a aria-haspopup="true" href="#services">事業内容</a>
+<ul class="pt-sub-nav"><li><a href="#workshop">タフティングワークショップ</a></li><li><a href="#creative">クリエイティブ支援</a></li><li><a href="#lecture">講師</a></li></ul>
+</li>
+<li><a href="#info">事業情報</a></li>
+<li><a href="#contact">お問い合わせ</a></li>
+</ul>
+</nav>
+</header>
+<details class="nt-mmenu" data-module="L-02" open="">
+<summary><span class="pt-mark">Neutuft</span><span class="nt-mm-label"><span class="pt-vh">メニューを開く</span></span></summary>
+<nav aria-label="ページ内">
+<ul>
+<li><a href="#services">事業内容</a></li>
+<li class="pt-mm-sub"><a href="#workshop">タフティングワークショップ</a></li><li class="pt-mm-sub"><a href="#creative">クリエイティブ支援</a></li><li class="pt-mm-sub"><a href="#lecture">講師</a></li>
+<li><a href="#info">事業情報</a></li>
+<li class="pt-mm-sub"><a href="#profile">代表者</a></li>
+<li class="pt-mm-sub"><a href="#company">事業者情報</a></li>
+<li><a href="#contact">お問い合わせ</a></li>
+</ul>
+</nav>
+</details>
+</div>
+</div>
+</div>
+<script>
+(function(){
+  var id=document.documentElement.getAttribute('data-sg-id');
+  function h(){
+    var r=document.getElementById('sg-root'); if(!r) return;
+    var b=r.getBoundingClientRect(); var cs=getComputedStyle(r);
+    var v=Math.ceil(b.bottom+window.scrollY+parseFloat(cs.marginBottom||0));
+    parent.postMessage({sg:id,h:v},'*');
+  }
+  addEventListener('load',h); setTimeout(h,300); setTimeout(h,1500);
+  if(window.ResizeObserver) new ResizeObserver(h).observe(document.body);
+  document.addEventListener('click',function(e){var a=e.target.closest('a,button[type=submit]'); if(a) e.preventDefault();},true);
+  document.addEventListener('submit',function(e){e.preventDefault();},true);
+})();
+</script>
+</body>
+</html>

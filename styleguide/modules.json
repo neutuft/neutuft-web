@@ -49,7 +49,7 @@
     },
     {
      "site": "store",
-     "img": "store-L-01.png"
+     "fragment": "store/fragments.html"
     }
    ]
   },
@@ -72,7 +72,7 @@
     },
     {
      "site": "store",
-     "img": "store-L-02.png"
+     "fragment": "store/fragments.html"
     }
    ]
   },
@@ -93,7 +93,7 @@
     },
     {
      "site": "store",
-     "img": "store-L-03.png"
+     "fragment": "store/fragments.html"
     }
    ]
   },
@@ -542,7 +542,7 @@
    "use": [
     {
      "site": "store",
-     "img": "store-P-01.png"
+     "fragment": "store/fragments.html"
     }
    ]
   },
@@ -553,7 +553,7 @@
    "use": [
     {
      "site": "store",
-     "img": "store-P-02.png"
+     "fragment": "store/fragments.html"
     }
    ]
   },
@@ -638,7 +638,7 @@
    "use": [
     {
      "site": "store",
-     "img": "store-A-06.png"
+     "fragment": "store/fragments.html"
     }
    ]
   }
