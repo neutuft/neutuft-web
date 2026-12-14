@@ -1,0 +1,44 @@
+# Test environment for works.neutuft.jp (事業案内): every push to a branch other than main
+# that changes works/ deploys works/public to the Firebase preview channel "test" of the
+# hosting site neutuft-works (fixed URL, noindex, red テスト環境 bar, expires 30 days after the last deploy).
+# The live site is only updated after Hisato approves.
+name: staging-works
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'works/**'
+      - '.github/workflows/staging-works.yml'
+  workflow_dispatch:
+concurrency:
+  group: staging-works
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark pages as test (noindex + red bar)
+        run: |
+          python3 - <<'PY'
+          import glob, re
+          bar = ('<div style="position:sticky;top:0;z-index:9999;background:#c62828;color:#fff;'
+                 'font:600 12px/1.6 sans-serif;text-align:center;padding:4px 8px;letter-spacing:.08em">'
+                 'テスト環境（公開前の確認用）</div>')
+          for f in glob.glob('works/public/**/*.html', recursive=True):
+              s = open(f, encoding='utf-8').read()
+              s = s.replace('<head>', '<head><meta name="robots" content="noindex, nofollow">', 1)
+              s = re.sub(r'(<body[^>]*>)', r'\1' + bar, s, count=1)
+              open(f, 'w', encoding='utf-8').write(s)
+          PY
+      - name: Deploy to the test channel (works)
+        id: deploy
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: test
+          expires: 30d
+          target: works
+          projectId: neutuft-web
+      - run: echo "Test URL ${{ steps.deploy.outputs.details_url }}"
