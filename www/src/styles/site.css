@@ -55,3 +55,10 @@
 .site-foot-legal { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); list-style: none; margin: 0; padding: 0; font-family: var(--font-sans); font-size: 12px; letter-spacing: .04em; }
 .site-foot-legal a { color: var(--ink-subtle); text-decoration: none; }
 .site-foot-legal a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* SNS icons at the right end of the global nav and at the bottom of the mobile menu */
+.site-sns.is-nav { margin: 0; gap: var(--space-4); align-items: center; }
+.site-sns.is-nav a { color: var(--ink); text-decoration: none; }
+.site-sns.is-mm { margin: var(--space-5) 0 0; }
+.nt-mmenu .site-sns.is-mm { display: flex; padding: 0 var(--space-5) var(--space-6); margin: 0; }
+.nt-mmenu .site-sns.is-mm li a { padding: 0; border-top: 0; }

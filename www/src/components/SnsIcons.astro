@@ -1,0 +1,17 @@
+---
+// SNS icon links (LINE公式アカウント, Instagram). Used in header nav (right end), mobile menu and footer.
+import { footer } from '../data/site.js';
+const { size = 24, class: cls = 'site-sns' } = Astro.props;
+---
+<ul class={cls} aria-label="SNS">
+  {footer.sns.map((s) => (
+    <li><a href={s.href} target="_blank" rel="noopener" aria-label={s.label} title={s.label}>
+      {s.icon === 'instagram' && (
+        <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+      )}
+      {s.icon === 'line' && (
+        <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/><text x="12" y="13.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5.2" font-weight="700" fill="var(--surface)">LINE</text></svg>
+      )}
+    </a></li>
+  ))}
+</ul>
