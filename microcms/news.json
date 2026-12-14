@@ -1,14 +1,71 @@
 {
   "apiFields": [
-    {"fieldId": "title", "name": "タイトル", "kind": "text", "required": true, "isUnique": false},
-    {"fieldId": "category", "name": "カテゴリ", "kind": "select", "required": true,
-     "selectItems": [{"id": "Kq3vT8xLmA", "value": "おしらせ"}, {"id": "Rw7nB2pZcE", "value": "ワークショップ"}],
-     "selectInitialValue": ["Kq3vT8xLmA"], "multipleSelect": false},
-    {"fieldId": "body", "name": "本文", "kind": "richEditorV2", "required": true},
-    {"fieldId": "image", "name": "画像", "kind": "media", "required": false},
-    {"fieldId": "link", "name": "リンクURL", "kind": "text", "required": false, "isUnique": false},
-    {"fieldId": "linkLabel", "name": "リンクの文言", "kind": "text", "required": false, "isUnique": false},
-    {"fieldId": "showInBanner", "name": "上部バナーに出す", "kind": "boolean", "required": false}
+    {
+      "fieldId": "title",
+      "name": "タイトル",
+      "kind": "text",
+      "required": true,
+      "isUnique": false
+    },
+    {
+      "fieldId": "date",
+      "name": "表示する日付（空なら公開日）",
+      "kind": "date",
+      "required": false,
+      "dateFormat": true
+    },
+    {
+      "fieldId": "category",
+      "name": "カテゴリ",
+      "kind": "select",
+      "required": true,
+      "selectItems": [
+        {
+          "id": "Kq3vT8xLmA",
+          "value": "おしらせ"
+        },
+        {
+          "id": "Rw7nB2pZcE",
+          "value": "ワークショップ"
+        }
+      ],
+      "selectInitialValue": [
+        "Kq3vT8xLmA"
+      ],
+      "multipleSelect": false
+    },
+    {
+      "fieldId": "body",
+      "name": "本文",
+      "kind": "richEditorV2",
+      "required": true
+    },
+    {
+      "fieldId": "image",
+      "name": "画像",
+      "kind": "media",
+      "required": false
+    },
+    {
+      "fieldId": "link",
+      "name": "リンクURL",
+      "kind": "text",
+      "required": false,
+      "isUnique": false
+    },
+    {
+      "fieldId": "linkLabel",
+      "name": "リンクの文言",
+      "kind": "text",
+      "required": false,
+      "isUnique": false
+    },
+    {
+      "fieldId": "showInBanner",
+      "name": "上部バナーに出す",
+      "kind": "boolean",
+      "required": false
+    }
   ],
   "customFields": []
 }

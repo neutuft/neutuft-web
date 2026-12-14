@@ -1,7 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getProjects, fmtMonth } from '../lib/cms.js';
-const projects = (await getProjects()).filter((p) => p.showOnTop ?? true).slice(0, 3);
 ---
 <Base current="/">
   <div class="site-wrap">
@@ -41,21 +39,6 @@ const projects = (await getProjects()).filter((p) => p.showOnTop ?? true).slice(
       </div>
     </section>
 
-    <section class="nt-split nt-grid site-section">
-      <div class="nt-side"><span class="nt-label">プロジェクト</span><span class="nt-word">project</span></div>
-      <div class="nt-main site-stack">
-        <div class="nt-pgrid">
-          {projects.map((p) => (
-            <a class="nt-pcard" href={`/project/${p.id}`}>
-              {p.cover ? <img class="nt-pcard-media" src={`${p.cover.url}?w=800&fm=webp`} alt="" loading="lazy" /> : <div class="nt-pcard-media nt-ph">写真</div>}
-              <h3>{p.title}</h3>
-              <div class="nt-pcard-meta"><span>{p.role}</span><span>{fmtMonth(p.date)}</span></div>
-            </a>
-          ))}
-        </div>
-        <p style="margin:0"><a class="nt-link" href="/project">プロジェクト一覧</a></p>
-      </div>
-    </section>
   </div>
 
   <div class="nt-band" data-theme="paper">

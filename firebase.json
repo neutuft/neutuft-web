@@ -8,7 +8,10 @@
       "headers": [
         { "source": "/ds/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
       ],
-      "redirects": []
+      "redirects": [
+        { "source": "/project", "destination": "https://works.neutuft.jp/#creative", "type": 301 },
+        { "source": "/project/**", "destination": "https://works.neutuft.jp/#creative", "type": 301 }
+      ]
     },
     {
       "target": "works",

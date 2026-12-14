@@ -22,16 +22,14 @@ const sampleNews = [
   { id: 'sample-2', title: '（見本）特別ワークショップのおしらせ', publishedAt: '2026-06-01', category: ['ワークショップ'], body: '<p>見本の本文です。</p>' },
   { id: 'sample-3', title: '（見本）お申し込み方法について', publishedAt: '2026-04-20', category: ['おしらせ'], body: '<p>見本の本文です。</p>' },
 ];
-const sampleProjects = [
-  { id: 'mokuhari', title: '文京区の工作室 もくもくはりねずみ', role: 'VI・ロゴ', date: '2023-06-01' },
-  { id: 'bunkyocraftfestival2023', title: 'BUNKYO CRAFT FESTIVAL 2023', role: 'ワークショップ講師', date: '2023-11-01' },
-  { id: 'pile-extra', title: '個展「Pile EXTRA」', role: '個展', date: '2023-06-01' },
-  { id: 'pile', title: 'Pile（タフティングの本）', role: '写真', date: '2022-06-01' },
-];
 
 export const usingSample = !(domain && key);
-export const getNews = () => (usingSample ? sampleNews : getAll('news', '&orders=-publishedAt'));
-export const getProjects = () => (usingSample ? sampleProjects : getAll('projects', '&orders=-date'));
+// `date` (表示する日付) overrides publishedAt when set, so imported old posts keep their original dates.
+export const getNews = async () => {
+  const items = usingSample ? sampleNews : await getAll('news');
+  return items
+    .map((n) => ({ ...n, publishedAt: n.date || n.publishedAt }))
+    .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
+};
 
 export const fmtDate = (iso) => { const d = new Date(iso); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; };
-export const fmtMonth = (iso) => { const d = new Date(iso); return `${d.toLocaleString('en', { month: 'short' }).toUpperCase()} ${d.getFullYear()}`; };

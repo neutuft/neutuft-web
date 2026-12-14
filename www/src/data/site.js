@@ -9,7 +9,6 @@ export const nav = [
       { label: 'タフティングとは', href: '/tufting' },
     ],
   },
-  { label: 'プロジェクト', href: '/project' },
   { label: 'Neutuftについて', href: '/about' },
   { label: 'おしらせ', href: '/news' },
 ];
@@ -18,7 +17,7 @@ export const lang = { label: 'English', href: '/forvisitors' };
 export const footer = {
   columns: [
     [nav[0]],
-    [nav[1], nav[2], nav[3], { label: 'For visitors（English）', href: '/forvisitors' }],
+    [nav[1], nav[2], { label: 'For visitors（English）', href: '/forvisitors' }],
     [
       { label: 'Instagram', href: 'https://www.instagram.com/neutuft/', external: true },
       { label: '特定商取引法に基づく表示', href: '/tradelaw' },
