@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja" data-theme="olive" data-sg-id="ds-Cover">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>ds-Cover</title>
+<link rel="stylesheet" href="/design-assets/ds/tokens.css">
+<link rel="stylesheet" href="/design-assets/ds/bundle.css">
+
+<style>
+html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
+.nt-hero.is-type,.pt-kv{min-height:420px!important}
+.nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
+dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
+.site-staging{display:none!important}
+</style>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface); color:var(--ink); font-family:var(--font-serif); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; border-top:var(--border-accent) solid var(--accent); box-sizing:border-box; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .accent { fill:var(--accent); }
+  .ink { fill:var(--ink); }
+  .muted { fill:var(--ink-muted); }
+  .cut { fill:var(--surface); }
+  .rule { stroke:var(--ink); stroke-width:var(--border-hairline); fill:none; }
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-size:104px; line-height:.92; font-weight:500; letter-spacing:0; color:var(--ink); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; letter-spacing:.04em; color:var(--ink-muted); }
+</style></head>
+<body >
+<div id="sg-root" style="display:flow-root">
+
+<div class="cover">
+<div aria-hidden="true" class="art">
+<svg height="288" viewbox="0 0 480 288" width="480">
+<!--
+  blocks      accent 208×200 bled off the top (the identity colour, largest) · ink 256×192 bled off the bottom and right · ink-muted 64×64 once — about a third of 960×288
+  arrangement one green slab top-left, an ink slab stepping down to the right, the small square between them
+  pattern     the logo's square frame and three bars, from "角はすべて立てる。区切りは線と余白だけ": three bars cut into the green slab, a square cut into the ink slab, a square ring, one solid hairline under the green
+  scales      sides in space-2 multiples; bar pitch space-6, bar height space-4; cut square space-9; corners radius-none; rule border-hairline
+-->
+<rect class="accent" height="200" width="208" x="0" y="-8"></rect>
+<rect class="cut" height="16" width="144" x="32" y="48"></rect>
+<rect class="cut" height="16" width="144" x="32" y="80"></rect>
+<rect class="cut" height="16" width="144" x="32" y="112"></rect>
+<line class="rule" x1="0" x2="208" y1="232" y2="232"></line>
+<rect class="muted" height="64" width="64" x="240" y="16"></rect>
+<rect class="cut" height="32" width="32" x="256" y="32"></rect>
+<rect class="ink" height="192" width="256" x="240" y="112"></rect>
+<rect class="cut" height="96" width="96" x="288" y="160"></rect>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Neutuft</h1>
+<p class="tag">“つくってみる”から始めよう。</p>
+</div>
+</div>
+
+</div>
+<script>
+(function(){
+  var id=document.documentElement.getAttribute('data-sg-id');
+  function h(){
+    var r=document.getElementById('sg-root'); if(!r) return;
+    var b=r.getBoundingClientRect(); var cs=getComputedStyle(r);
+    var v=Math.ceil(b.bottom+window.scrollY+parseFloat(cs.marginBottom||0));
+    parent.postMessage({sg:id,h:v},'*');
+  }
+  addEventListener('load',h); setTimeout(h,300); setTimeout(h,1500);
+  if(window.ResizeObserver) new ResizeObserver(h).observe(document.body);
+  document.addEventListener('click',function(e){var a=e.target.closest('a,button[type=submit]'); if(a) e.preventDefault();},true);
+  document.addEventListener('submit',function(e){e.preventDefault();},true);
+  var orig=null;
+  addEventListener('message',function(e){
+    var m=e.data&&e.data.sgMode; if(!m) return;
+    var els=[document.documentElement].concat([].slice.call(document.querySelectorAll('[data-theme]')));
+    if(!orig) orig=els.map(function(x){return x.getAttribute('data-theme');});
+    els.forEach(function(x,i){ if(m==='site'){ if(orig[i]===null) x.removeAttribute('data-theme'); else x.setAttribute('data-theme',orig[i]); } else x.setAttribute('data-theme',m); });
+    setTimeout(h,50);
+  });
+})();
+</script>
+</body>
+</html>
