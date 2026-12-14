@@ -62,3 +62,8 @@
 .site-sns.is-mm { margin: var(--space-5) 0 0; }
 .nt-mmenu .site-sns.is-mm { display: flex; padding: 0 var(--space-5) var(--space-6); margin: 0; }
 .nt-mmenu .site-sns.is-mm li a { padding: 0; border-top: 0; }
+
+/* Lower-page MV (workshop): hero with breadcrumb in the head row */
+.site-pagehero .nt-hero-head { gap: var(--space-4); flex-wrap: wrap; }
+.site-pagehero .nt-hero-head .nt-crumb { margin: 0; }
+.site-pagehero .nt-hero-text p { margin: 0; line-height: 2; }
