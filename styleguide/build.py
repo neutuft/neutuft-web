@@ -337,6 +337,20 @@ def render(reg, samples, comps, tokens):
                '<table class="tk"><tr><td>www.neutuft.jp</td><td>ワークショップのサイト</td></tr><tr><td>works.neutuft.jp</td><td>事業案内（1ページ）</td></tr><tr><td>store.neutuft.jp</td><td>オンラインストア（BASE のテーマ）</td></tr></table>'
                '<p>ウェブ以外の媒体での使い方は「媒体ごとの使い方」にまとめています。</p></div>')
 
+    out.append(h3("references", "参考にしたデザインシステム"))
+    out.append('<div class="dg-text"><p>このデザインシステムは、2つのデザインシステムを参考にしています。どちらも、そのまま写すのではなく、Neutuft の規模に合う部分だけを取り入れています。</p>'
+               '<table class="tk"><thead><tr><th>参考にしたもの</th><th>参考にした部分</th><th>どう取り入れたか</th></tr></thead><tbody>'
+               '<tr><td rowspan="4"><a href="https://design.digital.go.jp/dads/" target="_blank" rel="noopener">デジタル庁デザインシステム（DADS）</a></td>'
+               '<td>文書の構成（もくじ）</td><td>はじめに／ガイダンス／基本デザイン／コンポーネント／リソースの順を、このページの構成にそのまま使っています。</td></tr>'
+               '<tr><td>デザインシステムとローカルデザインシステムの役割分担</td><td>全体で共通のルールと部品を「デザインシステム」、3つのサイトへの当てはめを「ローカルデザインシステム（スタイルガイド）」として分けています。</td></tr>'
+               '<tr><td>基本デザインの項目</td><td>カラー、タイポグラフィ、アイコン、レイアウト、リンクテキスト、余白、角の形状、エレベーションの見出しを借りています。中身は Neutuft で決めているものだけを書き、無理に埋めていません。</td></tr>'
+               '<tr><td>コンポーネントの一覧</td><td>足りない部品を洗い出すための点検表として使っています。2026年12月に、ここからイメージスライダーやタブなど12個を足しました。まだ無いものは「コンポーネント」の末尾に一覧にしています。</td></tr>'
+               '<tr><td rowspan="3"><a href="https://francfranc.io/design-system-guidelines/design-system/" target="_blank" rel="noopener">Francfranc のデザインシステム</a></td>'
+               '<td>扱う範囲の取り方</td><td>ウェブの部品だけでなく、ブランドそのものの表現を扱う考え方を取り入れ、紙・SNS・映像も範囲に入れています（「媒体ごとの使い方」）。</td></tr>'
+               '<tr><td>ブランドの考え方を先に置く構成</td><td>部品より先に「ブランド」（アイデンティティ、ブランドイメージ、言葉づかい）を置き、見た目の判断の拠りどころにしています。</td></tr>'
+               '<tr><td>好ましい表現・避ける表現を言葉で示すこと</td><td>写真や言葉づかいについて、「こうする／こうしない」を短く書いています。まだ案のものには〔案〕をつけています。</td></tr>'
+               '</tbody></table></div>')
+
     # ---- ブランド ----
     out.append(h2("brand", "ブランド"))
     out.append(h3("identity", "アイデンティティ"))
