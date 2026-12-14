@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Section from '../../components/Section.astro';
+import Apply from '../../components/Apply.astro';
+import AccessShort from '../../components/AccessShort.astro';
+import { line } from '../../data/site.js';
+---
+<Base title="はじめてのチェアラグ" current="/workshop/chair-rug" description="絨毯づくりの技法“タフティング”で35cm角のチェアラグをつくる、初めての方向けの3〜4時間のワークショップ。文京区・江戸川橋。">
+  <div class="site-wrap">
+    <PageTitle title="はじめてのチェアラグ" en="chair rug workshop" crumbs={[{ label: 'ワークショップ', href: '/workshop' }]} />
+    <Section label="概要" word="about">
+      <ul class="nt-chips"><li class="nt-chip is-accent">毎月開催</li><li class="nt-chip">開催日リクエストOK</li><li class="nt-chip">初めての方向け</li></ul>
+      <p>江戸川橋駅から徒歩10分の工作室で開く、初めての方向けのワークショップです。ハンドメイドで絨毯をつくる“タフティング”の技法で、チェアラグ（35cm×35cm程度）を3〜4時間でつくります。</p>
+      <p>デザインは専用のシミュレーターで選ぶので、事前の準備はいりません。つくった作品はお預かりして仕上げを行い、1〜2週間ほどでご自宅へお送りします。</p>
+      <div class="nt-ph" style="aspect-ratio:16/9">写真：ワークショップの様子</div>
+    </Section>
+    <Apply />
+    <Section label="当日の流れ" word="flow" prose={false}>
+      <ol class="nt-numlist">
+        <li><span class="nt-n">1</span><span class="nt-t">レクチャー・練習</span><span class="nt-d">30分ほど。制作の流れと道具の使い方を説明し、練習します。</span></li>
+        <li><span class="nt-n">2</span><span class="nt-t">本番の制作</span><span class="nt-d">残りの時間で、実際の作品をつくります。</span></li>
+        <li><span class="nt-n">3</span><span class="nt-t">仕上げ・発送</span><span class="nt-d">作品はお預かりし、仕上げ加工のうえ1〜2週間ほどで発送します。</span></li>
+      </ol>
+    </Section>
+    <Section label="料金" word="price">
+      <p>料金は［講習・材料費］＋［送料］＋［工作室利用料］の合計です（税込）。</p>
+      <table class="nt-table">
+        <tbody>
+          <tr><th scope="row">講習・材料費（1人あたり）</th><td>1人で参加 13,000円<br>2人で参加 12,000円<br>3人で参加 11,000円<br>4人で参加 10,000円</td></tr>
+          <tr><th scope="row">送料（発送先1か所あたり）</th><td>1,200円</td></tr>
+          <tr><th scope="row">工作室利用料</th><td>1人 1,000円（18歳以下は無料）</td></tr>
+        </tbody>
+      </table>
+      <p class="nt-muted">2回目以降の方は、講習・材料費が定価から2,000円引きになります（人数割引との併用はできません）。</p>
+      <p>お支払いは当日、会場でお願いします。現金、クレジットカード、PayPay、交通系ほか主な電子マネーが使えます。</p>
+    </Section>
+    <Section label="ご注意" word="notes">
+      <ul>
+        <li>定員は1回4名です。</li>
+        <li>進み方には個人差があるため、終わる時間が前後することがあります。</li>
+        <li>仕上げ作業はワークショップの時間に含みません。</li>
+        <li>中学生以下の方の参加は、<a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a>でご相談ください。</li>
+        <li>画面によって、デザインの色の見え方が実物と違うことがあります。</li>
+        <li>当日にデザインを変更することはできません。</li>
+      </ul>
+    </Section>
+    <AccessShort />
+  </div>
+</Base>

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { venue, simulator, email } from '../data/site.js';
+const form = 'https://forms.gle/7fQby88iL293GsfQ8';
+---
+<Base title="Tufting Workshop in Tokyo" lang="en" current="/en" description="Beginner-friendly tufting workshop in Bunkyo, Tokyo. Make a 35×35cm rug with a tufting gun; it is finished after the session and delivered to your hotel in Tokyo.">
+  <div class="site-wrap">
+    <header class="nt-pagetitle"><ol class="nt-crumb"><li><a href="/" lang="ja">トップ</a></li><li aria-current="page">English</li></ol><h1>Tufting Workshop in Tokyo</h1><span class="nt-en">Beginner-friendly / Hotel delivery included</span></header>
+    <Section label="Overview" word="workshop">
+      <p>This is not a same-day takeaway experience. Your rug will be finished after the session and delivered to your hotel in Tokyo in two days.</p>
+      <ul>
+        <li>Make a 35×35cm square rug using a tufting gun</li>
+        <li>No prior experience or preparation needed</li>
+        <li>Design is created beforehand using our online simulator</li>
+        <li>Session time: 2 to 3 hours</li>
+      </ul>
+      <div class="nt-ph" style="aspect-ratio:16/9">Photo: workshop</div>
+    </Section>
+    <Section label="Price" word="tax included">
+      <p>Total cost = [Workshop &amp; Materials] + [Express Finishing &amp; Hotel Delivery]</p>
+      <table class="nt-table">
+        <tbody>
+          <tr><th scope="row">Workshop &amp; Materials</th><td>¥13,000 / person</td></tr>
+          <tr><th scope="row">Express Finishing &amp; Hotel Delivery</th><td>¥10,000 / person</td></tr>
+        </tbody>
+      </table>
+      <p>Payment: I’ll send you a secure link for advance payment by credit card.</p>
+    </Section>
+    <Section label="How to book" word="booking" prose={false}>
+      <ol class="nt-numlist">
+        <li><span class="nt-n">1</span><span class="nt-t">Choose your design</span><span class="nt-d">Use the online simulator to create your tufting pattern.<br><a class="nt-link" href={simulator} target="_blank" rel="noopener">Design simulator</a></span></li>
+        <li><span class="nt-n">2</span><span class="nt-t">Send the form</span><span class="nt-d">Fill in the form with your preferred date and the required information.<br><a class="nt-link" href={form} target="_blank" rel="noopener">Workshop booking form</a></span></li>
+      </ol>
+    </Section>
+    <Section label="Notes" word="notes">
+      <ul>
+        <li>Max. 4 participants per session.</li>
+        <li>Not recommended for children under junior high school age (contact me for exceptions).</li>
+        <li>Design changes are not possible on the day.</li>
+        <li>Delivery within Tokyo only. International shipping is not available.</li>
+        <li>Finishing takes two days. Please book a date at least two days before your departure.</li>
+      </ul>
+    </Section>
+    <Section label="Access" word="venue">
+      <h2 class="nt-h3" style="margin:0">{venue.nameEn}</h2>
+      <p>{venue.addressEn}<br>10 minutes on foot from Edogawabashi Station (Yurakucho Line)<br>15 minutes on foot from Iidabashi Station (multiple lines)</p>
+      <p>A quiet neighborhood workshop with a café and shared kitchen.</p>
+      <p><a class="nt-link" href={venue.map} target="_blank" rel="noopener">Google Map</a>　<a class="nt-link" href={venue.site} target="_blank" rel="noopener">Mokumoku Harinezumi website</a></p>
+    </Section>
+    <Section label="Contact" word="contact">
+      <p>Have questions or want to book? Feel free to message me. I’ll do my best to respond promptly.</p>
+      <p><a class="nt-link" href={`mailto:${email}`}>Email</a>　<a class="nt-link" href="https://www.instagram.com/neutuft/" target="_blank" rel="noopener">Instagram</a></p>
+    </Section>
+  </div>
+</Base>

@@ -1,27 +1,29 @@
-// Site-wide navigation. Paths match the current www.neutuft.jp so old links keep working.
+// Site-wide navigation and shared facts. URL structure decided 2026-12-15 (old STUDIO URLs are 301-redirected in firebase.json).
 export const nav = [
   {
-    label: 'ワークショップ・教室', href: '/workshop',
+    label: 'ワークショップ', href: '/workshop',
     sub: [
-      { label: 'チェアラグのワークショップ', href: '/workshop/chairrug' },
-      { label: '自由制作', href: '/workshop/freedesign' },
-      { label: '参加案内', href: '/workshop/guide' },
-      { label: 'タフティングとは', href: '/tufting' },
+      { label: 'はじめてのチェアラグ', href: '/workshop/chair-rug' },
+      { label: '自由制作（2回目以降）', href: '/workshop/free-tufting' },
+      { label: '参加案内', href: '/guide' },
+      { label: '会場・アクセス', href: '/access' },
     ],
   },
+  { label: 'タフティングとは', href: '/tufting' },
   { label: 'Neutuftについて', href: '/about' },
   { label: 'おしらせ', href: '/news' },
 ];
-export const lang = { label: 'English', href: '/forvisitors' };
+export const lang = { label: 'English', href: '/en' };
 
 export const footer = {
   columns: [
     [nav[0]],
-    [nav[1], nav[2], { label: 'For visitors（English）', href: '/forvisitors' }],
+    [nav[1], nav[2], nav[3], { label: 'English', href: '/en' }],
     [
+      { label: 'LINE公式アカウント', href: 'https://lin.ee/ZUmjWSy', external: true },
       { label: 'Instagram', href: 'https://www.instagram.com/neutuft/', external: true },
-      { label: '特定商取引法に基づく表示', href: '/tradelaw' },
-      { label: 'サイトポリシー', href: '/sitepolicy' },
+      { label: '特定商取引法に基づく表示', href: '/legal/tradelaw' },
+      { label: 'サイトポリシー', href: '/legal/sitepolicy' },
     ],
   ],
   related: [
@@ -32,3 +34,18 @@ export const footer = {
 };
 
 export const line = 'https://lin.ee/ZUmjWSy';
+export const lineId = '@638sysgp';
+export const simulator = 'https://neutuft-web.web.app/clothoid.html';
+export const email = 'info@neutuft.jp';
+
+export const venue = {
+  name: '文京区の工作室 もくもくはりねずみ',
+  nameEn: 'Workshop “Mokumoku Harinezumi”',
+  zip: '〒112-0005',
+  address: '東京都文京区水道2丁目3-21 久保田マンション B1F',
+  addressEn: '2-3-21 Suidō, Bunkyo-ku, Tokyo (basement of Kubota Mansion)',
+  stations: ['江戸川橋駅（有楽町線）から徒歩10分', '飯田橋駅から徒歩15分'],
+  map: 'https://maps.app.goo.gl/pUWqgnr7C1szDHjB6',
+  embed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.7999958521996!2d139.74312647666505!3d35.70653907257908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188d7d906394e9%3A0x24f5253b257f5393!2zTmV1dHVmdO-8iOODjuOCpOOCv-ODleODiO-8iQ!5e0!3m2!1sja!2sjp!4v1723459984712!5m2!1sja!2sjp',
+  site: 'https://mokuhari.com/',
+};

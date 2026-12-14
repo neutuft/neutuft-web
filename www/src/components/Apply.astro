@@ -1,0 +1,11 @@
+---
+import Section from './Section.astro';
+import { line, simulator } from '../data/site.js';
+---
+<Section label="お申し込み" word="apply" id="apply" prose={false}>
+  <ol class="nt-numlist">
+    <li><span class="nt-n">1</span><span class="nt-t">デザインを選ぶ</span><span class="nt-d">デザインシミュレーターで、つくりたいデザインと配色を選びます。<br><a class="nt-link" href={simulator} target="_blank" rel="noopener">デザインシミュレーター</a></span></li>
+    <li><span class="nt-n">2</span><span class="nt-t">LINEで申し込む</span><span class="nt-d">LINE公式アカウントを友だち登録すると、最新の開催日程とお申し込み手順が自動で届きます。<br><a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></span></li>
+  </ol>
+  <p class="nt-muted" style="margin:0">参加の前に<a class="nt-link" href="/guide">参加案内（当日の注意・キャンセル規定）</a>をご確認ください。</p>
+</Section>

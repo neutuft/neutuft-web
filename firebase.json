@@ -6,11 +6,62 @@
       "cleanUrls": true,
       "trailingSlash": false,
       "headers": [
-        { "source": "/ds/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+        {
+          "source": "/ds/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=604800"
+            }
+          ]
+        }
       ],
       "redirects": [
-        { "source": "/project", "destination": "https://works.neutuft.jp/#creative", "type": 301 },
-        { "source": "/project/**", "destination": "https://works.neutuft.jp/#creative", "type": 301 }
+        {
+          "source": "/workshop/chairrug",
+          "destination": "/workshop/chair-rug",
+          "type": 301
+        },
+        {
+          "source": "/workshop/freedesign",
+          "destination": "/workshop/free-tufting",
+          "type": 301
+        },
+        {
+          "source": "/workshop/guide",
+          "destination": "/guide",
+          "type": 301
+        },
+        {
+          "source": "/forvisitors",
+          "destination": "/en",
+          "type": 301
+        },
+        {
+          "source": "/tradelaw",
+          "destination": "/legal/tradelaw",
+          "type": 301
+        },
+        {
+          "source": "/sitepolicy",
+          "destination": "/legal/sitepolicy",
+          "type": 301
+        },
+        {
+          "source": "/sitemap",
+          "destination": "/",
+          "type": 301
+        },
+        {
+          "source": "/project",
+          "destination": "https://works.neutuft.jp/#creative",
+          "type": 301
+        },
+        {
+          "source": "/project/**",
+          "destination": "https://works.neutuft.jp/#creative",
+          "type": 301
+        }
       ]
     },
     {

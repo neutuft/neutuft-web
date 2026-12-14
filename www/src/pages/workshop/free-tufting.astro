@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Section from '../../components/Section.astro';
+import AccessShort from '../../components/AccessShort.astro';
+import { line } from '../../data/site.js';
+---
+<Base title="自由制作（機材レンタル）" current="/workshop/free-tufting" description="Neutuftのワークショップに参加したことがある方向けに、タフティング機材一式を工作室で貸し出しています。">
+  <div class="site-wrap">
+    <PageTitle title="自由制作（機材レンタル）" en="free tufting" crumbs={[{ label: 'ワークショップ', href: '/workshop' }]} />
+    <Section label="概要" word="about">
+      <ul class="nt-chips"><li class="nt-chip">2回目以降の方限定</li><li class="nt-chip">テスト運用中</li></ul>
+      <p>「好きなデザインでつくりたい」という声にお応えして、これまでにNeutuftのワークショップに参加された方に、工作室でタフティングの機材一式をお貸ししています。</p>
+      <p>オリジナルデザインの作品づくりのほか、グッズや贈り物の制作、思い出づくりなど、さまざまな目的でお使いください。</p>
+    </Section>
+    <Section label="使える道具" word="tools">
+      <ul>
+        <li>タフティングガン（カットパイル16mm）</li>
+        <li>タフティングフレーム（幅90×高さ60cm）</li>
+        <li>小物一式（糸通し、はさみ、クランプなど）</li>
+        <li>玉巻き機、ハンドミキサー、トリマー</li>
+        <li>プロジェクター（HDMI、iPhone接続可）</li>
+        <li>そのほか工作室の備品</li>
+      </ul>
+    </Section>
+    <Section label="材料" word="materials">
+      <p>工作室で毛糸と基本キットを販売しています。ご自身で用意した材料を持ち込んでも構いません。</p>
+      <table class="nt-table">
+        <tbody>
+          <tr><th scope="row">タフティング用ウールヤーン（全16色）</th><td>100gあたり800円（量り売り）</td></tr>
+          <tr><th scope="row">手芸用ウールヤーン（全16色）</th><td>1玉200円</td></tr>
+          <tr><th scope="row">基本キット</th><td>2,500円（タフティングクロス1枚、メッシュ1枚、糊400g）</td></tr>
+        </tbody>
+      </table>
+      <p class="nt-muted">毛糸の在庫が足りないことがあります。使いたい色がある場合は、事前にお問い合わせください。</p>
+    </Section>
+    <Section label="料金" word="price">
+      <p>料金は［機材利用料］＋［工作室利用料］の合計です（税込）。</p>
+      <table class="nt-table">
+        <tbody>
+          <tr><th scope="row">機材利用料</th><td>1式 5,000円</td></tr>
+          <tr><th scope="row">工作室利用料</th><td>1日 1,000円</td></tr>
+        </tbody>
+      </table>
+      <p>お支払いは作業当日、会場でお願いします。現金、クレジットカード、PayPay、交通系ほか主な電子マネーが使えます。</p>
+    </Section>
+    <Section label="制作の例" word="example">
+      <p>一般的な玄関マットの大きさ（60×40cm）のラグをつくる場合の例です。</p>
+      <h3 class="nt-h3">スケジュール</h3>
+      <table class="nt-table">
+        <tbody>
+          <tr><th scope="row">1日目 10:00</th><td>機材のセッティング、材料の準備</td></tr>
+          <tr><th scope="row">10:30</th><td>制作開始（毛糸の打ち込み）</td></tr>
+          <tr><th scope="row">12:00</th><td>お昼休憩</td></tr>
+          <tr><th scope="row">13:00</th><td>制作再開（毛糸の打ち込み）</td></tr>
+          <tr><th scope="row">15:00</th><td>糊付け</td></tr>
+          <tr><th scope="row">15:30</th><td>片付け</td></tr>
+          <tr><th scope="row">2日目 10:00</th><td>仕上げ（切り抜き、トリミング）</td></tr>
+          <tr><th scope="row">12:00</th><td>完成</td></tr>
+        </tbody>
+      </table>
+      <h3 class="nt-h3">費用の目安　合計15,100円</h3>
+      <p>工作室利用料 1,000円×2日、機材利用料 5,000円、基本キット 2,500円、毛糸700g 5,600円。材料の目安は毛糸700g、糊400gほどです。</p>
+    </Section>
+    <Section label="ご注意" word="notes">
+      <ul>
+        <li>工作室にあるフレームの大きさの範囲で制作できます。</li>
+        <li>乾燥中の作品以外は、工作室に置いておくことができません。</li>
+        <li>糊が乾くまで12時間ほどかかるので、1日目を糊付けで終えるとスムーズです。</li>
+      </ul>
+    </Section>
+    <Section label="お申し込み" word="apply">
+      <p>まずは<a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a>で参加したい旨をご連絡ください。日程や材料についてご相談のうえ決めます。</p>
+      <p class="nt-muted">参加の前に<a class="nt-link" href="/guide">参加案内（当日の注意・キャンセル規定）</a>をご確認ください。</p>
+    </Section>
+    <AccessShort />
+  </div>
+</Base>

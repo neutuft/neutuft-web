@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Section from '../../components/Section.astro';
+import { email } from '../../data/site.js';
+---
+<Base title="特定商取引法に基づく表示" current="/legal/tradelaw">
+  <div class="site-wrap">
+    <PageTitle title="特定商取引法に基づく表示" en="legal" />
+    <Section label="表示事項" word="tradelaw">
+      <table class="nt-table">
+        <tbody>
+          <tr><th scope="row">販売事業者</th><td>Neutuft（ノイタフト）</td></tr>
+          <tr><th scope="row">運営責任者</th><td>土屋恒人</td></tr>
+          <tr><th scope="row">所在地</th><td>〒112-0005 東京都文京区水道2丁目3-21 久保田マンション B1F</td></tr>
+          <tr><th scope="row">電話番号</th><td>090-1295-5885</td></tr>
+          <tr><th scope="row">メールアドレス</th><td>{email}</td></tr>
+          <tr><th scope="row">販売価格</th><td>各商品ページに税込価格を記載しています。</td></tr>
+          <tr><th scope="row">商品代金以外の必要料金</th><td>消費税、送料（必要な場合）、振込手数料（銀行振込の場合）</td></tr>
+          <tr><th scope="row">支払方法</th><td>クレジットカード決済、銀行振込、コンビニ決済、各種電子決済など</td></tr>
+          <tr><th scope="row">支払時期</th><td>ご注文時（前払い）、または各決済方法に定められた時期</td></tr>
+          <tr><th scope="row">商品の引渡時期</th><td>ご入金の確認後、通常3営業日以内に発送またはサービスの提供を始めます。詳しくは各商品ページをご確認ください。</td></tr>
+          <tr><th scope="row">返品・キャンセル</th><td>商品に欠陥がある場合を除き、返品・交換はお受けしていません。デジタルコンテンツやサービス提供後のキャンセルはお受けできません。ワークショップのキャンセル規定は<a class="nt-link" href="/guide#cancellation">参加案内</a>に定めています。</td></tr>
+        </tbody>
+      </table>
+    </Section>
+  </div>
+</Base>

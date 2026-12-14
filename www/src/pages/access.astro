@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Section from '../components/Section.astro';
+import { venue } from '../data/site.js';
+---
+<Base title="会場・アクセス" current="/access" description="Neutuftのワークショップ会場、文京区の工作室もくもくはりねずみへのアクセス。江戸川橋駅から徒歩10分。">
+  <div class="site-wrap">
+    <PageTitle title="会場・アクセス" en="access" crumbs={[{ label: 'ワークショップ', href: '/workshop' }]} />
+    <Section label="会場" word="venue">
+      <h2 class="nt-h3" style="margin:0">{venue.name}</h2>
+      <p>{venue.zip} {venue.address}</p>
+      <ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
+      <p>入口は建物の地下1階です。会場にお手洗いはありません。</p>
+      <p><a class="nt-link" href={venue.map} target="_blank" rel="noopener">Google Map</a>　<a class="nt-link" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></p>
+    </Section>
+    <Section label="地図" word="map" prose={false}>
+      <iframe class="site-map" src={venue.embed} title="会場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </Section>
+  </div>
+</Base>

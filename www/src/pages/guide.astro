@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Section from '../components/Section.astro';
+import { line, lineId } from '../data/site.js';
+---
+<Base title="参加案内" current="/guide" description="Neutuftのワークショップのお申し込み方法、当日の注意事項、キャンセル規定のご案内です。">
+  <div class="site-wrap">
+    <PageTitle title="参加案内" en="guide" crumbs={[{ label: 'ワークショップ', href: '/workshop' }]} />
+    <Section label="お申し込み" word="apply">
+      <p>お申し込みは<a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a>で受け付けています。友だち登録すると、最新の開催日程とお申し込み手順が自動で届きます。</p>
+      <p>お名前・ご住所・電話番号などは正しく入力してください。事実と異なる内容でのお申し込みは、参加をお断りすることがあります。</p>
+    </Section>
+    <Section label="当日の注意" word="on the day">
+      <div class="nt-subblock"><h5>事故・けが</h5><p>電動工具や刃物を使うため、十分ご注意ください。ワークショップ中に起きた事故やけがについては、責任を負いかねます。</p></div>
+      <div class="nt-subblock"><h5>服装・髪型</h5><p>汚れてもよく、動きやすい服装・髪型でお越しください。制作中の衣服の破損や汚れについては、責任を負いかねます。</p></div>
+      <div class="nt-subblock"><h5>会場</h5><p>会場にお手洗いはありません。近くのコンビニエンスストアなどをご利用ください。会場はシェアスペースのため、ほかの利用者が作業していることがあります。</p></div>
+      <div class="nt-subblock"><h5>遅刻・欠席</h5><p>遅刻や欠席の際は必ずご連絡ください。開始時間に大幅に遅れた場合、ワークショップを中止することがあります。その場合、返金や日程の振替はできません。</p></div>
+      <div class="nt-subblock"><h5>撮影</h5><p>ワークショップの様子や作品を写真・動画で撮影し、報道や広報などに使わせていただくことがあります。</p></div>
+      <div class="nt-subblock"><h5>中止・返金・振替</h5><p>天災などやむを得ない理由でワークショップを中止することがあります。返金や日程の振替は、その都度ご相談します。</p></div>
+    </Section>
+    <Section label="キャンセル規定" word="cancellation">
+      <table class="nt-table">
+        <caption>キャンセル料（予約料金に対する割合）</caption>
+        <tbody>
+          <tr><th scope="row">7日前まで</th><td>無料</td></tr>
+          <tr><th scope="row">6日前〜2日前</th><td>50%</td></tr>
+          <tr><th scope="row">前日</th><td>80%</td></tr>
+          <tr><th scope="row">当日・無断キャンセル</th><td>100%</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>キャンセルは、お早めに<a class="nt-link" href={line} target="_blank" rel="noopener">LINE公式アカウント</a>（{lineId}）へご連絡ください。</li>
+        <li>開始時刻を30分過ぎてもご連絡がない場合は、無断キャンセルとして扱います。</li>
+        <li>災害、事故、急病など、やむを得ない事情の場合は個別に対応します。証明書類をお願いすることがあります。</li>
+        <li>返金は、キャンセル料を差し引いた金額を指定の口座にお振り込みします。1〜2週間ほどかかることがあります。</li>
+        <li>主催者の都合で中止する場合は、全額を返金します。</li>
+      </ul>
+    </Section>
+  </div>
+</Base>

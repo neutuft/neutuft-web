@@ -1,0 +1,13 @@
+---
+// Page heading with breadcrumb. crumbs: [{label, href}] between トップ and the current page.
+const { title, en, crumbs = [] } = Astro.props;
+---
+<header class="nt-pagetitle">
+  <ol class="nt-crumb">
+    <li><a href="/">トップ</a></li>
+    {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+    <li aria-current="page">{title}</li>
+  </ol>
+  <h1>{title}</h1>
+  {en && <span class="nt-en">{en}</span>}
+</header>

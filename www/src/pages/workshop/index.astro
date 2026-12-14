@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Section from '../../components/Section.astro';
+import AccessShort from '../../components/AccessShort.astro';
+---
+<Base title="ワークショップ" current="/workshop" description="文京区の工作室で、初めての方向けのタフティングワークショップと、2回目以降の方向けの自由制作を開いています。">
+  <div class="site-wrap">
+    <PageTitle title="ワークショップ" en="workshop" />
+    <Section label="ワークショップ" word="workshop" prose={false}>
+      <p class="nt-muted" style="margin:0">初めての方向けの入門ワークショップを毎月開いています。2回目以降の方は、機材を借りて好きなデザインでつくることもできます。</p>
+      <article class="nt-card nt-grid">
+        <div class="nt-card-media nt-ph" style="grid-column:1 / span 5">写真：チェアラグ</div>
+        <div class="nt-card-body" style="grid-column:6 / span 7">
+          <ul class="nt-chips"><li class="nt-chip is-accent">毎月開催</li><li class="nt-chip">開催日リクエストOK</li><li class="nt-chip">初めての方向け</li></ul>
+          <h3>はじめてのチェアラグ</h3>
+          <p>絨毯づくりの技法“タフティング”で、35cm角の座布団（チェアラグ）をつくる3〜4時間の入門ワークショップです。デザインは専用のシミュレーターで選ぶので、事前の準備はいりません。</p>
+          <a class="nt-link" href="/workshop/chair-rug">詳しく見る</a>
+        </div>
+      </article>
+      <article class="nt-card nt-grid">
+        <div class="nt-card-media nt-ph" style="grid-column:1 / span 5">写真：自由制作の作品</div>
+        <div class="nt-card-body" style="grid-column:6 / span 7">
+          <ul class="nt-chips"><li class="nt-chip">2回目以降の方限定</li><li class="nt-chip">テスト運用中</li></ul>
+          <h3>自由制作（機材レンタル）</h3>
+          <p>タフティングの機材一式を工作室で貸し出します。オリジナルデザインの作品づくりや、グッズ・贈り物の制作などにお使いください。</p>
+          <a class="nt-link" href="/workshop/free-tufting">詳しく見る</a>
+        </div>
+      </article>
+    </Section>
+    <Section label="参加の前に" word="guide">
+      <p>お申し込みの方法、当日の服装や持ち物、キャンセル規定は参加案内にまとめています。</p>
+      <p><a class="nt-link" href="/guide">参加案内</a>　<a class="nt-link" href="/tufting">タフティングとは</a></p>
+    </Section>
+    <AccessShort />
+  </div>
+</Base>

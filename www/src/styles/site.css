@@ -21,3 +21,10 @@
 .nt-h3 { font-size: 18px; font-weight: 500; line-height: 1.7; letter-spacing: .04em; }
 .nt-split > .site-stack > .nt-card:first-child { border-top: 0; padding-top: 0; }
 @media (max-width: 639px) { .nt-card > .nt-card-media, .nt-card > .nt-card-body { grid-column: 1 / -1 !important; } .nt-card { row-gap: var(--space-4); } }
+.site-map { width: 100%; aspect-ratio: 4 / 3; border: 0; display: block; }
+@media (min-width: 960px) { .site-map { aspect-ratio: 16 / 9; } }
+.site-tool { width: 100%; height: 80vh; min-height: 560px; border: var(--border-hairline) solid var(--line-soft); display: block; }
+.nt-table tbody th { white-space: normal; min-width: 8em; }
+.site-section + .site-section { padding-top: 0; }
+.nt-split > .site-stack > .nt-numlist:first-child, .nt-split > .site-stack > .nt-faq:first-child { border-top: 0; }
+.nt-split > .site-prose > .nt-table:first-child, .nt-split > .site-prose > p:first-child + .nt-table { margin-top: var(--space-4); }
