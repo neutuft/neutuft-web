@@ -6,5 +6,5 @@ const news = await getNews();
 const item = news.find((n) => n.showInBanner) ?? (usingSample ? news[0] : undefined);
 ---
 {item && (
-  <a class="nt-announce" href={`/news/${item.id}`}><time datetime={item.publishedAt.slice(0, 10)}>{fmtDate(item.publishedAt)}</time><span>{item.title}</span></a>
+  <a class="nt-announce" data-module="L-04" href={`/news/${item.id}`}><time datetime={item.publishedAt.slice(0, 10)}>{fmtDate(item.publishedAt)}</time><span>{item.title}</span></a>
 )}

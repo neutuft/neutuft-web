@@ -3,7 +3,7 @@
 import { footer } from '../data/site.js';
 const { size = 24, class: cls = 'site-sns' } = Astro.props;
 ---
-<ul class={cls} aria-label="SNS">
+<ul class={cls} data-module="C-21" aria-label="SNS">
   {footer.sns.map((s) => (
     <li><a href={s.href} target="_blank" rel="noopener" aria-label={s.label} title={s.label}>
       {s.icon === 'instagram' && (

@@ -4,7 +4,7 @@ import SnsIcons from './SnsIcons.astro';
 const { current = '' } = Astro.props;
 const isCur = (href) => current === href || current.startsWith(href + '/');
 ---
-<header class="nt-header site-pc" data-theme="olive">
+<header class="nt-header site-pc" data-module="L-01" data-theme="olive">
   <a class="nt-logo" href="/"><img src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"><span>Neutuft</span></a>
   <nav aria-label="メイン">
     <ul class="nt-nav">
@@ -23,7 +23,7 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
     </ul>
   </nav>
 </header>
-<details class="nt-mmenu site-sp" data-theme="olive">
+<details class="nt-mmenu site-sp" data-module="L-02" data-theme="olive">
   <summary>
     <span class="site-mm-logo"><img src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"><span>Neutuft</span></span>
     <span class="nt-mm-label"><span class="nt-vh">メニューを開く</span></span>

@@ -6,65 +6,65 @@ const news = (await getNews()).slice(0, 5);
 ---
 <Base current="/">
   <div class="site-wrap">
-    <section class="nt-hero nt-grid is-media">
+    <section class="nt-hero nt-grid is-media" data-module="H-01">
       <div class="nt-hero-text">
         <div class="nt-hero-head"><span>文京区のタフティングワークショップ</span></div>
         <p class="nt-hero-en">Neutuft</p>
         <h1>“つくってみる”から<br>はじめよう。</h1>
-        <p class="nt-muted" style="margin:0">“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
-        <div class="nt-hero-action"><a class="nt-btn" href="/workshop">ワークショップを見る</a></div>
+        <p class="nt-muted" data-module="C-02" style="margin:0">“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
+        <div class="nt-hero-action"><a class="nt-btn" data-module="A-01" href="/workshop">ワークショップを見る</a></div>
       </div>
       <div class="nt-hero-media nt-ph">写真：タフティングの作品・制作風景</div>
     </section>
 
-    <section class="nt-split nt-grid site-section">
+    <section class="nt-split nt-grid site-section" data-module="S-02">
       <div class="nt-side"><span class="nt-label">タフティングワークショップ</span><span class="nt-word">workshop</span></div>
       <div class="nt-main site-stack">
-        <article class="nt-card nt-grid">
+        <article class="nt-card nt-grid" data-module="C-10">
           <div class="nt-card-media nt-ph" style="grid-column:1 / span 5">写真：チェアラグ</div>
           <div class="nt-card-body" style="grid-column:6 / span 7">
-            <ul class="nt-chips"><li class="nt-chip is-accent">受付中</li><li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
+            <ul class="nt-chips" data-module="A-04"><li class="nt-chip is-accent">受付中</li><li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
             <h3>絨毯作りの技法で座布団をつくるワークショップ</h3>
             <p>絨毯作りの技法“タフティング”を体験する、初めての方向けの3〜4時間の入門ワークショップです。デザインは専用のシミュレーターで作成するため、事前の準備はいりません。</p>
-            <a class="nt-link" href="/workshop">詳しくはこちら</a>
+            <a class="nt-link" data-module="A-03" href="/workshop">詳しくはこちら</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="nt-split nt-grid site-section" id="news">
+    <section class="nt-split nt-grid site-section" data-module="S-02" id="news">
       <div class="nt-side"><span class="nt-label">おしらせ</span><span class="nt-word">news</span></div>
       <div class="nt-main site-stack">
-        <div class="site-more"><a class="nt-link" href="/news">おしらせ一覧</a></div>
-        <ul class="nt-news">
+        <div class="site-more"><a class="nt-link" data-module="A-03" href="/news">おしらせ一覧</a></div>
+        <ul class="nt-news" data-module="C-11">
           {news.map((n) => <li><a href={`/news/${n.id}`}><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time><span>{n.title}</span></a></li>)}
         </ul>
       </div>
     </section>
 
-    <section class="nt-split nt-grid site-section" id="business">
+    <section class="nt-split nt-grid site-section" data-module="S-02" id="business">
       <div class="nt-side"><span class="nt-label">法人・団体の方へ</span><span class="nt-word">for business</span></div>
       <div class="nt-main site-prose">
-        <h2 class="nt-h3" style="margin:0">出張ワークショップ・企画のご相談</h2>
+        <h2 class="nt-h3" data-module="C-04" style="margin:0">出張ワークショップ・企画のご相談</h2>
         <p>企業や自治体のイベント、店舗、学校、福利厚生など、タフティングをはじめとしたものづくりのワークショップを、会場への出張も含めてお引き受けしています。</p>
         <p>ご予算や参加される方、目的をうかがったうえで、内容をご提案します。まずはお気軽にご相談ください。</p>
-        <p><a class="nt-btn" href={line} target="_blank" rel="noopener">LINE公式アカウントで相談する</a></p>
+        <p><a class="nt-btn" data-module="A-01" href={line} target="_blank" rel="noopener">LINE公式アカウントで相談する</a></p>
       </div>
     </section>
 
   </div>
 
-  <div class="site-band" data-theme="paper">
+  <div class="site-band" data-module="S-05" data-theme="paper">
     <div class="site-wrap">
-      <section class="nt-split nt-grid site-section" id="about">
+      <section class="nt-split nt-grid site-section" data-module="S-02" id="about">
         <div class="nt-side"><span class="nt-label">Neutuftについて</span><span class="nt-word">about</span></div>
         <div class="nt-main site-prose">
-          <h2 class="nt-h3" style="margin:0">“つくってみる”からはじめよう。</h2>
+          <h2 class="nt-h3" data-module="C-04" style="margin:0">“つくってみる”からはじめよう。</h2>
           <p>Neutuft（ノイタフト）は、“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
           <p>「つくってみる」から始まるものづくりの場をつくること。そして、その場づくりから、運営する自分自身も生きていくための学びを得ること。このふたつを目標に活動しています。</p>
-          <div class="nt-subblock">
+          <div class="nt-subblock" data-module="S-04">
             <h5>代表　土屋 恒人<span class="nt-muted">　Tsuchiya Hisato</span></h5>
-            <p>1991年生まれ。筑波大学芸術専門学群卒業。ワークショップの企画・運営のほか、デザインの受託制作や講師もしています。経歴やそのほかの事業については<a class="nt-link" href="https://works.neutuft.jp/" target="_blank" rel="noopener">Neutuft 事業案内</a>をご覧ください。</p>
+            <p>1991年生まれ。筑波大学芸術専門学群卒業。ワークショップの企画・運営のほか、デザインの受託制作や講師もしています。経歴やそのほかの事業については<a class="nt-link" data-module="A-03" href="https://works.neutuft.jp/" target="_blank" rel="noopener">Neutuft 事業案内</a>をご覧ください。</p>
           </div>
         </div>
       </section>
@@ -72,12 +72,12 @@ const news = (await getNews()).slice(0, 5);
   </div>
 
   <div class="site-wrap">
-    <section class="nt-split nt-grid site-section">
+    <section class="nt-split nt-grid site-section" data-module="S-02">
       <div class="nt-side"><span class="nt-label">アクセス</span><span class="nt-word">access</span></div>
       <div class="nt-main site-prose">
-        <h2 class="nt-h3" style="margin:0">文京区の工作室 もくもくはりねずみ</h2>
+        <h2 class="nt-h3" data-module="C-04" style="margin:0">文京区の工作室 もくもくはりねずみ</h2>
         <p>〒112-0005 東京都文京区水道2丁目3-21 久保田マンション B1F<br>江戸川橋駅から徒歩10分／飯田橋駅から徒歩15分</p>
-        <p><a class="nt-link" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E6%B0%B4%E9%81%932-3-21" target="_blank" rel="noopener">Google Map</a>　<a class="nt-link" href="https://mokuhari.com/" target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></p>
+        <p><a class="nt-link" data-module="A-03" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E6%B0%B4%E9%81%932-3-21" target="_blank" rel="noopener">Google Map</a>　<a class="nt-link" data-module="A-03" href="https://mokuhari.com/" target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></p>
       </div>
     </section>
   </div>
