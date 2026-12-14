@@ -44,3 +44,8 @@
 /* top: section link at top-right */
 .site-more { display: flex; justify-content: flex-end; }
 .site-stack > .site-more + .nt-news { margin-top: calc(var(--space-3) * -1); }
+
+/* Footer SNS icons, under the logo (icon exception approved by Hisato 2026-12-15) */
+.site-sns { display: flex; gap: var(--space-4); list-style: none; margin: var(--space-6) 0 0; padding: 0; }
+.site-sns a { display: block; color: var(--ink); line-height: 0; }
+.site-sns a:hover { opacity: .7; }

@@ -11,11 +11,14 @@ export const footer = {
     [nav[0]],
     [nav[1], nav[2], { label: 'English', href: '/en' }],
     [
-      { label: 'LINE公式アカウント', href: 'https://lin.ee/ZUmjWSy', external: true },
-      { label: 'Instagram', href: 'https://www.instagram.com/neutuft/', external: true },
       { label: '特定商取引法に基づく表示', href: '/legal/tradelaw' },
       { label: 'サイトポリシー', href: '/legal/sitepolicy' },
     ],
+  ],
+  // SNS: shown as icons in their own area (Hisato 2026-12-15).
+  sns: [
+    { label: 'LINE公式アカウント', icon: 'line', href: 'https://lin.ee/ZUmjWSy' },
+    { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/neutuft/' },
   ],
   related: [
     { label: 'Neutuft 事業案内', href: 'https://works.neutuft.jp/' },
