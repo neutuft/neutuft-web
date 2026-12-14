@@ -364,7 +364,7 @@ def render(reg, samples, comps, tokens):
     out.append(h2("foundations", "基本デザイン"))
     themes = tokens["color"]["themes"]
     out.append(h3("mode", "モード"))
-    out.append(f'<div class="dg-text">{md(sec["モード"])}<p>このページの右上の切り替えで、ページと見本をどちらのモードでも表示できます。</p></div>')
+    out.append(f'<div class="dg-text">{md(sec["モード"])}<p>「コンポーネント」では、それぞれの見本をタブでダークとライトに切り替えて確認できます。</p></div>')
     out.append(h3("color", "カラー"))
     out.append(f'<div class="dg-text">{md(sec["色"])}<p>左がダークモード、右がライトモードでの値です。</p></div>')
     sw = []
@@ -456,7 +456,8 @@ def render(reg, samples, comps, tokens):
                 body.append('<p class="mod-ref">原本：なし（サイトだけにある組み方）</p>')
             ex = "".join(frame(src, sid, mob, "使用例：" + SITE_LABEL[site]) for site, src, mob, sid in samples.get(m["id"], []))
             body.append(f'<div class="mod-frames">{ex}</div>' if ex else '<p class="mod-ref">使用例：まだどのサイトでも使っていません。</p>')
-            out.append(f'<article class="mod" id="{m["id"]}"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><div class="mod-sites">{tags}</div><p>{esc(m.get("note", ""))}</p></header>{"".join(body)}</article>')
+            tabs = '<div class="mod-tabs" role="tablist" aria-label="モード"><button type="button" role="tab" data-mode="olive" aria-selected="true">ダーク</button><button type="button" role="tab" data-mode="paper" aria-selected="false">ライト</button></div>'
+            out.append(f'<article class="mod" id="{m["id"]}" data-mode="olive"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><div class="mod-sites">{tags}</div><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
     out.append(h3("missing", "デジタル庁デザインシステムにあって、まだないもの"))
     gap = "".join(f'<tr><td>{esc(n)}</td><td>{esc(note) or "—"}</td></tr>' for n, note in DADS_GAP)
@@ -519,10 +520,6 @@ main{{padding:32px 0 160px;min-width:0}}
 .dg-h4,.dg-text h4{{font-size:16px;font-weight:500;margin:32px 0 8px}}
 .st-badge{{display:inline-block;font-family:var(--font-sans);font-size:11px;font-weight:400;line-height:1;padding:4px 6px;margin-right:8px;vertical-align:.2em;border:1px solid var(--line-soft);letter-spacing:.04em}}
 .st-badge.is-draft{{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}} .st-badge.is-open{{color:var(--ink-subtle)}}
-.dg-mode{{margin-left:auto;display:flex;align-items:center;gap:0;font-family:var(--font-sans);font-size:12px}}
-.dg-mode span{{margin-right:8px;opacity:.75}}
-.dg-mode button{{all:unset;cursor:pointer;padding:4px 10px;border:1px solid rgba(255,255,255,.45);margin-left:-1px;color:#fff}}
-.dg-mode button[aria-pressed=true]{{background:#fff;color:#42443f}}
 .dg-text{{max-width:720px;font-size:15px;line-height:1.9}} .dg-text ul{{padding-left:1.2em}} .dg-text li{{margin:4px 0}}
 .dg-text code,.tk code{{font-family:ui-monospace,monospace;font-size:.86em;background:var(--surface-sunken);padding:1px 4px}}
 details.dg-fold{{margin:16px 0}} details.dg-fold > summary{{cursor:pointer;font-family:var(--font-sans);font-size:14px;color:var(--ink-muted)}}
@@ -552,6 +549,10 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;max-width:900px}
 .mod-orig{{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:24px}}
 .site-tag{{font-family:var(--font-sans);font-size:11px;padding:1px 8px;border:1px solid var(--line-soft);letter-spacing:.04em}}
 .site-tag.is-www{{background:#42443f;color:#fff;border-color:#42443f}} .site-tag.is-store{{background:var(--surface-raised)}}
+.mod-tabs{{display:flex;gap:0;margin:0 0 16px;border-bottom:1px solid var(--line-soft)}}
+.mod-tabs button{{all:unset;cursor:pointer;padding:8px 16px;font-family:var(--font-sans);font-size:13px;letter-spacing:.04em;color:var(--ink-muted);border-bottom:2px solid transparent;margin-bottom:-1px}}
+.mod-tabs button[aria-selected=true]{{color:var(--ink);border-bottom-color:var(--ink)}}
+.mod-tabs button:focus-visible{{outline:2px solid var(--focus-ring);outline-offset:2px}}
 .mod-frames{{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}} .sg-frame{{min-width:0}}
 .sg-index{{border-collapse:collapse;font-size:14px;width:100%;max-width:760px;margin-top:12px}} .sg-index td,.sg-index th{{border-top:1px solid var(--line-soft);padding:6px 12px 6px 0;text-align:left;font-weight:400}} .sg-index th{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .sg-index td:first-child a{{font-family:"EB Garamond",serif;font-size:16px}} .sg-index .en{{font-family:"EB Garamond",serif;color:var(--ink-muted)}} .sg-index .st{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}}
 @media (max-width:959px){{
@@ -564,7 +565,7 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;max-width:900px}
 </style>
 </head>
 <body>
-<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・works・store・SNS・紙・映像</span><div class="dg-mode" role="group" aria-label="表示モード"><span>モード</span><button type="button" data-mode="site" aria-pressed="true">サイトのまま</button><button type="button" data-mode="olive" aria-pressed="false">ダーク</button><button type="button" data-mode="paper" aria-pressed="false">ライト</button></div><button class="dg-navbtn" type="button" aria-expanded="false">目次</button></div></div>
+<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・works・store・SNS・紙・映像</span><button class="dg-navbtn" type="button" aria-expanded="false">目次</button></div></div>
 <div class="dg-wrap">
 <nav class="dg-nav" aria-label="目次"><ul>{nav}</ul></nav>
 <main>{body}</main>
@@ -576,17 +577,17 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;max-width:900px}
   document.querySelectorAll('.dg-nav a').forEach(function(a){{a.addEventListener('click',function(){{document.body.classList.remove('nav-open');btn.setAttribute('aria-expanded','false');}});}});
   if(location.hash==='#ds') history.replaceState(null,'','#introduction');
   if(location.hash==='#sg') {{ history.replaceState(null,'','#components'); setTimeout(function(){{document.getElementById('components').scrollIntoView();}},50); }}
-  var mode='site';
-  function setMode(m){{
-    mode=m; document.documentElement.setAttribute('data-theme', m==='site'?'paper':m);
-    document.querySelectorAll('.dg-mode button').forEach(function(b){{b.setAttribute('aria-pressed', b.getAttribute('data-mode')===m);}});
-    document.querySelectorAll('iframe[data-sg]').forEach(function(f){{ try{{f.contentWindow.postMessage({{sgMode:m}},'*'); if(f.contentDocument&&f.contentDocument.readyState==='complete'&&f.contentDocument.URL!=='about:blank') told.set(f.contentWindow,m);}}catch(e){{}} }});
-  }}
-  document.querySelectorAll('.dg-mode button').forEach(function(b){{b.addEventListener('click',function(){{setMode(b.getAttribute('data-mode'));}});}});
+  function modeOf(f){{var a=f.closest('.mod');return a?a.getAttribute('data-mode'):null;}}
+  document.querySelectorAll('.mod-tabs button').forEach(function(b){{b.addEventListener('click',function(){{
+    var a=b.closest('.mod'), m=b.getAttribute('data-mode'); a.setAttribute('data-mode',m);
+    a.querySelectorAll('.mod-tabs button').forEach(function(x){{x.setAttribute('aria-selected',x===b);}});
+    a.querySelectorAll('iframe[data-sg]').forEach(function(f){{try{{f.contentWindow.postMessage({{sgMode:m}},'*');told.set(f.contentWindow,m);}}catch(e){{}}}});
+  }});}});
   var told=new Map();
   addEventListener('message',function(e){{
     var d=e.data; if(!d||!d.sg) return;
-    if(e.source && told.get(e.source)!==mode && (mode!=='site'||told.has(e.source))){{ told.set(e.source,mode); e.source.postMessage({{sgMode:mode}},'*'); }}
+    var fr=[].slice.call(document.querySelectorAll('iframe[data-sg]')).filter(function(f){{return f.contentWindow===e.source;}})[0];
+    var mm=fr&&modeOf(fr); if(mm && told.get(e.source)!==mm){{ told.set(e.source,mm); e.source.postMessage({{sgMode:mm}},'*'); }}
     document.querySelectorAll('iframe[data-sg="'+d.sg+'"]').forEach(function(f){{
       var h=Math.min(Math.max(d.h,40),4000); if(Math.abs((+f.getAttribute('height'))-h)>2) f.setAttribute('height',h);
       fit(f);
