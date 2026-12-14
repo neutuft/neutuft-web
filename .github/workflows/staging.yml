@@ -5,6 +5,8 @@ name: staging
 on:
   push:
     branches-ignore: [main]
+    # works has its own test env (staging-works.yml); works-only pushes must not overwrite www's.
+    paths-ignore: ['works/**', '.github/workflows/staging-works.yml']
   workflow_dispatch:
 concurrency:
   group: staging
