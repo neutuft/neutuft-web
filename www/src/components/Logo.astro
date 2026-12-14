@@ -1,0 +1,6 @@
+---
+// Neutuft logo: symbol + name. White symbol in dark mode, ink symbol in light mode.
+const { href = '/', as = 'a' } = Astro.props;
+const Tag = as;
+---
+<Tag class="nt-logo" href={as === 'a' ? href : undefined}><img class="nt-only-dark" src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"><img class="nt-only-light" src="/ds/logos/neutuft-symbol-ink.svg" alt="" width="24" height="24"><span>Neutuft</span></Tag>

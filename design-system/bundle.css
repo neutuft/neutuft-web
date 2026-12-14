@@ -139,7 +139,6 @@ img { max-width: 100%; display: block; }
 .nt-post .nt-post-foot img { width: 24px; height: 24px; }
 
 /* ===== Added set ===== */
-.nt-wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-6); box-sizing: border-box; }
 .nt-muted { color: var(--ink-muted); }
 .nt-small { font-size: 14px; line-height: 1.8; }
 
@@ -441,3 +440,186 @@ img { max-width: 100%; display: block; }
 .nt-foot-ext a::after { content: "↗"; margin-left: .3em; font-size: .9em; color: var(--ink-subtle); }
 .nt-foot-exth a { color: var(--ink); }
 .nt-foot-ext .nt-foot-nav { font-size: 12px; gap: 2px; }
+
+/* ===== 2026-12-15 追加：デジタル庁デザインシステムにあったもの ===== */
+/* 共通：前へ／次へのボタン（文字の矢印） */
+.nt-arrows { display: flex; align-items: center; gap: var(--space-4); font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
+.nt-arrows button { all: unset; cursor: pointer; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: var(--border-hairline) solid var(--line-soft); color: var(--ink); font-size: 16px; }
+.nt-arrows button:hover { border-color: var(--line); }
+.nt-arrows button:disabled { color: var(--ink-subtle); cursor: default; border-color: var(--line-soft); }
+.nt-arrows button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* C-37 イメージスライダー：1枚ずつ。横スクロール＋サムネイル */
+.nt-slider { display: grid; gap: var(--space-3); }
+.nt-slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.nt-slider-track::-webkit-scrollbar { display: none; }
+.nt-slider-track > * { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
+.nt-slider-track img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface-sunken); }
+.nt-slider-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+.nt-slider-thumbs { display: flex; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.nt-slider-thumbs button { all: unset; cursor: pointer; display: block; width: 56px; border: var(--border-hairline) solid transparent; }
+.nt-slider-thumbs button[aria-current="true"] { border-color: var(--line); }
+.nt-slider-thumbs img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* C-38 カルーセル：カードを横に並べて送る */
+.nt-carousel { display: grid; gap: var(--space-4); }
+.nt-carousel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); }
+.nt-carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--grid-gutter) * 2) / 3); gap: var(--grid-gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; margin: 0; padding: 0; }
+.nt-carousel-track::-webkit-scrollbar { display: none; }
+.nt-carousel-track > * { scroll-snap-align: start; }
+@media (max-width: 639px) { .nt-carousel-track { grid-auto-columns: 80%; } }
+
+/* C-39 ステップナビゲーション */
+.nt-steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; list-style: none; margin: 0; padding: 0; counter-reset: step; font-family: var(--font-sans); font-size: 14px; }
+.nt-steps li { counter-increment: step; display: flex; gap: var(--space-2); align-items: baseline; padding: var(--space-3) var(--space-3) 0 0; border-top: 3px solid var(--line-soft); color: var(--ink-subtle); }
+.nt-steps li::before { content: counter(step); font-family: var(--font-serif); font-size: 18px; }
+.nt-steps li.is-done { border-top-color: var(--line); color: var(--ink-muted); }
+.nt-steps li[aria-current="step"] { border-top-color: var(--accent); color: var(--ink); }
+@media (max-width: 639px) { .nt-steps li:not([aria-current="step"]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+/* C-40 タブ */
+.nt-tabs [role="tablist"] { display: flex; gap: 0; border-bottom: var(--border-hairline) solid var(--line-soft); overflow-x: auto; }
+.nt-tabs [role="tab"] { all: unset; cursor: pointer; padding: var(--space-3) var(--space-4); min-height: 20px; font-size: 16px; color: var(--ink-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.nt-tabs [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.nt-tabs [role="tab"]:hover { color: var(--ink); }
+.nt-tabs [role="tab"]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.nt-tabs [role="tabpanel"] { padding-top: var(--space-5); }
+
+/* L-06 ドロワー：右から出るパネル（動きはつけない） */
+.nt-drawer { position: fixed; inset: 0 0 0 auto; width: min(400px, 100vw); height: 100%; max-height: none; margin: 0; padding: 0; border: 0; border-left: var(--border-hairline) solid var(--line); background: var(--surface); color: var(--ink); box-sizing: border-box; }
+.nt-drawer::backdrop { background: rgba(0, 0, 0, .5); }
+.nt-drawer .nt-drawer-head { display: flex; justify-content: space-between; align-items: center; height: 56px; padding: 0 var(--space-5); border-bottom: var(--border-hairline) solid var(--line-soft); font-family: var(--font-sans); font-size: 14px; }
+.nt-drawer .nt-drawer-head button { all: unset; cursor: pointer; min-height: 44px; font-size: 14px; }
+.nt-drawer .nt-drawer-body { padding: var(--space-5); }
+.nt-drawer.is-inline { position: static; width: 360px; height: auto; display: block; }
+
+/* L-07 メガメニュー：ナビの下に広がる段組のパネル */
+.nt-mega { position: relative; }
+.nt-mega-panel { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-top: var(--border-hairline) solid var(--line-soft); border-bottom: var(--border-hairline) solid var(--line); padding: var(--space-6); z-index: 20; }
+.nt-mega-item:hover .nt-mega-panel, .nt-mega-item:focus-within .nt-mega-panel, .nt-mega-item.is-open .nt-mega-panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+.nt-mega-panel .nt-mega-lead { grid-column: 1 / span 3; font-size: 14px; color: var(--ink-muted); line-height: 1.8; }
+.nt-mega-panel .nt-mega-lead b { display: block; color: var(--ink); font-size: 16px; font-weight: 500; margin-bottom: var(--space-2); }
+.nt-mega-panel .nt-mega-cols { grid-column: 4 / span 9; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) var(--grid-gutter); }
+.nt-mega-panel h3 { margin: 0 0 var(--space-2); padding-top: var(--space-3); border-top: var(--border-hairline) solid var(--line); font-size: 14px; font-weight: 500; letter-spacing: .06em; }
+.nt-mega-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); font-size: 14px; }
+.nt-mega-panel a { text-decoration: none; }
+.nt-mega-panel a:hover { text-decoration: underline; text-underline-offset: 4px; color: var(--accent-ink); }
+
+/* A-11 プログレスインジケーター：割合の分かる棒だけ。回転や点滅はしない */
+.nt-progress { display: grid; gap: var(--space-2); font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
+.nt-progress .nt-progress-row { display: flex; justify-content: space-between; }
+.nt-progress progress { appearance: none; width: 100%; height: 4px; border: 0; background: var(--line-soft); }
+.nt-progress progress::-webkit-progress-bar { background: var(--line-soft); }
+.nt-progress progress::-webkit-progress-value { background: var(--ink); }
+.nt-progress progress::-moz-progress-bar { background: var(--ink); }
+
+/* F-07 検索ボックス */
+.nt-search { display: flex; font-family: var(--font-sans); }
+.nt-search input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface-raised); border: var(--border-hairline) solid var(--line-soft); border-right: 0; border-radius: 0; padding: var(--space-3) var(--space-4); min-height: 48px; box-sizing: border-box; }
+.nt-search input::placeholder { color: var(--ink-subtle); }
+.nt-search button { font: inherit; font-size: 14px; letter-spacing: .06em; padding: 0 var(--space-5); min-height: 48px; border: var(--border-hairline) solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.nt-search button:hover { background: var(--surface-raised); }
+.nt-search input:focus-visible, .nt-search button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* F-08 スイッチ：角の立った四角いつまみ */
+.nt-switch { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 44px; font-family: var(--font-sans); font-size: 14px; cursor: pointer; }
+.nt-switch input { appearance: none; margin: 0; flex: none; width: 44px; height: 24px; border: var(--border-hairline) solid var(--line); background: var(--surface-raised); position: relative; cursor: pointer; }
+.nt-switch input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: var(--ink-subtle); }
+.nt-switch input:checked { background: var(--accent); border-color: var(--accent); }
+.nt-switch input:checked::before { left: 23px; background: var(--on-accent); }
+.nt-switch input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.nt-switch .nt-switch-state { color: var(--ink-muted); font-size: 12px; }
+
+/* F-09 コンボボックス（入力しながら候補から選ぶ）・F-10 日付・F-11 ファイル：nt-field の中で使う */
+.nt-field input[list] { background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 17px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 44px; }
+.nt-field input[list]::-webkit-calendar-picker-indicator { opacity: 0; }
+.nt-field input[type="date"] { min-height: 48px; color-scheme: light; }
+[data-theme="olive"] .nt-field input[type="date"] { color-scheme: dark; }
+.nt-file { display: grid; gap: var(--space-2); font-family: var(--font-sans); }
+.nt-file label.nt-file-drop { display: grid; gap: var(--space-2); justify-items: start; padding: var(--space-5); border: var(--border-hairline) solid var(--line-soft); background: var(--surface-raised); font-size: 14px; cursor: pointer; }
+.nt-file label.nt-file-drop:hover, .nt-file label.nt-file-drop.is-over { border-color: var(--line); }
+.nt-file input[type="file"] { font: inherit; font-size: 14px; color: var(--ink-muted); }
+.nt-file input[type="file"]::file-selector-button { font: inherit; font-size: 14px; margin-right: var(--space-3); padding: var(--space-2) var(--space-4); border: var(--border-hairline) solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.nt-file .nt-help { font-size: 12px; color: var(--ink-subtle); }
+
+/* ==== 統合デザイン（2026-12-15 Hisato 承認）：www・works・store で共通の見え方 ==== */
+.nt-wrap { max-width: calc(var(--container-max) + var(--space-5) * 2); margin: 0 auto; padding: 0 var(--space-5); box-sizing: border-box; }
+@media (min-width: 1280px) { .nt-wrap { max-width: calc(var(--container-max) + var(--space-8) * 2); padding: 0 var(--space-8); } }
+.nt-logo { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; color: var(--ink); }
+.nt-logo img { width: 24px; height: 24px; }
+.nt-logo span { font-size: 16px; font-weight: 500; letter-spacing: .04em; white-space: nowrap; }
+.nt-sns { display: flex; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
+.nt-sns a { display: block; line-height: 0; color: var(--ink); }
+.nt-sns a:hover { color: var(--accent-ink); }
+/* ヘッダー */
+.nt-sitehead { border-bottom: var(--border-hairline) solid var(--line); background: var(--surface); }
+.nt-sitehead .nt-wrap { display: flex; align-items: center; gap: var(--space-6); height: var(--header-height); }
+.nt-sitehead .nt-nav { margin-left: auto; }
+.nt-sitehead .nt-cart { font-family: var(--font-sans); font-size: 12px; border: var(--border-hairline) solid var(--line-soft); padding: var(--space-1) var(--space-2); text-decoration: none; }
+/* モバイルメニュー */
+.nt-sitemenu { border-bottom: var(--border-hairline) solid var(--line); background: var(--surface); }
+.nt-sitemenu summary { list-style: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--space-5); cursor: pointer; }
+.nt-sitemenu summary::-webkit-details-marker { display: none; }
+.nt-sitemenu nav { padding: 0 var(--space-5) var(--space-6); }
+.nt-sitemenu ul.nt-sitemenu-list { list-style: none; margin: 0; padding: 0; }
+.nt-sitemenu .nt-sitemenu-list a { display: block; padding: var(--space-3) 0; border-top: var(--border-hairline) solid var(--line-soft); text-decoration: none; font-size: 16px; }
+.nt-sitemenu .nt-sitemenu-list li.is-sub a { padding-left: var(--space-5); font-size: 14px; }
+.nt-sitemenu .nt-sns { padding-top: var(--space-5); border-top: var(--border-hairline) solid var(--line-soft); }
+.nt-sitemenu-icon { position: relative; display: block; width: 24px; height: 15px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); box-sizing: border-box; }
+.nt-sitemenu-icon::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; border-top: 1px solid var(--ink); }
+.nt-sitemenu[open] .nt-sitemenu-icon { border-color: transparent; }
+.nt-sitemenu[open] .nt-sitemenu-icon::after { transform: rotate(45deg); }
+.nt-sitemenu[open] .nt-sitemenu-icon::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; border-top: 1px solid var(--ink); transform: rotate(-45deg); }
+/* フッター */
+.nt-sitefoot { border-top: var(--border-hairline) solid var(--line); background: var(--surface-sunken); font-size: 14px; }
+.nt-sitefoot .nt-wrap { padding-top: var(--space-7); padding-bottom: var(--space-5); }
+.nt-sitefoot .nt-grid { row-gap: var(--space-6); }
+.nt-sitefoot .nt-side { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
+.nt-sitefoot .nt-foot-bottom { grid-column: 4 / span 9; display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3) var(--space-5); flex-wrap: wrap; padding-top: var(--space-4); border-top: var(--border-hairline) solid var(--line-soft); }
+@media (max-width: 959px) { .nt-sitefoot .nt-foot-bottom { grid-column: 1 / -1; } }
+.nt-foot-legal { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); list-style: none; margin: 0; padding: 0; font-family: var(--font-sans); font-size: 12px; letter-spacing: .04em; }
+.nt-foot-legal a { color: var(--ink-subtle); text-decoration: none; }
+.nt-sitefoot small { font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); letter-spacing: .04em; }
+/* 導入文 */
+.nt-lead { margin: 0; max-width: var(--container-text); font-size: 16px; line-height: 1.9; color: var(--ink-muted); }
+/* カード：1つのカード × カラム数（1・2・3）。中身には左右されない。2・3カラムは等幅で、置かれた場所の幅いっぱいに広げる。 */
+.nt-cards { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-7) var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
+.nt-cards-head { margin: 0 0 var(--space-5); padding-top: var(--space-3); border-top: var(--border-hairline) solid var(--line); font-size: 16px; font-weight: 500; line-height: 1.6; letter-spacing: .06em; }
+.nt-cards.is-1 { --cols: 1; } .nt-cards.is-2 { --cols: 2; } .nt-cards.is-3 { --cols: 3; }
+.nt-card { display: flex; flex-direction: column; gap: var(--space-3); height: 100%; text-decoration: none; color: var(--ink); }
+.nt-card img { display: block; width: 100%; height: auto; object-fit: cover; background: var(--surface-sunken); }
+.nt-card-body { display: flex; flex-direction: column; gap: var(--space-3); flex: 1; }
+.nt-card h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; letter-spacing: .04em; }
+.nt-card p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
+.nt-card .nt-card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-top: auto; padding-top: var(--space-2); border-top: var(--border-hairline) solid var(--line-soft); font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
+.nt-card .nt-card-meta .nt-price { font-family: var(--font-serif); font-size: 18px; color: var(--ink); }
+/* 1カラムは左に写真、右に文（12列の場所では 5＋7、9列の場所では 4＋5） */
+.nt-cards.is-1 .nt-card { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+.nt-cards.is-1 .nt-card > img { grid-column: 1 / span 5; }
+.nt-cards.is-1 .nt-card > .nt-card-body { grid-column: 6 / span 7; }
+.nt-main .nt-cards.is-1 .nt-card { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.nt-main .nt-cards.is-1 .nt-card > img { grid-column: 1 / span 4; }
+.nt-main .nt-cards.is-1 .nt-card > .nt-card-body { grid-column: 5 / span 5; }
+/* スマホ：3カラム→2、2カラム・1カラム→縦に1つずつ */
+@media (max-width: 959px) {
+  .nt-cards.is-3 { --cols: 2; } .nt-cards.is-2, .nt-cards.is-1 { --cols: 1; }
+  .nt-cards.is-1 .nt-card { display: flex; }
+  .nt-grid > .nt-side + .nt-main .nt-cards { margin-top: var(--space-5); }
+}
+/* お問い合わせ */
+.nt-cta { padding: var(--space-7) 0; }
+.nt-cta .nt-main { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
+.nt-cta p.nt-cta-title { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.7; letter-spacing: .04em; }
+.nt-cta .nt-cta-note { font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); margin: 0; }
+.nt-label { display: block; font-size: 16px; font-weight: 500; letter-spacing: .06em; }
+.nt-word { display: block; font-size: 16px; color: var(--ink-muted); }
+.nt-cards .nt-card { border-top: 0; padding-top: 0; }
+.nt-sitefoot { padding: 0; }
+.nt-sitehead nav { margin-left: auto; }
+.nt-sitehead .nt-mega-panel { padding: var(--space-6) max(var(--space-5), calc((100% - var(--container-max)) / 2)); }
+@media (min-width: 1280px) { .nt-sitehead .nt-mega-panel { padding-left: max(var(--space-8), calc((100% - var(--container-max)) / 2)); padding-right: max(var(--space-8), calc((100% - var(--container-max)) / 2)); } }
+.nt-mega-panel h3 a { color: var(--ink); }
+.nt-foot-bottom small { margin-left: auto; }
+.nt-foot-legal:empty { display: none; }
+@media (max-width: 959px) { .nt-sitehead { display: none; } }
+@media (min-width: 960px) { .nt-sitemenu { display: none; } }

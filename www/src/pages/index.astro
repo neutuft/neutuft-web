@@ -5,7 +5,7 @@ import { getNews, fmtDate } from '../lib/cms.js';
 const news = (await getNews()).slice(0, 5);
 ---
 <Base current="/">
-  <div class="site-wrap">
+  <div class="nt-wrap">
     <section class="nt-hero nt-grid is-media" data-module="H-01">
       <div class="nt-hero-text">
         <div class="nt-hero-head"><span>文京区のタフティングワークショップ</span></div>
@@ -20,15 +20,18 @@ const news = (await getNews()).slice(0, 5);
     <section class="nt-split nt-grid site-section" data-module="S-02">
       <div class="nt-side"><span class="nt-label">タフティングワークショップ</span><span class="nt-word">workshop</span></div>
       <div class="nt-main site-stack">
-        <article class="nt-card nt-grid" data-module="C-10">
-          <div class="nt-card-media nt-ph" style="grid-column:1 / span 5">写真：チェアラグ</div>
-          <div class="nt-card-body" style="grid-column:6 / span 7">
-            <ul class="nt-chips" data-module="A-04"><li class="nt-chip is-accent">受付中</li><li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
-            <h3>絨毯作りの技法で座布団をつくるワークショップ</h3>
-            <p>絨毯作りの技法“タフティング”を体験する、初めての方向けの3〜4時間の入門ワークショップです。デザインは専用のシミュレーターで作成するため、事前の準備はいりません。</p>
-            <a class="nt-link" data-module="A-03" href="/workshop">詳しくはこちら</a>
-          </div>
-        </article>
+        <h3 class="nt-cards-head">開催中のワークショップ</h3>
+        <ul class="nt-cards is-1" data-module="C-10">
+          <li><a class="nt-card" href="/workshop">
+            <div class="nt-ph">写真：チェアラグ</div>
+            <div class="nt-card-body">
+              <ul class="nt-chips" data-module="A-04"><li class="nt-chip is-accent">受付中</li><li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
+              <h3>絨毯作りの技法で座布団をつくるワークショップ</h3>
+              <p>絨毯作りの技法“タフティング”を体験する、初めての方向けの3〜4時間の入門ワークショップです。デザインは専用のシミュレーターで作成するため、事前の準備はいりません。</p>
+              <div class="nt-card-meta"><span>3〜4時間・定員4名</span><span class="nt-price">10,000〜13,000円</span></div>
+            </div>
+          </a></li>
+        </ul>
       </div>
     </section>
 
@@ -42,25 +45,24 @@ const news = (await getNews()).slice(0, 5);
       </div>
     </section>
 
-    <section class="nt-split nt-grid site-section" data-module="S-02" id="business">
+    <section class="nt-split nt-grid site-section nt-cta" data-module="S-02" id="business">
       <div class="nt-side"><span class="nt-label">法人・団体の方へ</span><span class="nt-word">for business</span></div>
-      <div class="nt-main site-prose">
-        <h2 class="nt-h3" data-module="C-04" style="margin:0">出張ワークショップ・企画のご相談</h2>
-        <p>企業や自治体のイベント、店舗、学校、福利厚生など、タフティングをはじめとしたものづくりのワークショップを、会場への出張も含めてお引き受けしています。</p>
-        <p>ご予算や参加される方、目的をうかがったうえで、内容をご提案します。まずはお気軽にご相談ください。</p>
-        <p><a class="nt-btn" data-module="A-01" href={line} target="_blank" rel="noopener">LINE公式アカウントで相談する</a></p>
+      <div class="nt-main">
+        <p class="nt-cta-title" data-module="C-20">出張ワークショップ・企画のご相談</p>
+        <p class="nt-lead">企業や自治体のイベント、店舗、学校、福利厚生など、タフティングをはじめとしたものづくりのワークショップを、会場への出張も含めてお引き受けしています。ご予算や参加される方、目的をうかがったうえで、内容をご提案します。</p>
+        <a class="nt-btn nt-btn-primary" data-module="A-02" href={line} target="_blank" rel="noopener">LINE公式アカウントで相談する</a>
+        <p class="nt-cta-note">まずはお気軽にご相談ください。</p>
       </div>
     </section>
 
   </div>
 
   <div class="site-band" data-module="S-05" data-invert data-theme="paper">
-    <div class="site-wrap">
+    <div class="nt-wrap">
       <section class="nt-split nt-grid site-section" data-module="S-02" id="about">
         <div class="nt-side"><span class="nt-label">Neutuftについて</span><span class="nt-word">about</span></div>
         <div class="nt-main site-prose">
-          <h2 class="nt-h3" data-module="C-04" style="margin:0">“つくってみる”からはじめよう。</h2>
-          <p>Neutuft（ノイタフト）は、“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
+          <p class="nt-lead" data-module="C-02">Neutuft（ノイタフト）は、タフティングという技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
           <p>「つくってみる」から始まるものづくりの場をつくること。そして、その場づくりから、運営する自分自身も生きていくための学びを得ること。このふたつを目標に活動しています。</p>
           <div class="nt-subblock" data-module="S-04">
             <h5>代表　土屋 恒人<span class="nt-muted">　Tsuchiya Hisato</span></h5>
@@ -71,7 +73,7 @@ const news = (await getNews()).slice(0, 5);
     </div>
   </div>
 
-  <div class="site-wrap">
+  <div class="nt-wrap">
     <section class="nt-split nt-grid site-section" data-module="S-02">
       <div class="nt-side"><span class="nt-label">アクセス</span><span class="nt-word">access</span></div>
       <div class="nt-main site-prose">

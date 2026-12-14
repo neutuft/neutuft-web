@@ -7,6 +7,8 @@ const { title, description = '文京区のタフティングワークショッ�
 const fullTitle = title ? `${title}｜Neutuft（ノイタフト）` : 'Neutuft（ノイタフト）｜文京区のタフティングワークショップ';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const staging = import.meta.env.PUBLIC_STAGING === 'true';
+// Cache-busting for the design-system CSS (Firebase CDN can serve stale copies).
+const v = Date.now().toString(36);
 ---
 <!doctype html>
 <html lang={lang} data-theme="olive">
@@ -26,8 +28,8 @@ const staging = import.meta.env.PUBLIC_STAGING === 'true';
   <link rel="icon" href="/ds/logos/neutuft-symbol-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="/ds/tokens.css">
-  <link rel="stylesheet" href="/ds/bundle.css">
+  <link rel="stylesheet" href={`/ds/tokens.css?v=${v}`}>
+  <link rel="stylesheet" href={`/ds/bundle.css?v=${v}`}>
 </head>
 <body>
   {staging && <div class="site-staging">テスト環境　公開前の確認用です</div>}

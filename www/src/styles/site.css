@@ -1,16 +1,6 @@
 /* Site-level glue on top of the design system (bundle.css). Keep this small:
    anything reusable belongs in the design system itself. */
-.site-sp { display: none; }
-@media (max-width: 959px) {
-  .site-pc { display: none; }
-  .site-sp { display: block; }
-}
-.site-mm-logo { display: flex; align-items: center; gap: var(--space-3); }
-.site-mm-logo img { width: 24px; height: 24px; }
-.site-mm-logo span { font-size: 16px; font-weight: 500; letter-spacing: .04em; }
 .site-main { border-top: var(--border-accent) solid transparent; }
-.site-wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-5); box-sizing: border-box; }
-@media (min-width: 1280px) { .site-wrap { padding: 0 var(--space-8); max-width: calc(var(--container-max) + var(--space-8) * 2); } }
 .site-section { padding: var(--space-9) 0; }
 @media (min-width: 960px) { .site-section { padding: var(--space-10) 0; } }
 .site-stack { display: flex; flex-direction: column; gap: var(--space-6); }
@@ -45,23 +35,6 @@
 .site-more { display: flex; justify-content: flex-end; }
 .site-stack > .site-more + .nt-news { margin-top: calc(var(--space-3) * -1); }
 
-/* Footer SNS icons, under the logo (icon exception approved by Hisato 2026-12-15) */
-.site-sns { display: flex; gap: var(--space-4); list-style: none; margin: var(--space-6) 0 0; padding: 0; }
-.site-sns a { display: block; color: var(--ink); line-height: 0; }
-.site-sns a:hover { opacity: .7; }
-
-/* Footer bottom row: legal links set apart from the main links */
-.site-foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-3) var(--space-5); }
-.site-foot-legal { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); list-style: none; margin: 0; padding: 0; font-family: var(--font-sans); font-size: 12px; letter-spacing: .04em; }
-.site-foot-legal a { color: var(--ink-subtle); text-decoration: none; }
-.site-foot-legal a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-
-/* SNS icons at the right end of the global nav and at the bottom of the mobile menu */
-.site-sns.is-nav { margin: 0; gap: var(--space-4); align-items: center; }
-.site-sns.is-nav a { color: var(--ink); text-decoration: none; }
-.site-sns.is-mm { margin: var(--space-5) 0 0; }
-.nt-mmenu .site-sns.is-mm { display: flex; padding: 0 var(--space-5) var(--space-6); margin: 0; }
-.nt-mmenu .site-sns.is-mm li a { padding: 0; border-top: 0; }
 
 /* Lower-page MV (workshop): hero with breadcrumb in the head row */
 .site-pagehero .nt-hero-head { gap: var(--space-4); flex-wrap: wrap; }
@@ -80,3 +53,12 @@
 .site-hero-video .nt-hero-media.site-video { aspect-ratio: 9 / 16; max-height: 80svh; justify-self: end; width: 100%; max-width: 360px; background: #000; }
 .site-video iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 959px) { .site-hero-video .nt-hero-media.site-video { justify-self: center; max-width: 320px; } }
+
+/* Unified card (C-10) with a photo placeholder until real photos arrive */
+.nt-cards.is-1 .nt-card > .nt-ph { grid-column: 1 / span 4; aspect-ratio: 4 / 3; }
+@media (max-width: 959px) { .nt-cards.is-1 .nt-card > .nt-ph { width: 100%; } }
+/* Cards head right under a section's top line: no second line */
+.nt-split > .nt-main > .nt-cards-head:first-child { border-top: 0; padding-top: 0; }
+/* Workshop hero (is-text + video): stack on small screens */
+@media (max-width: 959px) { .nt-hero.is-text .nt-hero-text, .nt-hero.is-text .nt-hero-media { grid-column: 1 / -1; } }
+@media (max-width: 959px) { .nt-hero.is-text .nt-hero-media { margin-top: var(--space-6); } }

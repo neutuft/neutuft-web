@@ -1,40 +1,29 @@
 ---
+// L-01 header (PC) and L-02 mobile menu, unified design (Hisato 2026-12-15).
 import { nav, lang } from '../data/site.js';
 import SnsIcons from './SnsIcons.astro';
+import Logo from './Logo.astro';
 const { current = '' } = Astro.props;
 const isCur = (href) => current === href || current.startsWith(href + '/');
 ---
-<header class="nt-header site-pc" data-module="L-01">
-  <a class="nt-logo" href="/"><img class="nt-only-dark" src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"><img class="nt-only-light" src="/ds/logos/neutuft-symbol-ink.svg" alt="" width="24" height="24"><span>Neutuft</span></a>
+<header class="nt-sitehead" data-module="L-01"><div class="nt-wrap">
+  <Logo />
   <nav aria-label="メイン">
     <ul class="nt-nav">
-      {nav.map((item) => (
-        <li class={item.sub ? 'nt-has-sub' : undefined}>
-          <a href={item.href} aria-current={isCur(item.href) ? 'page' : undefined}>{item.label}</a>
-          {item.sub && (
-            <ul class="nt-subnav">
-              {item.sub.map((s) => <li><a href={s.href} aria-current={current === s.href ? 'page' : undefined}>{s.label}</a></li>)}
-            </ul>
-          )}
-        </li>
-      ))}
+      {nav.map((item) => <li><a href={item.href} aria-current={isCur(item.href) ? 'page' : undefined}>{item.label}</a></li>)}
       <li><a class="nt-lang" href={lang.href} lang="en">{lang.label}</a></li>
-      <li><SnsIcons size={20} class="site-sns is-nav" /></li>
     </ul>
   </nav>
-</header>
-<details class="nt-mmenu site-sp" data-module="L-02">
-  <summary>
-    <span class="site-mm-logo"><img class="nt-only-dark" src="/ds/logos/neutuft-symbol-white.svg" alt="" width="24" height="24"><img class="nt-only-light" src="/ds/logos/neutuft-symbol-ink.svg" alt="" width="24" height="24"><span>Neutuft</span></span>
-    <span class="nt-mm-label"><span class="nt-vh">メニューを開く</span></span>
-  </summary>
-  <ul>
-    <li><a href="/">トップ</a></li>
-    {nav.flatMap((item) => [
-      <li><a href={item.href}>{item.label}</a></li>,
-      ...(item.sub || []).map((s) => <li class="nt-mm-sub"><a href={s.href}>{s.label}</a></li>),
-    ])}
-    <li><a href={lang.href} lang="en">{lang.label}</a></li>
-  </ul>
-  <SnsIcons class="site-sns is-mm" />
+  <SnsIcons />
+</div></header>
+<details class="nt-sitemenu" data-module="L-02">
+  <summary><Logo as="span" /><span class="nt-sitemenu-icon"><span class="nt-vh">メニューを開く</span></span></summary>
+  <nav aria-label="メイン">
+    <ul class="nt-sitemenu-list">
+      <li><a href="/">トップ</a></li>
+      {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      <li><a href={lang.href} lang="en">{lang.label}</a></li>
+    </ul>
+    <SnsIcons />
+  </nav>
 </details>

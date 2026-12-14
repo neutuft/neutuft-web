@@ -5,7 +5,7 @@ import Apply from '../components/Apply.astro';
 import { line, lineId, venue } from '../data/site.js';
 ---
 <Base title="絨毯作りの技法で座布団をつくるワークショップ｜タフティング体験" current="/workshop" description="絨毯作りの技法“タフティング”で35cm角の座布団（チェアラグ）をつくる、初めての方向けの3〜4時間のタフティングワークショップ。文京区・江戸川橋。">
-  <div class="site-wrap">
+  <div class="nt-wrap">
     <section class="nt-hero nt-grid is-text site-pagehero site-hero-video" data-module="H-03">
       <div class="nt-hero-text">
         <div class="nt-hero-head"><ol class="nt-crumb"><li><a href="/">トップ</a></li><li aria-current="page">ワークショップ</li></ol><span>初めての方向けのタフティングワークショップ</span></div>
@@ -91,5 +91,13 @@ import { line, lineId, venue } from '../data/site.js';
     <Section label="地図" word="map" prose={false}>
       <iframe class="site-map" data-module="C-24" src={venue.embed} title="会場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </Section>
+    <section class="nt-split nt-grid site-section nt-cta" data-module="S-02" id="reserve">
+      <div class="nt-side"><span class="nt-label">予約</span><span class="nt-word">reservation</span></div>
+      <div class="nt-main">
+        <p class="nt-cta-title" data-module="C-20">1枚目のラグを、つくりにきてください。</p>
+        <a class="nt-btn nt-btn-primary" data-module="A-02" href={line} target="_blank" rel="noopener">LINEで予約する</a>
+        <p class="nt-cta-note">LINE公式アカウントで、日程の確認から予約までできます。</p>
+      </div>
+    </section>
   </div>
 </Base>
