@@ -28,7 +28,8 @@ jobs:
           for f in glob.glob('works/public/**/*.html', recursive=True):
               s = open(f, encoding='utf-8').read()
               s = s.replace('<head>', '<head><meta name="robots" content="noindex, nofollow">', 1)
-              s = re.sub(r'(<body[^>]*>)', r'\1' + bar, s, count=1)
+              if '/design-assets/' not in f:
+                  s = re.sub(r'(<body[^>]*>)', r'\1' + bar, s, count=1)
               open(f, 'w', encoding='utf-8').write(s)
           PY
       - name: Deploy to the test channel (works)
