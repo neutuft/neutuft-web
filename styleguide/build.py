@@ -193,6 +193,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "sg").mkdir(parents=True)
     (OUT / "dsc").mkdir(parents=True)
+    make_brand()
     copytree(WWW / "ds", OUT / "ds")
     shutil.copy(ROOT / "design-system" / "bundle.css", OUT / "ds" / "bundle.css")  # このブランチの原本を使う
     (OUT / "www").mkdir()
@@ -257,6 +258,69 @@ def main():
     (PUB / "design.html").write_text(render(reg, samples, comps, tokens), encoding="utf-8")
     n = sum(len(v) for v in samples.values())
     print(f"modules {len(reg['modules'])}, samples {n}, ds components {sum(len(v) for v in comps.values())}")
+
+
+BRAND_PHOTOS = [
+    ("mokuhari.webp", "工作室もくもくはりねずみのブランドツール"),
+    ("pile.webp", "Pile（タフティングの本）"),
+    ("pile-extra.webp", "個展「Pile EXTRA」の展示"),
+    ("bcf2023.webp", "文京クラフトフェスティバル2023のワークショップ"),
+]
+CONTACT_NOTE = ('使用の際は、メール（<a href="mailto:info@neutuft.jp">info@neutuft.jp</a>）または '
+                '<a href="https://lin.ee/ZUmjWSy" target="_blank" rel="noopener">LINE</a> でご連絡ください。')
+
+
+def make_brand():
+    """ブランドアセット（ロゴ・写真・紹介テキスト）を design-assets/brand に置き、まとめた zip も作る。"""
+    import zipfile
+    src = SG / "brand"
+    dst = OUT / "brand"
+    (dst / "logos").mkdir(parents=True)
+    (dst / "photos").mkdir()
+    for f in sorted((src / "logos").iterdir()):
+        shutil.copy(f, dst / "logos" / f.name)
+    for fn, _ in BRAND_PHOTOS:
+        shutil.copy(PUB / "images" / fn, dst / "photos" / fn)
+    t = json.loads((src / "texts.json").read_text(encoding="utf-8"))
+    lines = ["Neutuft 紹介テキスト", "使用の際は、メール（info@neutuft.jp）または LINE（https://lin.ee/ZUmjWSy）でご連絡ください。", ""]
+    lines += [f"{k}：{v}" for k, v in t["names"]] + [""]
+    for x in t["texts"]:
+        lines += [f"■ {x['label']}（{len(x['text'].replace(chr(10), ''))}字）", f"用途：{x['use']}", x["text"], ""]
+    (dst / "neutuft-texts.txt").write_text("\n".join(lines), encoding="utf-8")
+    with zipfile.ZipFile(dst / "neutuft-brand-assets.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(dst.rglob("*")):
+            if f.is_file() and f.suffix != ".zip":
+                z.write(f, "neutuft-brand-assets/" + str(f.relative_to(dst)))
+
+
+def brand_html():
+    t = json.loads((SG / "brand" / "texts.json").read_text(encoding="utf-8"))
+    B = f"{A}/brand"
+    logos = []
+    for kind, label in (("logo", "シンボル＋名前"), ("symbol", "シンボル")):
+        for col, cl, bg in (("ink", "オリーブ", "#f3f1ea"), ("white", "白", "#42443f")):
+            n = f"neutuft-{kind}-{col}"
+            logos.append(f'<figure class="ba-logo"><div style="background:{bg}"><img src="{B}/logos/{n}.svg" alt="{label}（{cl}）"></div>'
+                         f'<figcaption>{label}（{cl}）<span><a href="{B}/logos/{n}.svg" download>SVG</a><a href="{B}/logos/{n}.png" download>PNG</a></span></figcaption></figure>')
+    photos = "".join(f'<figure class="ba-photo"><img src="{B}/photos/{fn}" alt="{esc(alt)}" loading="lazy"><figcaption>{esc(alt)}<span><a href="{B}/photos/{fn}" download>ダウンロード</a></span></figcaption></figure>' for fn, alt in BRAND_PHOTOS)
+    names = "".join(f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>" for k, v in t["names"])
+    texts = "".join(
+        f'<div class="ba-text"><div class="ba-text-head"><b>{esc(x["label"])}</b><span>{len(x["text"].replace(chr(10), ""))}字</span>'
+        f'<button type="button" class="ba-copy" data-target="bt-{x["id"]}">コピー</button></div><p class="ba-use">用途：{esc(x["use"])}</p>'
+        f'<p class="ba-body" id="bt-{x["id"]}">{esc(x["text"]).replace(chr(10), "<br>")}</p></div>' for x in t["texts"])
+    return badge(
+        '<div class="dg-text"><p>Neutuft を紹介するときに使える素材です。協業パートナーの方や、取材・イベントでご紹介いただく方は、ここからダウンロードしてください。</p>'
+        f'<p class="ba-note">{CONTACT_NOTE}</p>'
+        f'<p><a class="nt-btn nt-btn-primary" href="{B}/neutuft-brand-assets.zip" download>すべてまとめてダウンロード（zip）</a></p></div>'
+        '<h4 class="ba-h">ロゴ</h4><div class="dg-text"><p>形と比率は変えずに使ってください。色はオリーブと白の2つです。明るい背景にはオリーブ、暗い背景や写真の上には白を使います。</p></div>'
+        f'<div class="ba-grid">{"".join(logos)}</div>'
+        '<h4 class="ba-h">写真</h4><div class="dg-text"><p>写真に文字やフィルターを重ねず、そのまま使ってください。ワークショップの写真は、これから追加します。</p></div>'
+        f'<div class="ba-grid">{photos}</div>'
+        '<h4 class="ba-h">紹介テキスト 〔案〕</h4><div class="dg-text"><p>用途と長さに合わせて選んでください。文の一部を変えたいときは、ご相談ください。'
+        f' <a href="{B}/neutuft-texts.txt" download>テキストファイルでダウンロード</a></p>'
+        f'<table class="tk">{names}</table></div><div class="ba-texts">{texts}</div>'
+        '<script>document.querySelectorAll(".ba-copy").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.dataset.target).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent="コピーしました";setTimeout(function(){b.textContent="コピー"},1500)})})});</script>'
+    )
 
 
 def esc(s):
@@ -476,6 +540,9 @@ def render(reg, samples, comps, tokens):
 
     # ---- リソース ----
     out.append(h2("resources", "リソース"))
+    out.append(h3("brand-assets", "ブランドアセット"))
+    out.append(brand_html())
+    out.append(h3("files", "ファイルの場所"))
     out.append('<div class="dg-text"><ul>'
                '<li>デザイントークン：<code>design-system/tokens.json</code>（CSS は <code>design-system/tokens.css</code>）</li>'
                '<li>部品の CSS：<code>design-system/bundle.css</code>（クラス名は <code>nt-</code> ではじまる）</li>'
@@ -523,6 +590,7 @@ main{{padding:32px 0 160px;min-width:0}}
 .dg-h4,.dg-text h4{{font-size:16px;font-weight:500;margin:32px 0 8px}}
 .st-badge{{display:inline-block;font-family:var(--font-sans);font-size:11px;font-weight:400;line-height:1;padding:4px 6px;margin-right:8px;vertical-align:.2em;border:1px solid var(--line-soft);letter-spacing:.04em}}
 .st-badge.is-draft{{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}} .st-badge.is-open{{color:var(--ink-subtle)}}
+.ba-note{{padding:12px 16px;border:1px solid var(--line);font-size:14px}} .ba-h{{font-size:16px;font-weight:500;margin:40px 0 8px}} .ba-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin:16px 0 8px}} .ba-grid figure{{margin:0}} .ba-logo div{{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px solid var(--line-soft)}} .ba-logo img{{max-width:60%;max-height:40%}} .ba-photo img{{display:block;width:100%;height:auto}} .ba-grid figcaption{{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding-top:8px;color:var(--ink-muted)}} .ba-grid figcaption span{{display:flex;gap:12px;font-family:var(--font-sans)}} .ba-texts{{display:grid;gap:16px;max-width:720px}} .ba-text{{border-top:1px solid var(--line-soft);padding-top:12px}} .ba-text-head{{display:flex;align-items:baseline;gap:12px}} .ba-text-head span{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .ba-copy{{margin-left:auto;font:12px var(--font-sans);background:none;color:var(--ink);border:1px solid var(--line-soft);padding:2px 10px;cursor:pointer}} .ba-use{{margin:4px 0;font-size:13px;color:var(--ink-muted)}} .ba-body{{margin:8px 0 0;font-size:15px;line-height:1.9}}
 .dg-text{{max-width:720px;font-size:15px;line-height:1.9}} .dg-text ul{{padding-left:1.2em}} .dg-text li{{margin:4px 0}}
 .dg-text code,.tk code{{font-family:ui-monospace,monospace;font-size:.86em;background:var(--surface-sunken);padding:1px 4px}}
 details.dg-fold{{margin:16px 0}} details.dg-fold > summary{{cursor:pointer;font-family:var(--font-sans);font-size:14px;color:var(--ink-muted)}}
