@@ -717,3 +717,16 @@ html { scroll-behavior: smooth; }
   .nt-cols.is-3-3-3-3 > * { grid-column: span 3; }
 }
 @media (min-width: 640px) and (max-width: 959px) { .nt-cols.is-3-3-3-3 > * { grid-column: span 6; } }
+
+/* C-43 Flow：段階を矢印でつなぐ。PC 横並び（→）、<960px 縦積み（↓） */
+.nt-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--space-7); border-top: var(--border-hairline) solid var(--line); }
+.nt-flow-step { position: relative; padding-top: var(--space-4); }
+.nt-flow-step .nt-n { display: block; font-size: 18px; line-height: 1.5; }
+.nt-flow-step h3 { margin: var(--space-2) 0 var(--space-2); font-size: 16px; font-weight: 500; line-height: 1.6; }
+.nt-flow-step p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
+.nt-flow-step + .nt-flow-step::before { content: "\2192"; position: absolute; left: calc(var(--space-7) / -2); top: var(--space-4); transform: translateX(-50%); color: var(--ink-muted); }
+@media (max-width: 959px) {
+  .nt-flow { grid-auto-flow: row; row-gap: var(--space-6); }
+  .nt-flow-step + .nt-flow-step { padding-top: var(--space-6); }
+  .nt-flow-step + .nt-flow-step::before { content: "\2193"; left: 0; top: 0; transform: none; }
+}

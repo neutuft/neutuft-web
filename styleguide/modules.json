@@ -381,21 +381,6 @@
    ]
   },
   {
-   "id": "C-12",
-   "name": "箇条書き",
-   "note": "短い項目の列挙。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=C-12]"
-    }
-   ],
-   "ds": [
-    "Prose"
-   ]
-  },
-  {
    "id": "C-13",
    "name": "注記",
    "note": "補足・注意を示す小さめの文。",
@@ -705,8 +690,8 @@
   },
   {
    "id": "C-41",
-   "name": "大見出し",
-   "note": "ページを大きく区切る見出し。日本語＋英語、上罫線。",
+   "name": "大見出し・小見出し",
+   "note": "ページを大きく区切る大見出し（日本語＋英語、上罫線）と、その中を区切る小見出し（下罫線）。",
    "use": [
     {
      "site": "works",
@@ -715,28 +700,16 @@
     }
    ],
    "ds": [
-    "ParentSection",
-    "SectionHeader"
+    "ParentSection"
    ]
   },
   {
-   "id": "C-42",
-   "name": "小見出し",
-   "note": "セクション内を区切る見出し。下罫線。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": ".site-band .nt-subblock"
-    },
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "#lecture [data-module=C-42]"
-    }
-   ],
+   "id": "C-43",
+   "name": "フロー",
+   "note": "手続きや工程の流れを、矢印でつないだ段階で示す。PC は横並び（→）、スマートフォンは縦積み（↓）。",
+   "use": [],
    "ds": [
-    "ParentSection"
+    "Flow"
    ]
   },
   {
@@ -860,21 +833,6 @@
      "page": "index.html",
      "sel": "a.nt-btn",
      "nth": 0
-    }
-   ],
-   "ds": [
-    "Button"
-   ]
-  },
-  {
-   "id": "A-02",
-   "name": "ボタン（塗り）",
-   "note": "最優先の操作に用いるボタン。1画面1つまで。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=A-02]"
     }
    ],
    "ds": [
