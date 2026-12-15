@@ -296,6 +296,7 @@ def main():
 BRAND_PHOTOS = [
     ("workshop-kv.webp", "絨毯づくりの技法で座布団をつくるワークショップ（図案カードと作品）"),
     ("workshop-participants-02.webp", "ワークショップの様子（制作中の参加者）"),
+    ("venue.webp", "会場の工作室 もくもくはりねずみ（文京区水道）"),
     ("cushion-01.webp", "ワークショップの作品（座布団）1"),
     ("cushion-02.webp", "ワークショップの作品（座布団）2"),
     ("cushion-03.webp", "ワークショップの作品（座布団）3"),
