@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="css/tokens.css?v=48db1ce8" rel="stylesheet"/>
-<link href="css/neutuft.css?v=02e8566a" rel="stylesheet"/>
+<link href="css/neutuft.css?v=26c2ab29" rel="stylesheet"/>
 <link href="css/site.css?v=898c495d" rel="stylesheet"/>
 <!-- GA4 (Neutuft - GA4; only on *.neutuft.jp) --><script>(function(i){if(!/(^|\.)neutuft\.jp$/.test(location.hostname))return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+i;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",i)})("G-89N89RFT4Q");</script>
 </head>
@@ -23,8 +23,8 @@
 <a class="nt-logo" href="#top"><img alt="" class="nt-only-dark" height="24" src="images/logos/neutuft-symbol-white.svg" width="24"/><img alt="" class="nt-only-light" height="24" src="images/logos/neutuft-symbol-ink.svg" width="24"/><span>Neutuft 事業案内</span></a>
 <nav aria-label="ページ内">
 <ul class="nt-nav">
-<li class="nt-mega-item"><a aria-haspopup="true" href="#services">事業内容</a>
-<div class="nt-mega-panel" data-module="L-07"><p class="nt-mega-lead"><b>事業内容</b>タフティングを中心に、3つの事業を行っています。</p><div class="nt-mega-cols">
+<li class="nt-mega-item"><a aria-controls="mega-services" aria-expanded="false" aria-haspopup="true" href="#services">事業内容</a>
+<div class="nt-mega-panel" data-module="L-07" id="mega-services"><p class="nt-mega-lead"><b>事業内容</b>タフティングを中心に、3つの事業を行っています。</p><div class="nt-mega-cols">
 <div><h3><a href="#workshop">タフティングワークショップ</a></h3></div>
 <div><h3><a href="#creative">クリエイティブ支援</a></h3></div>
 <div><h3><a href="#lecture">講師</a></h3></div>
@@ -240,6 +240,7 @@
 <li class="nt-foot-sub"><a href="#lecture">講師</a></li>
 </ul>
 </nav>
+<ul class="nt-foot-legal nt-foot-docs"><li><a href="/design">デザインシステム</a></li></ul>
 <div class="nt-foot-ext">
 <p class="nt-foot-label">関連サイト</p>
 <div><p class="nt-foot-exth"><a href="https://www.neutuft.jp/" rel="noopener" target="_blank">Neutuft ワークショップサイト</a></p></div>
@@ -250,6 +251,19 @@
 <div class="nt-foot-bottom"><ul class="nt-foot-legal"></ul><small>© 2026 Neutuft</small></div>
 </div></div></footer>
 <script>
+  // メガメニュー：ホバーで開く（100ms とどまったら）。離れて 250ms で閉じる。フォーカスが外へ出る・Esc・項目の選択でも閉じる
+  document.querySelectorAll('.nt-mega-item').forEach(function (li) {
+    var top = li.querySelector(':scope > a'), panel = li.querySelector('.nt-mega-panel'), t;
+    function set(open) { clearTimeout(t); li.classList.toggle('is-open', open); top.setAttribute('aria-expanded', open); }
+    function later(open, ms) { clearTimeout(t); t = setTimeout(function () { set(open); }, ms); }
+    li.addEventListener('mouseenter', function () { later(true, 100); });
+    li.addEventListener('mouseleave', function () { later(false, 250); });
+    li.addEventListener('focusin', function () { set(true); });
+    li.addEventListener('focusout', function (e) { if (!e.relatedTarget || !li.contains(e.relatedTarget)) set(false); });
+    li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); top.focus(); } });
+    panel.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); a.blur(); }); });
+    top.addEventListener('click', function () { set(false); });
+  });
   document.querySelectorAll('.nt-sitemenu a').forEach(function (a) {
     a.addEventListener('click', function () { a.closest('details').removeAttribute('open'); });
   });
