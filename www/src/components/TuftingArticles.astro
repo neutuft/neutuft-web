@@ -9,6 +9,7 @@ const list = articles.filter((a) => a.slug !== current);
   <ul class="nt-cards is-2" data-module="C-09">
     {list.map((a) => (
       <li><a class="nt-card" href={`/tufting/${a.slug}`}>
+        <img data-module="A-05" src={`/images/tufting/${a.img}.webp`} alt="" width="1200" height="795" loading="lazy">
         <div class="nt-card-body">
           <h3>{a.title}</h3>
           <p>{a.desc}</p>

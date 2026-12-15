@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageTitle from '../../components/PageTitle.astro';
 import Section from '../../components/Section.astro';
+import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
 import TuftingSource from '../../components/TuftingSource.astro';
 import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
@@ -9,6 +10,7 @@ import TuftingArticles from '../../components/TuftingArticles.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングガンの仕組みとほかの道具';
 const description = 'タフティングガン（AK-1カットパイルタイプ）の各部の名称とはたらき、カットパイルとループパイル、ニードルパンチやダネラなど電源を使わないタフティングの道具との違いを紹介します。';
+const partImgs = { '全体': ['gun-01'], '電気系': ['gun-02'], '動力系': ['gun-03'], 'ピストン機構': ['gun-04', 'gun-05'], 'シザース開閉機構': ['gun-06'] };
 const parts = [
   ['全体', [['ハンドル', 'ガンの先端を安定させ、角度を調整する。'], ['グリップ', 'ガンの向きを操作し、角度を調整する。'], ['ヤーンガイド', '毛糸がガンに巻き込まれないように誘導する。'], ['フット', 'ガンの先端を布に当てるときの止め。パイルの高さの基準になる。']]],
   ['電気系', [['通電・電源インジケーター', '通電の状態と、電源スイッチのオン／オフを示す。'], ['出力調整ねじ', '基本の出力（速さ）を調整する。'], ['電源スイッチ', '電源を入れる・切る。']]],
@@ -27,21 +29,26 @@ const parts = [
     <Section n="02" label="カットパイルとループパイル" word="cut and loop">
       <p>タフティングガンには、毛糸の先を切りそろえる「カットパイル」用と、輪のまま残す「ループパイル」用があります。カットパイル用のガンの部品を、市販のループパイル用アタッチメントに付け替えて使う方法もあります。ループパイルは、打ち間違えて抜いた毛糸を使い回せるのが利点です。</p>
       <p>付け替えには、シャフトの間隔の調整などの知識が要ります。作業するときは、必ず電源を切ってプラグを抜いてください。</p>
+      <Fig src="/images/tufting/loop-15.webp" alt="カットパイル用のガンを付け替えて打ち込んだループパイル" cap="付け替えたガンで打ち込んだループパイル" w={1200} h={900} />
     </Section>
     <Section n="03" label="各部の名称" word="parts">
       <p>AK-1カットパイルタイプのタフティングガンを例に、各部の名称とはたらきをまとめます。名称は取扱説明書を参考にしつつ、Neutuft で直感的にわかりやすい呼び方に統一したもので、メーカーの正式名称とは異なる部分があります。</p>
       {parts.map(([group, rows]) => (
         <>
           <h4 class="nt-subhead" data-module="C-04">{group}</h4>
+          <div class="nt-cols is-6-6" data-module="S-04">
+          <div>{partImgs[group].map((src) => <Fig src={`/images/tufting/${src}.webp`} alt={`タフティングガンの${group}の各部名称`} w={1200} h={1200} />)}</div>
           <div class="nt-table-box">
             <table class="nt-table" data-module="C-15"><tbody>
               {rows.map(([name, role]) => <tr><th scope="row">{name}</th><td>{role}</td></tr>)}
             </tbody></table>
           </div>
+          </div>
         </>
       ))}
     </Section>
     <Section n="04" label="ガン以外の道具" word="other tools">
+      <div class="nt-cols is-4-4-4" data-module="S-05"><Fig src="/images/tufting/other-01.webp" alt="ニードルパンチ" cap="ニードルパンチ" w={1200} h={1200} /><Fig src="/images/tufting/other-02.webp" alt="手動のタフティングツール（ループパイル用とカットパイル用）" cap="手動のタフティングツール" w={1200} h={1200} /><Fig src="/images/tufting/other-03.webp" alt="ダネラの道具" cap="ダネラ" w={1200} h={1200} /></div>
       <div class="nt-table-box">
         <table class="nt-table" data-module="C-15">
           <tbody>

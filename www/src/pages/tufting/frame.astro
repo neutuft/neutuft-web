@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageTitle from '../../components/PageTitle.astro';
 import Section from '../../components/Section.astro';
+import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
 import TuftingSource from '../../components/TuftingSource.astro';
 import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
@@ -16,6 +17,7 @@ const description = 'タフティングに欠かせないフレームを、ホ�
     <PageTitle title={title} en="making a frame" crumbs={[{ label: 'タフティングとは', href: '/tufting' }]} />
     <Section n="01" label="概要" word="overview">
       <p>タフティングフレームは、タフティングクロスを強く張るための木枠です。この記事では、作業台にクランプで取り付けて使い、使い終わったら片付けられる、比較的小さなフレームのつくり方を紹介します。50×40cmほどのラグをつくる想定です。</p>
+      <Fig src="/images/tufting/frame-01.webp" alt="布を張った完成したタフティングフレーム" w={1200} h={795} />
     </Section>
     <Section n="02" label="寸法" word="size">
       <div class="nt-table-box">
@@ -27,6 +29,7 @@ const description = 'タフティングに欠かせないフレームを、ホ�
           </tbody>
         </table>
       </div>
+            <Fig src="/images/tufting/frame-02.webp" alt="タフティングフレームの図面" w={1200} h={787} />
       <p>高さは好みで変えられますが、高すぎると構造が不安定になります。</p>
     </Section>
     <Section n="03" label="設計のポイント" word="points">
@@ -48,6 +51,7 @@ const description = 'タフティングに欠かせないフレームを、ホ�
           </tbody>
         </table>
       </div>
+      <div class="nt-cols is-4-4-4" data-module="S-05"><Fig src="/images/tufting/frame-03.webp" alt="SPF材" cap="SPF材（1×3）" w={1200} h={795} /><Fig src="/images/tufting/frame-04.webp" alt="パネルピン" cap="パネルピン" w={1200} h={795} /><Fig src="/images/tufting/frame-05.webp" alt="L字アングル" cap="L字アングル" w={1200} h={795} /></div>
       <p>布を引っ掛ける部材には、針山のような「カーペットグリッパー」を使う方法もあります。ここでは、使い終わったあと安全に収納できるようにパネルピンを使っています。</p>
     </Section>
     <Section n="05" label="つくり方" word="steps">
@@ -58,6 +62,7 @@ const description = 'タフティングに欠かせないフレームを、ホ�
         <li><span class="nt-n">4</span><span class="nt-t">パネルピンを打つ</span><span class="nt-d">20mm間隔で、ジグザグにパネルピンを打ちます。ピンは5mmほど出ていれば十分です。</span></li>
         <li><span class="nt-n">5</span><span class="nt-t">完成</span><span class="nt-d">クランプで作業台に固定して使います。制作中は布の張りを常に強く保つと、きれいに仕上がります。</span></li>
       </ol>
+      <div class="nt-cols is-4-4-4" data-module="S-05"><Fig src="/images/tufting/frame-06.webp" alt="SPF材の端に取り付けたL字アングル" cap="L字アングルを付ける" w={1200} h={795} /><Fig src="/images/tufting/frame-07.webp" alt="枠の形に組んだSPF材" cap="枠に組む" w={1200} h={795} /><Fig src="/images/tufting/frame-08.webp" alt="枠の周りに打ったパネルピン" cap="パネルピンを打つ" w={1200} h={795} /><Fig src="/images/tufting/frame-09.webp" alt="パネルピンの高さを定規で確かめる様子" cap="ピンは5mmほど出す" w={1200} h={795} /><Fig src="/images/tufting/frame-11.webp" alt="クランプで作業台に固定したフレーム" cap="クランプで作業台に固定" w={1200} h={795} /><Fig src="/images/tufting/frame-14.webp" alt="L字金具とカラビナでつくった毛糸のガイド" cap="毛糸のガイドを付けた例" w={1170} h={1586} /></div>
     </Section>
     <TuftingSource n="06" items={[notes.frame]} />
     <TuftingWorkshop n="07" />
