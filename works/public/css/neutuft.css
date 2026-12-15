@@ -818,3 +818,9 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-parent-head .nt-split-n { margin-right: var(--space-3); color: var(--ink-muted); }
 /* 帯（nt-band）の直前のセクションは下余白を取る */
 .nt-wrap:has(+ .nt-band) > :last-child { padding-bottom: var(--space-10); }
+/* C-41 の下に S-02 の行を並べるとき（.nt-parent-body.is-split） */
+@media (min-width: 960px) { .nt-parent-body.is-split { margin-left: 0; } }
+.nt-parent-body.is-split > .nt-split:first-child { padding-top: 0; }
+.nt-parent-body + .nt-parent-body.is-split { margin-top: var(--space-9); }
+.nt-parent-body.is-split > .nt-split + .nt-split { padding-top: var(--space-9); }
+.nt-parent-body.is-split > .nt-split { margin: 0; }
