@@ -226,9 +226,6 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-numlist .nt-n { font-size: 18px; line-height: 1.5; }
 .nt-numlist .nt-t { font-weight: 500; }
 .nt-numlist .nt-d { font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
-.nt-numcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--grid-gutter); border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); }
-.nt-numcols h3 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.7; }
-.nt-numcols p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
 
 /* Feature cards (C-44 特徴カード): 枠で囲んだカードを 1〜4 カラムで並べる。番号は任意。タブレットで 4・3→2、2→1、スマホは 1 カラム（2026-12-16） */
 .nt-features { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
@@ -705,7 +702,7 @@ html { scroll-behavior: smooth; }
 .nt-split > .nt-main > :is(ul, ol, dl, table, figure, section, div, .nt-btn) + *,
 .nt-split > .nt-main > * + :is(ul, ol, dl, table, figure, section, div, .nt-btn) { margin-top: var(--space-6); }
 /* 右列の先頭にある部品は、自身の上罫線を消す（S-02 の右列の罫線と重ねない） */
-.nt-split > .nt-main > :is(.nt-numlist, .nt-numcols, .nt-accordion, .nt-spec, .nt-cards-head, .nt-toc, .nt-prevnext):first-child { border-top: 0; }
+.nt-split > .nt-main > :is(.nt-numlist, .nt-accordion, .nt-spec, .nt-cards-head, .nt-toc, .nt-prevnext):first-child { border-top: 0; }
 
 /* C-24 埋め込み・H-01 の画像・動画：枠いっぱいに表示 */
 .nt-embed iframe, .nt-hero-media iframe, .nt-hero-media video { display: block; width: 100%; height: 100%; border: 0; }
