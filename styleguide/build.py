@@ -128,6 +128,7 @@ def sample_page(sid, site, frag_html, html_attrs, body_attrs, mobile=False):
 <title>{sid}</title>
 {css}
 <style>{SAMPLE_FIX}</style>
+<!-- GA4 (Neutuft - GA4; only on *.neutuft.jp) --><script>(function(i){{if(!/(^|\.)neutuft\.jp$/.test(location.hostname))return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+i;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config",i)}})("G-89N89RFT4Q");</script>
 </head>
 <body {battrs}>
 <div id="sg-root" style="display:flow-root">
