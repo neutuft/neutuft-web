@@ -286,16 +286,12 @@ def main():
 
 BRAND_PHOTOS = [
     ("workshop-scene.webp", "絨毯づくりの技法で座布団をつくるワークショップ（道具と作品）"),
-    ("workshop-participants-01.webp", "ワークショップの様子（作品を囲む参加者）"),
     ("workshop-participants-02.webp", "ワークショップの様子（制作中の参加者）"),
-    ("workshop-participants-03.webp", "ワークショップの様子（タフティングガンでの制作）"),
     ("cushion-01.webp", "ワークショップの作品（座布団）1"),
     ("cushion-02.webp", "ワークショップの作品（座布団）2"),
     ("cushion-03.webp", "ワークショップの作品（座布団）3"),
-    ("cushion-04.webp", "ワークショップの作品（座布団）4"),
     ("profile-portrait.webp", "代表 土屋 恒人（肖像）"),
     ("profile-full.webp", "代表 土屋 恒人（全身）"),
-    ("mokuhari.webp", "工作室もくもくはりねずみのブランドツール"),
     ("pile.webp", "Pile（タフティングの本）"),
     ("pile-extra.webp", "個展「Pile EXTRA」の展示"),
     ("bcf2023.webp", "文京クラフトフェスティバル2023のワークショップ"),
