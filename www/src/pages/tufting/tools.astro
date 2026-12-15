@@ -6,7 +6,7 @@ import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
 import TuftingSource from '../../components/TuftingSource.astro';
 import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
-import TuftingArticles from '../../components/TuftingArticles.astro';
+import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングに必要な道具と材料';
 const lead = '自宅やアトリエで個人的にタフティングを楽しむ、いわゆる「ホームタフティング」を始める人が増えています。この記事では、始めるときに最低限必要な道具と材料を紹介します。材料は作りたいものによって変わるため、ここでは代表的なものに絞っています。';
@@ -39,8 +39,8 @@ const description = 'タフティングを自宅で始めるときに最低限�
       </div>
       <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href="/tufting/yarn">タフティングに適した毛糸の選び方</a></li></ul>
     </Section>
-    <TuftingSource n="03" items={[notes.tools]} />
-    <TuftingWorkshop n="04" />
-    <TuftingArticles n="05" current="tools" label="ほかの記事" word="other articles" />
+    <TuftingPrevNext n="03" current="tools" />
+    <TuftingSource n="04" items={[notes.tools]} />
+    <TuftingWorkshop n="05" />
   </div>
 </Base>

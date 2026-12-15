@@ -6,7 +6,7 @@ import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
 import TuftingSource from '../../components/TuftingSource.astro';
 import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
-import TuftingArticles from '../../components/TuftingArticles.astro';
+import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングに適した毛糸の選び方';
 const lead = '毛糸を使う表現には、色の制限があります。絵の具なら混色で色をつくれますが、毛糸は自分で染めない限り、メーカーの色展開の中で配色するしかありません。この記事では、タフティングに向く毛糸を市販品から選ぶときに見るポイントを紹介します。';
@@ -51,8 +51,8 @@ const description = 'タフティングに使う毛糸を市販品から選ぶ�
       </div>
       <p>実際に試した市販の毛糸の商品名と感想は、元になった note 記事で紹介しています。</p>
     </Section>
-    <TuftingSource n="04" items={[notes.yarn]} />
-    <TuftingWorkshop n="05" />
-    <TuftingArticles n="06" current="yarn" label="ほかの記事" word="other articles" />
+    <TuftingPrevNext n="04" current="yarn" />
+    <TuftingSource n="05" items={[notes.yarn]} />
+    <TuftingWorkshop n="06" />
   </div>
 </Base>

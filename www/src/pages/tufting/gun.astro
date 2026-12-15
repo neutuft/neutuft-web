@@ -6,7 +6,7 @@ import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
 import TuftingSource from '../../components/TuftingSource.astro';
 import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
-import TuftingArticles from '../../components/TuftingArticles.astro';
+import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングガンの仕組みとほかの道具';
 const lead = 'タフティングというと、多くの人は「タフティングガン」と呼ばれる手持ちの電動工具での制作を思い浮かべます。ただ、タフティングは本来、繊維を布に植え込んでファブリックをつくる製法全般を指す言葉で、ガン以外にも同じ製法を再現できる道具があります。この記事では、タフティングガンの仕組みと、電源を使わない道具を紹介します。';
@@ -61,8 +61,8 @@ const parts = [
       <p>タフティングガンは大きな作品を早くつくれる一方、作業台の振動も含めて音が出るうえ、道具も大がかりで、収納場所と防音を考えた環境が要ります。細かい作業にも向きません。</p>
       <p>Neutuft の制作でも、細かい部分はニードルパンチで、広い面はタフティングガンで打ち込むなど、道具を組み合わせています。それぞれの得意・不得意を知っておくと、制作の環境や表現に合った道具を選べます。</p>
     </Section>
-    <TuftingSource n="05" items={[notes.gun, notes.other, notes.loop]} />
-    <TuftingWorkshop n="06" />
-    <TuftingArticles n="07" current="gun" label="ほかの記事" word="other articles" />
+    <TuftingPrevNext n="05" current="gun" />
+    <TuftingSource n="06" items={[notes.gun, notes.other, notes.loop]} />
+    <TuftingWorkshop n="07" />
   </div>
 </Base>

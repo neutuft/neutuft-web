@@ -6,7 +6,7 @@ import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
 import TuftingSource from '../../components/TuftingSource.astro';
 import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
-import TuftingArticles from '../../components/TuftingArticles.astro';
+import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングフレームの作り方';
 const lead = 'タフティングフレームは、タフティングクロスを強く張るための木枠です。この記事では、作業台にクランプで取り付けて使い、使い終わったら片付けられる、比較的小さなフレームのつくり方を紹介します。50×40cmほどのラグをつくる想定です。';
@@ -61,8 +61,8 @@ const description = 'タフティングに欠かせないフレームを、ホ�
       </ol>
       <div class="nt-cols is-4-4-4" data-module="S-05"><Fig src="/images/tufting/frame-06.webp" alt="SPF材の端に取り付けたL字アングル" cap="L字アングルを付ける" w={1200} h={795} /><Fig src="/images/tufting/frame-07.webp" alt="枠の形に組んだSPF材" cap="枠に組む" w={1200} h={795} /><Fig src="/images/tufting/frame-08.webp" alt="枠の周りに打ったパネルピン" cap="パネルピンを打つ" w={1200} h={795} /><Fig src="/images/tufting/frame-09.webp" alt="パネルピンの高さを定規で確かめる様子" cap="ピンは5mmほど出す" w={1200} h={795} /><Fig src="/images/tufting/frame-11.webp" alt="クランプで作業台に固定したフレーム" cap="クランプで作業台に固定" w={1200} h={795} /><Fig src="/images/tufting/frame-14.webp" alt="L字金具とカラビナでつくった毛糸のガイド" cap="毛糸のガイドを付けた例" w={1170} h={1586} /></div>
     </Section>
-    <TuftingSource n="05" items={[notes.frame]} />
-    <TuftingWorkshop n="06" />
-    <TuftingArticles n="07" current="frame" label="ほかの記事" word="other articles" />
+    <TuftingPrevNext n="05" current="frame" />
+    <TuftingSource n="06" items={[notes.frame]} />
+    <TuftingWorkshop n="07" />
   </div>
 </Base>
