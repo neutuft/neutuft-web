@@ -11,11 +11,16 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
-<main class="site-main"><div class="site-wrap"><section class="nt-hero nt-grid is-text site-pagehero site-hero-video" data-module="H-03"><div class="nt-hero-text"><div class="nt-hero-head"><ol class="nt-crumb"><li><a href="/">トップ</a></li><li aria-current="page">ワークショップ</li></ol><span>初めての方向けのタフティングワークショップ</span></div><h1>絨毯作りの技法で座布団をつくるワークショップ</h1><ul class="nt-chips" data-module="A-04"><li class="nt-chip is-accent">毎月開催</li><li class="nt-chip">開催日リクエストOK</li><li class="nt-chip">初めての方向け</li></ul><p>江戸川橋駅から徒歩10分の工作室で開く、初めての方向けのワークショップです。ハンドメイドで絨毯をつくる“タフティング”の技法で、チェアラグ（35cm×35cm程度）を3〜4時間でつくります。</p><p>デザインは専用のシミュレーターで選ぶので、事前の準備はいりません。つくった作品はお預かりして仕上げを行い、1〜2週間ほどでご自宅へお送りします。</p><div class="nt-hero-action"><a class="nt-btn" data-module="A-01" href="#apply">申し込み方法を見る</a></div></div><div class="nt-hero-media site-video"><img alt="" src="https://placehold.jp/e8e5dc/6b6d66/360x640.png" style="display:block;width:100%;height:100%;object-fit:cover"/></div></section></div></main>
+<div id="sg-root" class="" style="display:flow-root">
+<main class="site-main"><div class="site-wrap"><section class="nt-hero nt-grid is-text site-pagehero site-hero-video" data-module="H-03" data-sg-target=""><div class="nt-hero-text"><div class="nt-hero-head"><ol class="nt-crumb"><li><a href="/">トップ</a></li><li aria-current="page">ワークショップ</li></ol><span>初めての方向けのタフティングワークショップ</span></div><h1>絨毯作りの技法で座布団をつくるワークショップ</h1><ul class="nt-chips" data-module="A-04"><li class="nt-chip is-accent">毎月開催</li><li class="nt-chip">開催日リクエストOK</li><li class="nt-chip">初めての方向け</li></ul><p>江戸川橋駅から徒歩10分の工作室で開く、初めての方向けのワークショップです。ハンドメイドで絨毯をつくる“タフティング”の技法で、チェアラグ（35cm×35cm程度）を3〜4時間でつくります。</p><p>デザインは専用のシミュレーターで選ぶので、事前の準備はいりません。つくった作品はお預かりして仕上げを行い、1〜2週間ほどでご自宅へお送りします。</p><div class="nt-hero-action"><a class="nt-btn" data-module="A-01" href="#apply">申し込み方法を見る</a></div></div><div class="nt-hero-media site-video"><img alt="" src="https://placehold.jp/e8e5dc/6b6d66/360x640.png" style="display:block;width:100%;height:100%;object-fit:cover"/></div></section></div></main>
 </div>
 <script>
 (function(){

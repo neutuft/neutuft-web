@@ -11,11 +11,16 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
-<main class="site-main"><div class="site-wrap"><section class="nt-split nt-grid site-section" data-module="S-02"><div class="nt-main site-prose"><p>布に繊維を植え込んで房（パイル）をつくる、ファブリックの製造技法のひとつです。「タフティングガン」と呼ばれる手持ちミシンのような電動工具で、専用の布に毛糸を打ち込み、ラグやカーペットのような作品をつくります。</p></div></section></div></main>
+<div id="sg-root" class="sg-flat" style="display:flow-root">
+<main class="site-main"><div class="site-wrap"><section class="nt-split nt-grid site-section" data-module="S-02"><div class="nt-main site-prose"><p data-sg-target="">布に繊維を植え込んで房（パイル）をつくる、ファブリックの製造技法のひとつです。「タフティングガン」と呼ばれる手持ちミシンのような電動工具で、専用の布に毛糸を打ち込み、ラグやカーペットのような作品をつくります。</p></div></section></div></main>
 </div>
 <script>
 (function(){

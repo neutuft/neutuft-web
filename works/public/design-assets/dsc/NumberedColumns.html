@@ -11,10 +11,15 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
+<div id="sg-root" class="" style="display:flow-root">
 
 <div class="nt-stage col">
 <div class="nt-numcols"><div><span class="nt-n" style="font-size:18px">01</span><h3>これから始めたい方</h3><p>最初の1枚までの道のりを、順番どおりにたどれます。</p></div><div><span style="font-size:18px">02</span><h3>ワークショップの続きを家で</h3><p>当日には扱いきれない工程まで載せています。</p></div><div><span style="font-size:18px">03</span><h3>うまくいかない理由を知りたい</h3><p>よくあるつまずきと、その直し方をまとめています。</p></div></div>

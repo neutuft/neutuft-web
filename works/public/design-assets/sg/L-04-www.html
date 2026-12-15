@@ -11,11 +11,16 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
-<a class="nt-announce" data-module="L-04" href="/news/sample-1"><time datetime="2026-07-20">2026.7.20</time><span>（見本）ワークショップの予約受付を開始しました。</span></a>
+<div id="sg-root" class="" style="display:flow-root">
+<a class="nt-announce" data-module="L-04" data-sg-target="" href="/news/sample-1"><time datetime="2026-07-20">2026.7.20</time><span>（見本）ワークショップの予約受付を開始しました。</span></a>
 </div>
 <script>
 (function(){

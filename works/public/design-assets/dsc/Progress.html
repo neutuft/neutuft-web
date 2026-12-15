@@ -11,10 +11,15 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
+<div id="sg-root" class="" style="display:flow-root">
 
 <div class="nt-stage col" style="max-width:420px"><div class="nt-progress"><div class="nt-progress-row"><label for="pg">写真をアップロードしています</label><span>3 / 5</span></div><progress id="pg" max="5" value="3">3 / 5</progress></div><div class="nt-progress"><div class="nt-progress-row"><label for="pg2">送信が終わりました</label><span>完了</span></div><progress id="pg2" max="1" value="1">完了</progress></div></div>
 

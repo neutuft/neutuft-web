@@ -11,10 +11,15 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body id="shopTopPage" class="shop">
-<div id="sg-root" style="display:flow-root">
+<div id="sg-root" class="" style="display:flow-root">
 
 <header class="pp-header" id="mainHeader"><div class="pp-wrap"><a class="pp-logo" href="#" id="logo">Neutuft Store</a><ul class="nt-nav"><li><a href="#">Neutuft Storeについて</a></li><li><a href="#">お問い合わせ</a></li><li><a href="#">website ↗</a></li></ul><div class="pp-baseslot pp-baseslot--pc"><img alt="" src="https://placehold.jp/e8e5dc/6b6d66/24x24.png"/><img alt="" src="https://placehold.jp/e8e5dc/6b6d66/24x24.png"/></div></div></header>
 

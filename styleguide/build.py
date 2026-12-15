@@ -127,10 +127,15 @@ def sample_page(sid, site, frag_html, html_attrs, body_attrs, mobile=False):
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>{sid}</title>
 {css}
-<style>{SAMPLE_FIX}</style>
+<style>{SAMPLE_FIX}
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] {{ margin-left: 0 !important; }}
+.sg-flat :has([data-sg-target]) {{ padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }}
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * {{ grid-column: 1 / -1 !important; }}
+</style>
 </head>
 <body {battrs}>
-<div id="sg-root" style="display:flow-root">
+<div id="sg-root" class="{'sg-flat' if sid[:1] in 'CAF' else ''}" style="display:flow-root">
 {frag_html}
 </div>
 {REPORT}
@@ -156,7 +161,9 @@ def build_from_site(mid, u):
     if not found:
         raise SystemExit(f"{mid} {u['site']}: {u['sel']} が見つからない")
     el = found[u.get("nth", 0)]
+    el["data-sg-target"] = ""
     frag = wrap_chain(el)
+    del el["data-sg-target"]
     fix_media(frag, u["site"])
     for d in frag.find_all("details") + ([frag] if frag.name == "details" else []):
         if u.get("mobile") or u.get("open"):

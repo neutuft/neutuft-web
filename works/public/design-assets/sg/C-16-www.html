@@ -11,11 +11,16 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
-<main class="site-main"><div class="site-wrap"><section class="nt-split nt-grid site-section" data-module="S-02" id="faq"><div class="nt-main site-stack"><div class="nt-faq" data-module="C-16"><details><summary>どんな服装で行けばいいですか？</summary><div class="nt-a">汚れてもよく、動きやすい服装・髪型でお越しください。制作中の衣服の破損や汚れについては、責任を負いかねます。</div></details><details><summary>ほかの人も会場にいますか？</summary><div class="nt-a">会場はシェアスペースのため、ワークショップの参加者以外の方が作業していることがあります。</div></details><details><summary>遅れそうなとき、行けなくなったときは？</summary><div class="nt-a">必ず<a class="nt-link" data-module="A-03" href="https://lin.ee/ZUmjWSy" rel="noopener" target="_blank">LINE公式アカウント</a>でご連絡ください。開始時間に大幅に遅れた場合はワークショップを中止することがあり、その場合は返金や日程の振替はできません。お休みの場合は<a class="nt-link" data-module="A-03" href="#cancellation">キャンセル規定</a>をご確認ください。</div></details><details><summary>子どもも参加できますか？</summary><div class="nt-a">中学生以下の方の参加は、<a class="nt-link" data-module="A-03" href="https://lin.ee/ZUmjWSy" rel="noopener" target="_blank">LINE公式アカウント</a>で個別にご相談ください。</div></details><details><summary>写真や動画を撮られることはありますか？</summary><div class="nt-a">ワークショップの様子や作品を写真・動画で撮影し、報道や広報などに使わせていただくことがあります。</div></details><details><summary>ワークショップが中止になることはありますか？</summary><div class="nt-a">天災などやむを得ない理由で中止することがあります。返金や日程の振替は、その都度ご相談します。</div></details></div></div></section></div></main>
+<div id="sg-root" class="sg-flat" style="display:flow-root">
+<main class="site-main"><div class="site-wrap"><section class="nt-split nt-grid site-section" data-module="S-02" id="faq"><div class="nt-main site-stack"><div class="nt-faq" data-module="C-16" data-sg-target=""><details><summary>どんな服装で行けばいいですか？</summary><div class="nt-a">汚れてもよく、動きやすい服装・髪型でお越しください。制作中の衣服の破損や汚れについては、責任を負いかねます。</div></details><details><summary>ほかの人も会場にいますか？</summary><div class="nt-a">会場はシェアスペースのため、ワークショップの参加者以外の方が作業していることがあります。</div></details><details><summary>遅れそうなとき、行けなくなったときは？</summary><div class="nt-a">必ず<a class="nt-link" data-module="A-03" href="https://lin.ee/ZUmjWSy" rel="noopener" target="_blank">LINE公式アカウント</a>でご連絡ください。開始時間に大幅に遅れた場合はワークショップを中止することがあり、その場合は返金や日程の振替はできません。お休みの場合は<a class="nt-link" data-module="A-03" href="#cancellation">キャンセル規定</a>をご確認ください。</div></details><details><summary>子どもも参加できますか？</summary><div class="nt-a">中学生以下の方の参加は、<a class="nt-link" data-module="A-03" href="https://lin.ee/ZUmjWSy" rel="noopener" target="_blank">LINE公式アカウント</a>で個別にご相談ください。</div></details><details><summary>写真や動画を撮られることはありますか？</summary><div class="nt-a">ワークショップの様子や作品を写真・動画で撮影し、報道や広報などに使わせていただくことがあります。</div></details><details><summary>ワークショップが中止になることはありますか？</summary><div class="nt-a">天災などやむを得ない理由で中止することがあります。返金や日程の振替は、その都度ご相談します。</div></details></div></div></section></div></main>
 </div>
 <script>
 (function(){

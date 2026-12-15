@@ -11,10 +11,15 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body id="shopTopPage" class="shop">
-<div id="sg-root" style="display:flow-root">
+<div id="sg-root" class="" style="display:flow-root">
 
 <footer class="pp-footer" id="mainFooter" style="margin-top:0"><div class="pp-wrap nt-grid"><div class="nt-side"><span class="pp-name">Neutuft Store</span></div><div class="nt-main pp-foot-body"><div class="pp-foot-navs"><ul class="nt-foot-nav"><li><a href="#">Neutuft Storeについて</a></li><li><a href="#">お問い合わせ</a></li><li><a href="#">website ↗</a></li></ul><ul class="nt-foot-nav"><li><a href="#">プライバシーポリシー</a></li><li><a href="#">特定商取引法に基づく表記</a></li></ul><ul class="nt-foot-nav"><li><a href="#">Instagram</a></li></ul></div></div><small class="nt-main">© Neutuft Store</small></div></footer>
 

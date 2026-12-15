@@ -11,11 +11,16 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
-<main id="main"><div class="pt-wrap" id="top"><section class="pt-parent nt-cta" data-module="C-41" id="contact"><div class="pt-parent-body">
+<div id="sg-root" class="sg-flat" style="display:flow-root">
+<main id="main"><div class="pt-wrap" id="top"><section class="pt-parent nt-cta" data-module="C-41" id="contact"><div class="pt-parent-body" data-sg-target="">
 <p class="nt-cta-title" data-module="C-20">お仕事のご相談は、メールでお送りください。</p>
 <a class="nt-btn nt-btn-primary" data-module="A-01" href="mailto:info@neutuft.jp?subject=%E3%81%8A%E4%BB%95%E4%BA%8B%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
 <p class="nt-cta-note">info@neutuft.jp</p>

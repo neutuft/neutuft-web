@@ -11,11 +11,16 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
-<footer class="nt-footer nt-sitefoot" data-module="L-03"><div class="nt-wrap"><div class="nt-grid">
+<div id="sg-root" class="" style="display:flow-root">
+<footer class="nt-footer nt-sitefoot" data-module="L-03" data-sg-target=""><div class="nt-wrap"><div class="nt-grid">
 <div class="nt-side"><a class="nt-logo" href="#top"><img alt="" class="nt-only-dark" height="24" src="/images/logos/neutuft-symbol-white.svg" width="24"/><img alt="" class="nt-only-light" height="24" src="/images/logos/neutuft-symbol-ink.svg" width="24"/><span>Neutuft 事業案内</span></a><ul aria-label="SNS" class="nt-sns" data-module="C-21"><li><a aria-label="Instagram" href="https://www.instagram.com/neutuft/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" fill="currentColor" r="1" stroke="none"></circle></svg></a></li></ul></div>
 <div class="nt-main nt-foot-map">
 <nav aria-label="このサイト" class="nt-foot-site">

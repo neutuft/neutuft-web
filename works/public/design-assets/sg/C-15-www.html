@@ -11,11 +11,16 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
-<main class="site-main"><div class="site-wrap"><section class="nt-split nt-grid site-section" data-module="S-02"><div class="nt-main site-prose"><table class="nt-table" data-module="C-15"><tbody><tr><th scope="row">講習・材料費（1人あたり）</th><td>1人で参加 13,000円<br/>2人で参加 12,000円<br/>3人で参加 11,000円<br/>4人で参加 10,000円</td></tr><tr><th scope="row">送料（発送先1か所あたり）</th><td>1,200円<br/><span class="nt-muted">後日、工作室で直接受け取る場合はかかりません</span></td></tr><tr><th scope="row">工作室利用料</th><td>1人 1,000円（18歳以下は無料）</td></tr></tbody></table></div></section></div></main>
+<div id="sg-root" class="sg-flat" style="display:flow-root">
+<main class="site-main"><div class="site-wrap"><section class="nt-split nt-grid site-section" data-module="S-02"><div class="nt-main site-prose"><table class="nt-table" data-module="C-15" data-sg-target=""><tbody><tr><th scope="row">講習・材料費（1人あたり）</th><td>1人で参加 13,000円<br/>2人で参加 12,000円<br/>3人で参加 11,000円<br/>4人で参加 10,000円</td></tr><tr><th scope="row">送料（発送先1か所あたり）</th><td>1,200円<br/><span class="nt-muted">後日、工作室で直接受け取る場合はかかりません</span></td></tr><tr><th scope="row">工作室利用料</th><td>1人 1,000円（18歳以下は無料）</td></tr></tbody></table></div></section></div></main>
 </div>
 <script>
 (function(){
