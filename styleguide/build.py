@@ -464,7 +464,7 @@ def render(reg, samples, comps, tokens):
     out.append(h2("foundations", "基本デザイン"))
     themes = tokens["color"]["themes"]
     out.append(h3("mode", "モード"))
-    out.append(f'<div class="dg-text">{md(sec["モード"])}<p>「コンポーネント」の各見本は、タブでダーク／ライトを切り替えて確認できます。</p></div>')
+    out.append(f'<div class="dg-text">{md(sec["モード"])}<p>「コンポーネント」の各見本は、タブでライト／ダークを切り替えて確認できます。</p></div>')
     out.append(h3("color", "カラー"))
     out.append(f'<div class="dg-text">{md(sec["色"])}<p>左列がダークモード、右列がライトモードの値です。</p></div>')
     sw = []
@@ -563,8 +563,8 @@ def render(reg, samples, comps, tokens):
                 orig = [frame(src, sid, mob) for site, src, mob, sid in first]
             if orig:
                 body.append('<div class="mod-orig">' + "".join(orig) + "</div>")
-            tabs = '<div class="mod-tabs" role="tablist" aria-label="モード"><button type="button" role="tab" data-mode="olive" aria-selected="true">ダーク</button><button type="button" role="tab" data-mode="paper" aria-selected="false">ライト</button></div>'
-            out.append(f'<article class="mod" id="{m["id"]}" data-mode="olive"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><div class="mod-sites">{tags}</div><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
+            tabs = '<div class="mod-tabs" role="tablist" aria-label="モード"><button type="button" role="tab" data-mode="paper" aria-selected="true">ライト</button><button type="button" role="tab" data-mode="olive" aria-selected="false">ダーク</button></div>'
+            out.append(f'<article class="mod" id="{m["id"]}" data-mode="paper"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><div class="mod-sites">{tags}</div><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
 
     # ---- 媒体ごとの使い方 ----
