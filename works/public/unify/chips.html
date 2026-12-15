@@ -8,10 +8,15 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
+<div id="sg-root" class="" style="display:flow-root">
 
 <div class="nt-wrap" style="padding:24px 0"><ul class="nt-chips"><li class="nt-chip is-accent">受付中</li><li class="nt-chip">毎月開催</li><li class="nt-chip is-muted">満席</li><li class="nt-chip is-muted">売り切れ</li><li class="nt-chip is-muted">受付終了</li></ul></div>
 

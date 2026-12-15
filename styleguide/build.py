@@ -31,7 +31,7 @@ SITE_CSS = {
     "works": [f"{A}/works/tokens.css", f"{A}/works/neutuft.css", f"{A}/works/site.css"],
     "store": [f"{A}/ds/tokens.css", f"{A}/ds/bundle.css", f"{A}/store/store.css"],
 }
-SITE_LABEL = {"www": "www.neutuft.jp", "works": "works.neutuft.jp", "store": "store.neutuft.jp"}
+SITE_LABEL = {"www": "www.neutuft.jp", "works": "biz.neutuft.jp", "store": "store.neutuft.jp"}
 
 # 見本の中だけで効かせる調整（画面いっぱいの高さ・固定配置を外す）
 SAMPLE_FIX = """
@@ -465,7 +465,7 @@ def render(reg, samples, comps, tokens):
                '<tr><td>フォント</td><td>design-system/fonts（ライセンスは design-system/licenses）</td></tr>'
                '<tr><td>コンポーネントID台帳</td><td>styleguide/modules.json</td></tr>'
                '<tr><td>ロゴ・写真・紹介文</td><td>styleguide/brand（ロゴは SVG が正本、PNG は SVG から書き出し）</td></tr>'
-               '<tr><td>本ページ</td><td>styleguide/build.py で生成し、works.neutuft.jp/design に公開</td></tr>'
+               '<tr><td>本ページ</td><td>styleguide/build.py で生成し、biz.neutuft.jp/design に公開</td></tr>'
                '</tbody></table>'
                '<h4>更新の流れ</h4><ol>'
                '<li>変更は作業用ブランチで行い、テスト環境で表示を確認します。</li>'

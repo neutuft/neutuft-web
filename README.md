@@ -1,12 +1,12 @@
 # neutuft-web
 
-www.neutuft.jp と works.neutuft.jp のソース。Firebase Hosting に置く静的サイトです。
+www.neutuft.jp と biz.neutuft.jp のソース。Firebase Hosting に置く静的サイトです。
 
 | フォルダ | 中身 |
 | --- | --- |
 | `design-system/` | Neutuft デザインシステムの写し（tokens.json、bundle.css、フォント、ロゴ）。元はデザインシステムのアーティファクト。ここを直接いじらず、元を直してから写す |
 | `www/` | www.neutuft.jp（Astro）。おしらせとプロジェクトはビルド時に microCMS から取り込む |
-| `works/public/` | works.neutuft.jp（事業案内の1ページ、静的HTML）。公開は保留中 |
+| `works/public/` | biz.neutuft.jp（事業案内の1ページ、静的HTML）。公開は保留中 |
 | `scripts/` | tokens.json から tokens.css を作る、デザインシステムを www に写す |
 
 ## 手元で動かす

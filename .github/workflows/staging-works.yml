@@ -1,4 +1,4 @@
-# Test environment for works.neutuft.jp (事業案内): every push to a branch other than main
+# Test environment for biz.neutuft.jp (事業案内): every push to a branch other than main
 # that changes works/ deploys works/public to the Firebase preview channel "test" of the
 # hosting site neutuft-works (fixed URL, noindex, red テスト環境 bar, expires 30 days after the last deploy).
 # The live site is only updated after Hisato approves.

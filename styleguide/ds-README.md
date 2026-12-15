@@ -205,7 +205,7 @@ Neutuft は、統一したブランド体験を届けるためにデザインシ
 
 ### ウェブサイト
 
-- 対象は www.neutuft.jp（ワークショップ）、works.neutuft.jp（事業案内）、store.neutuft.jp（オンラインストア）の3サイトです。
+- 対象は www.neutuft.jp（ワークショップ）、biz.neutuft.jp（事業案内）、store.neutuft.jp（オンラインストア）の3サイトです。
 - 地図・動画など外部サービスの埋め込み部分は、モードに連動しません。
 
 

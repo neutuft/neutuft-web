@@ -8,10 +8,15 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
+<div id="sg-root" class="" style="display:flow-root">
 
 <div class="nt-wrap" style="padding:32px 0"><h2 class="u-cards-head">見出し</h2><ul class="u-cards is-3"><li><a class="u-card" href="#"><img alt="" height="1000" src="https://placehold.jp/e8e5dc/6b6d66/1600x1000.png" width="1600"/><div class="u-card-body"><ul class="nt-chips"><li class="nt-chip is-accent">タグ</li><li class="nt-chip">タグ</li></ul><h3>カードの名前1</h3><p>説明文が入ります。2〜3行程度の短い説明で、カードの中身をひとことで伝えます。</p><div class="u-card-meta"><span>補足情報</span><span class="u-price">価格・年など</span></div></div></a></li><li><a class="u-card" href="#"><img alt="" height="1000" src="https://placehold.jp/e8e5dc/6b6d66/1600x1000.png" width="1600"/><div class="u-card-body"><ul class="nt-chips"><li class="nt-chip is-accent">タグ</li><li class="nt-chip">タグ</li></ul><h3>カードの名前2</h3><p>説明文が入ります。2〜3行程度の短い説明で、カードの中身をひとことで伝えます。</p><div class="u-card-meta"><span>補足情報</span><span class="u-price">価格・年など</span></div></div></a></li><li><a class="u-card" href="#"><img alt="" height="1000" src="https://placehold.jp/e8e5dc/6b6d66/1600x1000.png" width="1600"/><div class="u-card-body"><ul class="nt-chips"><li class="nt-chip is-accent">タグ</li><li class="nt-chip">タグ</li></ul><h3>カードの名前3</h3><p>説明文が入ります。2〜3行程度の短い説明で、カードの中身をひとことで伝えます。</p><div class="u-card-meta"><span>補足情報</span><span class="u-price">価格・年など</span></div></div></a></li></ul></div>
 

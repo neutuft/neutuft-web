@@ -36,7 +36,7 @@ ITEMS = [
 ]
 
 
-LBL = {"www": "www.neutuft.jp", "works": "works.neutuft.jp", "store": "store.neutuft.jp", "n1": "1カラム", "n2": "2カラム", "n3": "3カラム", "chips": "チップ"}
+LBL = {"www": "www.neutuft.jp", "works": "biz.neutuft.jp", "store": "store.neutuft.jp", "n1": "1カラム", "n2": "2カラム", "n3": "3カラム", "chips": "チップ"}
 
 
 def main():
