@@ -6,7 +6,7 @@
 出力: works/public/design.html と works/public/design-assets/（すべてルートからの絶対パス）。
 モジュールは画面写真ではなく実物の HTML と CSS を iframe で載せる。写真は placehold.jp に置き換える。
 """
-import copy, html, json, re, shutil, sys
+import copy, hashlib, html, json, re, shutil, sys
 from pathlib import Path
 
 import markdown
@@ -268,6 +268,12 @@ def main():
                 t2 = re.sub(r'(ds/' + css.replace(".", r"\.") + r')(\?v=[0-9a-f]+)?"', rf'\1?v={hv}"', t)
                 if t2 != t:
                     f.write_text(t2, encoding="utf-8")
+    # 見本 iframe のキャッシュ対策：参照先 HTML の内容ハッシュを ?v= に付ける
+    dp = PUB / "design.html"
+    def _v(m):
+        f = PUB / m.group(1).lstrip("/")
+        return f'src="{m.group(1)}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"' if f.exists() else m.group(0)
+    dp.write_text(re.sub(r'src="(/design-assets/[^"?]+\.html)(?:\?v=[0-9a-f]+)?"', _v, dp.read_text(encoding="utf-8")), encoding="utf-8")
     print(f"modules {len(reg['modules'])}, samples {n}, ds components {sum(len(v) for v in comps.values())}")
 
 

@@ -156,12 +156,17 @@
   {
    "id": "H-01",
    "name": "ヒーロー",
-   "note": "ページ冒頭。左にテキスト（12列中7列）、右に縦長の写真（5列、3:4）。写真なしでも使用する。",
+   "note": "ページ冒頭。左にテキスト（12列中7列）、右に5列のメディア。様態はテキストのみ／画像（3:4）／動画（縦長 9:16）の3種。",
    "use": [
     {
      "site": "www",
      "page": "index.html",
      "sel": "section.nt-hero.is-media"
+    },
+    {
+     "site": "www",
+     "page": "workshop.html",
+     "sel": "section.site-pagehero"
     }
    ],
    "ds": [
@@ -181,21 +186,6 @@
    ],
    "ds": [
     "KeyVisual"
-   ]
-  },
-  {
-   "id": "H-03",
-   "name": "ページヒーロー（動画つき）",
-   "note": "下層ページ冒頭。パンくず・タイトル・要点・ボタン、右に縦長の動画（見本では動画は非表示）。",
-   "use": [
-    {
-     "site": "www",
-     "page": "workshop.html",
-     "sel": "section.site-pagehero"
-    }
-   ],
-   "ds": [
-    "Hero"
    ]
   },
   {
