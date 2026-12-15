@@ -799,3 +799,5 @@ main section.nt-cols { padding-top: var(--space-10); }
 
 /* ページ内リンクの着地位置：アンカー（id）は見出しに付け、見出しを画面上端から 48px の位置に揃える */
 [id]:is(h1, h2, h3, h4, h5, h6, .nt-parent-head) { scroll-margin-top: var(--space-7); }
+/* C-41：見出しの前に図版（A-05）を置いたときの間隔 */
+.nt-subblock > .nt-figure + h5 { margin-top: var(--space-4); }
