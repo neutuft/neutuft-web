@@ -1,9 +1,9 @@
 ---
 // 「タフティングとは」の各ページ末尾：ワークショップへの誘導（S-02 + C-09 カード）
 import Section from './Section.astro';
-const { n } = Astro.props;
+const { n, level } = Astro.props;
 ---
-<Section n={n} label="まずはワークショップで体験" word="workshop" id="workshop">
+<Section level={level} n={n} label="まずはワークショップで体験" word="workshop" id="workshop">
   <p>道具をそろえる前に、一度体験してみるのがおすすめです。Neutuft のワークショップでは、タフティングガンで座布団を1枚つくります。道具と材料はすべて用意し、デザインはシミュレーターで選ぶので、初めての方も手ぶらで参加できます。</p>
   <ul class="nt-cards is-1" data-module="C-09">
     <li><a class="nt-card" href="/workshop">

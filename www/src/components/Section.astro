@@ -1,8 +1,9 @@
 ---
 // S-02: heading on the left 3/12 (optional number, JP, optional EN word), content on the right.
-const { label, word, id, n } = Astro.props;
+const { label, word, id, n, level = 3 } = Astro.props;
+const H = level === 2 ? 'h2' : 'h3';
 ---
 <section class="nt-split nt-grid" data-module="S-02" id={id}>
-  <div class="nt-side">{label && <h3 class="nt-split-head">{n && <span class="nt-split-n">{n}</span>}{label}{word && <span class="nt-word">{word}</span>}</h3>}</div>
+  <div class="nt-side">{label && <H class="nt-split-head">{n && <span class="nt-split-n">{n}</span>}{label}{word && <span class="nt-word">{word}</span>}</H>}</div>
   <div class="nt-main"><slot /></div>
 </section>
