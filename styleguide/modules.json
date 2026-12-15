@@ -433,17 +433,17 @@
     },
     {
       "id": "C-16",
-      "name": "よくある質問",
-      "note": "質問の選択で回答を展開するアコーディオン。",
+      "name": "アコーディオン",
+      "note": "見出しの選択で内容を開閉する。よくある質問、補足説明、長い一覧の折りたたみなど、用途を限らず使用する。<details> で実装し、スクリプトに依存しない。",
       "use": [
         {
           "site": "www",
           "page": "workshop.html",
-          "sel": ".nt-faq"
+          "sel": ".nt-accordion"
         }
       ],
       "ds": [
-        "Faq"
+        "Accordion"
       ],
       "group": "content"
     },
