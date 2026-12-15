@@ -1,15 +1,15 @@
 ---
-// H-04 記事タイトル：罫線の項目表（Path / Title / Summary / Writer / Published / Updated）＋ MV。渡さない項目は出さない
+// H-04 記事タイトル：罫線の項目表（パンくず＋ Title / Summary / Writer / Published / Updated）＋ MV。渡さない項目は出さない
 const { title, cat, catHref, lead, writer, published, updated, mv, mvAlt = '', mvW = 1200, mvH = 795 } = Astro.props;
 const fmt = (d) => d.replaceAll('-', '.');
 ---
 <header class="nt-article-head" data-module="H-04">
-  <dl class="nt-article-spec">
-    <div class="is-path"><dt>Path</dt><dd><ol class="nt-crumb">
+  <ol class="nt-crumb">
       <li><a href="/">トップ</a></li>
       {catHref && <li><a href={catHref}>{cat}</a></li>}
       <li aria-current="page">{title}</li>
-    </ol></dd></div>
+    </ol>
+  <dl class="nt-article-spec">
     <div class="is-title"><dt>Title</dt><dd><h1>{title}</h1></dd></div>
     {lead && <div class="is-summary"><dt>Summary</dt><dd>{lead}</dd></div>}
     {writer && <div class="is-writer"><dt>Writer</dt><dd>{writer}</dd></div>}
