@@ -9,6 +9,7 @@ const fmt = (d) => d.replaceAll('-', '.');
       {catHref && <li><a href={catHref}>{cat}</a></li>}
       <li aria-current="page">{title}</li>
     </ol>
+  {mv && <figure class="nt-article-mv"><img src={mv} alt={mvAlt} width={mvW} height={mvH} fetchpriority="high"></figure>}
   <dl class="nt-article-spec" data-theme="paper">
     {cat && <div class="is-cat"><dt>Category</dt><dd>{cat}</dd></div>}
     <div class="is-title"><dt>Title</dt><dd><h1>{title}</h1></dd></div>
@@ -17,5 +18,4 @@ const fmt = (d) => d.replaceAll('-', '.');
     {published && <div class="is-date"><dt>Published</dt><dd><time datetime={published}>{fmt(published)}</time></dd></div>}
     {updated && <div class="is-date"><dt>Updated</dt><dd><time datetime={updated}>{fmt(updated)}</time></dd></div>}
   </dl>
-  {mv && <figure class="nt-article-mv"><img src={mv} alt={mvAlt} width={mvW} height={mvH} fetchpriority="high"></figure>}
 </header>
