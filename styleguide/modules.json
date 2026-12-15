@@ -12,13 +12,13 @@
   },
   {
    "key": "S",
-   "name": "構造",
-   "note": "見出しの階層。セクション内にサブブロックを置く。"
+   "name": "カラム",
+   "note": "12列グリッド上のカラム配置。内容は C・A の部品を入れる。スマートフォン（960px 未満）では縦積み。背景色を変える場合は、パターンを nt-band で囲む。"
   },
   {
    "key": "C",
    "name": "コンテンツ",
-   "note": "構造内に配置する内容。"
+   "note": "カラム内に配置する内容。"
   },
   {
    "key": "F",
@@ -205,18 +205,11 @@
   },
   {
    "id": "S-01",
-   "name": "セクション（見出し上）",
-   "note": "大見出し（日本語＋英語）と上罫線。ページを大きく区切る。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "#about"
-    }
-   ],
+   "name": "1カラム（全幅）",
+   "note": "12列すべてを使用。大きな画像、表、ギャラリー。",
+   "use": [],
    "ds": [
-    "ParentSection",
-    "SectionHeader"
+    "ColumnFull"
    ]
   },
   {
@@ -242,38 +235,48 @@
    ]
   },
   {
-   "id": "S-04",
-   "name": "サブブロック",
-   "note": "小見出しと下罫線。セクション内を区切る。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": ".site-band .nt-subblock"
-    },
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "#lecture [data-module=S-04]"
-    }
-   ],
+   "id": "S-03",
+   "name": "1カラム（本文幅）",
+   "note": "左3列を空け、右9列に配置。読み物、説明文。",
+   "use": [],
    "ds": [
-    "ParentSection"
+    "ColumnBody"
+   ]
+  },
+  {
+   "id": "S-04",
+   "name": "2カラム（6:6）",
+   "note": "均等の2列。画像と文、比較。",
+   "use": [],
+   "ds": [
+    "Column66"
    ]
   },
   {
    "id": "S-05",
-   "name": "帯",
-   "note": "背景色を変えてまとまりを強調する帯。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": ".site-band"
-    }
-   ],
+   "name": "2カラム（7:5）",
+   "note": "文が主、画像が従。ヒーローと同じ比率。",
+   "use": [],
    "ds": [
-    "LightBand"
+    "Column75"
+   ]
+  },
+  {
+   "id": "S-06",
+   "name": "3カラム（4:4:4）",
+   "note": "均等の3列。カード3枚、特徴3点。",
+   "use": [],
+   "ds": [
+    "Column444"
+   ]
+  },
+  {
+   "id": "S-07",
+   "name": "4カラム（3:3:3:3）",
+   "note": "均等の4列。小さい一覧。タブレットでは2列。",
+   "use": [],
+   "ds": [
+    "Column3333"
    ]
   },
   {
@@ -755,6 +758,42 @@
    "use": [],
    "ds": [
     "Tabs"
+   ]
+  },
+  {
+   "id": "C-41",
+   "name": "大見出し",
+   "note": "ページを大きく区切る見出し。日本語＋英語、上罫線。",
+   "use": [
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "#about"
+    }
+   ],
+   "ds": [
+    "ParentSection",
+    "SectionHeader"
+   ]
+  },
+  {
+   "id": "C-42",
+   "name": "小見出し",
+   "note": "セクション内を区切る見出し。下罫線。",
+   "use": [
+    {
+     "site": "www",
+     "page": "index.html",
+     "sel": ".site-band .nt-subblock"
+    },
+    {
+     "site": "works",
+     "page": "index.html",
+     "sel": "#lecture [data-module=C-42]"
+    }
+   ],
+   "ds": [
+    "ParentSection"
    ]
   },
   {

@@ -706,3 +706,16 @@ html { scroll-behavior: smooth; }
 /* フッター：サイト内の規約・資料系のリンク（デザインシステム等）。法的表記と同じ見た目で、関連サイトの上に置く */
 .nt-foot-docs { grid-column: 1 / -1; }
 .nt-foot-legal a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* S カラムパターン（2026-12-15）：12列グリッド上の配置。<960px は縦積み */
+.nt-cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: var(--space-7); }
+.nt-cols > * { grid-column: 1 / -1; min-width: 0; }
+@media (min-width: 960px) {
+  .nt-cols.is-body > * { grid-column: 4 / span 9; }
+  .nt-cols.is-6-6 > * { grid-column: span 6; }
+  .nt-cols.is-7-5 > :nth-child(odd) { grid-column: span 7; }
+  .nt-cols.is-7-5 > :nth-child(even) { grid-column: span 5; }
+  .nt-cols.is-4-4-4 > * { grid-column: span 4; }
+  .nt-cols.is-3-3-3-3 > * { grid-column: span 3; }
+}
+@media (min-width: 640px) and (max-width: 959px) { .nt-cols.is-3-3-3-3 > * { grid-column: span 6; } }

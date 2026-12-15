@@ -534,7 +534,7 @@ def render(reg, samples, comps, tokens):
 
     # ---- コンポーネント ----
     out.append(h2("components", "コンポーネント"))
-    out.append('<div class="dg-text"><p>コンポーネントは、レイアウト・ページの頭・構造・コンテンツなどの機能別に部品化し、それぞれにIDを付与しています。見た目ではなく、目的に合ったコンポーネントを使用してください。</p></div>')
+    out.append('<div class="dg-text"><p>コンポーネントは、レイアウト・ページの頭・カラム・コンテンツなどの機能別に部品化し、それぞれにIDを付与しています。見た目ではなく、目的に合ったコンポーネントを使用してください。</p></div>')
     idx = "".join(
         f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td><td class="st">{" ".join(sorted({u["site"] for u in m["use"]})) or "—"}</td></tr>'
         for m in reg["modules"])
@@ -595,7 +595,7 @@ def render(reg, samples, comps, tokens):
                '<li>本ページの生成手順：<code>styleguide/README.md</code></li>'
                '</ul><p>パスはいずれもリポジトリ neutuft/neutuft-web 内のものです。</p></div>')
 
-    # S-01（ParentSection）= h2、S-02（SplitSection）= h3 で組む
+    # C-41（ParentSection）= h2、S-02（SplitSection）= h3 で組む
     html_out, in_parent, in_split, in_lead = [], False, False, False
 
     def close_split():
