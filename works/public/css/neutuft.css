@@ -801,3 +801,20 @@ main section.nt-cols { padding-top: var(--space-10); }
 [id]:is(h1, h2, h3, h4, h5, h6, .nt-parent-head) { scroll-margin-top: var(--space-7); }
 /* C-41：見出しの前に図版（A-05）を置いたときの間隔 */
 .nt-subblock > .nt-figure + h5 { margin-top: var(--space-4); }
+/* C-41（大見出し）をページのセクションとして使うとき：帯の先頭・ページ末尾・CTA */
+.nt-band > .nt-wrap > .nt-parent:first-child, .nt-band > .nt-parent:first-child { padding-top: 0; }
+main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-parent:last-child { padding-bottom: var(--space-10); }
+.nt-parent.nt-cta { padding-bottom: 0; padding-top: var(--space-9); }
+@media (min-width: 960px) { .nt-parent.nt-cta { padding-top: var(--space-10); } }
+.nt-parent.nt-cta .nt-parent-body { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
+.nt-parent.nt-cta .nt-parent-body > * { margin: 0; }
+/* C-41 の本文（.nt-parent-body）の縦の流れは S-02 の本文と同じ */
+.nt-parent-body > * { margin-top: 0; margin-bottom: 0; }
+.nt-parent-body > * + * { margin-top: var(--space-4); }
+.nt-parent-body > :is(ul, ol, dl, table, figure, section, div, .nt-btn) + *,
+.nt-parent-body > * + :is(ul, ol, dl, table, figure, section, div, .nt-btn) { margin-top: var(--space-6); }
+.nt-parent-body > .nt-subhead + * { margin-top: var(--space-3); }
+.nt-parent-body > * + .nt-subhead { margin-top: var(--space-8); }
+.nt-parent-head .nt-split-n { margin-right: var(--space-3); color: var(--ink-muted); }
+/* 帯（nt-band）の直前のセクションは下余白を取る */
+.nt-wrap:has(+ .nt-band) > :last-child { padding-bottom: var(--space-10); }
