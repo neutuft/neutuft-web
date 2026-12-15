@@ -466,12 +466,12 @@ def render(reg, samples, comps, tokens):
     out.append(h3("mode", "モード"))
     out.append(f'<div class="dg-text">{md(sec["モード"])}<p>「コンポーネント」の各見本は、タブでライト／ダークを切り替えて確認できます。</p></div>')
     out.append(h3("color", "カラー"))
-    out.append(f'<div class="dg-text">{md(sec["色"])}<p>左列がダークモード、右列がライトモードの値です。</p></div>')
+    out.append(f'<div class="dg-text">{md(sec["色"])}<p>左列がライトモード、右列がダークモードの値です。</p></div>')
     sw = []
     for t in tokens["color"]["tokens"]:
         cells = "".join(
             f'<div class="sw-cell"><span class="sw-chip" style="background:{t["value"][th["id"]]}"></span><span class="sw-hex">{th["id"]} {t["value"][th["id"]]}</span></div>'
-            for th in themes)
+            for th in sorted(themes, key=lambda th: th["id"] != "paper"))
         sw.append(f'<li class="sw"><div class="sw-cells">{cells}</div><b>--{esc(t["name"])}</b><p>{esc(t.get("usage", ""))}</p></li>')
     out.append(f'<ul class="sws">{"".join(sw)}</ul>')
 
