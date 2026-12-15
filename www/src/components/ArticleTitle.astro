@@ -10,6 +10,7 @@ const fmt = (d) => d.replaceAll('-', '.');
       <li aria-current="page">{title}</li>
     </ol>
   <dl class="nt-article-spec" data-theme="paper">
+    {cat && <div class="is-cat"><dt>Category</dt><dd>{cat}</dd></div>}
     <div class="is-title"><dt>Title</dt><dd><h1>{title}</h1></dd></div>
     {lead && <div class="is-summary"><dt>Summary</dt><dd>{lead}</dd></div>}
     {writer && <div class="is-writer"><dt>Writer</dt><dd>{writer}</dd></div>}
