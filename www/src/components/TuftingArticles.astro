@@ -6,7 +6,7 @@ const { n, current, label = '記事一覧', word = 'articles' } = Astro.props;
 const list = articles.filter((a) => a.slug !== current);
 ---
 <Section n={n} label={label} word={word} id="articles">
-  <ul class="nt-cards is-2" data-module="C-09">
+  <ul class="nt-cards is-1" data-module="C-09">
     {list.map((a) => (
       <li><a class="nt-card" href={`/tufting/${a.slug}`}>
         <img data-module="A-05" src={`/images/tufting/${a.img}.webp`} alt="" width="1200" height="795" loading="lazy">

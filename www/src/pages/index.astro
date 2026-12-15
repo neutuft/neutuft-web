@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Venue from '../components/Venue.astro';
+import Section from '../components/Section.astro';
 import { getNews, fmtDate } from '../lib/cms.js';
 const news = (await getNews()).slice(0, 5);
 ---
@@ -16,10 +17,8 @@ const news = (await getNews()).slice(0, 5);
       </div>
     </section>
 
-    <section class="nt-parent" data-module="C-41">
-      <div class="nt-parent-head" id="workshop"><h2>タフティングワークショップ</h2><span class="nt-word">workshop</span></div>
-      <div class="nt-parent-body">
-        <h3 class="nt-cards-head">開催中のワークショップ</h3>
+    <Section label="タフティングワークショップ" word="workshop" id="workshop">
+        <h3 class="nt-subhead" data-module="C-04">開催中のワークショップ</h3>
         <ul class="nt-cards is-1" data-module="C-09">
           <li><a class="nt-card" href="/workshop">
             <img data-module="A-05" src="/images/workshop-kv.webp" alt="図案カードと、ワークショップでつくった2枚の座布団" width="1600" height="994" loading="lazy">
@@ -31,8 +30,7 @@ const news = (await getNews()).slice(0, 5);
             </div>
           </a></li>
         </ul>
-      </div>
-    </section>
+    </Section>
 
     <section class="nt-parent" data-module="C-41">
       <div class="nt-parent-head" id="news"><h2>おしらせ</h2><span class="nt-word">news</span></div>
@@ -58,28 +56,21 @@ const news = (await getNews()).slice(0, 5);
 
   <div class="nt-band">
     <div class="nt-wrap">
-      <section class="nt-parent" data-module="C-41">
-      <div class="nt-parent-head" id="about"><h2>Neutuftについて</h2><span class="nt-word">about</span></div>
-      <div class="nt-parent-body">
-          <p class="nt-lead" data-module="C-01">Neutuft（ノイタフト）は、タフティングという技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
-          <p>「つくってみる」から始まるものづくりの場をつくること。そして、その場づくりから、運営する自分自身も生きていくための学びを得ること。このふたつを目標に活動しています。</p>
-          <div class="nt-subblock" data-module="C-41">
-            <figure class="nt-figure" data-module="A-05"><img src="/images/profile.webp" alt="代表 土屋 恒人" width="1600" height="1067" loading="lazy" decoding="async" /></figure>
-            <h5>代表　土屋 恒人<span class="nt-muted">　Tsuchiya Hisato</span></h5>
-            <p>1991年生まれ。筑波大学芸術専門学群卒業。ワークショップの企画・運営のほか、デザインの受託制作や講師もしています。経歴やそのほかの事業は、Neutuft 事業案内で紹介しています。</p>
-            <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href="https://biz.neutuft.jp/" target="_blank" rel="noopener">Neutuft 事業案内</a></li></ul>
-          </div>
-        </div>
-    </section>
+      <Section label="Neutuftについて" word="about" id="about">
+        <p class="nt-lead" data-module="C-01">Neutuft（ノイタフト）は、タフティングという技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
+        <p>「つくってみる」から始まるものづくりの場をつくること。そして、その場づくりから、運営する自分自身も生きていくための学びを得ること。このふたつを目標に活動しています。</p>
+        <h3 class="nt-subhead" data-module="C-04">代表者</h3>
+        <figure class="nt-figure" data-module="A-05"><img src="/images/profile.webp" alt="代表 土屋 恒人" width="1600" height="1067" loading="lazy" decoding="async" /></figure>
+        <h4 class="nt-subhead" data-module="C-04">土屋 恒人<span class="nt-word">Tsuchiya Hisato</span></h4>
+        <p>1991年生まれ。筑波大学芸術専門学群卒業。ワークショップの企画・運営のほか、デザインの受託制作や講師もしています。経歴やそのほかの事業は、Neutuft 事業案内で紹介しています。</p>
+        <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href="https://biz.neutuft.jp/" target="_blank" rel="noopener">Neutuft 事業案内</a></li></ul>
+      </Section>
     </div>
   </div>
 
   <div class="nt-wrap">
-    <section class="nt-parent" data-module="C-41">
-      <div class="nt-parent-head" id="access"><h2>アクセス</h2><span class="nt-word">access</span></div>
-      <div class="nt-parent-body">
-        <Venue />
-      </div>
-    </section>
+    <Section label="アクセス" word="access" id="access">
+      <Venue />
+    </Section>
   </div>
 </Base>
