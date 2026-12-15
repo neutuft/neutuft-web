@@ -564,7 +564,13 @@
       "id": "C-27",
       "name": "前後のリンク",
       "note": "お知らせ詳細等の、前後の記事へのリンク。",
-      "use": [],
+      "use": [
+        {
+          "site": "www",
+          "page": "tufting/yarn.html",
+          "sel": "nav.nt-prevnext"
+        }
+      ],
       "ds": [
         "PrevNext"
       ]
