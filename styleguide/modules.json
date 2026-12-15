@@ -336,13 +336,7 @@
       "id": "C-06",
       "name": "番号つきリスト（横積み）",
       "note": "番号・見出し・説明の組を横に並べる（3列）。スマートフォンでは縦積み。",
-      "use": [
-        {
-          "site": "www",
-          "page": "workshop.html",
-          "sel": "[data-module=\"C-06\"]"
-        }
-      ],
+      "use": [],
       "ds": [
         "NumberedColumns"
       ]
