@@ -63,6 +63,10 @@ img { max-width: 100%; display: block; }
 .nt-link::after { content: "\2192"; display: inline-block; margin-left: var(--space-2); text-decoration: none; }
 .nt-link[href^="#"]::after { content: "\2193"; }
 .nt-link[target="_blank"]::after { content: "\2197"; }
+/* ボタンにも矢印を併記（リンクと同じ記号。ページ内は↓、別タブは↗。2026-12-16） */
+a.nt-btn::after { content: "\2192"; display: inline-block; }
+a.nt-btn[href^="#"]::after { content: "\2193"; }
+a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-link:hover { color: var(--accent-ink); }
 
 /* Button */
@@ -600,10 +604,10 @@ html { scroll-behavior: smooth; }
 .nt-link, .nt-nav a, .nt-sitehead nav a, .nt-sitemenu a, .nt-sitefoot a, .nt-mega-panel a, .nt-spec a, .nt-tabs [role="tab"] {
   transition: color var(--motion-fast) var(--ease-out), text-decoration-color var(--motion-fast) var(--ease-out);
 }
-.nt-link::after { transition: translate var(--motion-base) var(--ease-out); }
-.nt-link:hover::after, .nt-link:focus-visible::after { translate: 4px 0; }
-.nt-link[href^="#"]:hover::after, .nt-link[href^="#"]:focus-visible::after { translate: 0 4px; }
-.nt-link[target="_blank"]:hover::after, .nt-link[target="_blank"]:focus-visible::after { translate: 3px -3px; }
+.nt-link::after, a.nt-btn::after { transition: translate var(--motion-base) var(--ease-out); }
+.nt-link:hover::after, .nt-link:focus-visible::after, a.nt-btn:hover::after, a.nt-btn:focus-visible::after { translate: 4px 0; }
+.nt-link[href^="#"]:hover::after, .nt-link[href^="#"]:focus-visible::after, a.nt-btn[href^="#"]:hover::after, a.nt-btn[href^="#"]:focus-visible::after { translate: 0 4px; }
+.nt-link[target="_blank"]:hover::after, .nt-link[target="_blank"]:focus-visible::after, a.nt-btn[target="_blank"]:hover::after, a.nt-btn[target="_blank"]:focus-visible::after { translate: 3px -3px; }
 
 /* 2. 押下：ボタンは色の変化に加え、押した瞬間に 1px 沈む */
 .nt-btn { transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), translate var(--motion-fast) var(--ease-out); }
@@ -645,7 +649,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
-  .nt-link::after, .nt-btn, .nt-mega-panel { translate: none !important; }
+  .nt-link::after, .nt-btn, a.nt-btn::after, .nt-mega-panel { translate: none !important; }
   .nt-mega-panel { transition-property: opacity, display; }
 }
 
