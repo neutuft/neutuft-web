@@ -3,7 +3,7 @@
 const { label, word, id, n, level = 3 } = Astro.props;
 const H = level === 2 ? 'h2' : 'h3';
 ---
-<section class="nt-split nt-grid" data-module="S-02" id={id}>
-  <div class="nt-side">{label && <H class="nt-split-head">{n && <span class="nt-split-n">{n}</span>}{label}{word && <span class="nt-word">{word}</span>}</H>}</div>
+<section class="nt-split nt-grid" data-module="S-02">
+  <div class="nt-side">{label && <H class="nt-split-head" id={id}>{n && <span class="nt-split-n">{n}</span>}{label}{word && <span class="nt-word">{word}</span>}</H>}</div>
   <div class="nt-main"><slot /></div>
 </section>

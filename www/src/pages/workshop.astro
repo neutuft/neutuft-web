@@ -96,8 +96,8 @@ import { line, lineId, venue } from '../data/site.js';
       <div class="nt-embed is-map" data-module="C-24"><iframe src={venue.embed} title="会場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href={venue.map} target="_blank" rel="noopener">Google Map</a></li><li><a class="nt-link" data-module="A-03" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></li></ul>
     </Section>
-    <section class="nt-split nt-grid nt-cta" data-module="S-02" id="reserve">
-      <div class="nt-side"><h3 class="nt-split-head">予約<span class="nt-word">reservation</span></h3></div>
+    <section class="nt-split nt-grid nt-cta" data-module="S-02">
+      <div class="nt-side"><h3 class="nt-split-head" id="reserve">予約<span class="nt-word">reservation</span></h3></div>
       <div class="nt-main">
         <p class="nt-cta-title" data-module="C-20">日程の確認と予約は、LINE公式アカウントで受け付けています。</p>
         <a class="nt-btn nt-btn-primary" data-module="A-01" href={line} target="_blank" rel="noopener">LINEで予約する</a>
