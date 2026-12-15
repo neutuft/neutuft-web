@@ -275,7 +275,7 @@
     {
       "id": "H-04",
       "name": "記事タイトル",
-      "note": "記事ページ冒頭。パンくずの下に、白い紙のラベル（どちらのモードでもライト配色）として項目のグリッドを置く。PC は 12 列中 8 列の幅。各項目は上に横罫線、左肩に英語のラベル（Title・Summary・Writer・Published・Updated）、その下に内容。縦罫線は使わない。PC は4列で、Title と Summary が2列ずつ、Writer・Published・Updated が1列ずつ。959px 以下は2列（Title・Summary は全幅）。入力しない項目は表示しない。下にメインビジュアル（任意、PC 16:9・959px 以下 3:2）。",
+      "note": "記事ページ冒頭。パンくずの下に、白い紙のラベル（どちらのモードでもライト配色）として項目のグリッドを全幅で置く。白いエリアの上下に、端まで届く横線（裁ち落とし）を引く。各項目は上に横罫線、左肩に欧文大文字のラベル（TITLE・SUMMARY・WRITER・PUBLISHED・UPDATED）、その下に内容。縦罫線は使わない。右端にカテゴリ（CATEGORY）を縦書きで置く。PC は Title と Summary が2列ずつ、Writer・Published・Updated が1列ずつ。入力しない項目は表示しない。下にメインビジュアル（任意、PC 16:9・959px 以下 3:2）。",
       "use": [
         {
           "site": "www",

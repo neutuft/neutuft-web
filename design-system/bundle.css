@@ -742,11 +742,14 @@ main section.nt-cols { padding-top: var(--space-10); }
 
 /* ===== H-04 記事タイトル（ArticleTitle）2026-12-15 ===== */
 .nt-article-head { padding: var(--space-8) 0 var(--space-7); }
-/* H-04 記事タイトル：パンくずの下に項目のグリッド。白い紙のラベル（data-theme="paper" の surface-raised）として置き、PC は 8/12 列幅。博物館の標本ラベルのように、内側 8px に細い枠線、ラベルは欧文の大文字。各項目は上に横罫線、左肩に英語のラベル、その下に内容（パッケージの表示面のように）。縦罫線は使わない。PC は4列：Title と Summary が2列ずつ、Writer・Published・Updated が1列ずつ。入力しない項目は出さない */
+/* H-04 記事タイトル：パンくずの下に、白い紙（data-theme="paper" の surface-raised）の項目グリッドを全幅で置く。白いエリアの上下に、端まで届く（裁ち落としの）横線。各項目は上に横罫線、左肩に欧文大文字のラベル、その下に内容。縦罫線は使わない。右端にカテゴリを縦書きで置く。PC は Title と Summary が2列ずつ、Writer・Published・Updated が1列ずつ。入力しない項目は出さない */
 .nt-article-head > .nt-crumb { margin-bottom: var(--space-6); }
-.nt-article-spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); row-gap: var(--space-5); margin: 0; padding: var(--space-6) var(--space-5) var(--space-5); background: var(--surface-raised); color: var(--ink); outline: var(--border-hairline) solid var(--ink); outline-offset: -8px; }
+.nt-article-spec { --trim: var(--space-2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; column-gap: var(--space-5); row-gap: var(--space-5); margin: 0; padding: var(--space-7) var(--space-5) var(--space-6); color: var(--ink); background: linear-gradient(var(--ink), var(--ink)) 0 var(--trim) / 100% 1px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 calc(100% - var(--trim)) / 100% 1px no-repeat, var(--surface-raised); }
 .nt-article-spec > div { grid-column: span 1; padding-top: var(--space-2); border-top: var(--border-hairline) solid var(--ink); }
-.nt-article-spec > :is(.is-title, .is-summary) { grid-column: 1 / -1; }
+.nt-article-spec > :is(.is-title, .is-summary) { grid-column: span 2; }
+.nt-article-spec > .is-cat { grid-column: 3; grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding-top: 0; border-top: 0; writing-mode: vertical-rl; }
+.nt-article-spec > .is-cat dt { margin: 0; }
+.nt-article-spec > .is-cat dd { font-family: var(--font-serif); font-size: 18px; line-height: 1; letter-spacing: .24em; }
 .nt-article-spec dt { margin: 0 0 var(--space-3); font-family: var(--font-serif); font-size: 11px; text-transform: uppercase; line-height: 1.4; letter-spacing: .14em; color: var(--ink-muted); }
 .nt-article-spec dd { margin: 0; font-size: 14px; line-height: 1.8; }
 .nt-article-spec h1 { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.5; }
@@ -757,8 +760,8 @@ main section.nt-cols { padding-top: var(--space-10); }
 .nt-article-mv figcaption { margin-top: var(--space-2); font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); }
 @media (min-width: 960px) {
   .nt-article-spec h1 { font-size: 32px; }
-  .nt-article-spec { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: calc((100% + var(--grid-gutter)) * 8 / 12 - var(--grid-gutter)); padding: var(--space-7) var(--space-6) var(--space-6); }
-  .nt-article-spec > :is(.is-title, .is-summary) { grid-column: span 2; }
+  .nt-article-spec { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; column-gap: var(--space-6); padding: var(--space-8) var(--space-6) var(--space-7); }
+  .nt-article-spec > .is-cat { grid-column: 5; grid-row: 1 / span 2; padding-left: var(--space-4); }
   .nt-article-mv img { aspect-ratio: 16 / 9; }
 }
 
