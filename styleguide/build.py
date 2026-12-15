@@ -409,15 +409,20 @@ def render(reg, samples, comps, tokens):
         sec[head.strip()] = body.strip()
     comp_src = {n: (src, sid) for g in comps.values() for n, src, sid in g}
 
-    toc = []  # (level, id, label)
+    toc = []  # (level, id, label, number)
+    cnt = [0, 0]
 
     def h2(i, t):
-        toc.append((1, i, t))
-        return ("H2", i, t)
+        cnt[0] += 1; cnt[1] = 0
+        n = str(cnt[0])
+        toc.append((1, i, t, n))
+        return ("H2", i, t, n)
 
     def h3(i, t):
-        toc.append((2, i, t))
-        return ("H3", i, t)
+        cnt[1] += 1
+        n = f"{cnt[0]}-{cnt[1]}"
+        toc.append((2, i, t, n))
+        return ("H3", i, t, n)
 
     out = []
     # ---- はじめに ----
@@ -628,17 +633,17 @@ def render(reg, samples, comps, tokens):
 
     for item in out:
         if isinstance(item, tuple):
-            kind, i, t = item
+            kind, i, t, n = item
             close_split()
             if kind == "H2":
                 if in_parent:
                     html_out.append('</div></section>')
-                html_out.append(f'<section class="nt-parent dg-sec" id="{i}"><div class="nt-parent-head"><h2>{esc(t)}</h2>'
+                html_out.append(f'<section class="nt-parent dg-sec" id="{i}"><div class="nt-parent-head"><h2><span class="dg-n">{n}</span>{esc(t)}</h2>'
                                 f'<span class="nt-word">{esc(i)}</span></div><div class="dg-parent-body">')
                 in_parent = True
             else:
                 word = "" if re.match(r"(group|media)-", i) else f'<span class="nt-word">{esc(i.replace("-", " "))}</span>'
-                html_out.append(f'<section class="nt-split nt-grid dg-split" id="{i}"><div class="nt-side"><h3 class="dg-h3">{badge(esc(t))}</h3>{word}</div><div class="nt-main">')
+                html_out.append(f'<section class="nt-split nt-grid dg-split" id="{i}"><div class="nt-side"><h3 class="dg-h3 nt-split-head"><span class="nt-split-n">{n}</span>{badge(esc(t))}</h3>{word}</div><div class="nt-main">')
                 in_split = True
         else:
             if not in_split and not in_lead:
@@ -650,8 +655,8 @@ def render(reg, samples, comps, tokens):
         html_out.append('</div></section>')
 
     nav = []
-    for lv, i, t in toc:
-        nav.append(f'<li class="lv{lv}"><a href="#{i}">{esc(re.sub(r"〔[^〕]*〕", "", t))}</a></li>')
+    for lv, i, t, n in toc:
+        nav.append(f'<li class="lv{lv}"><a href="#{i}"><span class="dg-n">{n}</span>{esc(re.sub(r"〔[^〕]*〕", "", t))}</a></li>')
     return PAGE.format(A=A, nav="".join(nav), body="".join(html_out))
 
 
@@ -674,6 +679,7 @@ body{{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font
 .dg-wrap{{max-width:1400px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}}
 .dg-nav{{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:32px 0 64px;font-size:14px}}
 .dg-nav ul{{list-style:none;margin:0;padding:0}}
+.dg-n{{margin-right:.6em;font-feature-settings:"tnum"}} .dg-nav .dg-n{{color:var(--ink-muted)}} .nt-parent-head h2 .dg-n{{margin-right:.5em}}
 .dg-nav li.lv1{{margin-top:16px;font-weight:500}} .dg-nav li.lv1:first-child{{margin-top:0}}
 .dg-nav li.lv2{{padding-left:12px;font-size:13px}}
 .dg-nav a{{display:block;padding:3px 0;color:var(--ink-muted);text-decoration:none}} .dg-nav li.lv1 a{{color:var(--ink)}}
