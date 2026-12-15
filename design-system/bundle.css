@@ -684,13 +684,14 @@ html { scroll-behavior: smooth; }
 }
 @media (min-width: 640px) and (max-width: 959px) { .nt-cols.is-3-3-3-3 > * { grid-column: span 6; } }
 
-/* C-43 Flow：常に縦積み。番号の丸を縦線でつなぎ、右に見出しと説明（枠）。2026-12-16 作り直し */
+/* C-43 Flow：常に縦積み。丸の中に STEP と2桁の番号、丸を縦線でつなぎ、右に見出しと説明。2026-12-16 */
 .nt-flow { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--space-6); max-width: var(--container-text); }
-.nt-flow-step { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: var(--space-5); align-items: start; }
-.nt-flow-step .nt-n { grid-row: 1 / span 2; position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: var(--border-hairline) solid var(--line); border-radius: 50%; background: var(--surface); font-size: 18px; line-height: 1; }
-.nt-flow-step h3 { grid-column: 2; display: flex; align-items: center; min-height: 48px; margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; }
-.nt-flow-step p { grid-column: 2; margin: var(--space-2) 0 0; padding: var(--space-4) var(--space-5); border: var(--border-hairline) solid var(--line-soft); font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
-.nt-flow-step:not(:last-child)::after { content: ""; position: absolute; left: 24px; top: 48px; bottom: calc(-1 * var(--space-6)); border-left: var(--border-hairline) solid var(--line); transform: translateX(-50%); }
+.nt-flow-step { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--space-5); align-items: start; }
+.nt-flow-step .nt-n { grid-row: 1 / span 2; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 64px; height: 64px; border: var(--border-hairline) solid var(--line); border-radius: 50%; background: var(--surface); font-size: 20px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.nt-flow-step .nt-n::before { content: "STEP"; font-family: var(--font-sans); font-size: 10px; letter-spacing: .12em; color: var(--ink-muted); }
+.nt-flow-step h3 { grid-column: 2; display: flex; align-items: center; min-height: 64px; margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; }
+.nt-flow-step p { grid-column: 2; margin: 0; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
+.nt-flow-step:not(:last-child)::after { content: ""; position: absolute; left: 32px; top: 64px; bottom: calc(-1 * var(--space-6)); border-left: var(--border-hairline) solid var(--line); transform: translateX(-50%); }
 
 /* C-14 リンクリスト：文中に置かないリンクの縦並び（2026-12-15） */
 .nt-linklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
