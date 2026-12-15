@@ -9,9 +9,9 @@ const news = await getNews();
     <section class="nt-parent" data-module="C-41">
       <div class="nt-parent-head"><h2>一覧</h2><span class="nt-word">all</span></div>
       <div class="nt-parent-body">
-        <ul class="nt-news" data-module="C-11">
-          {news.map((n) => <li><a href={`/news/${n.id}`}><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time><span>{n.title}</span></a></li>)}
-        </ul>
+        <dl class="nt-spec" data-module="C-17">
+          {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
+        </dl>
       </div>
     </section>
   </div>

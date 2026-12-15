@@ -35,10 +35,10 @@ const news = (await getNews()).slice(0, 5);
     <section class="nt-parent" data-module="C-41">
       <div class="nt-parent-head" id="news"><h2>おしらせ</h2><span class="nt-word">news</span></div>
       <div class="nt-parent-body">
-        <div class="nt-news-head" data-module="C-11"><a class="nt-link" data-module="A-03" href="/news">おしらせ一覧</a></div>
-        <ul class="nt-news" data-module="C-11">
-          {news.map((n) => <li><a href={`/news/${n.id}`}><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time><span>{n.title}</span></a></li>)}
-        </ul>
+        <div class="nt-spec-head" data-module="C-17"><a class="nt-link" data-module="A-03" href="/news">おしらせ一覧</a></div>
+        <dl class="nt-spec" data-module="C-17">
+          {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
+        </dl>
       </div>
     </section>
 

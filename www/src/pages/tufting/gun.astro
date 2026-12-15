@@ -36,26 +36,20 @@ const parts = [
           <h3 class="nt-subhead" data-module="C-04">{group}</h3>
           <div class="nt-cols is-6-6" data-module="S-04">
           <div>{partImgs[group].map((src) => <Fig src={`/images/tufting/${src}.webp`} alt={`タフティングガンの${group}の各部名称`} w={1200} h={1200} />)}</div>
-          <div class="nt-table-box">
-            <table class="nt-table" data-module="C-15"><tbody>
-              {rows.map(([name, role]) => <tr><th scope="row">{name}</th><td>{role}</td></tr>)}
-            </tbody></table>
-          </div>
+          <dl class="nt-spec" data-module="C-17">
+              {rows.map(([name, role]) => <Fragment><dt>{name}</dt><dd>{role}</dd></Fragment>)}
+            </dl>
           </div>
         </>
       ))}
     </Section>
     <Section level={2} n="03" label="ガン以外の道具" word="other tools">
       <div class="nt-cols is-4-4-4" data-module="S-05"><Fig src="/images/tufting/other-01.webp" alt="ニードルパンチ" cap="ニードルパンチ" w={1200} h={1200} /><Fig src="/images/tufting/other-02.webp" alt="手動のタフティングツール（ループパイル用とカットパイル用）" cap="手動のタフティングツール" w={1200} h={1200} /><Fig src="/images/tufting/other-03.webp" alt="ダネラの道具" cap="ダネラ" w={1200} h={1200} /></div>
-      <div class="nt-table-box">
-        <table class="nt-table" data-module="C-15">
-          <tbody>
-            <tr><th scope="row">ニードルパンチ</th><td>筒状の針を、ピンと張った布に刺してパイルをつくります。できるのはループパイルで、先端を仕上げで切ればカットパイルになります。パイルの高さを簡単に変えられる商品が多く、小回りが利きます。制作には時間がかかりますが、音はほとんど出ず、けがの心配もないため、機械が苦手な方にも向いています。</td></tr>
-            <tr><th scope="row">手動のタフティングツール</th><td>仕組みはタフティングガンと同じで、ループパイル用とカットパイル用があります。進む速さを手で調整できるので、ニードルパンチほどではないものの小回りが利きます。振動は少ないものの、「パチン」という作業音が出ます（特にカットパイル）。</td></tr>
-            <tr><th scope="row">ダネラ</th><td>デンマークの工芸品です。ニードルパンチと同じく筒状の針でパイルをつくり、持ち手のリールを回して針を往復させます。</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <dl class="nt-spec" data-module="C-17">
+            <dt>ニードルパンチ</dt><dd>筒状の針を、ピンと張った布に刺してパイルをつくります。できるのはループパイルで、先端を仕上げで切ればカットパイルになります。パイルの高さを簡単に変えられる商品が多く、小回りが利きます。制作には時間がかかりますが、音はほとんど出ず、けがの心配もないため、機械が苦手な方にも向いています。</dd>
+            <dt>手動のタフティングツール</dt><dd>仕組みはタフティングガンと同じで、ループパイル用とカットパイル用があります。進む速さを手で調整できるので、ニードルパンチほどではないものの小回りが利きます。振動は少ないものの、「パチン」という作業音が出ます（特にカットパイル）。</dd>
+            <dt>ダネラ</dt><dd>デンマークの工芸品です。ニードルパンチと同じく筒状の針でパイルをつくり、持ち手のリールを回して針を往復させます。</dd>
+          </dl>
     </Section>
     <Section level={2} n="04" label="道具の組み合わせ" word="combining tools">
       <p>タフティングガンは大きな作品を早くつくれる一方、作業台の振動も含めて音が出るうえ、道具も大がかりで、収納場所と防音を考えた環境が要ります。細かい作業にも向きません。</p>

@@ -42,13 +42,11 @@ import { line, lineId, venue } from '../data/site.js';
     </Section>
     <Section label="料金" word="price">
       <p>料金は［講習・材料費］＋［送料］＋［工作室利用料］の合計です（税込）。</p>
-      <table class="nt-table" data-module="C-15">
-        <tbody>
-          <tr><th scope="row">講習・材料費（1人あたり）</th><td>1人で参加 13,000円<br>2人で参加 12,000円<br>3人で参加 11,000円<br>4人で参加 10,000円</td></tr>
-          <tr><th scope="row">送料（発送先1か所あたり）</th><td>1,200円<br><span class="nt-muted">後日、工作室で直接受け取る場合はかかりません</span></td></tr>
-          <tr><th scope="row">工作室利用料</th><td>1人 1,000円（18歳以下は無料）</td></tr>
-        </tbody>
-      </table>
+      <dl class="nt-spec" data-module="C-17">
+          <dt>講習・材料費（1人あたり）</dt><dd>1人で参加 13,000円<br>2人で参加 12,000円<br>3人で参加 11,000円<br>4人で参加 10,000円</dd>
+          <dt>送料（発送先1か所あたり）</dt><dd>1,200円<br><span class="nt-muted">後日、工作室で直接受け取る場合はかかりません</span></dd>
+          <dt>工作室利用料</dt><dd>1人 1,000円（18歳以下は無料）</dd>
+        </dl>
       <p class="nt-muted" data-module="C-13">2回目以降の方は、講習・材料費が定価から2,000円引きになります（人数割引との併用はできません）。</p>
       <p>お支払いは当日、会場でお願いします。現金、クレジットカード、PayPay、交通系などの電子マネーが使えます。</p>
     </Section>
@@ -71,15 +69,13 @@ import { line, lineId, venue } from '../data/site.js';
       </div>
     </Section>
     <Section label="キャンセル規定" word="cancellation" id="cancellation">
-      <table class="nt-table" data-module="C-15">
-        <caption>キャンセル料（予約料金に対する割合）</caption>
-        <tbody>
-          <tr><th scope="row">7日前まで</th><td>無料</td></tr>
-          <tr><th scope="row">6日前〜2日前</th><td>50%</td></tr>
-          <tr><th scope="row">前日</th><td>80%</td></tr>
-          <tr><th scope="row">当日・無断キャンセル</th><td>100%</td></tr>
-        </tbody>
-      </table>
+      <p class="nt-spec-cap">キャンセル料（予約料金に対する割合）</p>
+<dl class="nt-spec" data-module="C-17">
+          <dt>7日前まで</dt><dd>無料</dd>
+          <dt>6日前〜2日前</dt><dd>50%</dd>
+          <dt>前日</dt><dd>80%</dd>
+          <dt>当日・無断キャンセル</dt><dd>100%</dd>
+        </dl>
       <ul>
         <li>キャンセルは、お早めにLINE公式アカウント（{lineId}）へご連絡ください。<ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul></li>
         <li>開始時刻を30分過ぎてもご連絡がない場合は、無断キャンセルとして扱います。</li>
