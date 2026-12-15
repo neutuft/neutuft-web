@@ -1,21 +1,35 @@
 <!doctype html>
-<html lang="ja" data-theme="olive" data-sg-id="S-04-www">
+<html lang="ja" data-theme="olive" data-sg-id="ds-KeyVisual">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>S-04-www</title>
-<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=9e7ee4ab">
-<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=26c2ab29">
-<link rel="stylesheet" href="/design-assets/www/base.css">
+<title>ds-KeyVisual</title>
+<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=92c8fa70">
+<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=35fcce84">
+
 <style>
 html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
-.nt-hero.is-type,.pt-kv{min-height:560px!important}
+.nt-hero.is-type,.pt-kv{min-height:420px!important}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
-<main class="site-main"><div class="site-band" data-module="S-05" data-theme="paper"><div class="site-wrap"><section class="nt-split nt-grid site-section" data-module="S-02" id="about"><div class="nt-main site-prose"><div class="nt-subblock" data-module="S-04"><h5>代表　土屋 恒人<span class="nt-muted">　Tsuchiya Hisato</span></h5><p>1991年生まれ。筑波大学芸術専門学群卒業。ワークショップの企画・運営のほか、デザインの受託制作や講師もしています。経歴やそのほかの事業については<a class="nt-link" data-module="A-03" href="https://works.neutuft.jp/" rel="noopener" target="_blank">Neutuft 事業案内</a>をご覧ください。</p></div></div></section></div></div></main>
+<div id="sg-root" class="" style="display:flow-root">
+
+<section class="nt-hero is-type" style="min-height:420px;padding:var(--space-7) var(--space-5)">
+<div class="nt-hero-text">
+<p class="nt-hero-kana">［ノイタフト］</p>
+<p class="nt-hero-en">Neutuft</p>
+<p class="nt-hero-catch">事業案内</p>
+<p>タフティングワークショップ ／ クリエイティブ支援 ／ 講師</p>
+</div>
+</section>
+
 </div>
 <script>
 (function(){

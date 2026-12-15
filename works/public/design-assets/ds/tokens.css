@@ -30,7 +30,7 @@
   --space-10: 128px;
   --radius-none: 0;
   --border-hairline: 1px;
-  --border-accent: 3px;
+  --border-strong: 2px;
   --grid-columns: 12;
   --grid-gutter: 24px;
   --container-max: 1120px;
@@ -39,22 +39,6 @@
   --bp-sm: 640px;
   --bp-md: 960px;
   --bp-lg: 1280px;
-}
-[data-theme="olive"] {
-  --surface: #42443f;
-  --surface-raised: #4b4d48;
-  --surface-sunken: #383a35;
-  --brand-olive: #42443f;
-  --ink: #ffffff;
-  --ink-muted: #d7d7d7;
-  --ink-subtle: #b5b7b0;
-  --line: #ffffff;
-  --line-soft: rgba(255, 255, 255, 0.24);
-  --accent: #74ff77;
-  --on-accent: #2a2b27;
-  --accent-ink: #74ff77;
-  --focus-ring: #74ff77;
-  --danger: #ff9d8f;
 }
 [data-theme="paper"] {
   --surface: #f3f1ea;

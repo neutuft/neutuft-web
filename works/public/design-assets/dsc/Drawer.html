@@ -2,8 +2,8 @@
 <html lang="ja" data-theme="olive" data-sg-id="ds-Drawer">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>ds-Drawer</title>
-<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=9e7ee4ab">
-<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=26c2ab29">
+<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=92c8fa70">
+<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=35fcce84">
 
 <style>
 html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
@@ -11,10 +11,15 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
+<div id="sg-root" class="" style="display:flow-root">
 
 <div class="nt-stage" style="justify-content:flex-end;background:var(--surface-sunken)"><dialog aria-label="カート" class="nt-drawer is-inline" open=""><div class="nt-drawer-head"><span>カート（2点）</span><button type="button">閉じる</button></div><div class="nt-drawer-body"><ul style="list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:14px"><li style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line-soft);padding-bottom:12px"><span>文字と絨毯 Project記録集</span><span>¥1,000</span></li><li style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line-soft);padding-bottom:12px"><span>Pile issue.1</span><span>¥920</span></li></ul><div style="margin-top:24px"><a class="nt-btn nt-btn-primary" href="#">購入手続きへ</a></div></div></dialog></div>
 

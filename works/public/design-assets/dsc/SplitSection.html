@@ -2,8 +2,8 @@
 <html lang="ja" data-theme="olive" data-sg-id="ds-SplitSection">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>ds-SplitSection</title>
-<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=9e7ee4ab">
-<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=26c2ab29">
+<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=92c8fa70">
+<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=35fcce84">
 
 <style>
 html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
@@ -11,13 +11,26 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
+<div id="sg-root" class="" style="display:flow-root">
 
 <section class="nt-split nt-grid" style="padding:var(--space-5)">
-<div class="nt-side"><span class="nt-label" style="display:block;font-weight:500;letter-spacing:.06em">料金と概要</span><span style="display:block;color:var(--ink-muted)">information</span></div>
+<div class="nt-side"><h3 class="nt-split-head"><span class="nt-split-n">01</span>料金と概要<span class="nt-word">information</span></h3></div>
+<div class="nt-main"><dl class="nt-spec" style="border-top:0"><dt>参加費</dt><dd><span class="nt-num">13,000</span>円／人</dd><dt>定員</dt><dd>最大<span class="nt-num">4</span>名</dd></dl></div>
+</section>
+<section class="nt-split nt-grid" style="padding:var(--space-5)">
+<div class="nt-side"><h3 class="nt-split-head">料金と概要<span class="nt-word">information</span></h3></div>
+<div class="nt-main"><dl class="nt-spec" style="border-top:0"><dt>参加費</dt><dd><span class="nt-num">13,000</span>円／人</dd><dt>定員</dt><dd>最大<span class="nt-num">4</span>名</dd></dl></div>
+</section>
+<section class="nt-split nt-grid" style="padding:var(--space-5)">
+<div class="nt-side"><h3 class="nt-split-head">料金と概要</h3></div>
 <div class="nt-main"><dl class="nt-spec" style="border-top:0"><dt>参加費</dt><dd><span class="nt-num">13,000</span>円／人</dd><dt>定員</dt><dd>最大<span class="nt-num">4</span>名</dd></dl></div>
 </section>
 
