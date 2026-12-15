@@ -1,0 +1,11 @@
+---
+// 会場・アクセスの中身（トップとワークショップで共通）
+import { venue } from '../data/site.js';
+---
+<h3 class="nt-subhead" data-module="C-04">{venue.name}</h3>
+<p>{venue.zip} {venue.address}</p>
+<ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
+<p>会場は建物の地下1階です。</p>
+<figure class="nt-figure" data-module="A-05"><img src="/images/venue.webp" alt="会場の工作室 もくもくはりねずみ" width="1600" height="1067" loading="lazy"></figure>
+<div class="nt-embed is-map" data-module="C-24"><iframe src={venue.embed} title="会場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href={venue.map} target="_blank" rel="noopener">Google Map</a></li><li><a class="nt-link" data-module="A-03" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></li></ul>

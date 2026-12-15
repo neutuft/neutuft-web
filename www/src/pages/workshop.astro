@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Apply from '../components/Apply.astro';
+import Venue from '../components/Venue.astro';
 import { line, lineId, venue } from '../data/site.js';
 ---
 <Base title="絨毯づくりの技法で座布団をつくるワークショップ｜タフティング体験" current="/workshop" description="絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）をつくる、初めての方向けの3〜4時間のタフティングワークショップ。文京区・江戸川橋。">
@@ -88,17 +89,11 @@ import { line, lineId, venue } from '../data/site.js';
       </ul>
     </Section>
     <Section label="会場・アクセス" word="access" id="access">
-      <h4 class="nt-subhead" data-module="C-04">{venue.name}</h4>
-      <p>{venue.zip} {venue.address}</p>
-      <ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
-      <p>会場は建物の地下1階です。</p>
-      <figure class="nt-figure" data-module="A-05"><img src="/images/venue.webp" alt="会場の工作室 もくもくはりねずみ" width="1600" height="1067" loading="lazy"></figure>
-      <div class="nt-embed is-map" data-module="C-24"><iframe src={venue.embed} title="会場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-      <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href={venue.map} target="_blank" rel="noopener">Google Map</a></li><li><a class="nt-link" data-module="A-03" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></li></ul>
+      <Venue />
     </Section>
-    <section class="nt-split nt-grid nt-cta" data-module="S-02">
-      <div class="nt-side"><h3 class="nt-split-head" id="reserve">予約<span class="nt-word">reservation</span></h3></div>
-      <div class="nt-main">
+    <section class="nt-parent nt-cta" data-module="C-41">
+      <div class="nt-parent-head" id="reserve"><h2>予約</h2><span class="nt-word">reservation</span></div>
+      <div class="nt-parent-body">
         <p class="nt-cta-title" data-module="C-20">日程の確認と予約は、LINE公式アカウントで受け付けています。</p>
         <a class="nt-btn nt-btn-primary" data-module="A-01" href={line} target="_blank" rel="noopener">LINEで予約する</a>
         <p class="nt-cta-note">友だち登録すると、開催日程が自動で届きます。</p>

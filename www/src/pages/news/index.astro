@@ -6,9 +6,9 @@ const news = await getNews();
 <Base title="おしらせ" current="/news">
   <div class="nt-wrap">
     <header class="nt-pagetitle" data-module="H-04"><ol class="nt-crumb"><li><a href="/">トップ</a></li><li aria-current="page">おしらせ</li></ol><h1>おしらせ</h1><span class="nt-en">news</span></header>
-    <section class="nt-split nt-grid" data-module="S-02">
-      <div class="nt-side"><h3 class="nt-split-head">一覧<span class="nt-word">all</span></h3></div>
-      <div class="nt-main">
+    <section class="nt-parent" data-module="C-41">
+      <div class="nt-parent-head"><h2>一覧</h2><span class="nt-word">all</span></div>
+      <div class="nt-parent-body">
         <ul class="nt-news" data-module="C-11">
           {news.map((n) => <li><a href={`/news/${n.id}`}><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time><span>{n.title}</span></a></li>)}
         </ul>

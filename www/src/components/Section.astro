@@ -1,9 +1,8 @@
 ---
-// S-02: heading on the left 3/12 (optional number, JP, optional EN word), content on the right.
-const { label, word, id, n, level = 3 } = Astro.props;
-const H = level === 2 ? 'h2' : 'h3';
+// C-41: ページを区切る大見出し（h2・コンテンツ幅いっぱい）。本文は見出しの下、3/12 下げた本文幅に組む。
+const { label, word, id, n } = Astro.props;
 ---
-<section class="nt-split nt-grid" data-module="S-02">
-  <div class="nt-side">{label && <H class="nt-split-head" id={id}>{n && <span class="nt-split-n">{n}</span>}{label}{word && <span class="nt-word">{word}</span>}</H>}</div>
-  <div class="nt-main"><slot /></div>
+<section class="nt-parent" data-module="C-41">
+  {label && <div class="nt-parent-head" id={id}><h2>{n && <span class="nt-split-n">{n}</span>}{label}</h2>{word && <span class="nt-word">{word}</span>}</div>}
+  <div class="nt-parent-body"><slot /></div>
 </section>
