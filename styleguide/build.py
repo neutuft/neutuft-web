@@ -292,9 +292,8 @@ BRAND_PHOTOS = [
     ("cushion-03.webp", "ワークショップの作品（座布団）3"),
     ("profile-portrait.webp", "代表 土屋 恒人（肖像）"),
     ("profile-full.webp", "代表 土屋 恒人（全身）"),
-    ("pile.webp", "Pile（タフティングの本）"),
-    ("pile-extra.webp", "個展「Pile EXTRA」の展示"),
-    ("bcf2023.webp", "文京クラフトフェスティバル2023のワークショップ"),
+    ("graphic-design.webp", "グラフィックデザインのイメージ"),
+    ("artwork.webp", "作家活動のイメージ"),
 ]
 CONTACT_NOTE = ('<p class="ba-note">ご使用の際は、事前にメールまたは LINE でご連絡ください。</p>'
                 '<ul class="ba-links"><li><a href="mailto:info@neutuft.jp">info@neutuft.jp にメールする</a></li>'
