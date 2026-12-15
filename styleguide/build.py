@@ -415,7 +415,7 @@ def render(reg, samples, comps, tokens):
     out.append(f'<div class="dg-text">{md(intro_md)}</div>')
     out.append(h3("design-system", "デザインシステムとは"))
     out.append('<div class="dg-text"><p>制作者・媒体を問わず、一貫した Neutuft の表現を実現するための共通基盤です。目的は次の3点です。</p>'
-               '<ul><li>一貫性：すべての媒体で同一のブランドとして認識される表現を保つ。</li>'
+               '<ul><li>一貫性：全ての媒体で同一のブランドとして認識される表現を保つ。</li>'
                '<li>協業：協業パートナーが都度の確認なしに判断・制作できる状態をつくる。</li>'
                '<li>継続性：判断の工数を減らし、小規模な体制でも品質を保った発信を続ける。</li></ul>'
                '<p>規則は網羅性より判断の明確さを優先し、必要が生じた時点で追加します。</p></div>')
