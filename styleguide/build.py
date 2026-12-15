@@ -293,7 +293,7 @@ def main():
 
 
 BRAND_PHOTOS = [
-    ("workshop-scene.webp", "絨毯づくりの技法で座布団をつくるワークショップ（道具と作品）"),
+    ("workshop-kv.webp", "絨毯づくりの技法で座布団をつくるワークショップ（図案カードと作品）"),
     ("workshop-participants-02.webp", "ワークショップの様子（制作中の参加者）"),
     ("cushion-01.webp", "ワークショップの作品（座布団）1"),
     ("cushion-02.webp", "ワークショップの作品（座布団）2"),
