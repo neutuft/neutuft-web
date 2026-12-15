@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleTitle from '../../components/ArticleTitle.astro';
+import Section from '../../components/Section.astro';
+import Fig from '../../components/Fig.astro';
+import ArticleLd from '../../components/ArticleLd.astro';
+import TuftingSource from '../../components/TuftingSource.astro';
+import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
+import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
+import { notes } from '../../data/tufting.js';
+const title = 'タフティングの特徴と制作の流れ';
+const lead = 'タフティングは、布に毛糸を打ち込んでラグやマットをつくる技法です。この記事では、技法の仕組み、デザインから仕上げまでの工程、制作を続けて感じている魅力と向き・不向きを紹介します。';
+const description = 'タフティングとは、タフティングガンで布に毛糸を打ち込み、ラグやマットをつくる技法です。仕組み、制作の5つの工程（デザイン・下書き・打ち込み・裏の仕上げ・カット）、魅力と向き・不向き、よくある質問をまとめました。';
+const faq = [
+  ['タフティングは自宅でもできますか？', 'できます。ただし、タフティングガンは作業台の振動を含めて音がそれなりに出るため、防音の工夫が要ります。フレームなどの道具も大きいので、収納場所も考えておく必要があります。音が気になる場合は、電動工具を使わないニードルパンチなどの道具から始める方法もあります。'],
+  ['タフティングガン以外の道具でもできますか？', 'できます。タフティングは布に繊維を植え込む製法全般を指すため、ニードルパンチ、手動のタフティングツール、デンマークの工芸品「ダネラ」の道具でも同じ仕組みのパイルをつくれます。'],
+  ['市販の毛糸は使えますか？', '使えます。太さ（番手）が合うものを選ぶのがポイントです。2本どりなら2.3〜2.7番手、1本どりなら1.2〜1.3番手前後が目安です。'],
+  ['失敗したらやり直せますか？', '仕上げの前なら、打ち込んだ毛糸を引っ張って抜けば打ち直せます。何度も繰り返すと布が傷むので、限度はあります。'],
+  ['道具をそろえる前に試せますか？', 'Neutuft のワークショップでは、道具と材料をすべてこちらで用意しています。デザインもシミュレーターで選ぶので、手ぶらで参加して1枚を仕上げられます。'],
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Base title={title} current="/tufting" description={description}>
+  <ArticleLd slot="head" title={title} description={description} path="/tufting/basics" />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <div class="nt-wrap">
+    <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={lead} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/basics-01.webp" mvAlt="タフティングガンで布に毛糸を打ち込んでいる様子" mvW={1200} mvH={795} />
+    <Section level={2} n="01" label="タフティングとは" word="tufting">
+      <p>タフティング（tufting）は、布に繊維を植え込んで房（パイル）をつくる、ファブリックの製造技法です。ラグやカーペット、マットの多くはこの製法でつくられています。</p>
+      <p>個人の制作では、「タフティングガン」と呼ばれる手持ちの電動工具を使うのが一般的です。ピンと張った専用の布に、ガンで毛糸を打ち込んでいきます。毛糸の色や素材を組み合わせて、絵を描くように一点もののラグをつくれます。</p>
+      <p>パイルの形には、先端を切りそろえた「カットパイル」と、輪のまま残す「ループパイル」の2種類があります。</p>
+      <div class="nt-cols is-6-6" data-module="L-04">
+        <Fig src="/images/tufting/basics-02.webp" alt="えびをモチーフにしたラグ" cap="「えびポセイドン」50×60cm（2021年）" />
+        <Fig src="/images/tufting/basics-03.webp" alt="文字をモチーフにした4枚の小さなラグ" cap="「へんたいラッチ」各33×33cm（2022年）" />
+      </div>
+    </Section>
+    <Section level={2} n="02" label="制作の流れ" word="process">
+      <dl class="nt-spec" data-module="C-09">
+        <dt>01</dt><dd><h4>デザイン</h4><p>パソコンなどで元になる絵をつくります。毛糸は細かい柄や鋭い角が苦手なので、大きな面で構成するのがこつです。</p></dd>
+        <dt>02</dt><dd><h4>下書き</h4><p>フレームに張ったタフティングクロスに、プロジェクターで絵を映してチャコペンで写します。布の裏から打ち込むため、絵は左右反転して映します。</p></dd>
+        <dt>03</dt><dd><h4>打ち込み</h4><p>タフティングガンで毛糸を打ち込みます。制作中は布の張りを強く保つと、きれいに仕上がります。</p></dd>
+        <dt>04</dt><dd><h4>裏の仕上げ</h4><p>裏面に接着剤（ラテックス）を塗って毛糸を固定し、裏地（第2基布）を貼ります。</p></dd>
+        <dt>05</dt><dd><h4>カット・整形</h4><p>布から切り離し、毛足の高さをそろえて形を整えます。</p></dd>
+      </dl>
+      <div class="nt-cols is-6-6" data-module="L-04">
+        <Fig src="/images/tufting/basics-04.webp" alt="プロジェクターで布に図柄を映している様子" cap="下書き：プロジェクターで図柄を左右反転して映す" h={780} />
+        <Fig src="/images/tufting/basics-05.webp" alt="タフティングクロスの拡大" cap="タフティングクロス。目の細かさとやわらかさが独特" />
+        <Fig src="/images/tufting/basics-06.webp" alt="フレームに張った布に毛糸を打ち込んでいる途中" cap="打ち込みの途中" h={780} />
+        <Fig src="/images/tufting/basics-07.webp" alt="ラグの裏に貼った裏地" cap="裏の仕上げ：接着剤で毛糸を固定し、裏地を貼る" />
+      </div>
+    </Section>
+    <Section level={2} n="03" label="魅力と向き・不向き" word="pros and cons">
+      <h3 class="nt-subhead" data-module="C-02">「使える絵」を一点ずつつくれる</h3>
+      <p>平面のイラストを、毎日使うラグにできます。実用性を持った絵画という点がファブリックアートの面白さで、一点もののラグには愛着もわきます。</p>
+      <h3 class="nt-subhead" data-module="C-02">やり直しがきく</h3>
+      <p>仕上げの前なら、打ち込んだ毛糸を抜いて打ち直せます。絵が少しゆがんでも、それが味になる技法です。仕上がりを細かく制御するのは難しい一方、出たとこ勝負を楽しめる人とは相性がいいと感じています。</p>
+      <h3 class="nt-subhead" data-module="C-02">材料をたくさん使う</h3>
+      <p>大量の毛糸を使うため、ほかの手芸に比べると材料費がかさみます。始めた方のほとんどが、材料の減り方に驚きます。</p>
+      <h3 class="nt-subhead" data-module="C-02">表現できることに限りがある</h3>
+      <p>細かい柄、グラデーション、鋭い角、一定の太さの線は苦手です。小さな作品ほど、下書きどおりに仕上がらないことが多くなります。</p>
+      <h3 class="nt-subhead" data-module="C-02">機械の手入れが必要</h3>
+      <p>タフティングガンは多くの部品が組み合わさった機械で、調整や手入れにはある程度の知識が要ります。</p>
+    </Section>
+    <Section level={2} n="04" label="よくあるご質問" word="faq">
+      <div class="nt-accordion" data-module="C-10">
+        {faq.map(([q, a]) => <details><summary>{q}</summary><div class="nt-a">{a}</div></details>)}
+      </div>
+    </Section>
+    <TuftingSource level={2} n="05" items={[notes.about]} />
+    <TuftingWorkshop level={2} n="06" />
+    <TuftingPrevNext current="basics" />
+  </div>
+</Base>

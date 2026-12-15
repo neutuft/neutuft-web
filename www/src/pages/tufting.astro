@@ -4,109 +4,28 @@ import PageTitle from '../components/PageTitle.astro';
 import Section from '../components/Section.astro';
 import TuftingWorkshop from '../components/TuftingWorkshop.astro';
 import TuftingArticles from '../components/TuftingArticles.astro';
-import { articles, magazine as mag, notes } from '../data/tufting.js';
-
-// note magazine 「自宅ではじめる“ホームタフティング”入門」 (Hisato's own articles; this page summarizes them)
-const note = 'https://note.com/193centimetre';
-const magazine = `${note}/m/m2e6ad080d1c0`;
-const art = {
-  tools: `${note}/n/n886574076e5f`,
-  frame: `${note}/n/n55befe9c22b0`,
-  yarn: `${note}/n/n3355d630a293`,
-  other: `${note}/n/nfda0dc101ff4`,
-  gun: `${note}/n/n03bd936152ce`,
-  loop: `${note}/n/n9c9a33108eff`,
-};
-
-const toc = [
-  ['about', 'タフティングとは'],
-  ['process', '制作の流れ'],
-  ['articles', '記事一覧'],
-  ['pros', '魅力と向き・不向き'],
-  ['faq', 'よくあるご質問'],
-  ['workshop', 'まずはワークショップで体験'],
-  ['more', 'もっと詳しく知りたい方へ'],
-];
-const num = (id) => String(toc.findIndex(([k]) => k === id) + 1).padStart(2, '0');
-
-const faq = [
-  ['タフティングは自宅でもできますか？', 'できます。ただし、タフティングガンは作業台の振動を含めて音がそれなりに出るため、防音の工夫が要ります。フレームなどの道具も大きいので、収納場所も考えておく必要があります。音が気になる場合は、電動工具を使わないニードルパンチなどの道具から始める方法もあります。'],
-  ['タフティングガン以外の道具でもできますか？', 'できます。タフティングは布に繊維を植え込む製法全般を指すため、ニードルパンチ、手動のタフティングツール、デンマークの工芸品「ダネラ」の道具でも同じ仕組みのパイルをつくれます。'],
-  ['市販の毛糸は使えますか？', '使えます。太さ（番手）が合うものを選ぶのがポイントです。2本どりなら2.3〜2.7番手、1本どりなら1.2〜1.3番手前後が目安です。'],
-  ['失敗したらやり直せますか？', '仕上げの前なら、打ち込んだ毛糸を引っ張って抜けば打ち直せます。何度も繰り返すと布が傷むので、限度はあります。'],
-  ['道具をそろえる前に試せますか？', 'Neutuft のワークショップでは、道具と材料をすべてこちらで用意しています。デザインもシミュレーターで選ぶので、手ぶらで参加して1枚を仕上げられます。'],
-];
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-};
+import { magazine, notes } from '../data/tufting.js';
+// 「タフティングとは」のトップ：下層の記事と note への振り分けが役割。技法の説明は /tufting/basics に書く
+const noteList = [notes.about, notes.tools, notes.frame, notes.yarn, notes.other, notes.gun, notes.loop];
 ---
 <Base
   title="タフティングとは｜やり方・必要な道具と材料・毛糸の選び方"
   current="/tufting"
-  description="タフティングは、布に毛糸を打ち込んでラグやマットをつくる技法です。制作の流れ、必要な道具と材料、毛糸の選び方、タフティングフレームの作り方を、東京・文京区でワークショップを開くNeutuftがまとめました。"
+  description="タフティングは、布に毛糸を打ち込んでラグやマットをつくる技法です。技法の特徴と制作の流れ、必要な道具と材料、毛糸の選び方、タフティングフレームの作り方を、東京・文京区でワークショップを開くNeutuftが記事にまとめています。"
 >
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
   <div class="nt-wrap">
     <PageTitle title="タフティングとは" en="what is tufting" />
-
-    <Section label="目次" word="contents">
-      <ol class="nt-toc" data-module="C-19">
-        {toc.map(([id, label], i) => <li><a href={`#${id}`}><span>{String(i + 1).padStart(2, '0')}</span><span>{label}</span></a></li>)}
-      </ol>
+    <Section n="01" label="記事" word="articles" id="articles">
+      <p>タフティングは、布に毛糸を打ち込んでラグやマットをつくる技法です。技法の特徴から、道具・材料の選び方、フレームのつくり方まで、自宅でタフティングを始めるための情報を記事にまとめています。</p>
+      <TuftingArticles />
     </Section>
-
-    <Section n={num('about')} label="タフティングとは" word="tufting" id="about">
-      <p>タフティング（tufting）は、布に繊維を植え込んで房（パイル）をつくる、ファブリックの製造技法です。ラグやカーペット、マットの多くはこの製法でつくられています。</p>
-      <p>個人の制作では、「タフティングガン」と呼ばれる手持ちの電動工具を使うのが一般的です。ピンと張った専用の布に、ガンで毛糸を打ち込んでいきます。毛糸の色や素材を組み合わせて、絵を描くように一点もののラグをつくれます。</p>
-      <p>パイルの形には、先端を切りそろえた「カットパイル」と、輪のまま残す「ループパイル」の2種類があります。</p>
-    </Section>
-
-    <Section n={num('process')} label="制作の流れ" word="process" id="process">
-      <dl class="nt-spec" data-module="C-09">
-        <dt>01</dt><dd><h4>デザイン</h4><p>パソコンなどで元になる絵をつくります。毛糸は細かい柄や鋭い角が苦手なので、大きな面で構成するのがこつです。</p></dd>
-        <dt>02</dt><dd><h4>下書き</h4><p>フレームに張ったタフティングクロスに、プロジェクターで絵を映してチャコペンで写します。布の裏から打ち込むため、絵は左右反転して映します。</p></dd>
-        <dt>03</dt><dd><h4>打ち込み</h4><p>タフティングガンで毛糸を打ち込みます。制作中は布の張りを強く保つと、きれいに仕上がります。</p></dd>
-        <dt>04</dt><dd><h4>裏の仕上げ</h4><p>裏面に接着剤（ラテックス）を塗って毛糸を固定し、裏地（第2基布）を貼ります。</p></dd>
-        <dt>05</dt><dd><h4>カット・整形</h4><p>布から切り離し、毛足の高さをそろえて形を整えます。</p></dd>
-      </dl>
-    </Section>
-
-    <TuftingArticles n={num('articles')} />
-
-    <Section n={num('pros')} label="魅力と向き・不向き" word="pros and cons" id="pros">
-      <h3 class="nt-subhead" data-module="C-02">「使える絵」を一点ずつつくれる</h3>
-      <p>平面のイラストを、毎日使うラグにできます。実用性を持った絵画という点がファブリックアートの面白さで、一点もののラグには愛着もわきます。</p>
-      <h3 class="nt-subhead" data-module="C-02">やり直しがきく</h3>
-      <p>仕上げの前なら、打ち込んだ毛糸を抜いて打ち直せます。絵が少しゆがんでも、それが味になる技法です。仕上がりを細かく制御するのは難しい一方、出たとこ勝負を楽しめる人とは相性がいいと感じています。</p>
-      <h3 class="nt-subhead" data-module="C-02">材料をたくさん使う</h3>
-      <p>大量の毛糸を使うため、ほかの手芸に比べると材料費がかさみます。始めた方のほとんどが、材料の減り方に驚きます。</p>
-      <h3 class="nt-subhead" data-module="C-02">表現できることに限りがある</h3>
-      <p>細かい柄、グラデーション、鋭い角、一定の太さの線は苦手です。小さな作品ほど、下書きどおりに仕上がらないことが多くなります。</p>
-      <h3 class="nt-subhead" data-module="C-02">機械の手入れが必要</h3>
-      <p>タフティングガンは多くの部品が組み合わさった機械で、調整や手入れにはある程度の知識が要ります。</p>
-    </Section>
-
-    <Section n={num('faq')} label="よくあるご質問" word="faq" id="faq">
-      <div class="nt-accordion" data-module="C-10">
-        {faq.map(([q, a]) => <details><summary>{q}</summary><div class="nt-a">{a}</div></details>)}
-      </div>
-    </Section>
-
-    <TuftingWorkshop n={num('workshop')} />
-
-    <Section n={num('more')} label="もっと詳しく知りたい方へ" word="read more" id="more">
-      <p>このページの内容は、note のマガジン「自宅ではじめる“ホームタフティング”入門」の記事をもとにまとめています。道具の選び方や制作の手順を、写真つきで詳しく紹介しています。</p>
+    <Section n="02" label="note で読む" word="note">
+      <p>記事の元になった note のマガジン「{magazine.title}」です。写真つきの手順や、試した商品の感想などを読めます。</p>
       <ul class="nt-linklist" data-module="C-08">
-        <li><a class="nt-link" data-module="P-02" href={magazine} target="_blank" rel="noopener">マガジン「自宅ではじめる“ホームタフティング”入門」</a></li>
-        <li><a class="nt-link" data-module="P-02" href={art.tools} target="_blank" rel="noopener">ホームタフティングに必要な道具・材料</a></li>
-        <li><a class="nt-link" data-module="P-02" href={art.frame} target="_blank" rel="noopener">タフティングフレームの作り方</a></li>
-        <li><a class="nt-link" data-module="P-02" href={art.yarn} target="_blank" rel="noopener">タフティングに適した毛糸の選び方</a></li>
-        <li><a class="nt-link" data-module="P-02" href={art.other} target="_blank" rel="noopener">タフティングガン“以外”のタフティングツール</a></li>
-        <li><a class="nt-link" data-module="P-02" href={art.gun} target="_blank" rel="noopener">タフティングガンの解剖学</a></li>
-        <li><a class="nt-link" data-module="P-02" href={art.loop} target="_blank" rel="noopener">タフティングガンをカット→ループパイルに換装</a></li>
+        <li><a class="nt-link" data-module="P-02" href={magazine.href} target="_blank" rel="noopener">マガジン「{magazine.title}」</a></li>
+        {noteList.map((i) => <li><a class="nt-link" data-module="P-02" href={i.href} target="_blank" rel="noopener">{i.title}</a></li>)}
       </ul>
     </Section>
+    <TuftingWorkshop n="03" />
   </div>
 </Base>
