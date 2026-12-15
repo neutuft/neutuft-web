@@ -742,16 +742,13 @@ main section.nt-cols { padding-top: var(--space-10); }
 
 /* ===== H-04 記事タイトル（ArticleTitle）2026-12-15 ===== */
 .nt-article-head { padding: var(--space-8) 0 var(--space-7); }
-/* H-04 記事タイトル：パンくずの下に、横罫線で区切った項目表。左に英語のラベル、右に内容。Writer・Published・Updated は1行に並べる。入力しない項目は出さない */
-.nt-article-head > .nt-crumb { margin-bottom: var(--space-5); }
-.nt-article-spec { display: flex; flex-wrap: wrap; column-gap: var(--space-7); margin: 0; border-top: var(--border-strong) solid var(--ink); border-bottom: var(--border-hairline) solid var(--line); }
-.nt-article-spec > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); flex: 1 1 100%; }
-.nt-article-spec > :is(.is-title, .is-summary) { border-bottom: var(--border-hairline) solid var(--line); }
-.nt-article-spec > :is(.is-writer, .is-date) { flex: 0 0 auto; display: flex; gap: var(--space-4); align-items: baseline; }
-.nt-article-spec dt { padding: var(--space-3) var(--space-3) var(--space-3) 0; font-family: var(--font-serif); font-size: 14px; line-height: 1.6; letter-spacing: .02em; color: var(--ink-muted); }
-.nt-article-spec dd { margin: 0; padding: var(--space-3) 0; font-size: 14px; line-height: 1.8; }
-.nt-article-spec > :is(.is-writer, .is-date) dt { padding-right: 0; }
-.nt-article-spec .is-title dd { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+/* H-04 記事タイトル：パンくずの下に項目のグリッド。各項目は上に横罫線、左肩に英語のラベル、その下に内容（パッケージの表示面のように）。縦罫線は使わない。PC は4列：Title と Summary が2列ずつ、Writer・Published・Updated が1列ずつ。入力しない項目は出さない */
+.nt-article-head > .nt-crumb { margin-bottom: var(--space-6); }
+.nt-article-spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: var(--space-6); margin: 0; }
+.nt-article-spec > div { grid-column: span 1; padding-top: var(--space-2); border-top: var(--border-hairline) solid var(--ink); }
+.nt-article-spec > :is(.is-title, .is-summary) { grid-column: 1 / -1; }
+.nt-article-spec dt { margin: 0 0 var(--space-3); font-family: var(--font-serif); font-size: 12px; line-height: 1.4; letter-spacing: .04em; color: var(--ink-muted); }
+.nt-article-spec dd { margin: 0; font-size: 14px; line-height: 1.8; }
 .nt-article-spec h1 { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.5; }
 .nt-article-spec .is-summary dd { line-height: 1.9; color: var(--ink-muted); }
 .nt-article-spec time { font-family: var(--font-sans); letter-spacing: .04em; }
@@ -760,7 +757,8 @@ main section.nt-cols { padding-top: var(--space-10); }
 .nt-article-mv figcaption { margin-top: var(--space-2); font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); }
 @media (min-width: 960px) {
   .nt-article-spec h1 { font-size: 32px; }
-  .nt-article-spec > div { grid-template-columns: 128px minmax(0, 1fr); }
+  .nt-article-spec { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .nt-article-spec > :is(.is-title, .is-summary) { grid-column: span 2; }
   .nt-article-mv img { aspect-ratio: 16 / 9; }
 }
 

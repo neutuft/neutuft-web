@@ -275,7 +275,7 @@
     {
       "id": "H-04",
       "name": "記事タイトル",
-      "note": "記事ページ冒頭。パンくずの下に、横罫線で区切った項目表を置く。Title（タイトル）・Summary（概要）は1項目1行、Writer（執筆者）・Published（公開日）・Updated（更新日）は1行に並べる。左に英語のラベル、右に内容。縦罫線は使わない。入力しない項目は表示しない。下にメインビジュアル（任意、PC 16:9・959px 以下 3:2）。",
+      "note": "記事ページ冒頭。パンくずの下に項目のグリッドを置く。各項目は上に横罫線、左肩に英語のラベル（Title・Summary・Writer・Published・Updated）、その下に内容。縦罫線は使わない。PC は4列で、Title と Summary が2列ずつ、Writer・Published・Updated が1列ずつ。959px 以下は2列（Title・Summary は全幅）。入力しない項目は表示しない。下にメインビジュアル（任意、PC 16:9・959px 以下 3:2）。",
       "use": [
         {
           "site": "www",
