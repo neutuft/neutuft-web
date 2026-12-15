@@ -574,11 +574,11 @@ def render(reg, samples, comps, tokens):
 
     # ---- コンポーネント ----
     out.append(h2("components", "コンポーネント"))
-    out.append('<div class="dg-text"><p>コンポーネントは、共通パーツ・カラム・ヒーローセクション・コンテンツ・パーツの5つに分け、それぞれにIDを付与しています。IDの英字は付けたときの分類で、いまの区分とは一致しないものがあります（IDは各サイトの HTML から参照しているため変えていません）。見た目ではなく、目的に合ったコンポーネントを使用してください。</p></div>')
+    out.append('<div class="dg-text"><p>コンポーネントは、共通パーツ・カラム・ヒーローセクション・コンテンツ・パーツの5つに分け、それぞれにIDを付与しています。IDの英字は付けたときの分類で、いまの区分とは一致しないものがあります（IDは各サイトの HTML から参照しているため変えていません）。どのコンポーネントもサイトを問わず使用できます。見た目ではなく、目的に合ったコンポーネントを使用してください。</p></div>')
     idx = "".join(
-        f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td><td class="st">{" ".join(sorted({SHOW.get(u["site"], u["site"]) for u in m["use"]})) or "—"}</td></tr>'
+        f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td></tr>'
         for m in reg["modules"])
-    out.append(f'<details class="dg-fold"><summary>IDの一覧を開く（{len(reg["modules"])}個）</summary><table class="sg-index"><thead><tr><th>ID</th><th>名前</th><th>原本の名前</th><th>使っているサイト</th></tr></thead><tbody>{idx}</tbody></table></details>')
+    out.append(f'<details class="dg-fold"><summary>IDの一覧を開く（{len(reg["modules"])}個）</summary><table class="sg-index"><thead><tr><th>ID</th><th>名前</th><th>原本の名前</th></tr></thead><tbody>{idx}</tbody></table></details>')
     groups = {g["key"]: g for g in reg["groups"]}
     shown = {}
     for key, g in groups.items():
@@ -609,7 +609,7 @@ def render(reg, samples, comps, tokens):
             if orig:
                 body.append('<div class="mod-orig">' + "".join(orig) + "</div>")
             tabs = '<div class="mod-tabs" role="tablist" aria-label="モード"><button type="button" role="tab" data-mode="paper" aria-selected="true">ライト</button><button type="button" role="tab" data-mode="olive" aria-selected="false">ダーク</button></div>'
-            out.append(f'<article class="mod" id="{m["id"]}" data-mode="paper"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><div class="mod-sites">{tags}</div><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
+            out.append(f'<article class="mod" id="{m["id"]}" data-mode="paper"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
 
     # ---- 用字用語（ブランドではなく品質の補足のため、リソースの前に独立。2026-12-16） ----
