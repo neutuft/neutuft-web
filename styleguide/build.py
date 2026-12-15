@@ -519,7 +519,7 @@ def render(reg, samples, comps, tokens):
 
     # ---- コンポーネント ----
     out.append(h2("components", "コンポーネント"))
-    out.append('<div class="dg-text"><ul><li>ページ構成は、コンポーネントIDを上から列挙して指定します（例：L-01 → H-04 → S-02 → C-20 → L-03）。新規の部品は、先にIDを採番して <code>styleguide/modules.json</code> に登録します。</li><li>開閉する部品（MobileMenu、Faq）は <code>&lt;details&gt;</code> で実装し、スクリプトに依存しません。右列内の見出しは1階層まで（S-04）とします。</li><li>見本は実装済みの HTML・CSS です。写真は placehold.jp のダミー画像です。</li></ul><p>各コンポーネントには3サイト共通のIDを付与し、「原本」と「各サイトでの使用例」を掲載しています。原本はデザインシステムで定義した部品で、文言はサンプルです。使用例は各サイトの実装（HTML・CSS）です。原本名（英語）が同一のものは、同一部品のバリエーションです。</p></div>')
+    out.append('<div class="dg-text"><ul><li>ページ構成は、コンポーネントIDを上から列挙して指定します（例：L-01 → H-04 → S-02 → C-20 → L-03）。新規の部品は、先にIDを採番して <code>styleguide/modules.json</code> に登録します。</li><li>開閉する部品（MobileMenu、Faq）は <code>&lt;details&gt;</code> で実装し、スクリプトに依存しません。右列内の見出しは1階層まで（S-04）とします。</li><li>見本は実装済みの HTML・CSS です。写真は placehold.jp のダミー画像です。</li></ul><p>各コンポーネントには3サイト共通のIDを付与しています。見本の文言はサンプルです。英語名が同一のものは、同一部品のバリエーションです。</p></div>')
     idx = "".join(
         f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td><td class="st">{" ".join(sorted({u["site"] for u in m["use"]})) or "—"}</td></tr>'
         for m in reg["modules"])
@@ -542,17 +542,17 @@ def render(reg, samples, comps, tokens):
                 if n not in comp_src:
                     continue
                 if n in shown:
-                    orig.append(f'<p class="mod-ref"><a href="#{shown[n]}">原本 {esc(n)} を見る（{shown[n]}）</a></p>')
+                    orig.append(f'<p class="mod-ref"><a href="#{shown[n]}">{esc(n)} を見る（{shown[n]}）</a></p>')
                 else:
                     shown[n] = m["id"]
                     src, sid = comp_src[n]
-                    orig.append(frame(src, sid, label=f"原本：{n}"))
+                    orig.append(frame(src, sid))
+            if not orig:
+                # 原本がない部品は、サイトの実装を1つだけ見本として載せる（使用例は載せない：2026-12-15）
+                first = samples.get(m["id"], [])[:1]
+                orig = [frame(src, sid, mob) for site, src, mob, sid in first]
             if orig:
                 body.append('<div class="mod-orig">' + "".join(orig) + "</div>")
-            elif not dsn:
-                body.append('<p class="mod-ref">原本：なし（サイト固有の構成）</p>')
-            ex = "".join(frame(src, sid, mob, "使用例：" + SITE_LABEL[site]) for site, src, mob, sid in samples.get(m["id"], []))
-            body.append(f'<div class="mod-frames">{ex}</div>' if ex else '<p class="mod-ref">使用例：なし（未使用）</p>')
             tabs = '<div class="mod-tabs" role="tablist" aria-label="モード"><button type="button" role="tab" data-mode="olive" aria-selected="true">ダーク</button><button type="button" role="tab" data-mode="paper" aria-selected="false">ライト</button></div>'
             out.append(f'<article class="mod" id="{m["id"]}" data-mode="olive"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><div class="mod-sites">{tags}</div><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
