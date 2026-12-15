@@ -329,11 +329,18 @@ def brand_html():
                          f'<figcaption>{label}（{cl}）<span><a href="{B}/logos/{n}.svg" download>SVG</a><a href="{B}/logos/{n}.png" download>PNG</a></span></figcaption></figure>')
     photos = "".join(f'<figure class="ba-photo"><img src="{B}/photos/{fn}" alt="{esc(alt)}" loading="lazy"><figcaption>{esc(alt)}<span><a href="{B}/photos/{fn}" download>ダウンロード</a></span></figcaption></figure>' for fn, alt in BRAND_PHOTOS)
     names = "".join(f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>" for k, v in t["names"])
-    def one(x): return (
-        f'<div class="ba-text"><div class="ba-text-head"><b>{esc(x["label"])}</b><span>{len(x["text"].replace(chr(10), ""))}字</span>'
-        f'<button type="button" class="ba-copy" data-target="bt-{x["id"]}">コピー</button></div><p class="ba-use">用途：{esc(x["use"])}</p>'
-        f'<p class="ba-body" id="bt-{x["id"]}">{esc(x["text"]).replace(chr(10), "<br>")}</p></div>')
-    texts = "".join(f'<h5 class="ba-sub">{esc(sv)}</h5><div class="ba-texts">' + "".join(one(x) for x in t["texts"] if x["subject"] == sk) + '</div>' for sk, sv in t["subjects"].items())
+    def cell(x):
+        n = len(x["text"].replace(chr(10), ""))
+        return (f'<td><p class="ba-body" id="bt-{x["id"]}">{esc(x["text"]).replace(chr(10), "<br>")}</p>'
+                f'<p class="ba-meta">{n}字<button type="button" class="ba-copy" data-target="bt-{x["id"]}">コピー</button></p></td>')
+    AUD = (("c", "toC 向け"), ("b", "toB 向け"))
+    def table(sk, sv):
+        by = {x["id"]: x for x in t["texts"]}
+        rows = "".join(f'<tr><th scope="row">{lab}</th>{cell(by[f"{sk}-{a}-n"])}{cell(by[f"{sk}-{a}-s"])}</tr>' for a, lab in AUD)
+        return (f'<h5 class="ba-sub">{esc(sv)}</h5><div class="nt-table-box ba-tbox" data-module="C-15"><table class="nt-table ba-table">'
+                '<thead><tr><th scope="col"></th><th scope="col">通常版</th><th scope="col">ショート版（80字以内）</th></tr></thead>'
+                f'<tbody>{rows}</tbody></table></div>')
+    texts = "".join(table(sk, sv) for sk, sv in t["subjects"].items())
     return badge(
         '<div class="dg-text"><p>Neutuft の紹介に用いる素材です。協業パートナー、取材・イベント等で Neutuft を紹介される方を対象としています。</p>'
         f'{CONTACT_NOTE}'
@@ -657,7 +664,7 @@ main{{padding:32px 0 160px;min-width:0}}
 .dg-h4,.dg-text h4{{font-size:16px;font-weight:500;margin:32px 0 8px}}
 .st-badge{{display:inline-block;font-family:var(--font-sans);font-size:11px;font-weight:400;line-height:1;padding:4px 6px;margin-right:8px;vertical-align:.2em;border:1px solid var(--line-soft);letter-spacing:.04em}}
 .st-badge.is-draft{{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}} .st-badge.is-open{{color:var(--ink-subtle)}}
-.ba-note{{padding:12px 16px;border:1px solid var(--line);font-size:14px}} .ba-links{{list-style:none;padding:0!important;margin:8px 0 16px;display:flex;flex-wrap:wrap;gap:8px 24px}} .ba-links a::after{{content:none}} .ba-h{{font-size:16px;font-weight:500;margin:40px 0 8px}} .ba-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin:16px 0 8px}} .ba-grid figure{{margin:0}} .ba-logo div{{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px solid var(--line-soft)}} .ba-logo img{{max-width:60%;max-height:40%}} .ba-photo img{{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}} .ba-grid figcaption{{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding-top:8px;color:var(--ink-muted)}} .ba-grid figcaption span{{display:flex;gap:12px;font-family:var(--font-sans);white-space:nowrap}} .ba-texts{{display:grid;gap:16px}} .ba-sub{{font-size:15px;font-weight:500;margin:32px 0 8px}} .ba-text{{border-top:1px solid var(--line-soft);padding-top:12px}} .ba-text-head{{display:flex;align-items:baseline;gap:12px}} .ba-text-head span{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .ba-copy{{margin-left:auto;font:12px var(--font-sans);background:none;color:var(--ink);border:1px solid var(--line-soft);padding:2px 10px;cursor:pointer}} .ba-use{{margin:4px 0;font-size:13px;color:var(--ink-muted)}} .ba-body{{margin:8px 0 0;font-size:15px;line-height:1.9}}
+.ba-note{{padding:12px 16px;border:1px solid var(--line);font-size:14px}} .ba-links{{list-style:none;padding:0!important;margin:8px 0 16px;display:flex;flex-wrap:wrap;gap:8px 24px}} .ba-links a::after{{content:none}} .ba-h{{font-size:16px;font-weight:500;margin:40px 0 8px}} .ba-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin:16px 0 8px}} .ba-grid figure{{margin:0}} .ba-logo div{{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px solid var(--line-soft)}} .ba-logo img{{max-width:60%;max-height:40%}} .ba-photo img{{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}} .ba-grid figcaption{{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding-top:8px;color:var(--ink-muted)}} .ba-grid figcaption span{{display:flex;gap:12px;font-family:var(--font-sans);white-space:nowrap}} .ba-texts{{display:grid;gap:16px}} .ba-sub{{font-size:15px;font-weight:500;margin:32px 0 8px}} .ba-table{{min-width:640px;table-layout:fixed}} .ba-table thead th:first-child{{width:5.5em}} .ba-table td{{width:auto}} .ba-table .ba-body{{margin:0;font-size:14px;line-height:1.9}} .ba-meta{{display:flex;align-items:center;gap:12px;margin:8px 0 0;font:12px var(--font-sans);color:var(--ink-subtle)}} .ba-meta .ba-copy{{margin-left:0}} .ba-text{{border-top:1px solid var(--line-soft);padding-top:12px}} .ba-text-head{{display:flex;align-items:baseline;gap:12px}} .ba-text-head span{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .ba-copy{{margin-left:auto;font:12px var(--font-sans);background:none;color:var(--ink);border:1px solid var(--line-soft);padding:2px 10px;cursor:pointer}} .ba-use{{margin:4px 0;font-size:13px;color:var(--ink-muted)}} .ba-body{{margin:8px 0 0;font-size:15px;line-height:1.9}}
 .dg-text{{font-size:15px;line-height:1.9}} .dg-text ul{{padding-left:1.2em}} .dg-text li{{margin:4px 0}}
 .dg-text code,.tk code{{font-family:ui-monospace,monospace;font-size:.86em;background:var(--surface-sunken);padding:1px 4px}}
 details.dg-fold{{margin:16px 0}} details.dg-fold > summary{{cursor:pointer;font-family:var(--font-sans);font-size:14px;color:var(--ink-muted)}}
