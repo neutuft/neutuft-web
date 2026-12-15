@@ -1,0 +1,78 @@
+<!doctype html>
+<html data-theme="paper" lang="ja" data-sg-id="L-02-works">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>L-02-works</title>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/neutuft.css">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
+.nt-hero.is-type,.pt-kv{min-height:560px!important}
+.nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
+dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
+.site-staging{display:none!important}
+</style>
+</head>
+<body >
+<div id="sg-root" style="display:flow-root">
+<div class="pt-head" data-module="L-01">
+<header class="nt-sitehead nt-mega"><div class="nt-wrap">
+<a class="nt-logo" href="#top"><img alt="" class="nt-only-dark" height="24" src="/images/logos/neutuft-symbol-white.svg" width="24"/><img alt="" class="nt-only-light" height="24" src="/images/logos/neutuft-symbol-ink.svg" width="24"/><span>Neutuft 事業案内</span></a>
+<nav aria-label="ページ内">
+<ul class="nt-nav">
+<li class="nt-mega-item"><a aria-haspopup="true" href="#services">事業内容</a>
+<div class="nt-mega-panel" data-module="L-07"><p class="nt-mega-lead"><b>事業内容</b>タフティングを中心に、3つの事業を行っています。</p><div class="nt-mega-cols">
+<div><h3><a href="#workshop">タフティングワークショップ</a></h3></div>
+<div><h3><a href="#creative">クリエイティブ支援</a></h3></div>
+<div><h3><a href="#lecture">講師</a></h3></div>
+</div></div>
+</li>
+<li><a href="#info">事業情報</a></li>
+<li><a href="#contact">お問い合わせ</a></li>
+</ul>
+</nav>
+<ul aria-label="SNS" class="nt-sns" data-module="C-21"><li><a aria-label="Instagram" href="https://www.instagram.com/neutuft/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" fill="currentColor" r="1" stroke="none"></circle></svg></a></li></ul>
+</div></header>
+<details class="nt-sitemenu" data-module="L-02" open="">
+<summary><span class="nt-logo"><img alt="" class="nt-only-dark" height="24" src="/images/logos/neutuft-symbol-white.svg" width="24"/><img alt="" class="nt-only-light" height="24" src="/images/logos/neutuft-symbol-ink.svg" width="24"/><span>Neutuft 事業案内</span></span><span class="nt-sitemenu-icon"><span class="pt-vh">メニューを開く</span></span></summary>
+<nav aria-label="ページ内">
+<ul class="nt-sitemenu-list">
+<li><a href="#services">事業内容</a></li>
+<li class="is-sub"><a href="#workshop">タフティングワークショップ</a></li>
+<li class="is-sub"><a href="#creative">クリエイティブ支援</a></li>
+<li class="is-sub"><a href="#lecture">講師</a></li>
+<li><a href="#info">事業情報</a></li>
+<li class="is-sub"><a href="#profile">代表者</a></li>
+<li class="is-sub"><a href="#company">事業者情報</a></li>
+<li><a href="#contact">お問い合わせ</a></li>
+</ul>
+<ul aria-label="SNS" class="nt-sns" data-module="C-21"><li><a aria-label="Instagram" href="https://www.instagram.com/neutuft/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" fill="currentColor" r="1" stroke="none"></circle></svg></a></li></ul>
+</nav>
+</details>
+</div>
+</div>
+<script>
+(function(){
+  var id=document.documentElement.getAttribute('data-sg-id');
+  function h(){
+    var r=document.getElementById('sg-root'); if(!r) return;
+    var b=r.getBoundingClientRect(); var cs=getComputedStyle(r);
+    var v=Math.ceil(b.bottom+window.scrollY+parseFloat(cs.marginBottom||0));
+    parent.postMessage({sg:id,h:v},'*');
+  }
+  addEventListener('load',h); setTimeout(h,300); setTimeout(h,1500);
+  if(window.ResizeObserver) new ResizeObserver(h).observe(document.body);
+  document.addEventListener('click',function(e){var a=e.target.closest('a,button[type=submit]'); if(a) e.preventDefault();},true);
+  document.addEventListener('submit',function(e){e.preventDefault();},true);
+  var orig=null;
+  addEventListener('message',function(e){
+    var m=e.data&&e.data.sgMode; if(!m) return;
+    var els=[document.documentElement].concat([].slice.call(document.querySelectorAll('[data-theme]')));
+    if(!orig) orig=els.map(function(x){return x.getAttribute('data-theme');});
+    els.forEach(function(x,i){ if(m==='site'){ if(orig[i]===null) x.removeAttribute('data-theme'); else x.setAttribute('data-theme',orig[i]); } else x.setAttribute('data-theme',m); });
+    setTimeout(h,50);
+  });
+})();
+</script>
+</body>
+</html>
