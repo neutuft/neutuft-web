@@ -498,7 +498,7 @@ img { max-width: 100%; display: block; }
 /* L-07 メガメニュー：ナビの下に広がる段組のパネル */
 .nt-mega { position: relative; }
 .nt-mega-panel { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-top: var(--border-hairline) solid var(--line-soft); border-bottom: var(--border-hairline) solid var(--line); padding: var(--space-6); z-index: 20; }
-.nt-mega-item:hover .nt-mega-panel, .nt-mega-item:focus-within .nt-mega-panel, .nt-mega-item.is-open .nt-mega-panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+.nt-mega-item.is-open .nt-mega-panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
 .nt-mega-panel .nt-mega-lead { grid-column: 1 / span 3; font-size: 14px; color: var(--ink-muted); line-height: 1.8; }
 .nt-mega-panel .nt-mega-lead b { display: block; color: var(--ink); font-size: 16px; font-weight: 500; margin-bottom: var(--space-2); }
 .nt-mega-panel .nt-mega-cols { grid-column: 4 / span 9; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) var(--grid-gutter); }
@@ -626,10 +626,6 @@ img { max-width: 100%; display: block; }
 @media (max-width: 959px) { .nt-sitehead { display: none; } }
 @media (min-width: 960px) { .nt-sitemenu { display: none; } }
 
-/* メガメニュー（2026-12-15 Hisato）：ヘッダー下から画面の下端まで覆う。ナビからパネルへ移る間に閉じない */
-.nt-sitehead .nt-mega-panel { min-height: calc(100vh - var(--header-height) - 1px); min-height: calc(100svh - var(--header-height) - 1px); align-content: start; border-bottom: 0; box-sizing: border-box; }
-.nt-mega-panel::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--space-9)); height: var(--space-9); }
-.nt-mega-item.is-closed .nt-mega-panel { display: none; }
 
 /* ==== モーション（2026-12-15）==========================================
    目的：操作の結果・状態の変化・移動の方向を、動きで伝える。装飾のための動きは用いない。
@@ -667,9 +663,9 @@ html { scroll-behavior: smooth; }
   transition: opacity var(--motion-slow) var(--ease-out), translate var(--motion-slow) var(--ease-out), display var(--motion-slow) allow-discrete;
   opacity: 0; translate: 0 calc(-1 * var(--motion-distance));
 }
-.nt-mega-item:hover .nt-mega-panel, .nt-mega-item:focus-within .nt-mega-panel, .nt-mega-item.is-open .nt-mega-panel { opacity: 1; translate: 0 0; }
+.nt-mega-item.is-open .nt-mega-panel { opacity: 1; translate: 0 0; }
 @starting-style {
-  .nt-mega-item:hover .nt-mega-panel, .nt-mega-item:focus-within .nt-mega-panel, .nt-mega-item.is-open .nt-mega-panel { opacity: 0; translate: 0 calc(-1 * var(--motion-distance)); }
+  .nt-mega-item.is-open .nt-mega-panel { opacity: 0; translate: 0 calc(-1 * var(--motion-distance)); }
 }
 .nt-sitemenu[open] nav, .nt-mmenu[open] nav { animation: nt-panel-in var(--motion-slow) var(--ease-out); }
 .nt-drawer[open], dialog[open] { animation: nt-panel-in var(--motion-slow) var(--ease-out); }
@@ -698,3 +694,9 @@ html { scroll-behavior: smooth; }
   .nt-link::after, .nt-btn, .nt-mega-panel { translate: none !important; }
   .nt-mega-panel { transition-property: opacity, display; }
 }
+
+/* メガメニュー（2026-12-15）：ホバーで開く。高さは中身に合わせ、画面全体は覆わない。
+   開く = ポインタが 100ms とどまったら／キーボードでフォーカスが入ったら。
+   閉じる = ポインタが離れて 250ms 後、フォーカスが外へ出たとき、Esc。ナビの他のリンクはそのまま機能する。 */
+.nt-mega-item > a[aria-expanded="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.nt-sitehead .nt-mega-panel { box-shadow: none; }
