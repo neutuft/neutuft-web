@@ -173,7 +173,7 @@
       "use": [
         {
           "site": "www",
-          "page": "tufting.html",
+          "page": "tufting/basics.html",
           "sel": "[data-module=\"L-03\"]",
           "nth": 0
         },
