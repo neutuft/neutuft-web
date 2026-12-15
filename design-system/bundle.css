@@ -680,7 +680,9 @@ dialog[open]::backdrop { animation: nt-fade-in var(--motion-slow) var(--ease-out
 .nt-flow-step:not(:last-child)::after { content: ""; position: absolute; left: 32px; top: 64px; bottom: calc(-1 * var(--space-6)); border-left: var(--border-hairline) solid var(--line); transform: translateX(-50%); }
 
 /* C-08 リンクリスト：文中に置かないリンクの縦並び（2026-12-15） */
+/* C-08 リスト：テキストの縦並び。項目にリンク（.nt-link）は任意。リンクなしの項目もリンクと同じ文字組み */
 .nt-linklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.nt-linklist > li { font-size: 14px; line-height: 1.5; letter-spacing: .04em; }
 
 /* ===== 2026-12-15 汎用ルールの追加（サイト専用 CSS をなくすため） ===== */
 /* L-03 などの右列：内容の縦の流れ。文字どうしは space-4、部品どうしは space-6 */
