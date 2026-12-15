@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ja" data-theme="olive" data-sg-id="ds-SpecList">
+<html lang="ja" data-theme="olive" data-sg-id="ds-Table">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>ds-SpecList</title>
+<title>ds-Table</title>
 <link rel="stylesheet" href="/design-assets/ds/tokens.css?v=92c8fa70">
-<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=2dd04806">
+<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=c3b53cee">
 
 <style>
 html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
@@ -22,18 +22,24 @@ dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!i
 <div id="sg-root" class="" style="display:flow-root">
 
 <div class="nt-stage col">
-<p class="nt-spec-cap">項目と内容（料金・事業者情報など）</p>
+<p class="nt-spec-cap">既定：左列は最も長い項目に合わせる</p>
 <dl class="nt-spec">
-<dt>参加費</dt><dd><span class="nt-num">13,000</span>円／人<span class="nt-note">税込。完成品の配送は別途料金</span></dd>
-<dt>所要時間</dt><dd><span class="nt-num">5</span>時間<span class="nt-note">ほかにノリ塗り1時間。乾燥後、別日に仕上げと撮影</span></dd>
-<dt>定員</dt><dd>最大<span class="nt-num">4</span>名</dd>
+<dt>講習・材料費</dt><dd><p>13,000円／人</p></dd>
+<dt>送料（発送先1か所あたり）</dt><dd><p>1,200円</p><p>工作室で受け取る場合はかかりません。</p></dd>
+<dt>キャンセル規定</dt><dd><p>7日前まで無料</p><a class="nt-link" href="#">キャンセル規定</a></dd>
 </dl>
-<p class="nt-spec-cap" style="margin-top:32px">経歴（見出しと説明）</p>
-<dl class="nt-spec">
-<dt><time>2010.4 – 2016.3</time></dt><dd><h4>筑波大学 芸術専門学群</h4><p>情報デザイン領域</p></dd>
-<dt><time>2022.9 –</time></dt><dd><h4>Neutuft（ノイタフト）<small>活動開始</small></h4></dd>
+<p class="nt-spec-cap" style="margin-top:40px">.is-equal：等幅</p>
+<dl class="nt-spec is-equal">
+<dt><p class="nt-spec-h">筑波大学 芸術専門学群</p><p>2010.4 – 2016.3</p></dt><dd><h4>情報デザイン領域</h4><p>見出しと本文を入れた例。</p></dd>
+<dt><p class="nt-spec-h">Neutuft（ノイタフト）</p><p>2022.9 –</p></dt><dd><p>本文だけの例。</p><a class="nt-link" href="#">詳しく見る</a></dd>
 </dl>
-<p class="nt-spec-cap" style="margin-top:32px">おしらせ一覧（右上に一覧へのリンク）</p>
+<p class="nt-spec-cap" style="margin-top:40px">.is-justify：両端寄せ</p>
+<dl class="nt-spec is-justify">
+<dt>7日前まで</dt><dd>無料</dd>
+<dt>6日前〜2日前</dt><dd>50%</dd>
+<dt>前日</dt><dd>80%</dd>
+</dl>
+<p class="nt-spec-cap" style="margin-top:40px">右上にリンクを置く例（おしらせ一覧）</p>
 <div class="nt-spec-head"><a class="nt-link" href="#">おしらせ一覧</a></div>
 <dl class="nt-spec">
 <dt><time>2026.12.01</time></dt><dd><a href="#">12月のワークショップ日程を公開しました</a></dd>
