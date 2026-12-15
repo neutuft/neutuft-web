@@ -497,8 +497,6 @@ def render(reg, samples, comps, tokens):
     out.append(f'<div class="dg-text">{md(sec["ブランドイメージ"])}</div>')
     out.append(h3("voice", "トーン・オブ・ボイス"))
     out.append(f'<div class="dg-text">{md(sec["トーン・オブ・ボイス"])}</div>')
-    out.append(h3("wording", "用字用語"))
-    out.append(f'<div class="dg-text">{md(sec["用字用語"])}</div>')
 
     # ---- 基本デザイン ----
     out.append(h2("foundations", "基本デザイン"))
@@ -603,6 +601,15 @@ def render(reg, samples, comps, tokens):
             tabs = '<div class="mod-tabs" role="tablist" aria-label="モード"><button type="button" role="tab" data-mode="paper" aria-selected="true">ライト</button><button type="button" role="tab" data-mode="olive" aria-selected="false">ダーク</button></div>'
             out.append(f'<article class="mod" id="{m["id"]}" data-mode="paper"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><div class="mod-sites">{tags}</div><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
+
+    # ---- 用字用語（ブランドではなく品質の補足のため、リソースの前に独立。2026-12-16） ----
+    out.append(h2("wording", "用字用語"))
+    _w = re.split(r"^### ", sec["用字用語"], flags=re.M)
+    out.append(f'<div class="dg-text">{md(_w[0])}</div>')
+    for j, part in enumerate(_w[1:]):
+        head, _, body = part.partition("\n")
+        out.append(h3(f"wording-{j + 1}", head.strip()))
+        out.append(f'<div class="dg-text">{md(body)}</div>')
 
     # ---- リソース ----
     out.append(h2("resources", "リソース"))
