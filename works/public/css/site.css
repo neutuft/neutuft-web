@@ -219,7 +219,7 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .nt-hero > .nt-hero-text { grid-column: 1 / -1; }
 
 /* key visual: full-bleed Olive band, one column */
-.pt-kv { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: var(--space-10) 24px; background: var(--brand-olive); color: #ffffff; border-top: var(--border-accent) solid var(--accent); display: block; min-height: 60vh; box-sizing: border-box; display: flex; align-items: flex-end; }
+.pt-kv { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: var(--space-10) 24px; background: var(--brand-olive); color: #ffffff; border-top: var(--border-strong) solid var(--accent); display: block; min-height: 60vh; box-sizing: border-box; display: flex; align-items: flex-end; }
 @media (min-width: 640px) { .pt-kv { padding-left: 32px; padding-right: 32px; } }
 @media (min-width: 960px) { .pt-kv { padding: var(--space-10) 64px; min-height: 72vh; } }
 .pt-kv > .nt-hero-text { width: 100%; max-width: var(--container-max, 1152px); margin: 0 auto; gap: var(--space-5); }

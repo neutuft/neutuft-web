@@ -6,7 +6,7 @@
 出力: works/public/design.html と works/public/design-assets/（すべてルートからの絶対パス）。
 モジュールは画面写真ではなく実物の HTML と CSS を iframe で載せる。写真は placehold.jp に置き換える。
 """
-import copy, hashlib, html, json, re, shutil, sys
+import subprocess, copy, hashlib, html, json, re, shutil, sys
 from pathlib import Path
 
 import markdown
@@ -203,6 +203,8 @@ def main():
     make_brand()
     copytree(WWW / "ds", OUT / "ds")
     shutil.copy(ROOT / "design-system" / "bundle.css", OUT / "ds" / "bundle.css")  # このブランチの原本を使う
+    subprocess.run(["node", str(ROOT / "scripts" / "build-tokens.mjs")], check=True, capture_output=True)
+    shutil.copy(ROOT / "design-system" / "tokens.css", OUT / "ds" / "tokens.css")
     (OUT / "www").mkdir()
     base_css = next((WWW / "_astro").glob("Base.*.css"))
     (OUT / "www" / "base.css").write_text(base_css.read_text(encoding="utf-8").replace("/ds/", f"{A}/ds/"), encoding="utf-8")
