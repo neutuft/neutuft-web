@@ -656,7 +656,15 @@ def render(reg, samples, comps, tokens):
 
     nav = []
     for lv, i, t, n in toc:
-        nav.append(f'<li class="lv{lv}"><a href="#{i}"><span class="dg-n">{n}</span>{esc(re.sub(r"〔[^〕]*〕", "", t))}</a></li>')
+        lab = f'<a href="#{i}"><span class="dg-n">{n}</span>{esc(re.sub(r"〔[^〕]*〕", "", t))}</a>'
+        if lv == 1:
+            if nav:
+                nav.append('</ul></details></li>')
+            nav.append(f'<li class="lv1"><details class="dg-acc" open><summary>{lab}</summary><ul>')
+        else:
+            nav.append(f'<li class="lv2">{lab}</li>')
+    if nav:
+        nav.append('</ul></details></li>')
     return PAGE.format(A=A, nav="".join(nav), body="".join(html_out))
 
 
@@ -685,6 +693,12 @@ body{{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font
 .dg-nav a{{display:block;padding:3px 0;color:var(--ink-muted);text-decoration:none}} .dg-nav li.lv1 a{{color:var(--ink)}}
 .dg-nav a:hover,.dg-nav a.is-on{{color:var(--ink);text-decoration:underline;text-underline-offset:4px}}
 .dg-navbtn{{display:none}}
+.dg-acc summary{{list-style:none;display:block}} .dg-acc summary::-webkit-details-marker{{display:none}}
+.dg-navicon{{position:relative;display:block;width:24px;height:15px;border-top:1px solid #fff;border-bottom:1px solid #fff;box-sizing:border-box}}
+.dg-navicon::after{{content:"";position:absolute;left:0;right:0;top:6px;border-top:1px solid #fff}}
+body.nav-open .dg-navicon{{border-color:transparent}} body.nav-open .dg-navicon::after{{transform:rotate(45deg)}}
+body.nav-open .dg-navicon::before{{content:"";position:absolute;left:0;right:0;top:6px;border-top:1px solid #fff;transform:rotate(-45deg)}}
+.pt-vh{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 main{{padding:32px 0 160px;min-width:0}}
 .dg-sec,.dg-split{{scroll-margin-top:56px}}
 .dg-sec:first-child{{padding-top:0}}
@@ -735,16 +749,21 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;width:100%}} .tk
 .sg-index{{border-collapse:collapse;font-size:14px;width:100%;margin-top:12px}} .sg-index td,.sg-index th{{border-top:1px solid var(--line-soft);padding:6px 12px 6px 0;text-align:left;font-weight:400}} .sg-index th{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .sg-index td:first-child a{{font-family:"EB Garamond",serif;font-size:16px}} .sg-index .en{{font-family:"EB Garamond",serif;color:var(--ink-muted)}} .sg-index .st{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}}
 @media (max-width:959px){{
  .dg-wrap{{grid-template-columns:1fr;gap:0}} .dg-top b + span{{display:none}} .dg-mode span{{display:none}} .dg-top b{{white-space:nowrap}} .mod-head{{grid-template-columns:1fr}} .mod-id{{grid-row:auto}}
- .dg-navbtn{{display:block;margin-left:auto;all:unset;cursor:pointer;margin-left:auto;font-family:var(--font-sans);font-size:13px;padding:6px 10px;border:1px solid rgba(255,255,255,.5)}}
- .dg-nav{{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:9;background:var(--surface);padding:16px 24px 64px;max-height:none}}
- body.nav-open .dg-nav{{display:block}}
+ .dg-navbtn{{all:unset;display:block;margin-left:auto;cursor:pointer;padding:12px 0 12px 12px}}
+ .dg-nav{{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;height:auto;align-self:stretch;z-index:9;background:var(--surface);padding:0 24px 96px;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}}
+ body.nav-open{{overflow:hidden}} body.nav-open .dg-nav{{display:block}}
+ .dg-nav li.lv1{{margin:0;border-bottom:1px solid var(--line-soft)}}
+ .dg-acc summary{{display:grid;grid-template-columns:1fr 24px;align-items:center;padding:12px 0;cursor:pointer}}
+ .dg-acc summary::after{{content:"+";text-align:right;font-weight:400}} .dg-acc[open] summary::after{{content:"−"}}
+ .dg-acc summary a{{padding:0;pointer-events:none}}
+ .dg-acc ul{{padding:0 0 12px}} .dg-nav li.lv2 a{{padding:8px 0}}
  .ty{{grid-template-columns:1fr}} .ty-use{{grid-column:1}} .sp{{grid-template-columns:140px 1fr}}
 }}
 </style>
 <!-- GA4 (Neutuft - GA4; only on *.neutuft.jp) --><script>(function(i){{if(!/(^|\\.)neutuft\\.jp$/.test(location.hostname))return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+i;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config",i)}})("G-89N89RFT4Q");</script>
 </head>
 <body>
-<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・works・store</span><button class="dg-navbtn" type="button" aria-expanded="false">目次</button></div></div>
+<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・works・store</span><button class="dg-navbtn" type="button" aria-expanded="false"><span class="dg-navicon"></span><span class="pt-vh">目次を開く</span></button></div></div>
 <div class="dg-wrap">
 <nav class="dg-nav" aria-label="目次"><ul>{nav}</ul></nav>
 <main><section class="nt-hero is-type dg-kv" data-module="H-02"><div class="nt-hero-text"><p class="nt-hero-kana">［ノイタフト］</p><p class="nt-hero-en">Neutuft</p><p class="nt-hero-catch">デザインシステム</p><p>ブランド ／ 基本デザイン ／ コンポーネント ／ リソース</p></div></section>{body}</main>
@@ -754,6 +773,10 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;width:100%}} .tk
   var btn=document.querySelector('.dg-navbtn');
   btn.addEventListener('click',function(){{var o=document.body.classList.toggle('nav-open');btn.setAttribute('aria-expanded',o);}});
   document.querySelectorAll('.dg-nav a').forEach(function(a){{a.addEventListener('click',function(){{document.body.classList.remove('nav-open');btn.setAttribute('aria-expanded','false');}});}});
+  var mq=matchMedia('(max-width: 959px)'), accs=[].slice.call(document.querySelectorAll('.dg-acc'));
+  function accMode(){{accs.forEach(function(d){{if(mq.matches)d.removeAttribute('open');else d.setAttribute('open','');}});}}
+  accMode(); mq.addEventListener('change',accMode);
+  accs.forEach(function(d){{d.querySelector('summary').addEventListener('click',function(e){{if(mq.matches)return; if(e.target.closest('a'))setTimeout(function(){{d.setAttribute('open','');}},0); else e.preventDefault();}});}});
   if(location.hash==='#ds') history.replaceState(null,'','#introduction');
   if(location.hash==='#sg') {{ history.replaceState(null,'','#components'); setTimeout(function(){{document.getElementById('components').scrollIntoView();}},50); }}
   function modeOf(f){{var a=f.closest('.mod');return a?a.getAttribute('data-mode'):null;}}
