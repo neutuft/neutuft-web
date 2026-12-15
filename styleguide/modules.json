@@ -31,11 +31,6 @@
    "note": "store（BASE）の商品まわり。"
   },
   {
-   "key": "M",
-   "name": "SNS・印刷物",
-   "note": "ウェブページの外で使う型。"
-  },
-  {
    "key": "A",
    "name": "部品",
    "note": "コンテンツの中で使う最小の部品。"
@@ -907,24 +902,6 @@
     }
    ],
    "ds": []
-  },
-  {
-   "id": "M-01",
-   "name": "SNS投稿",
-   "note": "Instagram の告知投稿の型。地は brand-olive。",
-   "use": [],
-   "ds": [
-    "SnsPost"
-   ]
-  },
-  {
-   "id": "M-02",
-   "name": "OGP画像",
-   "note": "リンクを共有したときに出る画像。",
-   "use": [],
-   "ds": [
-    "OgpImage"
-   ]
   },
   {
    "id": "A-01",
