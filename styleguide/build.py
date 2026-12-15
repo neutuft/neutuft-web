@@ -689,7 +689,7 @@ body{{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font
 .dg-top img{{width:24px;height:24px}}
 .dg-top span{{font-size:13px;opacity:.75;font-family:var(--font-sans)}}
 .dg-wrap{{max-width:1400px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}}
-.dg-nav{{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:32px 0 64px;font-size:14px}}
+.dg-nav{{position:sticky;top:56px;align-self:start;box-sizing:border-box;max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);overflow:auto;overscroll-behavior:contain;padding:32px 0 64px;font-size:14px}}
 .dg-nav ul{{list-style:none;margin:0;padding:0}}
 .dg-n{{margin-right:.6em;font-feature-settings:"tnum"}} .dg-nav .dg-n{{color:var(--ink-muted)}} .nt-parent-head h2 .dg-n{{margin-right:.5em}}
 .dg-nav li.lv1{{margin-top:16px;font-weight:500}} .dg-nav li.lv1:first-child{{margin-top:0}}
