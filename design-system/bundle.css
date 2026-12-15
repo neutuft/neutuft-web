@@ -221,11 +221,6 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-prose strong { font-weight: 500; }
 
 /* Numbered list */
-.nt-numlist { list-style: none; margin: 0; padding: 0; border-top: var(--border-hairline) solid var(--line); }
-.nt-numlist li { display: grid; grid-template-columns: 48px 180px 1fr; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: var(--border-hairline) solid var(--line-soft); }
-.nt-numlist .nt-n { font-size: 18px; line-height: 1.5; }
-.nt-numlist .nt-t { font-weight: 500; }
-.nt-numlist .nt-d { font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
 
 /* Feature cards (C-44 特徴カード): 枠で囲んだカードを 1〜4 カラムで並べる。番号は任意。タブレットで 4・3→2、2→1、スマホは 1 カラム（2026-12-16） */
 .nt-features { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
@@ -236,7 +231,6 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-features p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
 @media (max-width: 959px) { .nt-features.is-4, .nt-features.is-3 { --cols: 2; } .nt-features.is-2 { --cols: 1; } }
 @media (max-width: 639px) { .nt-features.is-4, .nt-features.is-3 { --cols: 1; } }
-@media (max-width: 639px) { .nt-numlist li { grid-template-columns: 40px 1fr; } .nt-numlist .nt-d { grid-column: 2; } }
 
 /* FAQ (details) */
 .nt-accordion { border-top: var(--border-hairline) solid var(--line); }
@@ -702,7 +696,7 @@ html { scroll-behavior: smooth; }
 .nt-split > .nt-main > :is(ul, ol, dl, table, figure, section, div, .nt-btn) + *,
 .nt-split > .nt-main > * + :is(ul, ol, dl, table, figure, section, div, .nt-btn) { margin-top: var(--space-6); }
 /* 右列の先頭にある部品は、自身の上罫線を消す（S-02 の右列の罫線と重ねない） */
-.nt-split > .nt-main > :is(.nt-numlist, .nt-accordion, .nt-spec, .nt-cards-head, .nt-toc, .nt-prevnext):first-child { border-top: 0; }
+.nt-split > .nt-main > :is(.nt-accordion, .nt-spec, .nt-cards-head, .nt-toc, .nt-prevnext):first-child { border-top: 0; }
 
 /* C-24 埋め込み・H-01 の画像・動画：枠いっぱいに表示 */
 .nt-embed iframe, .nt-hero-media iframe, .nt-hero-media video { display: block; width: 100%; height: 100%; border: 0; }
