@@ -457,7 +457,7 @@ def render(reg, samples, comps, tokens):
                ''
                '<li>生成AIで案内文を下書きする：「トーン・オブ・ボイス」を指示に添え、公開前に人が確認する。</li></ul></div>')
 
-    out.append(h3("resource-management", "リソース管理"))
+    out.append(h3("resource-management", "ブランドリソース管理"))
     out.append('<div class="dg-text"><p>デザインシステムの正本は、GitHub の非公開リポジトリ neutuft/neutuft-web で一元管理しています。各サイトと本ページは、このリポジトリから生成・公開します。</p>'
                '<h4>正本の所在</h4>'
                '<table class="tk"><thead><tr><th>リソース</th><th>場所（リポジトリ内）</th></tr></thead><tbody>'
@@ -475,6 +475,15 @@ def render(reg, samples, comps, tokens):
                '<h4>変更履歴と権限</h4>'
                '<p>変更履歴は Git のコミット履歴で管理し、過去の状態に戻せます。リポジトリの閲覧・編集が必要な協業パートナーには、個別に権限を付与します。</p></div>')
 
+    out.append('<div class="dg-text"><h4>そのほかのファイル</h4><ul>'
+               '<li>デザイントークン：<code>design-system/tokens.json</code>（CSS は <code>design-system/tokens.css</code>）</li>'
+               '<li>部品の CSS：<code>design-system/bundle.css</code>（クラス名の接頭辞は <code>nt-</code>）</li>'
+               '<li>コンポーネントIDの一覧：<code>styleguide/modules.json</code></li>'
+               '<li>store（BASE）の見本：<code>styleguide/store/</code></li>'
+               '<li>原本：Claude の Artifact「Neutuftデザインシステム」</li>'
+               '<li>Figma：ファイル「ウェブサイト」（スケッチ用、任意）</li>'
+               '<li>本ページの生成手順：<code>styleguide/README.md</code></li>'
+               '</ul><p>パスはいずれもリポジトリ neutuft/neutuft-web 内のものです。</p></div>')
     out.append(h3("references", "リファレンス"))
     out.append('<div class="dg-text"><p>形式の模倣ではなく、設計思想と Neutuft の規模に適合する部分のみを採用しています。</p>'
                '<table class="tk"><thead><tr><th>リファレンス</th><th>採用した部分</th></tr></thead><tbody>'
@@ -612,19 +621,9 @@ def render(reg, samples, comps, tokens):
         out.append(f'<div class="dg-text">{md(body)}</div>')
 
     # ---- リソース ----
-    out.append(h2("resources", "リソース"))
-    out.append(h3("brand-assets", "ブランドアセット"))
+    out.append(h2("brand-assets", "ブランドアセット"))
+    out.append(h3("downloads", "ロゴ・写真・紹介テキスト"))
     out.append(brand_html())
-    out.append(h3("files", "ファイルの場所"))
-    out.append('<div class="dg-text"><ul>'
-               '<li>デザイントークン：<code>design-system/tokens.json</code>（CSS は <code>design-system/tokens.css</code>）</li>'
-               '<li>部品の CSS：<code>design-system/bundle.css</code>（クラス名の接頭辞は <code>nt-</code>）</li>'
-               '<li>コンポーネントIDの一覧：<code>styleguide/modules.json</code></li>'
-               '<li>store（BASE）の見本：<code>styleguide/store/</code></li>'
-               '<li>原本：Claude の Artifact「Neutuftデザインシステム」</li>'
-               '<li>Figma：ファイル「ウェブサイト」（スケッチ用、任意）</li>'
-               '<li>本ページの生成手順：<code>styleguide/README.md</code></li>'
-               '</ul><p>パスはいずれもリポジトリ neutuft/neutuft-web 内のものです。</p></div>')
 
     # C-41（ParentSection）= h2、S-02（SplitSection）= h3 で組む
     html_out, in_parent, in_split, in_lead = [], False, False, False
@@ -770,7 +769,7 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;width:100%}} .tk
 <div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・biz・store</span><button class="dg-navbtn" type="button" aria-expanded="false"><span class="dg-navicon"></span><span class="pt-vh">目次を開く</span></button></div></div>
 <div class="dg-wrap">
 <nav class="dg-nav" aria-label="目次"><ul>{nav}</ul></nav>
-<main><section class="nt-hero is-type dg-kv" data-module="H-02"><div class="nt-hero-text"><p class="nt-hero-kana">［ノイタフト］</p><p class="nt-hero-en">Neutuft</p><p class="nt-hero-catch">デザインシステム</p><p>ブランド ／ 基本デザイン ／ コンポーネント ／ リソース</p></div></section>{body}</main>
+<main><section class="nt-hero is-type dg-kv" data-module="H-02"><div class="nt-hero-text"><p class="nt-hero-kana">［ノイタフト］</p><p class="nt-hero-en">Neutuft</p><p class="nt-hero-catch">デザインシステム</p><p>ブランド ／ 基本デザイン ／ コンポーネント ／ 用字用語 ／ ブランドアセット</p></div></section>{body}</main>
 </div>
 <script>
 (function(){{
