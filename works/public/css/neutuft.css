@@ -188,6 +188,7 @@ img { max-width: 100%; display: block; }
 /* text 1-7, photo 8-12 (3:4). Single layout since 2026-12-15; is-media / is-text are no longer distinct. */
 .nt-hero .nt-hero-text { grid-column: 1 / span 7; }
 .nt-hero .nt-hero-media { grid-column: 8 / span 5; aspect-ratio: 3 / 4; }
+.nt-hero .nt-hero-text:only-child { grid-column: 1 / -1; }
 .nt-hero .nt-hero-media.is-video { aspect-ratio: 9 / 16; width: 100%; max-width: 360px; max-height: 80svh; justify-self: end; }
 .nt-hero .nt-hero-head { display: flex; justify-content: space-between; border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); font-size: 14px; color: var(--ink-muted); }
 .nt-hero .nt-hero-en { margin: 0; font-size: 32px; line-height: 1.3; }
