@@ -62,6 +62,7 @@ img { max-width: 100%; display: block; }
 /* 矢印は下線の外。サイト内・外部 = →、ページ内 = ↓（2026-12-15） */
 .nt-link::after { content: "\2192"; display: inline-block; margin-left: var(--space-2); text-decoration: none; }
 .nt-link[href^="#"]::after { content: "\2193"; }
+.nt-link[target="_blank"]::after { content: "\2197"; }
 .nt-link:hover { color: var(--accent-ink); }
 
 /* Button */
@@ -727,7 +728,7 @@ html { scroll-behavior: smooth; }
 .nt-split > .nt-main > :is(ul, ol, dl, table, figure, section, div, .nt-btn) + *,
 .nt-split > .nt-main > * + :is(ul, ol, dl, table, figure, section, div, .nt-btn) { margin-top: var(--space-6); }
 /* 右列の先頭にある部品は、自身の上罫線を消す（S-02 の右列の罫線と重ねない） */
-.nt-split > .nt-main > :is(.nt-news, .nt-numlist, .nt-numcols, .nt-faq, .nt-spec, .nt-timeline, .nt-cards-head):first-child { border-top: 0; }
+.nt-split > .nt-main > :is(.nt-news, .nt-numlist, .nt-numcols, .nt-faq, .nt-spec, .nt-timeline, .nt-cards-head, .nt-toc):first-child { border-top: 0; }
 
 /* C-24 埋め込み・H-01 の画像・動画：枠いっぱいに表示 */
 .nt-embed iframe, .nt-hero-media iframe, .nt-hero-media video { display: block; width: 100%; height: 100%; border: 0; }
