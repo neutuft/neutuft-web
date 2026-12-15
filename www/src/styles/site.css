@@ -70,3 +70,7 @@
 .site-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nt-cards.is-1 .nt-card > img { aspect-ratio: 4 / 3; object-fit: cover; }
 .site-photo-wide { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* Workshop: chair-rug examples, Hisato's ★1–3 picks in order */
+.site-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
+.site-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
