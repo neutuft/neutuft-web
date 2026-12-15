@@ -701,7 +701,7 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;width:100%}} .tk
 <!-- GA4 (Neutuft - GA4; only on *.neutuft.jp) --><script>(function(i){{if(!/(^|\\.)neutuft\\.jp$/.test(location.hostname))return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+i;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config",i)}})("G-89N89RFT4Q");</script>
 </head>
 <body>
-<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・works・store・紙</span><button class="dg-navbtn" type="button" aria-expanded="false">目次</button></div></div>
+<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・works・store</span><button class="dg-navbtn" type="button" aria-expanded="false">目次</button></div></div>
 <div class="dg-wrap">
 <nav class="dg-nav" aria-label="目次"><ul>{nav}</ul></nav>
 <main>{body}</main>
