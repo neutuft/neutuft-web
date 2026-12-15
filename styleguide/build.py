@@ -28,7 +28,7 @@ def ph(w, h):
 
 SITE_CSS = {
     "www": [f"{A}/ds/tokens.css", f"{A}/ds/bundle.css", f"{A}/www/base.css"],
-    "works": ["/css/tokens.css", "/css/neutuft.css", "/css/site.css"],
+    "works": [f"{A}/works/tokens.css", f"{A}/works/neutuft.css", f"{A}/works/site.css"],
     "store": [f"{A}/ds/tokens.css", f"{A}/ds/bundle.css", f"{A}/store/store.css"],
 }
 SITE_LABEL = {"www": "www.neutuft.jp", "works": "works.neutuft.jp", "store": "store.neutuft.jp"}
@@ -208,6 +208,11 @@ def main():
     (OUT / "www").mkdir()
     base_css = next((WWW / "_astro").glob("Base.*.css"))
     (OUT / "www" / "base.css").write_text(base_css.read_text(encoding="utf-8").replace("/ds/", f"{A}/ds/"), encoding="utf-8")
+    # works の見本は、本番の works の CSS ではなくこの版の写しを読む（DS だけを公開できるように）
+    (OUT / "works").mkdir()
+    for c in ("tokens.css", "neutuft.css", "site.css"):
+        t = (PUB / "css" / c).read_text(encoding="utf-8").replace('url("../fonts/', 'url("/fonts/')
+        (OUT / "works" / c).write_text(t, encoding="utf-8")
     (OUT / "store").mkdir()
     shutil.copy(SG / "store" / "store.css", OUT / "store" / "store.css")
 
