@@ -713,8 +713,6 @@ html { scroll-behavior: smooth; }
 @media (min-width: 960px) {
   .nt-cols.is-body > * { grid-column: 4 / span 9; }
   .nt-cols.is-6-6 > * { grid-column: span 6; }
-  .nt-cols.is-7-5 > :nth-child(odd) { grid-column: span 7; }
-  .nt-cols.is-7-5 > :nth-child(even) { grid-column: span 5; }
   .nt-cols.is-4-4-4 > * { grid-column: span 4; }
   .nt-cols.is-3-3-3-3 > * { grid-column: span 3; }
 }
