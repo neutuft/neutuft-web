@@ -428,10 +428,7 @@ html { scroll-behavior: smooth; }
 .pt-biz .pt-intro + .nt-ph + .pt-catch { margin-top: 0; }
 @media (max-width: 959px) { .pt-biz > h4 { font-size: 18px; padding-top: var(--space-3); border-top: var(--border-hairline) solid var(--line); margin-bottom: var(--space-5); } }
 
-/* KV on Olive (2026-12-13 22:40). Header follows the mode (2026-12-15 統合). */
-.pt-kv { background: var(--brand-olive); color: #ffffff; border-bottom: 0; }
-.pt-kv .nt-hero-en, .pt-kv p.pt-kv-catch, .pt-kv .nt-hero-text p.pt-kv-kana { color: #ffffff; }
-.pt-kv p { color: rgba(255,255,255,.78); }
+/* KV は白（Paper）背景（Hisato 2026-12-16）。上の .pt-kv の Paper 指定がそのまま効く */
 
 /* project photos */
 .nt-pcard img.nt-pcard-media { display: block; width: 100%; height: auto; object-fit: cover; }
