@@ -1,6 +1,6 @@
 /* Site-level glue on top of the design system (bundle.css). Keep this small:
    anything reusable belongs in the design system itself. */
-.site-main { border-top: var(--border-accent) solid transparent; }
+.site-main { border-top: var(--border-strong) solid transparent; }
 .site-section { padding: var(--space-9) 0; }
 @media (min-width: 960px) { .site-section { padding: var(--space-10) 0; } }
 .site-stack { display: flex; flex-direction: column; gap: var(--space-6); }
