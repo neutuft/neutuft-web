@@ -565,7 +565,7 @@ def render(reg, samples, comps, tokens):
 
     # ---- コンポーネント ----
     out.append(h2("components", "コンポーネント"))
-    out.append('<div class="dg-text"><p>コンポーネントは、レイアウト・ページの頭・カラム・コンテンツなどの機能別に部品化し、それぞれにIDを付与しています。見た目ではなく、目的に合ったコンポーネントを使用してください。</p></div>')
+    out.append('<div class="dg-text"><p>コンポーネントは、共通パーツ・カラム・ヒーローセクション・コンテンツ・パーツの5つに分け、それぞれにIDを付与しています。IDの英字は付けたときの分類で、いまの区分とは一致しないものがあります（IDは各サイトの HTML から参照しているため変えていません）。見た目ではなく、目的に合ったコンポーネントを使用してください。</p></div>')
     idx = "".join(
         f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td><td class="st">{" ".join(sorted({SHOW.get(u["site"], u["site"]) for u in m["use"]})) or "—"}</td></tr>'
         for m in reg["modules"])
@@ -573,10 +573,10 @@ def render(reg, samples, comps, tokens):
     groups = {g["key"]: g for g in reg["groups"]}
     shown = {}
     for key, g in groups.items():
-        mods = [m for m in reg["modules"] if m["id"].startswith(key + "-")]
+        mods = [m for m in reg["modules"] if m.get("group") == key]
         if not mods:
             continue
-        out.append(h3(f"group-{key}", f"{key}　{g['name']}"))
+        out.append(h3(f"group-{key}", g["name"]))
         out.append(f'<p class="g-note">{esc(g.get("note", ""))}</p>')
         for m in mods:
             dsn = m.get("ds", [])

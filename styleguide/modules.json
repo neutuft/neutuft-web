@@ -1,39 +1,29 @@
 {
   "groups": [
     {
-      "key": "L",
-      "name": "レイアウト",
-      "note": "ページの外枠。全ページに配置。"
+      "key": "common",
+      "name": "共通パーツ",
+      "note": "ヘッダー・フッターなど、main 要素の外に置き、サイト内で共通に使うパーツ。"
     },
     {
-      "key": "H",
-      "name": "ページの頭",
-      "note": "ページ冒頭に1つのみ配置。"
-    },
-    {
-      "key": "S",
+      "key": "column",
       "name": "カラム",
-      "note": "12列グリッド上のカラム配置。内容は C・A の部品を入れる。スマートフォン（960px 未満）では縦積み。背景色を変える場合は、パターンを nt-band で囲む。"
+      "note": "許容するカラムレイアウト。12列グリッド上に配置し、中には「コンテンツ」と「パーツ」を入れる。スマートフォン（960px 未満）では縦積み。背景色を変える場合は、パターンを nt-band で囲む。"
     },
     {
-      "key": "C",
+      "key": "hero",
+      "name": "ヒーローセクション",
+      "note": "ページの種類ごとのヒーロー。ページ冒頭に1つのみ配置。"
+    },
+    {
+      "key": "content",
       "name": "コンテンツ",
-      "note": "カラム内に配置する内容。"
+      "note": "カラム内で扱うモジュール。"
     },
     {
-      "key": "F",
-      "name": "フォーム",
-      "note": "入力と送信の部品。"
-    },
-    {
-      "key": "P",
-      "name": "商品",
-      "note": "store（BASE）の商品関連。"
-    },
-    {
-      "key": "A",
-      "name": "部品",
-      "note": "コンテンツ内で用いる最小単位の部品。"
+      "key": "parts",
+      "name": "パーツ",
+      "note": "コンテンツ内で用いる最小単位のパーツ（ボタン・リンク・フォームの入力欄など）。"
     }
   ],
   "modules": [
@@ -59,7 +49,8 @@
       ],
       "ds": [
         "Header"
-      ]
+      ],
+      "group": "common"
     },
     {
       "id": "L-02",
@@ -85,7 +76,8 @@
       ],
       "ds": [
         "MobileMenu"
-      ]
+      ],
+      "group": "common"
     },
     {
       "id": "L-03",
@@ -109,7 +101,8 @@
       ],
       "ds": [
         "Footer"
-      ]
+      ],
+      "group": "common"
     },
     {
       "id": "L-04",
@@ -124,7 +117,8 @@
       ],
       "ds": [
         "AnnouncementBar"
-      ]
+      ],
+      "group": "common"
     },
     {
       "id": "L-05",
@@ -133,7 +127,8 @@
       "use": [],
       "ds": [
         "BackToTop"
-      ]
+      ],
+      "group": "common"
     },
     {
       "id": "L-06",
@@ -142,7 +137,8 @@
       "use": [],
       "ds": [
         "Drawer"
-      ]
+      ],
+      "group": "common"
     },
     {
       "id": "L-07",
@@ -151,72 +147,8 @@
       "use": [],
       "ds": [
         "MegaMenu"
-      ]
-    },
-    {
-      "id": "H-01",
-      "name": "ヒーロー",
-      "note": "ページ冒頭。左にテキスト（12列中7列）、右に画像または動画（5列、3:4）。メディアがない場合はテキストのみ（全幅）。",
-      "use": [
-        {
-          "site": "www",
-          "page": "index.html",
-          "sel": "[data-module=\"H-01\"]"
-        },
-        {
-          "site": "www",
-          "page": "workshop.html",
-          "sel": "[data-module=\"H-01\"]"
-        }
       ],
-      "ds": [
-        "Hero"
-      ]
-    },
-    {
-      "id": "H-02",
-      "name": "キービジュアル（文字組み）",
-      "note": "読み・欧文ロゴ・キャッチ・一覧で構成。オリーブ地、ビューポートの高さいっぱい。",
-      "use": [
-        {
-          "site": "works",
-          "page": "index.html",
-          "sel": "[data-module=H-02]"
-        }
-      ],
-      "ds": [
-        "KeyVisual"
-      ]
-    },
-    {
-      "id": "H-04",
-      "name": "ページタイトル",
-      "note": "下層ページ冒頭。パンくずとタイトル（日本語＋英語）。",
-      "use": [
-        {
-          "site": "www",
-          "page": "tufting.html",
-          "sel": "header.nt-pagetitle"
-        }
-      ],
-      "ds": [
-        "PageTitle"
-      ]
-    },
-    {
-      "id": "H-05",
-      "name": "記事タイトル",
-      "note": "記事ページ冒頭。パンくず、カテゴリー、タイトル、リード、任意のメタ情報（日付・執筆者）、メインビジュアル。PC はテキストを 8 列、画像を 12 列・16:9、959px 以下は縦積み・3:2。",
-      "use": [
-        {
-          "site": "www",
-          "page": "tufting/frame.html",
-          "sel": "header.nt-article-head"
-        }
-      ],
-      "ds": [
-        "ArticleTitle"
-      ]
+      "group": "common"
     },
     {
       "id": "S-01",
@@ -231,7 +163,8 @@
       ],
       "ds": [
         "ColumnFull"
-      ]
+      ],
+      "group": "column"
     },
     {
       "id": "S-02",
@@ -253,7 +186,8 @@
       ],
       "ds": [
         "SplitSection"
-      ]
+      ],
+      "group": "column"
     },
     {
       "id": "S-03",
@@ -262,7 +196,8 @@
       "use": [],
       "ds": [
         "ColumnBody"
-      ]
+      ],
+      "group": "column"
     },
     {
       "id": "S-04",
@@ -271,7 +206,8 @@
       "use": [],
       "ds": [
         "Column66"
-      ]
+      ],
+      "group": "column"
     },
     {
       "id": "S-05",
@@ -280,7 +216,8 @@
       "use": [],
       "ds": [
         "Column444"
-      ]
+      ],
+      "group": "column"
     },
     {
       "id": "S-06",
@@ -289,7 +226,90 @@
       "use": [],
       "ds": [
         "Column3333"
-      ]
+      ],
+      "group": "column"
+    },
+    {
+      "id": "H-01",
+      "name": "ヒーロー",
+      "note": "ページ冒頭。左にテキスト（12列中7列）、右に画像または動画（5列、3:4）。メディアがない場合はテキストのみ（全幅）。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "[data-module=\"H-01\"]"
+        },
+        {
+          "site": "www",
+          "page": "workshop.html",
+          "sel": "[data-module=\"H-01\"]"
+        }
+      ],
+      "ds": [
+        "Hero"
+      ],
+      "group": "hero"
+    },
+    {
+      "id": "H-02",
+      "name": "キービジュアル（文字組み）",
+      "note": "読み・欧文ロゴ・キャッチ・一覧で構成。オリーブ地、ビューポートの高さいっぱい。",
+      "use": [
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=H-02]"
+        }
+      ],
+      "ds": [
+        "KeyVisual"
+      ],
+      "group": "hero"
+    },
+    {
+      "id": "H-04",
+      "name": "ページタイトル",
+      "note": "下層ページ冒頭。パンくずとタイトル（日本語＋英語）。",
+      "use": [
+        {
+          "site": "www",
+          "page": "tufting.html",
+          "sel": "header.nt-pagetitle"
+        }
+      ],
+      "ds": [
+        "PageTitle"
+      ],
+      "group": "hero"
+    },
+    {
+      "id": "H-05",
+      "name": "記事タイトル",
+      "note": "記事ページ冒頭。パンくず、カテゴリー、タイトル、リード、任意のメタ情報（日付・執筆者）、メインビジュアル。PC はテキストを 8 列、画像を 12 列・16:9、959px 以下は縦積み・3:2。",
+      "use": [
+        {
+          "site": "www",
+          "page": "tufting/frame.html",
+          "sel": "header.nt-article-head"
+        }
+      ],
+      "ds": [
+        "ArticleTitle"
+      ],
+      "group": "hero"
+    },
+    {
+      "id": "P-02",
+      "name": "商品詳細",
+      "note": "左に商品画像、右に名称・価格・送料・数量・カート投入ボタン・説明。",
+      "use": [
+        {
+          "site": "store",
+          "fragment": "store/fragments.html"
+        }
+      ],
+      "ds": [],
+      "group": "hero"
     },
     {
       "id": "C-01",
@@ -310,7 +330,8 @@
       ],
       "ds": [
         "Prose"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-04",
@@ -330,7 +351,8 @@
       ],
       "ds": [
         "SubHead"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-06",
@@ -339,7 +361,8 @@
       "use": [],
       "ds": [
         "NumberedColumns"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-07",
@@ -355,7 +378,8 @@
       ],
       "ds": [
         "NumberedList"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-09",
@@ -370,7 +394,8 @@
       ],
       "ds": [
         "Card"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-13",
@@ -386,7 +411,8 @@
       ],
       "ds": [
         "Note"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-14",
@@ -402,7 +428,8 @@
       ],
       "ds": [
         "LinkList"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-16",
@@ -417,7 +444,8 @@
       ],
       "ds": [
         "Faq"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-17",
@@ -443,7 +471,8 @@
       ],
       "ds": [
         "SpecList"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-20",
@@ -458,7 +487,8 @@
       ],
       "ds": [
         "CtaSection"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-21",
@@ -473,7 +503,8 @@
       ],
       "ds": [
         "SocialLinks"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-23",
@@ -489,7 +520,8 @@
       ],
       "ds": [
         "Lightbox"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-24",
@@ -505,7 +537,8 @@
       ],
       "ds": [
         "Embed"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-25",
@@ -514,7 +547,8 @@
       "use": [],
       "ds": [
         "PageToc"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-26",
@@ -523,7 +557,8 @@
       "use": [],
       "ds": [
         "Pagination"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-27",
@@ -538,7 +573,8 @@
       ],
       "ds": [
         "PrevNext"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-30",
@@ -547,7 +583,8 @@
       "use": [],
       "ds": [
         "FilterBar"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-31",
@@ -556,7 +593,8 @@
       "use": [],
       "ds": [
         "Quote"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-33",
@@ -565,7 +603,8 @@
       "use": [],
       "ds": [
         "Notice"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-34",
@@ -574,7 +613,8 @@
       "use": [],
       "ds": [
         "EmptyState"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-35",
@@ -583,7 +623,8 @@
       "use": [],
       "ds": [
         "Gallery"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-36",
@@ -592,7 +633,8 @@
       "use": [],
       "ds": [
         "VerticalCatch"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-37",
@@ -601,7 +643,8 @@
       "use": [],
       "ds": [
         "ImageSlider"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-38",
@@ -610,7 +653,8 @@
       "use": [],
       "ds": [
         "Carousel"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-39",
@@ -619,7 +663,8 @@
       "use": [],
       "ds": [
         "StepNav"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-40",
@@ -628,7 +673,8 @@
       "use": [],
       "ds": [
         "Tabs"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-41",
@@ -637,7 +683,8 @@
       "use": [],
       "ds": [
         "ParentSection"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-43",
@@ -646,7 +693,8 @@
       "use": [],
       "ds": [
         "Flow"
-      ]
+      ],
+      "group": "content"
     },
     {
       "id": "C-44",
@@ -661,118 +709,8 @@
       ],
       "ds": [
         "FeatureCards"
-      ]
-    },
-    {
-      "id": "F-01",
-      "name": "入力欄",
-      "note": "ラベル付きの1行入力欄。",
-      "use": [],
-      "ds": [
-        "FormField"
-      ]
-    },
-    {
-      "id": "F-02",
-      "name": "選択肢",
-      "note": "チェックボックスとラジオボタン。",
-      "use": [],
-      "ds": [
-        "Choice"
-      ]
-    },
-    {
-      "id": "F-03",
-      "name": "セレクト",
-      "note": "選択肢が多い場合のプルダウン。",
-      "use": [],
-      "ds": [
-        "Select"
-      ]
-    },
-    {
-      "id": "F-04",
-      "name": "複数行の入力欄",
-      "note": "問い合わせ内容等の複数行入力欄。",
-      "use": [],
-      "ds": [
-        "TextArea"
-      ]
-    },
-    {
-      "id": "F-05",
-      "name": "フォームの組み方",
-      "note": "入力欄を組み合わせたフォーム全体。",
-      "use": [],
-      "ds": [
-        "FormLayout"
-      ]
-    },
-    {
-      "id": "F-06",
-      "name": "送信結果",
-      "note": "送信の成功／失敗の通知。",
-      "use": [],
-      "ds": [
-        "FormStatus"
-      ]
-    },
-    {
-      "id": "F-07",
-      "name": "検索ボックス",
-      "note": "入力欄と「検索」ボタン。虫眼鏡アイコンは用いない。",
-      "use": [],
-      "ds": [
-        "SearchBox"
-      ]
-    },
-    {
-      "id": "F-08",
-      "name": "スイッチ",
-      "note": "即時に反映される設定のオン／オフ。送信を伴うものはチェックボックス（F-02）を用いる。",
-      "use": [],
-      "ds": [
-        "Switch"
-      ]
-    },
-    {
-      "id": "F-09",
-      "name": "コンボボックス",
-      "note": "入力しながら候補から選択できる欄。候補外の値も入力可能。",
-      "use": [],
-      "ds": [
-        "ComboBox"
-      ]
-    },
-    {
-      "id": "F-10",
-      "name": "日付入力",
-      "note": "日付の入力欄。端末標準のカレンダーを使用。",
-      "use": [],
-      "ds": [
-        "DateInput"
-      ]
-    },
-    {
-      "id": "F-11",
-      "name": "ファイル選択",
-      "note": "画像等の選択またはドロップ欄。形式・容量・枚数の上限を必ず明記。",
-      "use": [],
-      "ds": [
-        "FileUpload"
-      ]
-    },
-    {
-      "id": "P-02",
-      "name": "商品詳細",
-      "note": "左に商品画像、右に名称・価格・送料・数量・カート投入ボタン・説明。",
-      "use": [
-        {
-          "site": "store",
-          "fragment": "store/fragments.html"
-        }
       ],
-      "ds": []
+      "group": "content"
     },
     {
       "id": "A-01",
@@ -788,7 +726,8 @@
       ],
       "ds": [
         "Button"
-      ]
+      ],
+      "group": "parts"
     },
     {
       "id": "A-03",
@@ -809,7 +748,8 @@
       ],
       "ds": [
         "TextLink"
-      ]
+      ],
+      "group": "parts"
     },
     {
       "id": "A-04",
@@ -830,7 +770,8 @@
       ],
       "ds": [
         "Tag"
-      ]
+      ],
+      "group": "parts"
     },
     {
       "id": "A-05",
@@ -846,7 +787,8 @@
       ],
       "ds": [
         "Figure"
-      ]
+      ],
+      "group": "parts"
     },
     {
       "id": "A-07",
@@ -855,7 +797,8 @@
       "use": [],
       "ds": [
         "Divider"
-      ]
+      ],
+      "group": "parts"
     },
     {
       "id": "A-08",
@@ -870,7 +813,8 @@
       ],
       "ds": [
         "Breadcrumb"
-      ]
+      ],
+      "group": "parts"
     },
     {
       "id": "A-09",
@@ -885,7 +829,8 @@
       ],
       "ds": [
         "LanguageSwitch"
-      ]
+      ],
+      "group": "parts"
     },
     {
       "id": "A-10",
@@ -894,7 +839,8 @@
       "use": [],
       "ds": [
         "PictureSlot"
-      ]
+      ],
+      "group": "parts"
     },
     {
       "id": "A-11",
@@ -903,7 +849,118 @@
       "use": [],
       "ds": [
         "Progress"
-      ]
+      ],
+      "group": "parts"
+    },
+    {
+      "id": "F-01",
+      "name": "入力欄",
+      "note": "ラベル付きの1行入力欄。",
+      "use": [],
+      "ds": [
+        "FormField"
+      ],
+      "group": "parts"
+    },
+    {
+      "id": "F-02",
+      "name": "選択肢",
+      "note": "チェックボックスとラジオボタン。",
+      "use": [],
+      "ds": [
+        "Choice"
+      ],
+      "group": "parts"
+    },
+    {
+      "id": "F-03",
+      "name": "セレクト",
+      "note": "選択肢が多い場合のプルダウン。",
+      "use": [],
+      "ds": [
+        "Select"
+      ],
+      "group": "parts"
+    },
+    {
+      "id": "F-04",
+      "name": "複数行の入力欄",
+      "note": "問い合わせ内容等の複数行入力欄。",
+      "use": [],
+      "ds": [
+        "TextArea"
+      ],
+      "group": "parts"
+    },
+    {
+      "id": "F-05",
+      "name": "フォームの組み方",
+      "note": "入力欄を組み合わせたフォーム全体。",
+      "use": [],
+      "ds": [
+        "FormLayout"
+      ],
+      "group": "parts"
+    },
+    {
+      "id": "F-06",
+      "name": "送信結果",
+      "note": "送信の成功／失敗の通知。",
+      "use": [],
+      "ds": [
+        "FormStatus"
+      ],
+      "group": "parts"
+    },
+    {
+      "id": "F-07",
+      "name": "検索ボックス",
+      "note": "入力欄と「検索」ボタン。虫眼鏡アイコンは用いない。",
+      "use": [],
+      "ds": [
+        "SearchBox"
+      ],
+      "group": "parts"
+    },
+    {
+      "id": "F-08",
+      "name": "スイッチ",
+      "note": "即時に反映される設定のオン／オフ。送信を伴うものはチェックボックス（F-02）を用いる。",
+      "use": [],
+      "ds": [
+        "Switch"
+      ],
+      "group": "parts"
+    },
+    {
+      "id": "F-09",
+      "name": "コンボボックス",
+      "note": "入力しながら候補から選択できる欄。候補外の値も入力可能。",
+      "use": [],
+      "ds": [
+        "ComboBox"
+      ],
+      "group": "parts"
+    },
+    {
+      "id": "F-10",
+      "name": "日付入力",
+      "note": "日付の入力欄。端末標準のカレンダーを使用。",
+      "use": [],
+      "ds": [
+        "DateInput"
+      ],
+      "group": "parts"
+    },
+    {
+      "id": "F-11",
+      "name": "ファイル選択",
+      "note": "画像等の選択またはドロップ欄。形式・容量・枚数の上限を必ず明記。",
+      "use": [],
+      "ds": [
+        "FileUpload"
+      ],
+      "group": "parts"
     }
   ]
 }
