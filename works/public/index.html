@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="css/tokens.css?v=48db1ce8" rel="stylesheet"/>
-<link href="css/neutuft.css?v=3619b647" rel="stylesheet"/>
+<link href="css/neutuft.css?v=95b89db3" rel="stylesheet"/>
 <link href="css/site.css?v=898c495d" rel="stylesheet"/>
 <!-- GA4 (Neutuft - GA4; only on *.neutuft.jp) --><script>(function(i){if(!/(^|\.)neutuft\.jp$/.test(location.hostname))return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+i;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",i)})("G-89N89RFT4Q");</script>
 </head>
@@ -251,6 +251,13 @@
 <div class="nt-foot-bottom"><ul class="nt-foot-legal"></ul><small>© 2026 Neutuft</small></div>
 </div></div></footer>
 <script>
+  // メガメニュー：項目を選んだら閉じる（ポインタが離れたら再び開ける）
+  document.querySelectorAll('.nt-mega-item').forEach(function (li) {
+    li.querySelectorAll('.nt-mega-panel a').forEach(function (a) {
+      a.addEventListener('click', function () { li.classList.add('is-closed'); a.blur(); });
+    });
+    li.addEventListener('mouseleave', function () { li.classList.remove('is-closed'); });
+  });
   document.querySelectorAll('.nt-sitemenu a').forEach(function (a) {
     a.addEventListener('click', function () { a.closest('details').removeAttribute('open'); });
   });

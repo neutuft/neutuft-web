@@ -625,3 +625,8 @@ img { max-width: 100%; display: block; }
 .nt-foot-legal:empty { display: none; }
 @media (max-width: 959px) { .nt-sitehead { display: none; } }
 @media (min-width: 960px) { .nt-sitemenu { display: none; } }
+
+/* メガメニュー（2026-12-15 Hisato）：ヘッダー下から画面の下端まで覆う。ナビからパネルへ移る間に閉じない */
+.nt-sitehead .nt-mega-panel { min-height: calc(100vh - var(--header-height) - 1px); min-height: calc(100svh - var(--header-height) - 1px); align-content: start; border-bottom: 0; box-sizing: border-box; }
+.nt-mega-panel::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--space-9)); height: var(--space-9); }
+.nt-mega-item.is-closed .nt-mega-panel { display: none; }
