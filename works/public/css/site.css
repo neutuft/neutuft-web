@@ -113,7 +113,7 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 /* parent: one column, full width; rule + larger heading */
 .pt-parent { padding-top: var(--space-9); }
 @media (min-width: 960px) { .pt-parent { padding-top: var(--space-10); } }
-.pt-parent-head { display: flex; align-items: baseline; gap: var(--space-4); border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); margin-bottom: var(--space-7); }
+.pt-parent-head { display: flex; align-items: baseline; gap: var(--space-4); border-top: var(--border-strong) solid var(--line); padding-top: var(--space-4); margin-bottom: var(--space-7); }
 .pt-parent-head h2 { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.5; letter-spacing: .04em; }
 .pt-word { display: block; font-size: 16px; line-height: 1.5; color: var(--ink-muted); }
 .pt-parent-head .pt-word { display: inline; }
@@ -219,7 +219,7 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .nt-hero > .nt-hero-text { grid-column: 1 / -1; }
 
 /* key visual: full-bleed Olive band, one column */
-.pt-kv { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: var(--space-10) 24px; background: var(--brand-olive); color: #ffffff; border-top: var(--border-accent) solid var(--accent); display: block; min-height: 60vh; box-sizing: border-box; display: flex; align-items: flex-end; }
+.pt-kv { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: var(--space-10) 24px; background: var(--brand-olive); color: #ffffff; border-top: var(--border-strong) solid var(--accent); display: block; min-height: 60vh; box-sizing: border-box; display: flex; align-items: flex-end; }
 @media (min-width: 640px) { .pt-kv { padding-left: 32px; padding-right: 32px; } }
 @media (min-width: 960px) { .pt-kv { padding: var(--space-10) 64px; min-height: 72vh; } }
 .pt-kv > .nt-hero-text { width: 100%; max-width: var(--container-max, 1152px); margin: 0 auto; gap: var(--space-5); }
@@ -424,7 +424,7 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .pt-biz > h4 .pt-en { display: block; font-size: 14px; font-weight: 400; color: var(--ink-muted); line-height: 1.6; }
 .pt-biz .pt-catch { margin: 0 0 var(--space-3); font-size: 20px; font-weight: 500; line-height: 1.7; letter-spacing: .04em; }
 .pt-biz .pt-subblock { margin-top: var(--space-7); }
-.pt-biz > .pt-subblock:first-of-type { margin-top: 0; }
+.pt-biz > h4 + .pt-subblock { margin-top: 0; }
 .pt-biz .pt-intro + .nt-ph + .pt-catch { margin-top: 0; }
 @media (max-width: 959px) { .pt-biz > h4 { font-size: 18px; padding-top: var(--space-3); border-top: var(--border-hairline) solid var(--line); margin-bottom: var(--space-5); } }
 
@@ -442,3 +442,19 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .pt-parent.nt-cta .pt-parent-body > .nt-btn { align-self: flex-start; }
 .pt-parent.nt-cta .nt-cta-title { font-size: 20px; line-height: 1.7; letter-spacing: .04em; }
 .pt-parent.nt-cta .nt-cta-note { margin: 0; font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); }
+
+/* 写真（2026-12-15） */
+.pt-biz-img { display: block; width: 100%; height: auto; margin: 0 0 var(--space-6); }
+.pt-biz .pt-intro + .pt-biz-img + .pt-catch { margin-top: 0; }
+.pt-portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; max-width: none; }
+
+/* 2026-12-15: C-19 廃止 → 代表者名は C-04 中見出し（日本語＋英語） */
+.pt-person { margin: var(--space-4) 0 0; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: .06em; }
+.pt-person .nt-word { font-weight: 400; }
+.pt-person + .pt-subblock { margin-top: var(--space-7); }
+
+/* 2026-12-15: S-02 を DS の nt-split（h3）に置き換え。親の左寄せ余白は不要 */
+@media (min-width: 960px) { .pt-parent-body.is-split { margin-left: 0; } }
+.pt-parent-body.is-split > .nt-split:first-child { padding-top: 0; }
+.nt-split .pt-subblock + .pt-subblock { margin-top: var(--space-8); }
+.nt-split .pt-subblock > .nt-subhead { margin-bottom: var(--space-3); }
