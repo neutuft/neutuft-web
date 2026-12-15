@@ -74,12 +74,12 @@
         },
         {
           "source": "/project",
-          "destination": "https://works.neutuft.jp/#creative",
+          "destination": "https://biz.neutuft.jp/#creative",
           "type": 301
         },
         {
           "source": "/project/**",
-          "destination": "https://works.neutuft.jp/#creative",
+          "destination": "https://biz.neutuft.jp/#creative",
           "type": 301
         }
       ]

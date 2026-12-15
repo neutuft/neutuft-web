@@ -21,7 +21,7 @@ export const footer = {
     { label: 'サイトポリシー', href: '/legal/sitepolicy' },
   ],
   related: [
-    { label: 'Neutuft 事業案内', href: 'https://works.neutuft.jp/' },
+    { label: 'Neutuft 事業案内', href: 'https://biz.neutuft.jp/' },
     { label: 'Neutuft Store', href: 'https://store.neutuft.jp/' },
     { label: '工作室 もくもくはりねずみ', href: 'https://mokuhari.com/' },
   ],
