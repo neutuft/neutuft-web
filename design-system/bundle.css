@@ -700,3 +700,7 @@ html { scroll-behavior: smooth; }
    閉じる = ポインタが離れて 250ms 後、フォーカスが外へ出たとき、Esc。ナビの他のリンクはそのまま機能する。 */
 .nt-mega-item > a[aria-expanded="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .nt-sitehead .nt-mega-panel { box-shadow: none; }
+
+/* フッター：サイト内の規約・資料系のリンク（デザインシステム等）。法的表記と同じ見た目で、関連サイトの上に置く */
+.nt-foot-docs { grid-column: 1 / -1; }
+.nt-foot-legal a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
