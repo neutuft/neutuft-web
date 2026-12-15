@@ -796,3 +796,6 @@ main section.nt-cols { padding-top: var(--space-10); }
   .nt-article-head h1 { font-size: 32px; }
   .nt-article-mv img { aspect-ratio: 16 / 9; }
 }
+
+/* ページ内リンクの着地位置：アンカー（id）は見出しに付け、見出しを画面上端から 48px の位置に揃える */
+[id]:is(h1, h2, h3, h4, h5, h6, .nt-parent-head) { scroll-margin-top: var(--space-7); }

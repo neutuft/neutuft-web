@@ -1,5 +1,5 @@
 /* punctum — page layout on top of the Neutuft (Paper) components */
-html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
+html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .skip { position: absolute; left: -9999px; }
@@ -458,3 +458,4 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .pt-parent-body.is-split > .nt-split:first-child { padding-top: 0; }
 .nt-split .pt-subblock + .pt-subblock { margin-top: var(--space-8); }
 .nt-split .pt-subblock > .nt-subhead { margin-bottom: var(--space-3); }
+.pt-parent-head[id] { scroll-margin-top: var(--space-7); }
