@@ -2,9 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import { getNews, fmtDate } from '../../lib/cms.js';
 export async function getStaticPaths() {
-  return (await getNews()).map((n) => ({ params: { id: n.id }, props: { n } }));
+  // getNews() は新しい順。前の記事 = ひとつ古い記事、次の記事 = ひとつ新しい記事
+  const list = await getNews();
+  return list.map((n, i) => ({ params: { id: n.id }, props: { n, prev: list[i + 1], next: list[i - 1] } }));
 }
-const { n } = Astro.props;
+const { n, prev, next } = Astro.props;
 const cat = Array.isArray(n.category) ? n.category[0] : n.category;
 ---
 <Base title={n.title} current="/news">
@@ -16,6 +18,12 @@ const cat = Array.isArray(n.category) ? n.category[0] : n.category;
         <div set:html={n.body} />
         <ul class="nt-linklist" data-module="C-14">{n.link && <li><a class="nt-link" data-module="A-03" href={n.link} target={n.link.startsWith('http') ? '_blank' : undefined} rel="noopener">{n.linkLabel || '詳しく見る'}</a></li>}<li><a class="nt-link" data-module="A-03" href="/news">おしらせの一覧</a></li></ul>
       </div>
+    </section>
+    <section class="nt-cols" data-module="S-01">
+      <nav class="nt-prevnext" data-module="C-27" aria-label="前後のおしらせ">
+        {prev ? <a href={`/news/${prev.id}`}><small>前の記事</small><span>{prev.title}</span></a> : <a href="/news"><small>おしらせの一覧</small><span>おしらせ</span></a>}
+        {next ? <a href={`/news/${next.id}`}><small>次の記事</small><span>{next.title}</span></a> : <a href="/news"><small>おしらせの一覧</small><span>おしらせ</span></a>}
+      </nav>
     </section>
   </div>
 </Base>
