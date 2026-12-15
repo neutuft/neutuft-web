@@ -443,8 +443,26 @@ def render(reg, samples, comps, tokens):
                '<li>新しいワークショップのページを作る：ページ構成をコンポーネントIDで指定し、既存の部品で組む。</li>'
                '<li>チラシのデザインを外部に依頼する：本ページのURLを渡し、「ブランド」「基本デザイン」「媒体ごとの使い方」を参照してもらう。</li>'
                '<li>イベント主催者が Neutuft を紹介する：「ブランドアセット」からロゴ・写真・紹介文を取得してもらう。</li>'
-               '<li>Instagram の告知画像を作る：「媒体ごとの使い方 > SNS」のモードと比率に従う。</li>'
+               ''
                '<li>生成AIで案内文を下書きする：「言葉づかい」を指示に添え、公開前に人が確認する。</li></ul></div>')
+
+    out.append(h3("resource-management", "リソース管理"))
+    out.append('<div class="dg-text"><p>デザインシステムの正本は、GitHub の非公開リポジトリ neutuft/neutuft-web で一元管理しています。各サイトと本ページは、このリポジトリから生成・公開します。</p>'
+               '<h4>正本の所在</h4>'
+               '<table class="tk"><thead><tr><th>リソース</th><th>場所（リポジトリ内）</th></tr></thead><tbody>'
+               '<tr><td>デザイントークン（色・文字・余白・モーション）</td><td>design-system/tokens.json</td></tr>'
+               '<tr><td>コンポーネントのスタイル</td><td>design-system/bundle.css</td></tr>'
+               '<tr><td>フォント</td><td>design-system/fonts（ライセンスは design-system/licenses）</td></tr>'
+               '<tr><td>コンポーネントID台帳</td><td>styleguide/modules.json</td></tr>'
+               '<tr><td>ロゴ・写真・紹介文</td><td>styleguide/brand（ロゴは SVG が正本、PNG は SVG から書き出し）</td></tr>'
+               '<tr><td>本ページ</td><td>styleguide/build.py で生成し、works.neutuft.jp/design に公開</td></tr>'
+               '</tbody></table>'
+               '<h4>更新の流れ</h4><ol>'
+               '<li>変更は作業用ブランチで行い、テスト環境で表示を確認します。</li>'
+               '<li>代表が承認した変更のみを main ブランチに統合します。統合と同時に、各サイトと本ページへ自動で反映されます。</li>'
+               '<li>新しい部品は、先に modules.json へIDを登録してから実装します。</li></ol>'
+               '<h4>変更履歴と権限</h4>'
+               '<p>変更履歴は Git のコミット履歴で管理し、過去の状態に戻せます。リポジトリの閲覧・編集が必要な協業パートナーには、個別に権限を付与します。</p></div>')
 
     out.append(h3("references", "リファレンス"))
     out.append('<div class="dg-text"><p>形式の模倣ではなく、設計思想と Neutuft の規模に適合する部分のみを採用しています。</p>'
