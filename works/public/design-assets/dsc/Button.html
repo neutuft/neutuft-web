@@ -2,8 +2,8 @@
 <html lang="ja" data-theme="olive" data-sg-id="ds-Button">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>ds-Button</title>
-<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=9e7ee4ab">
-<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=26c2ab29">
+<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=92c8fa70">
+<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=35fcce84">
 
 <style>
 html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
@@ -11,10 +11,15 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
+<div id="sg-root" class="" style="display:flow-root">
 
 <div class="nt-stage"><button class="nt-btn nt-btn-primary">予約する</button><button class="nt-btn">日程をリクエストする</button><button class="nt-btn" disabled="">満席</button></div>
 

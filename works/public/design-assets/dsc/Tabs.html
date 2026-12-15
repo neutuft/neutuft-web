@@ -2,8 +2,8 @@
 <html lang="ja" data-theme="olive" data-sg-id="ds-Tabs">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>ds-Tabs</title>
-<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=9e7ee4ab">
-<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=26c2ab29">
+<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=92c8fa70">
+<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=35fcce84">
 
 <style>
 html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
@@ -11,10 +11,15 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
 </style>
 </head>
 <body >
-<div id="sg-root" style="display:flow-root">
+<div id="sg-root" class="" style="display:flow-root">
 
 <div class="nt-stage col"><div class="nt-tabs"><div aria-label="料金" role="tablist"><button aria-controls="p1" aria-selected="true" id="t1" role="tab">ひとりで</button><button aria-controls="p2" aria-selected="false" id="t2" role="tab" tabindex="-1">ふたりで</button><button aria-controls="p3" aria-selected="false" id="t3" role="tab" tabindex="-1">法人・団体</button></div>
 <div aria-labelledby="t1" id="p1" role="tabpanel"><p style="margin:0">13,000円。材料費・道具の使用料を含みます。</p></div><div aria-labelledby="t2" hidden="" id="p2" role="tabpanel"><p style="margin:0">ひとり 12,000円。同じ日にお申し込みください。</p></div><div aria-labelledby="t3" hidden="" id="p3" role="tabpanel"><p style="margin:0">人数と内容に合わせてお見積もりします。</p></div></div></div>
