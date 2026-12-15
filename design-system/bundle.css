@@ -58,8 +58,10 @@ img { max-width: 100%; display: block; }
 .nt-chip.is-muted { color: var(--ink-subtle); }
 
 /* Text link */
-.nt-link { display: inline-flex; align-items: baseline; gap: var(--space-2); font-size: 14px; line-height: 1.5; letter-spacing: .04em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.nt-link::after { content: "\2192"; text-decoration: none; display: inline-block; }
+.nt-link { display: inline; font-size: 14px; line-height: 1.5; letter-spacing: .04em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+/* 矢印は下線の外。サイト内・外部 = →、ページ内 = ↓（2026-12-15） */
+.nt-link::after { content: "\2192"; display: inline-block; margin-left: var(--space-2); text-decoration: none; }
+.nt-link[href^="#"]::after { content: "\2193"; }
 .nt-link:hover { color: var(--accent-ink); }
 
 /* Button */

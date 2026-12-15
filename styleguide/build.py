@@ -257,6 +257,17 @@ def main():
 
     (PUB / "design.html").write_text(render(reg, samples, comps, tokens), encoding="utf-8")
     n = sum(len(v) for v in samples.values())
+    # CDN キャッシュ対策：bundle.css / tokens.css に内容のハッシュを付ける
+    import hashlib
+    for css in ("bundle.css", "tokens.css"):
+        cp = OUT / "ds" / css
+        if cp.exists():
+            hv = hashlib.md5(cp.read_bytes()).hexdigest()[:8]
+            for f in [PUB / "design.html", *OUT.rglob("*.html")]:
+                t = f.read_text(encoding="utf-8")
+                t2 = re.sub(r'(ds/' + css.replace(".", r"\.") + r')(\?v=[0-9a-f]+)?"', rf'\1?v={hv}"', t)
+                if t2 != t:
+                    f.write_text(t2, encoding="utf-8")
     print(f"modules {len(reg['modules'])}, samples {n}, ds components {sum(len(v) for v in comps.values())}")
 
 
@@ -469,7 +480,8 @@ def render(reg, samples, comps, tokens):
     out.append(h3("link-text", "リンクテキスト"))
     out.append('<div class="dg-text"><ul>'
                '<li>〔確定〕文中リンクは禁止します。リンクは文から分離し、単独の行（リンク一覧またはボタン）として配置します。</li>'
-               '<li>リンクは下線と「→」で示します。別サイトを別タブで開くリンクには「↗」を付します。</li>'
+               '<li>リンクは下線と矢印で示します。下線はリンクテキストのみに付け、矢印には付けません。</li>'
+               '<li>矢印はリンク先で使い分けます。サイト内・外部ページへは「→」、同じページ内の見出しへは「↓」、別サイトを別タブで開く場合は「↗」です。</li>'
                '<li>言語切替は「English」の文字で示します。</li>'
                '<li>部品は A-03 テキストリンクを用います。</li></ul></div>')
 
