@@ -266,7 +266,7 @@ BRAND_PHOTOS = [
     ("pile-extra.webp", "個展「Pile EXTRA」の展示"),
     ("bcf2023.webp", "文京クラフトフェスティバル2023のワークショップ"),
 ]
-CONTACT_NOTE = ('<p class="ba-note">使用の際は、メールまたは LINE でご連絡ください。</p>'
+CONTACT_NOTE = ('<p class="ba-note">ご使用の際は、事前にメールまたは LINE でご連絡ください。</p>'
                 '<ul class="ba-links"><li><a href="mailto:info@neutuft.jp">info@neutuft.jp にメールする</a></li>'
                 '<li><a href="https://lin.ee/ZUmjWSy" target="_blank" rel="noopener">LINE で連絡する ↗</a></li></ul>')
 
@@ -283,7 +283,7 @@ def make_brand():
     for fn, _ in BRAND_PHOTOS:
         shutil.copy(PUB / "images" / fn, dst / "photos" / fn)
     t = json.loads((src / "texts.json").read_text(encoding="utf-8"))
-    lines = ["Neutuft 紹介テキスト", "使用の際は、メール（info@neutuft.jp）または LINE（https://lin.ee/ZUmjWSy）でご連絡ください。", ""]
+    lines = ["Neutuft 紹介テキスト", "ご使用の際は、事前にメール（info@neutuft.jp）または LINE（https://lin.ee/ZUmjWSy）でご連絡ください。", ""]
     lines += [f"{k}：{v}" for k, v in t["names"]] + [""]
     for x in t["texts"]:
         lines += [f"■ {x['label']}（{len(x['text'].replace(chr(10), ''))}字）", f"用途：{x['use']}", x["text"], ""]
@@ -310,15 +310,15 @@ def brand_html():
         f'<button type="button" class="ba-copy" data-target="bt-{x["id"]}">コピー</button></div><p class="ba-use">用途：{esc(x["use"])}</p>'
         f'<p class="ba-body" id="bt-{x["id"]}">{esc(x["text"]).replace(chr(10), "<br>")}</p></div>' for x in t["texts"])
     return badge(
-        '<div class="dg-text"><p>Neutuft を紹介するときに使える素材です。協業パートナーの方や、取材・イベントでご紹介いただく方は、ここからダウンロードしてください。</p>'
+        '<div class="dg-text"><p>Neutuft の紹介に用いる素材です。協業パートナー、取材・イベント等で Neutuft を紹介される方を対象としています。</p>'
         f'{CONTACT_NOTE}'
-        f'<p><a class="nt-btn nt-btn-primary" href="{B}/neutuft-brand-assets.zip" download>すべてまとめてダウンロード（zip）</a></p></div>'
-        '<h4 class="ba-h">ロゴ</h4><div class="dg-text"><p>形と比率は変えずに使ってください。色はオリーブと白の2つです。明るい背景にはオリーブ、暗い背景や写真の上には白を使います。</p></div>'
+        f'<p><a class="nt-btn nt-btn-primary" href="{B}/neutuft-brand-assets.zip" download>一括ダウンロード（zip）</a></p></div>'
+        '<h4 class="ba-h">ロゴ</h4><div class="dg-text"><p>形状・比率の変更は不可です。色はオリーブと白の2種で、明るい背景にはオリーブ、暗い背景および写真上には白を用います。</p></div>'
         f'<div class="ba-grid">{"".join(logos)}</div>'
-        '<h4 class="ba-h">写真</h4><div class="dg-text"><p>写真に文字やフィルターを重ねず、そのまま使ってください。ワークショップの写真は、これから追加します。</p></div>'
+        '<h4 class="ba-h">写真</h4><div class="dg-text"><p>文字・フィルターを重ねず、無加工で使用してください。ワークショップの写真は追加予定です。</p></div>'
         f'<div class="ba-grid">{photos}</div>'
-        '<h4 class="ba-h">紹介テキスト 〔案〕</h4><div class="dg-text"><p>用途と長さに合わせて選んでください。文の一部を変えたいときは、ご相談ください。</p>'
-        f'<ul class="ba-links"><li><a href="{B}/neutuft-texts.txt" download>テキストファイルでダウンロード</a></li></ul>'
+        '<h4 class="ba-h">紹介テキスト 〔案〕</h4><div class="dg-text"><p>用途と文字数に応じて選択してください。文言の変更を希望される場合はご相談ください。</p>'
+        f'<ul class="ba-links"><li><a href="{B}/neutuft-texts.txt" download>テキストファイルをダウンロード</a></li></ul>'
         f'<table class="tk">{names}</table></div><div class="ba-texts">{texts}</div>'
         '<script>document.querySelectorAll(".ba-copy").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.dataset.target).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent="コピーしました";setTimeout(function(){b.textContent="コピー"},1500)})})});</script>'
     )
@@ -382,38 +382,38 @@ def render(reg, samples, comps, tokens):
     out.append(h2("introduction", "はじめに"))
     out.append(f'<div class="dg-text">{md(intro_md)}</div>')
     out.append(h3("design-system", "デザインシステムとは"))
-    out.append('<div class="dg-text"><p>Neutuft のデザインシステムは、だれが、どの媒体でつくっても、同じ「Neutuft らしさ」で届けるための共通の土台です。次の3つのために整えています。</p>'
+    out.append('<div class="dg-text"><p>本デザインシステムは、制作者・媒体を問わず、一貫した Neutuft の表現を実現するための共通基盤です。目的は次の3点です。</p>'
                '<ul>'
-               '<li>そろえる：ウェブサイト、オンラインストア、紙、SNS、映像のどこで出会っても、同じ屋号の、同じ考え方のものだとわかるようにします。</li>'
-               '<li>いっしょにつくる：協業するパートナーが、Neutuft に毎回たずねなくても、同じ拠りどころから判断できるようにします。</li>'
-               '<li>つづける：見た目や言葉をそのつど一から決めずに済むようにして、小さな事業でも品質を保ったまま発信をつづけられるようにします。</li>'
+               '<li>一貫性：ウェブサイト・オンラインストア・紙・SNS・映像のいずれにおいても、同一のブランドとして認識される表現を保つ。</li>'
+               '<li>協業：協業パートナーが、都度の確認なしに共通の基準で判断・制作できる状態をつくる。</li>'
+               '<li>継続性：表現の判断を都度ゼロから行う工数を削減し、小規模な体制でも品質を保った発信を継続する。</li>'
                '</ul>'
-               '<p>決まりごとは、増やすことより、迷わないことを大切にします。必要になったものから足していきます。</p></div>')
+               '<p>規則は網羅性より判断の明確さを優先し、必要が生じた時点で追加します。</p></div>')
     out.append(h3("how-to-use", "使い方"))
-    out.append('<div class="dg-text"><p>ページの構成は、コンポーネントのIDを上から順に並べて指定します。例：「L-01 → H-04 → S-02（C-01, C-15）→ C-20 → L-03」。'
-               '新しい部品が要るときは、先にIDを決めて <code>styleguide/modules.json</code> に足してから作ります。</p>'
+    out.append('<div class="dg-text"><p>ページ構成は、コンポーネントIDを上から順に列挙して指定します。例：「L-01 → H-04 → S-02（C-01, C-15）→ C-20 → L-03」。'
+               '新規の部品は、先にIDを採番して <code>styleguide/modules.json</code> に登録してから制作します。</p>'
                f'{md(sec["部品の組み立て"])}'
-               '<p>見本はすべて実際の HTML と CSS で表示していて、写真は placehold.jp のダミー画像です。</p></div>')
+               '<p>見本はすべて実装済みの HTML・CSS で表示しています。写真は placehold.jp のダミー画像です。</p></div>')
     idx = "".join(
         f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td><td class="st">{" ".join(sorted({u["site"] for u in m["use"]})) or "—"}</td></tr>'
         for m in reg["modules"])
     out.append(f'<details class="dg-fold"><summary>IDの一覧を開く（{len(reg["modules"])}個）</summary><table class="sg-index"><thead><tr><th>ID</th><th>名前</th><th>原本の名前</th><th>使っているサイト</th></tr></thead><tbody>{idx}</tbody></table></details>')
 
     out.append(h3("references", "リファレンス"))
-    out.append('<div class="dg-text"><p>このデザインシステムは、次の3つを参考にしています。形をそのまま写すのではなく、考え方と、Neutuft の規模に合う部分だけを取り入れています。</p>'
+    out.append('<div class="dg-text"><p>本デザインシステムが参照している事例は次の3点です。形式の模倣ではなく、設計思想と、Neutuft の規模に適合する部分のみを採用しています。</p>'
                '<table class="tk"><thead><tr><th>リファレンス</th><th>参考にした部分</th><th>どう取り入れたか</th></tr></thead><tbody>'
                '<tr><td rowspan="3">ヘルムート・シュミットによる大塚製薬の仕事</td>'
-               '<td>文字と余白だけで成り立つ静かなタイポグラフィ</td><td>装飾を足さず、文字の大きさの差を小さく保ち、情報の強弱を位置・余白・線で表します。</td></tr>'
-               '<tr><td>非対称の配置</td><td>左右対称に並べず、12列の段組の上で左に寄せて組み、余白を残すものとして設計します。</td></tr>'
-               '<tr><td>和文と欧文の共存</td><td>和文と欧文、縦組みと横組みを、同じ段組と同じ行送りの上で並べます。</td></tr>'
+               '<td>文字と余白のみで構成する静的なタイポグラフィ</td><td>装飾を排し、文字サイズの差を最小限に抑え、情報の優先度を位置・余白・罫線で示す。</td></tr>'
+               '<tr><td>非対称の配置</td><td>12列グリッド上の左揃えの非対称配置とし、余白を設計要素として扱う。</td></tr>'
+               '<tr><td>和文と欧文の共存</td><td>和文と欧文、縦組みと横組みを、共通のグリッドと行送りの上で併用する。</td></tr>'
                '<tr><td rowspan="3"><a href="https://design.digital.go.jp/dads/" target="_blank" rel="noopener">デジタル庁デザインシステム</a></td>'
-               '<td>文書の構成（もくじ）</td><td>はじめに／基本デザイン／コンポーネント／リソースの順を、このページの構成に使っています。</td></tr>'
-               '<tr><td>基本デザインの項目</td><td>カラー、タイポグラフィ、アイコン、レイアウト、リンクテキスト、余白、角の形状、エレベーションの見出しを借りています。中身は Neutuft で決めているものだけを書き、無理に埋めていません。</td></tr>'
-               '<tr><td>コンポーネントの一覧</td><td>足りない部品を洗い出すための点検表として使っています。必要になったときに、ここから足します。</td></tr>'
+               '<td>文書構成（目次）</td><td>はじめに／基本デザイン／コンポーネント／リソースの章立てを採用。</td></tr>'
+               '<tr><td>基本デザインの項目</td><td>カラー、タイポグラフィ、アイコン、レイアウト、リンクテキスト、余白、角の形状、エレベーションの項目立てを採用。記載は Neutuft で定義済みの内容に限る。</td></tr>'
+               '<tr><td>コンポーネントの一覧</td><td>不足部品を洗い出すチェックリストとして使用。必要に応じてここから追加する。</td></tr>'
                '<tr><td rowspan="3"><a href="https://francfranc.io/design-system-guidelines/design-system/" target="_blank" rel="noopener">フランフラン デザインシステム</a></td>'
-               '<td>扱う範囲の取り方</td><td>ウェブの部品だけでなく、ブランドそのものの表現を扱う考え方を取り入れ、紙・SNS・映像も範囲に入れています（「媒体ごとの使い方」）。</td></tr>'
-               '<tr><td>ブランドの考え方を先に置く構成</td><td>部品より先に「ブランド」を置き、見た目の判断の拠りどころにしています。</td></tr>'
-               '<tr><td>好ましい表現・避ける表現を言葉で示すこと</td><td>写真や言葉づかいについて、「こうする／こうしない」を短く書いています。まだ案のものには〔案〕をつけています。</td></tr>'
+               '<td>対象範囲の設定</td><td>ウェブの部品に限らずブランド表現全体を対象とし、紙・SNS・映像を含める（「媒体ごとの使い方」）。</td></tr>'
+               '<tr><td>ブランドの考え方を先に置く構成</td><td>部品の前に「ブランド」の章を置き、表現上の判断基準とする。</td></tr>'
+               '<tr><td>推奨表現・禁止表現の明文化</td><td>写真と言葉づかいについて、推奨・禁止の基準を簡潔に記載する。未確定の項目には〔案〕を付す。</td></tr>'
                '</tbody></table></div>')
 
     # ---- ブランド ----
@@ -434,9 +434,9 @@ def render(reg, samples, comps, tokens):
     out.append(h2("foundations", "基本デザイン"))
     themes = tokens["color"]["themes"]
     out.append(h3("mode", "モード"))
-    out.append(f'<div class="dg-text">{md(sec["モード"])}<p>「コンポーネント」では、それぞれの見本をタブでダークとライトに切り替えて確認できます。</p></div>')
+    out.append(f'<div class="dg-text">{md(sec["モード"])}<p>「コンポーネント」の各見本は、タブでダーク／ライトを切り替えて確認できます。</p></div>')
     out.append(h3("color", "カラー"))
-    out.append(f'<div class="dg-text">{md(sec["色"])}<p>左がダークモード、右がライトモードでの値です。</p></div>')
+    out.append(f'<div class="dg-text">{md(sec["色"])}<p>左列がダークモード、右列がライトモードの値です。</p></div>')
     sw = []
     for t in tokens["color"]["tokens"]:
         cells = "".join(
@@ -469,13 +469,13 @@ def render(reg, samples, comps, tokens):
     out.append(f'<table class="tk">{rows}</table>')
 
     out.append(h3("link-text", "リンクテキスト"))
-    out.append('<div class="dg-text"><p>ガイドラインの中から、リンクに関する決まりを集めたもの。</p><ul>'
-               '<li>〔確定〕文中リンクは使いません。リンクは文から切り離し、それだけで1行（リンクの一覧やボタン）にします。文の中では、リンク先の名前を地の文で書くだけにします。</li>'
-               '<li>リンクは下線と「→」で示します（アイコンは使いません）。</li>'
-               '<li>緑を文字に使うのは、リンクのホバーと「必須」表示（<code>accent-ink</code>）だけです。</li>'
-               '<li>別のサイトを別タブで開くリンクには「↗」を添えます。</li>'
+    out.append('<div class="dg-text"><p>リンクに関する規則の一覧です。</p><ul>'
+               '<li>〔確定〕文中リンクは禁止します。リンクは文から分離し、単独の行（リンク一覧またはボタン）として配置します。文中ではリンク先の名称を地の文で記載するに留めます。</li>'
+               '<li>リンクは下線と「→」で示し、アイコンは用いません。</li>'
+               '<li>文字に緑を用いるのは、リンクのホバーと「必須」表示（<code>accent-ink</code>）のみです。</li>'
+               '<li>別サイトを別タブで開くリンクには「↗」を付します。</li>'
                '<li>言語切替は「English」の文字で示します。</li></ul>'
-               '<p>部品は A-03 テキストリンクを使います。</p></div>')
+               '<p>部品は A-03 テキストリンクを用います。</p></div>')
 
     out.append(h3("spacing", "余白"))
     sp_md = "\n".join(l for l in sec["段組と形"].splitlines() if "余白は" in l)
@@ -493,11 +493,11 @@ def render(reg, samples, comps, tokens):
 
     out.append(h3("elevation", "エレベーション"))
     el_md = "\n".join(l for l in sec["色"].splitlines() if "影" in l)
-    out.append(f'<div class="dg-text">{md(el_md)}<p>使う色は <code>--surface-raised</code>（一段浮かせる）と <code>--surface-sunken</code>（沈める）の2つです（カラーを参照）。</p></div>')
+    out.append(f'<div class="dg-text">{md(el_md)}<p>使用する色は <code>--surface-raised</code>（上位層）と <code>--surface-sunken</code>（下位層）の2種です（カラー参照）。</p></div>')
 
     # ---- コンポーネント ----
     out.append(h2("components", "コンポーネント"))
-    out.append('<div class="dg-text"><p>どのコンポーネントにも、3サイト共通のIDがついています。それぞれ「原本」と「各サイトでの使用例」を載せています。原本はデザインシステムで定めた部品で、中身はサンプルの文言です。使用例は、各サイトの実際の HTML と CSS です。原本の名前（英語）が同じものは、同じ部品の別の使い方です。</p></div>')
+    out.append('<div class="dg-text"><p>各コンポーネントには3サイト共通のIDを付与し、「原本」と「各サイトでの使用例」を掲載しています。原本はデザインシステムで定義した部品で、文言はサンプルです。使用例は各サイトの実装（HTML・CSS）です。原本名（英語）が同一のものは、同一部品のバリエーションです。</p></div>')
     groups = {g["key"]: g for g in reg["groups"]}
     shown = {}
     for key, g in groups.items():
@@ -524,16 +524,16 @@ def render(reg, samples, comps, tokens):
             if orig:
                 body.append('<div class="mod-orig">' + "".join(orig) + "</div>")
             elif not dsn:
-                body.append('<p class="mod-ref">原本：なし（サイトだけにある組み方）</p>')
+                body.append('<p class="mod-ref">原本：なし（サイト固有の構成）</p>')
             ex = "".join(frame(src, sid, mob, "使用例：" + SITE_LABEL[site]) for site, src, mob, sid in samples.get(m["id"], []))
-            body.append(f'<div class="mod-frames">{ex}</div>' if ex else '<p class="mod-ref">使用例：まだどのサイトでも使っていません。</p>')
+            body.append(f'<div class="mod-frames">{ex}</div>' if ex else '<p class="mod-ref">使用例：なし（未使用）</p>')
             tabs = '<div class="mod-tabs" role="tablist" aria-label="モード"><button type="button" role="tab" data-mode="olive" aria-selected="true">ダーク</button><button type="button" role="tab" data-mode="paper" aria-selected="false">ライト</button></div>'
             out.append(f'<article class="mod" id="{m["id"]}" data-mode="olive"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><div class="mod-sites">{tags}</div><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
 
     # ---- 媒体ごとの使い方 ----
     out.append(h2("application", "媒体ごとの使い方"))
-    out.append('<div class="dg-text"><p>ウェブ以外も含めて、媒体ごとの決まりです。〔案〕はたたき台、〔未定〕はまだ決めていないものです。</p></div>')
+    out.append('<div class="dg-text"><p>ウェブ以外を含む、媒体別の規則です。〔案〕は検討中、〔未定〕は未決定の項目です。</p></div>')
     for j, part in enumerate(re.split(r"^### ", sec["媒体ごとの使い方"], flags=re.M)[1:]):
         head, _, body = part.partition("\n")
         out.append(h3(f"media-{j + 1}", head.strip()))
@@ -546,13 +546,13 @@ def render(reg, samples, comps, tokens):
     out.append(h3("files", "ファイルの場所"))
     out.append('<div class="dg-text"><ul>'
                '<li>デザイントークン：<code>design-system/tokens.json</code>（CSS は <code>design-system/tokens.css</code>）</li>'
-               '<li>部品の CSS：<code>design-system/bundle.css</code>（クラス名は <code>nt-</code> ではじまる）</li>'
+               '<li>部品の CSS：<code>design-system/bundle.css</code>（クラス名の接頭辞は <code>nt-</code>）</li>'
                '<li>コンポーネントIDの一覧：<code>styleguide/modules.json</code></li>'
                '<li>store（BASE）の見本：<code>styleguide/store/</code></li>'
                '<li>原本：Claude の Artifact「Neutuftデザインシステム」</li>'
-               '<li>Figma：ファイル「ウェブサイト」（任意のスケッチ用）</li>'
-               '<li>このページの作り方：<code>styleguide/README.md</code></li>'
-               '</ul><p>上のパスは、すべてリポジトリ neutuft/neutuft-web の中のものです。</p></div>')
+               '<li>Figma：ファイル「ウェブサイト」（スケッチ用、任意）</li>'
+               '<li>本ページの生成手順：<code>styleguide/README.md</code></li>'
+               '</ul><p>パスはいずれもリポジトリ neutuft/neutuft-web 内のものです。</p></div>')
 
     nav = []
     for lv, i, t in toc:
