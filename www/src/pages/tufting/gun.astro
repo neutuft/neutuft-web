@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleTitle from '../../components/ArticleTitle.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import Section from '../../components/Section.astro';
 import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
@@ -24,12 +25,13 @@ const parts = [
   <ArticleLd slot="head" title={title} description={description} path="/tufting/gun" />
   <div class="nt-wrap">
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={lead} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/gun-01.webp" mvAlt="タフティングガン各部の名称" mvW={1200} mvH={1200} />
-    <Section level={2} n="01" label="カットパイルとループパイル" word="cut and loop">
+    <ArticleToc items={[["s01", "01", "カットパイルとループパイル"], ["s02", "02", "各部の名称"], ["s03", "03", "ガン以外の道具"], ["s04", "04", "道具の組み合わせ"], ["source", "05", "元になった note 記事"], ["workshop", "06", "まずはワークショップで体験"]]} />
+    <Section level={2} n="01" label="カットパイルとループパイル" id="s01" word="cut and loop">
       <p>タフティングガンには、毛糸の先を切りそろえる「カットパイル」用と、輪のまま残す「ループパイル」用があります。カットパイル用のガンの部品を、市販のループパイル用アタッチメントに付け替えて使う方法もあります。ループパイルは、打ち間違えて抜いた毛糸を使い回せるのが利点です。</p>
       <p>付け替えには、シャフトの間隔の調整などの知識が要ります。作業するときは、必ず電源を切ってプラグを抜いてください。</p>
       <Fig src="/images/tufting/loop-15.webp" alt="カットパイル用のガンを付け替えて打ち込んだループパイル" cap="付け替えたガンで打ち込んだループパイル" w={1200} h={900} />
     </Section>
-    <Section level={2} n="02" label="各部の名称" word="parts">
+    <Section level={2} n="02" label="各部の名称" id="s02" word="parts">
       <p>AK-1カットパイルタイプのタフティングガンを例に、各部の名称とはたらきをまとめます。名称は取扱説明書を参考にしつつ、Neutuft で直感的にわかりやすい呼び方に統一したもので、メーカーの正式名称とは異なる部分があります。</p>
       {parts.map(([group, rows]) => (
         <>
@@ -43,7 +45,7 @@ const parts = [
         </>
       ))}
     </Section>
-    <Section level={2} n="03" label="ガン以外の道具" word="other tools">
+    <Section level={2} n="03" label="ガン以外の道具" id="s03" word="other tools">
       <div class="nt-cols is-4-4-4" data-module="L-05"><Fig src="/images/tufting/other-01.webp" alt="ニードルパンチ" cap="ニードルパンチ" w={1200} h={1200} /><Fig src="/images/tufting/other-02.webp" alt="手動のタフティングツール（ループパイル用とカットパイル用）" cap="手動のタフティングツール" w={1200} h={1200} /><Fig src="/images/tufting/other-03.webp" alt="ダネラの道具" cap="ダネラ" w={1200} h={1200} /></div>
       <dl class="nt-spec" data-module="C-09">
             <dt>ニードルパンチ</dt><dd>筒状の針を、ピンと張った布に刺してパイルをつくります。できるのはループパイルで、先端を仕上げで切ればカットパイルになります。パイルの高さを簡単に変えられる商品が多く、小回りが利きます。制作には時間がかかりますが、音はほとんど出ず、けがの心配もないため、機械が苦手な方にも向いています。</dd>
@@ -51,7 +53,7 @@ const parts = [
             <dt>ダネラ</dt><dd>デンマークの工芸品です。ニードルパンチと同じく筒状の針でパイルをつくり、持ち手のリールを回して針を往復させます。</dd>
           </dl>
     </Section>
-    <Section level={2} n="04" label="道具の組み合わせ" word="combining tools">
+    <Section level={2} n="04" label="道具の組み合わせ" id="s04" word="combining tools">
       <p>タフティングガンは大きな作品を早くつくれる一方、作業台の振動も含めて音が出るうえ、道具も大がかりで、収納場所と防音を考えた環境が要ります。細かい作業にも向きません。</p>
       <p>Neutuft の制作でも、細かい部分はニードルパンチで、広い面はタフティングガンで打ち込むなど、道具を組み合わせています。それぞれの得意・不得意を知っておくと、制作の環境や表現に合った道具を選べます。</p>
     </Section>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleTitle from '../../components/ArticleTitle.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import Section from '../../components/Section.astro';
 import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
@@ -16,7 +17,8 @@ const description = 'タフティングを自宅で始めるときに最低限�
   <ArticleLd slot="head" title={title} description={description} path="/tufting/tools" />
   <div class="nt-wrap">
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={lead} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/tools-01.webp" mvAlt="タフティングガン" mvW={1200} mvH={795} />
-    <Section level={2} n="01" label="必要な道具" word="tools">
+    <ArticleToc items={[["s01", "01", "必要な道具"], ["s02", "02", "必要な材料"], ["source", "03", "元になった note 記事"], ["workshop", "04", "まずはワークショップで体験"]]} />
+    <Section level={2} n="01" label="必要な道具" id="s01" word="tools">
       <div class="nt-cols is-6-6" data-module="L-04">
         <div><Fig src="/images/tufting/tools-01.webp" alt="タフティングガン" /><h3 class="nt-subhead" data-module="C-02">タフティングガン</h3><p>銃の形をした電動工具で、タフティングマシン、フッキングガンとも呼ばれます。引き金を引くと先端の針が往復し、毛糸を布に打ち込んでパイル（毛足）をつくります。手持ちのミシンのような機械です。つくれるパイルの形によって、カットパイル用とループパイル用があります。</p></div>
         <div><Fig src="/images/tufting/tools-02.webp" alt="タフティングフレーム" /><h3 class="nt-subhead" data-module="C-02">タフティングフレーム</h3><p>タフティングクロスを張る木枠です。布は強く張る必要があり、ガンを押し付けても動かない頑丈さが求められます。自作もできます。</p></div>
@@ -30,7 +32,7 @@ const description = 'タフティングを自宅で始めるときに最低限�
       </div>
       <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/tufting/frame">タフティングフレームの作り方</a></li><li><a class="nt-link" data-module="P-02" href="/tufting/gun">タフティングガンの仕組みとほかの道具</a></li></ul>
     </Section>
-    <Section level={2} n="02" label="必要な材料" word="materials">
+    <Section level={2} n="02" label="必要な材料" id="s02" word="materials">
       <h3 class="nt-subhead" data-module="C-02">タフティングクロス（第1基布）</h3>
       <Fig src="/images/tufting/tools-07.webp" alt="タフティングクロス（第1基布）" /><p>毛糸を打ち込む布で、基布、タフティングファブリックとも呼ばれます。綿とポリエステルの混紡や、ヘシアン、ジュートなどの平織りの布がよく使われます。市販の布でも代用できますが、目の粗さ、繊維の強さ、柔らかさが条件に合うものを選ぶ必要があります。</p>
       <h3 class="nt-subhead" data-module="C-02">裏地（第2基布）</h3>

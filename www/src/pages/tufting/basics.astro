@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleTitle from '../../components/ArticleTitle.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import Section from '../../components/Section.astro';
 import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
@@ -29,7 +30,8 @@ const faqLd = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
   <div class="nt-wrap">
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={lead} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/basics-01.webp" mvAlt="タフティングガンで布に毛糸を打ち込んでいる様子" mvW={1200} mvH={795} />
-    <Section level={2} n="01" label="タフティングとは" word="tufting">
+    <ArticleToc items={[["s01", "01", "タフティングとは"], ["s02", "02", "制作の流れ"], ["s03", "03", "魅力と向き・不向き"], ["s04", "04", "よくあるご質問"], ["source", "05", "元になった note 記事"], ["workshop", "06", "まずはワークショップで体験"]]} />
+    <Section level={2} n="01" label="タフティングとは" id="s01" word="tufting">
       <p>タフティング（tufting）は、布に繊維を植え込んで房（パイル）をつくる、ファブリックの製造技法です。ラグやカーペット、マットの多くはこの製法でつくられています。</p>
       <p>個人の制作では、「タフティングガン」と呼ばれる手持ちの電動工具を使うのが一般的です。ピンと張った専用の布に、ガンで毛糸を打ち込んでいきます。毛糸の色や素材を組み合わせて、絵を描くように一点もののラグをつくれます。</p>
       <p>パイルの形には、先端を切りそろえた「カットパイル」と、輪のまま残す「ループパイル」の2種類があります。</p>
@@ -38,7 +40,7 @@ const faqLd = {
         <Fig src="/images/tufting/basics-03.webp" alt="文字をモチーフにした4枚の小さなラグ" cap="「へんたいラッチ」各33×33cm（2022年）" />
       </div>
     </Section>
-    <Section level={2} n="02" label="制作の流れ" word="process">
+    <Section level={2} n="02" label="制作の流れ" id="s02" word="process">
       <dl class="nt-spec" data-module="C-09">
         <dt>01</dt><dd><h4>デザイン</h4><p>パソコンなどで元になる絵をつくります。毛糸は細かい柄や鋭い角が苦手なので、大きな面で構成するのがこつです。</p></dd>
         <dt>02</dt><dd><h4>下書き</h4><p>フレームに張ったタフティングクロスに、プロジェクターで絵を映してチャコペンで写します。布の裏から打ち込むため、絵は左右反転して映します。</p></dd>
@@ -53,7 +55,7 @@ const faqLd = {
         <Fig src="/images/tufting/basics-07.webp" alt="ラグの裏に貼った裏地" cap="裏の仕上げ：接着剤で毛糸を固定し、裏地を貼る" />
       </div>
     </Section>
-    <Section level={2} n="03" label="魅力と向き・不向き" word="pros and cons">
+    <Section level={2} n="03" label="魅力と向き・不向き" id="s03" word="pros and cons">
       <h3 class="nt-subhead" data-module="C-02">「使える絵」を一点ずつつくれる</h3>
       <p>平面のイラストを、毎日使うラグにできます。実用性を持った絵画という点がファブリックアートの面白さで、一点もののラグには愛着もわきます。</p>
       <h3 class="nt-subhead" data-module="C-02">やり直しがきく</h3>
@@ -65,7 +67,7 @@ const faqLd = {
       <h3 class="nt-subhead" data-module="C-02">機械の手入れが必要</h3>
       <p>タフティングガンは多くの部品が組み合わさった機械で、調整や手入れにはある程度の知識が要ります。</p>
     </Section>
-    <Section level={2} n="04" label="よくあるご質問" word="faq">
+    <Section level={2} n="04" label="よくあるご質問" id="s04" word="faq">
       <div class="nt-accordion" data-module="C-10">
         {faq.map(([q, a]) => <details><summary>{q}</summary><div class="nt-a">{a}</div></details>)}
       </div>

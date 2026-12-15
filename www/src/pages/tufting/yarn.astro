@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleTitle from '../../components/ArticleTitle.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import Section from '../../components/Section.astro';
 import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
@@ -16,7 +17,8 @@ const description = 'タフティングに使う毛糸を市販品から選ぶ�
   <ArticleLd slot="head" title={title} description={description} path="/tufting/yarn" />
   <div class="nt-wrap">
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={lead} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/tools-09.webp" mvAlt="タフティングに使う毛糸" mvW={1200} mvH={795} />
-    <Section level={2} n="01" label="選ぶ前に知っておくこと" word="basics">
+    <ArticleToc items={[["s01", "01", "選ぶ前に知っておくこと"], ["s02", "02", "選び方"], ["s03", "03", "素材ごとの特徴"], ["source", "04", "元になった note 記事"], ["workshop", "05", "まずはワークショップで体験"]]} />
+    <Section level={2} n="01" label="選ぶ前に知っておくこと" id="s01" word="basics">
       <p>市販の毛糸から選ぶときに見るのは、次の3つです。</p>
       <div class="nt-cols is-4-4-4" data-module="L-05"><Fig src="/images/tufting/yarn-01.webp" alt="太さ（番手）の違いを示す図" cap="太さ（番手）" w={1200} h={628} /><Fig src="/images/tufting/yarn-02.webp" alt="色展開を示す図" cap="色数" w={1200} h={628} /><Fig src="/images/tufting/yarn-03.webp" alt="ウールとアクリルの混紡比を示す図" cap="素材の構成" w={1200} h={628} /></div>
       <dl class="nt-spec" data-module="C-09">
@@ -25,7 +27,7 @@ const description = 'タフティングに使う毛糸を市販品から選ぶ�
             <dt>素材の構成</dt><dd>天然素材（ウール、アルパカ、コットンなど）、化学繊維（アクリル、ナイロン、ポリエステルなど）、またはその混紡です。</dd>
           </dl>
     </Section>
-    <Section level={2} n="02" label="選び方" word="how to choose">
+    <Section level={2} n="02" label="選び方" id="s02" word="how to choose">
       <h3 class="nt-subhead" data-module="C-02">まず番手で絞る</h3>
       <p>タフティングでは、毛糸の太さで仕上がり面の密度が決まり、表面の質感を左右します。番手が大きい（細い）と密度の低いすかすかした仕上がりになり、小さい（太い）と目が詰まりすぎて布がたわんだり、裏に毛糸がたまってうまく刺さらなかったりします。</p>
       <p>タフティングでは、数本の毛糸を引きそろえて打ち込めます。まとめて使う本数を「○本どり」と呼びます。2本どりなら2.5番手前後（2.3〜2.7）、1本どりなら1.2〜1.3番手が目安です。</p>
@@ -35,7 +37,7 @@ const description = 'タフティングに使う毛糸を市販品から選ぶ�
       <p>一般に、天然素材は手触りと風合いがよく、化学繊維は洗濯などの手入れがしやすい素材です。混紡は両方の利点を兼ねられます。天然素材の比率が高いほど価格が高くなる傾向があります。</p>
       <p>番手で候補を絞り、色数と構成は予算や作りたい風合い、必要な色数とのバランスで選ぶのが効率的です。</p>
     </Section>
-    <Section level={2} n="03" label="素材ごとの特徴" word="by material">
+    <Section level={2} n="03" label="素材ごとの特徴" id="s03" word="by material">
       <dl class="nt-spec" data-module="C-09">
             <dt>アクリル</dt><dd>価格が安く、洗えるものが多い素材です。毛玉ができにくい加工のものもあります。一方で、毛糸のこしが弱いとうまく刺さらないことがあり、化学繊維特有のつやが出ます。</dd>
             <dt>ウール</dt><dd>手触りと風合いがよい素材です。彩度を抑えた落ち着いた色展開の商品が多く、鮮やかな色は少なめです。</dd>

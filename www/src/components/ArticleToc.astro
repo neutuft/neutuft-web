@@ -1,0 +1,10 @@
+---
+// 記事冒頭の目次（C-01 大見出し＋ C-19 目次）。items: [[id, 番号, 見出し]]
+import Section from './Section.astro';
+const { items = [] } = Astro.props;
+---
+<Section label="目次" word="contents">
+  <ol class="nt-toc" data-module="C-19">
+    {items.map(([id, n, label]) => <li><a href={`#${id}`}><span>{n}</span><span>{label}</span></a></li>)}
+  </ol>
+</Section>
