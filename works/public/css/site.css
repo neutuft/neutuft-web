@@ -442,3 +442,8 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .pt-parent.nt-cta .pt-parent-body > .nt-btn { align-self: flex-start; }
 .pt-parent.nt-cta .nt-cta-title { font-size: 20px; line-height: 1.7; letter-spacing: .04em; }
 .pt-parent.nt-cta .nt-cta-note { margin: 0; font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); }
+
+/* 写真（2026-12-15） */
+.pt-biz-img { display: block; width: 100%; height: auto; margin: 0 0 var(--space-6); }
+.pt-biz .pt-intro + .pt-biz-img + .pt-catch { margin-top: 0; }
+.pt-portrait { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; max-width: 240px; }
