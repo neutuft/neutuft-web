@@ -764,3 +764,16 @@ dialog.nt-modal iframe { display: block; width: 100%; height: 100%; border: 0; }
 [data-theme="olive"] .nt-band { background: #f3f1ea; color: #2a2b27; --surface: #f3f1ea; --surface-raised: #ffffff; --surface-sunken: #e8e5dc; --ink: #2a2b27; --ink-muted: #55574f; --ink-subtle: #6b6d66; --line: #2a2b27; --line-soft: rgba(42, 43, 39, 0.2); --accent-ink: #1d7a2e; --focus-ring: #1d7a2e; --danger: #b3261e; }
 [data-theme="paper"] .nt-band .nt-only-dark { display: block; } [data-theme="paper"] .nt-band .nt-only-light { display: none; }
 [data-theme="olive"] .nt-band .nt-only-dark { display: none; } [data-theme="olive"] .nt-band .nt-only-light { display: block; }
+/* C-04 中見出し：カラム内の見出し（1階層のみ）。英語表記は任意 */
+.nt-subhead { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; letter-spacing: .06em; }
+.nt-subhead .nt-word { display: block; font-size: 14px; font-weight: 400; color: var(--ink-muted); letter-spacing: .02em; }
+.nt-split > .nt-main > .nt-subhead + * { margin-top: var(--space-3); }
+.nt-split > .nt-main > * + .nt-subhead { margin-top: var(--space-8); }
+/* H-01 の段落は flex の gap だけで間隔をとる */
+.nt-hero .nt-hero-text p { margin: 0; }
+/* フローも右列の先頭では上罫線を消す */
+.nt-split > .nt-main > .nt-flow:first-child { border-top: 0; }
+/* ページ最後の S-02 とフッターの間 */
+main > .nt-split:last-child, main > section:last-child > .nt-split:last-child { padding-bottom: var(--space-10); }
+/* 帯の最初の S-02 は、帯の上余白だけを使う */
+.nt-band > .nt-wrap > .nt-split:first-child, .nt-band > .nt-split:first-child { padding-top: 0; }

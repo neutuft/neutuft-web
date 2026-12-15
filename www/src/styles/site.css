@@ -1,4 +1,0 @@
-/* www-only CSS. Policy (Hisato 2026-12-15): no site-specific modules; everything is expressed with
-   design-system modules (bundle.css). Only rules the DS does not cover yet stay here, each to be moved into the DS. */
-/* C-04 中見出し */
-.nt-h3 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.7; letter-spacing: .04em; }
