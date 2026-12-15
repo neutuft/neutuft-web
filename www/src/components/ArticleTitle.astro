@@ -1,0 +1,17 @@
+---
+// H-05 記事タイトル：パンくず、分類、タイトル、リード、MV
+const { title, cat, catHref, lead, mv, mvAlt = '', mvW = 1200, mvH = 795 } = Astro.props;
+---
+<header class="nt-article-head" data-module="H-05">
+  <div class="nt-article-text">
+  <ol class="nt-crumb">
+    <li><a href="/">トップ</a></li>
+    {catHref && <li><a href={catHref}>{cat}</a></li>}
+    <li aria-current="page">{title}</li>
+  </ol>
+  {cat && <p class="nt-article-cat">{cat}</p>}
+  <h1>{title}</h1>
+  {lead && <p class="nt-article-lead">{lead}</p>}
+  </div>
+  {mv && <figure class="nt-article-mv"><img src={mv} alt={mvAlt} width={mvW} height={mvH} fetchpriority="high"></figure>}
+</header>

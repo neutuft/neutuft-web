@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageTitle from '../../components/PageTitle.astro';
+import ArticleTitle from '../../components/ArticleTitle.astro';
 import Section from '../../components/Section.astro';
 import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
@@ -9,16 +9,14 @@ import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
 import TuftingArticles from '../../components/TuftingArticles.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングに適した毛糸の選び方';
+const lead = '毛糸を使う表現には、色の制限があります。絵の具なら混色で色をつくれますが、毛糸は自分で染めない限り、メーカーの色展開の中で配色するしかありません。この記事では、タフティングに向く毛糸を市販品から選ぶときに見るポイントを紹介します。';
 const description = 'タフティングに使う毛糸を市販品から選ぶときのポイントを、太さ（番手）・色数・素材の構成の3点で解説します。2本どりなら2.3〜2.7番手、1本どりなら1.2〜1.3番手前後が目安です。';
 ---
 <Base title={title} current="/tufting" description={description}>
   <ArticleLd slot="head" title={title} description={description} path="/tufting/yarn" />
   <div class="nt-wrap">
-    <PageTitle title={title} en="choosing yarn" crumbs={[{ label: 'タフティングとは', href: '/tufting' }]} />
-    <Section n="01" label="概要" word="overview">
-      <p>毛糸を使う表現には、色の制限があります。絵の具なら混色で色をつくれますが、毛糸は自分で染めない限り、メーカーの色展開の中で配色するしかありません。この記事では、タフティングに向く毛糸を市販品から選ぶときに見るポイントを紹介します。</p>
-    </Section>
-    <Section n="02" label="選ぶ前に知っておくこと" word="basics">
+    <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={lead} mv="/images/tufting/tools-09.webp" mvAlt="タフティングに使う毛糸" mvW={1200} mvH={795} />
+    <Section n="01" label="選ぶ前に知っておくこと" word="basics">
       <p>市販の毛糸から選ぶときに見るのは、次の3つです。</p>
       <div class="nt-cols is-4-4-4" data-module="S-05"><Fig src="/images/tufting/yarn-01.webp" alt="太さ（番手）の違いを示す図" cap="太さ（番手）" w={1200} h={628} /><Fig src="/images/tufting/yarn-02.webp" alt="色展開を示す図" cap="色数" w={1200} h={628} /><Fig src="/images/tufting/yarn-03.webp" alt="ウールとアクリルの混紡比を示す図" cap="素材の構成" w={1200} h={628} /></div>
       <div class="nt-table-box">
@@ -31,7 +29,7 @@ const description = 'タフティングに使う毛糸を市販品から選ぶ�
         </table>
       </div>
     </Section>
-    <Section n="03" label="選び方" word="how to choose">
+    <Section n="02" label="選び方" word="how to choose">
       <h4 class="nt-subhead" data-module="C-04">まず番手で絞る</h4>
       <p>タフティングでは、毛糸の太さで仕上がり面の密度が決まり、表面の質感を左右します。番手が大きい（細い）と密度の低いすかすかした仕上がりになり、小さい（太い）と目が詰まりすぎて布がたわんだり、裏に毛糸がたまってうまく刺さらなかったりします。</p>
       <p>タフティングでは、数本の毛糸を引きそろえて打ち込めます。まとめて使う本数を「○本どり」と呼びます。2本どりなら2.5番手前後（2.3〜2.7）、1本どりなら1.2〜1.3番手が目安です。</p>
@@ -41,7 +39,7 @@ const description = 'タフティングに使う毛糸を市販品から選ぶ�
       <p>一般に、天然素材は手触りと風合いがよく、化学繊維は洗濯などの手入れがしやすい素材です。混紡は両方の利点を兼ねられます。天然素材の比率が高いほど価格が高くなる傾向があります。</p>
       <p>番手で候補を絞り、色数と構成は予算や作りたい風合い、必要な色数とのバランスで選ぶのが効率的です。</p>
     </Section>
-    <Section n="04" label="素材ごとの特徴" word="by material">
+    <Section n="03" label="素材ごとの特徴" word="by material">
       <div class="nt-table-box">
         <table class="nt-table" data-module="C-15">
           <tbody>
@@ -53,8 +51,8 @@ const description = 'タフティングに使う毛糸を市販品から選ぶ�
       </div>
       <p>実際に試した市販の毛糸の商品名と感想は、元になった note 記事で紹介しています。</p>
     </Section>
-    <TuftingSource n="05" items={[notes.yarn]} />
-    <TuftingWorkshop n="06" />
-    <TuftingArticles n="07" current="yarn" label="ほかの記事" word="other articles" />
+    <TuftingSource n="04" items={[notes.yarn]} />
+    <TuftingWorkshop n="05" />
+    <TuftingArticles n="06" current="yarn" label="ほかの記事" word="other articles" />
   </div>
 </Base>

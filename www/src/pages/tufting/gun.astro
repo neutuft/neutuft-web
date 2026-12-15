@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageTitle from '../../components/PageTitle.astro';
+import ArticleTitle from '../../components/ArticleTitle.astro';
 import Section from '../../components/Section.astro';
 import Fig from '../../components/Fig.astro';
 import ArticleLd from '../../components/ArticleLd.astro';
@@ -9,6 +9,7 @@ import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
 import TuftingArticles from '../../components/TuftingArticles.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングガンの仕組みとほかの道具';
+const lead = 'タフティングというと、多くの人は「タフティングガン」と呼ばれる手持ちの電動工具での制作を思い浮かべます。ただ、タフティングは本来、繊維を布に植え込んでファブリックをつくる製法全般を指す言葉で、ガン以外にも同じ製法を再現できる道具があります。この記事では、タフティングガンの仕組みと、電源を使わない道具を紹介します。';
 const description = 'タフティングガン（AK-1カットパイルタイプ）の各部の名称とはたらき、カットパイルとループパイル、ニードルパンチやダネラなど電源を使わないタフティングの道具との違いを紹介します。';
 const partImgs = { '全体': ['gun-01'], '電気系': ['gun-02'], '動力系': ['gun-03'], 'ピストン機構': ['gun-04', 'gun-05'], 'シザース開閉機構': ['gun-06'] };
 const parts = [
@@ -22,16 +23,13 @@ const parts = [
 <Base title={title} current="/tufting" description={description}>
   <ArticleLd slot="head" title={title} description={description} path="/tufting/gun" />
   <div class="nt-wrap">
-    <PageTitle title={title} en="tufting gun and other tools" crumbs={[{ label: 'タフティングとは', href: '/tufting' }]} />
-    <Section n="01" label="概要" word="overview">
-      <p>タフティングというと、多くの人は「タフティングガン」と呼ばれる手持ちの電動工具での制作を思い浮かべます。ただ、タフティングは本来、繊維を布に植え込んでファブリックをつくる製法全般を指す言葉で、ガン以外にも同じ製法を再現できる道具があります。この記事では、タフティングガンの仕組みと、電源を使わない道具を紹介します。</p>
-    </Section>
-    <Section n="02" label="カットパイルとループパイル" word="cut and loop">
+    <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={lead} mv="/images/tufting/gun-01.webp" mvAlt="タフティングガン各部の名称" mvW={1200} mvH={1200} />
+    <Section n="01" label="カットパイルとループパイル" word="cut and loop">
       <p>タフティングガンには、毛糸の先を切りそろえる「カットパイル」用と、輪のまま残す「ループパイル」用があります。カットパイル用のガンの部品を、市販のループパイル用アタッチメントに付け替えて使う方法もあります。ループパイルは、打ち間違えて抜いた毛糸を使い回せるのが利点です。</p>
       <p>付け替えには、シャフトの間隔の調整などの知識が要ります。作業するときは、必ず電源を切ってプラグを抜いてください。</p>
       <Fig src="/images/tufting/loop-15.webp" alt="カットパイル用のガンを付け替えて打ち込んだループパイル" cap="付け替えたガンで打ち込んだループパイル" w={1200} h={900} />
     </Section>
-    <Section n="03" label="各部の名称" word="parts">
+    <Section n="02" label="各部の名称" word="parts">
       <p>AK-1カットパイルタイプのタフティングガンを例に、各部の名称とはたらきをまとめます。名称は取扱説明書を参考にしつつ、Neutuft で直感的にわかりやすい呼び方に統一したもので、メーカーの正式名称とは異なる部分があります。</p>
       {parts.map(([group, rows]) => (
         <>
@@ -47,7 +45,7 @@ const parts = [
         </>
       ))}
     </Section>
-    <Section n="04" label="ガン以外の道具" word="other tools">
+    <Section n="03" label="ガン以外の道具" word="other tools">
       <div class="nt-cols is-4-4-4" data-module="S-05"><Fig src="/images/tufting/other-01.webp" alt="ニードルパンチ" cap="ニードルパンチ" w={1200} h={1200} /><Fig src="/images/tufting/other-02.webp" alt="手動のタフティングツール（ループパイル用とカットパイル用）" cap="手動のタフティングツール" w={1200} h={1200} /><Fig src="/images/tufting/other-03.webp" alt="ダネラの道具" cap="ダネラ" w={1200} h={1200} /></div>
       <div class="nt-table-box">
         <table class="nt-table" data-module="C-15">
@@ -59,12 +57,12 @@ const parts = [
         </table>
       </div>
     </Section>
-    <Section n="05" label="道具の組み合わせ" word="combining tools">
+    <Section n="04" label="道具の組み合わせ" word="combining tools">
       <p>タフティングガンは大きな作品を早くつくれる一方、作業台の振動も含めて音が出るうえ、道具も大がかりで、収納場所と防音を考えた環境が要ります。細かい作業にも向きません。</p>
       <p>Neutuft の制作でも、細かい部分はニードルパンチで、広い面はタフティングガンで打ち込むなど、道具を組み合わせています。それぞれの得意・不得意を知っておくと、制作の環境や表現に合った道具を選べます。</p>
     </Section>
-    <TuftingSource n="06" items={[notes.gun, notes.other, notes.loop]} />
-    <TuftingWorkshop n="07" />
-    <TuftingArticles n="08" current="gun" label="ほかの記事" word="other articles" />
+    <TuftingSource n="05" items={[notes.gun, notes.other, notes.loop]} />
+    <TuftingWorkshop n="06" />
+    <TuftingArticles n="07" current="gun" label="ほかの記事" word="other articles" />
   </div>
 </Base>
