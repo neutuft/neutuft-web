@@ -630,3 +630,71 @@ img { max-width: 100%; display: block; }
 .nt-sitehead .nt-mega-panel { min-height: calc(100vh - var(--header-height) - 1px); min-height: calc(100svh - var(--header-height) - 1px); align-content: start; border-bottom: 0; box-sizing: border-box; }
 .nt-mega-panel::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--space-9)); height: var(--space-9); }
 .nt-mega-item.is-closed .nt-mega-panel { display: none; }
+
+/* ==== モーション（2026-12-15）==========================================
+   目的：操作の結果・状態の変化・移動の方向を、動きで伝える。装飾のための動きは用いない。
+   時間：fast 120ms（ホバー・押下）／ base 200ms（状態の切り替え）／ slow 320ms（パネルの出入り）
+   イージング：入る = ease-out（減速）、出る = ease-in（加速）。弾む・行き過ぎる動きは用いない。
+   移動量：最大 8px。 prefers-reduced-motion: reduce では移動をなくし、色の変化だけ残す。 */
+:root {
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --motion-distance: 8px;
+}
+html { scroll-behavior: smooth; }
+
+/* 1. ホバー・フォーカス：色の変化。リンクの矢印は行き先の方向へ 4px 動く */
+.nt-link, .nt-nav a, .nt-sitehead nav a, .nt-sitemenu a, .nt-sitefoot a, .nt-mega-panel a, .nt-news a, .nt-tabs [role="tab"] {
+  transition: color var(--motion-fast) var(--ease-out), text-decoration-color var(--motion-fast) var(--ease-out);
+}
+.nt-link::after { transition: translate var(--motion-base) var(--ease-out); }
+.nt-link:hover::after, .nt-link:focus-visible::after { translate: 4px 0; }
+.nt-link[href^="#"]:hover::after, .nt-link[href^="#"]:focus-visible::after { translate: 0 4px; }
+.nt-link[target="_blank"]:hover::after, .nt-link[target="_blank"]:focus-visible::after { translate: 3px -3px; }
+
+/* 2. 押下：ボタンは色の変化に加え、押した瞬間に 1px 沈む */
+.nt-btn { transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), translate var(--motion-fast) var(--ease-out); }
+.nt-btn:active { translate: 0 1px; }
+
+/* 3. フォーカス：枠はすぐに出す（遅らせない） */
+:focus-visible { transition: none; }
+
+/* 4. パネルの出入り：メガメニュー・モバイルメニュー・ドロワー・モーダル。フェード＋上から 8px */
+.nt-mega-panel {
+  transition: opacity var(--motion-slow) var(--ease-out), translate var(--motion-slow) var(--ease-out), display var(--motion-slow) allow-discrete;
+  opacity: 0; translate: 0 calc(-1 * var(--motion-distance));
+}
+.nt-mega-item:hover .nt-mega-panel, .nt-mega-item:focus-within .nt-mega-panel, .nt-mega-item.is-open .nt-mega-panel { opacity: 1; translate: 0 0; }
+@starting-style {
+  .nt-mega-item:hover .nt-mega-panel, .nt-mega-item:focus-within .nt-mega-panel, .nt-mega-item.is-open .nt-mega-panel { opacity: 0; translate: 0 calc(-1 * var(--motion-distance)); }
+}
+.nt-sitemenu[open] nav, .nt-mmenu[open] nav { animation: nt-panel-in var(--motion-slow) var(--ease-out); }
+.nt-drawer[open], dialog[open] { animation: nt-panel-in var(--motion-slow) var(--ease-out); }
+.nt-drawer[open]::backdrop, dialog[open]::backdrop { animation: nt-fade-in var(--motion-slow) var(--ease-out); }
+
+/* 5. 開閉：FAQ などの details は、開いた中身をフェード＋4px。マーカーは回転 */
+.nt-faq details[open] > :not(summary) { animation: nt-reveal var(--motion-base) var(--ease-out); }
+.nt-faq summary::after { transition: rotate var(--motion-base) var(--ease-out); }
+
+/* 6. 状態の切り替え：タブの下線、進捗バー */
+.nt-tabs [role="tabpanel"]:not([hidden]) { animation: nt-fade-in var(--motion-base) var(--ease-out); }
+.nt-progress progress::-webkit-progress-value { transition: width var(--motion-base) var(--ease-out); }
+
+/* 7. ページ内移動：スムーススクロール。着地した見出しの上罫線を accent で一度だけ示す */
+:target > .nt-parent-head, :target.nt-split > .nt-side, :target > .nt-block > h4 { animation: nt-target 1200ms var(--ease-out); }
+
+@keyframes nt-fade-in { from { opacity: 0; } }
+@keyframes nt-panel-in { from { opacity: 0; translate: 0 calc(-1 * var(--motion-distance)); } }
+@keyframes nt-reveal { from { opacity: 0; translate: 0 -4px; } }
+@keyframes nt-target { from { border-top-color: var(--accent); } }
+
+/* 視差効果を減らす設定：移動とスクロールのアニメーションをなくし、色の変化だけ残す */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+  .nt-link::after, .nt-btn, .nt-mega-panel { translate: none !important; }
+  .nt-mega-panel { transition-property: opacity, display; }
+}

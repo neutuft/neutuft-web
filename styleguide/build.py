@@ -348,7 +348,7 @@ def badge(h):
 
 def md(s):
     s = re.sub(r"^### (.*)$", r"#### \1", s, flags=re.M)
-    return badge(markdown.markdown(s, extensions=["tables", "fenced_code"]))
+    return badge(markdown.markdown(s, extensions=["tables", "fenced_code"]).replace("<table>", "<table class=\"tk\">"))
 
 
 def frame(src, sid, mobile=False, label=""):
@@ -471,7 +471,7 @@ def render(reg, samples, comps, tokens):
     out.append(f'<div class="dg-text">{md(sec["アイコン"])}</div>')
 
     out.append(h3("layout", "レイアウト"))
-    grid_md = "\n".join(l for l in sec["段組と形"].splitlines() if any(k in l for k in ("12列", "セクションは", "動きは")))
+    grid_md = "\n".join(l for l in sec["段組と形"].splitlines() if any(k in l for k in ("12列", "セクションは")))
     out.append(f'<div class="dg-text">{md(grid_md)}</div>')
     rows = "".join(f'<tr><td><code>--{esc(t["name"])}</code></td><td>{esc(t["value"])}</td><td>{esc(t.get("usage", ""))}</td></tr>'
                    for k in ("layout", "breakpoint") for t in tokens[k]["tokens"])
@@ -502,6 +502,9 @@ def render(reg, samples, comps, tokens):
     out.append(h3("elevation", "エレベーション"))
     el_md = "\n".join(l for l in sec["色"].splitlines() if "影" in l)
     out.append(f'<div class="dg-text">{md(el_md)}</div>')
+
+    out.append(h3("motion", "モーション"))
+    out.append(f'<div class="dg-text">{md(sec["モーション"])}</div>')
 
     # ---- コンポーネント ----
     out.append(h2("components", "コンポーネント"))
