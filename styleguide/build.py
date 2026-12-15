@@ -382,38 +382,27 @@ def render(reg, samples, comps, tokens):
     out.append(h2("introduction", "はじめに"))
     out.append(f'<div class="dg-text">{md(intro_md)}</div>')
     out.append(h3("design-system", "デザインシステムとは"))
-    out.append('<div class="dg-text"><p>本デザインシステムは、制作者・媒体を問わず、一貫した Neutuft の表現を実現するための共通基盤です。目的は次の3点です。</p>'
-               '<ul>'
-               '<li>一貫性：ウェブサイト・オンラインストア・紙・SNS・映像のいずれにおいても、同一のブランドとして認識される表現を保つ。</li>'
-               '<li>協業：協業パートナーが、都度の確認なしに共通の基準で判断・制作できる状態をつくる。</li>'
-               '<li>継続性：表現の判断を都度ゼロから行う工数を削減し、小規模な体制でも品質を保った発信を継続する。</li>'
-               '</ul>'
+    out.append('<div class="dg-text"><p>制作者・媒体を問わず、一貫した Neutuft の表現を実現するための共通基盤です。目的は次の3点です。</p>'
+               '<ul><li>一貫性：すべての媒体で同一のブランドとして認識される表現を保つ。</li>'
+               '<li>協業：協業パートナーが都度の確認なしに判断・制作できる状態をつくる。</li>'
+               '<li>継続性：判断の工数を減らし、小規模な体制でも品質を保った発信を続ける。</li></ul>'
                '<p>規則は網羅性より判断の明確さを優先し、必要が生じた時点で追加します。</p></div>')
     out.append(h3("how-to-use", "使い方"))
-    out.append('<div class="dg-text"><p>ページ構成は、コンポーネントIDを上から順に列挙して指定します。例：「L-01 → H-04 → S-02（C-01, C-15）→ C-20 → L-03」。'
-               '新規の部品は、先にIDを採番して <code>styleguide/modules.json</code> に登録してから制作します。</p>'
-               f'{md(sec["部品の組み立て"])}'
-               '<p>見本はすべて実装済みの HTML・CSS で表示しています。写真は placehold.jp のダミー画像です。</p></div>')
+    out.append('<div class="dg-text"><ul><li>ページ構成は、コンポーネントIDを上から列挙して指定します（例：L-01 → H-04 → S-02 → C-20 → L-03）。</li>'
+               '<li>新規の部品は、先にIDを採番して <code>styleguide/modules.json</code> に登録します。</li>'
+               f'{md(sec["部品の組み立て"])[4:-5]}'
+               '<li>見本は実装済みの HTML・CSS です。写真は placehold.jp のダミー画像です。</li></ul></div>')
     idx = "".join(
         f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td><td class="st">{" ".join(sorted({u["site"] for u in m["use"]})) or "—"}</td></tr>'
         for m in reg["modules"])
     out.append(f'<details class="dg-fold"><summary>IDの一覧を開く（{len(reg["modules"])}個）</summary><table class="sg-index"><thead><tr><th>ID</th><th>名前</th><th>原本の名前</th><th>使っているサイト</th></tr></thead><tbody>{idx}</tbody></table></details>')
 
     out.append(h3("references", "リファレンス"))
-    out.append('<div class="dg-text"><p>本デザインシステムが参照している事例は次の3点です。形式の模倣ではなく、設計思想と、Neutuft の規模に適合する部分のみを採用しています。</p>'
-               '<table class="tk"><thead><tr><th>リファレンス</th><th>参考にした部分</th><th>どう取り入れたか</th></tr></thead><tbody>'
-               '<tr><td rowspan="3">ヘルムート・シュミットによる大塚製薬の仕事</td>'
-               '<td>文字と余白のみで構成する静的なタイポグラフィ</td><td>装飾を排し、文字サイズの差を最小限に抑え、情報の優先度を位置・余白・罫線で示す。</td></tr>'
-               '<tr><td>非対称の配置</td><td>12列グリッド上の左揃えの非対称配置とし、余白を設計要素として扱う。</td></tr>'
-               '<tr><td>和文と欧文の共存</td><td>和文と欧文、縦組みと横組みを、共通のグリッドと行送りの上で併用する。</td></tr>'
-               '<tr><td rowspan="3"><a href="https://design.digital.go.jp/dads/" target="_blank" rel="noopener">デジタル庁デザインシステム</a></td>'
-               '<td>文書構成（目次）</td><td>はじめに／基本デザイン／コンポーネント／リソースの章立てを採用。</td></tr>'
-               '<tr><td>基本デザインの項目</td><td>カラー、タイポグラフィ、アイコン、レイアウト、リンクテキスト、余白、角の形状、エレベーションの項目立てを採用。記載は Neutuft で定義済みの内容に限る。</td></tr>'
-               '<tr><td>コンポーネントの一覧</td><td>不足部品を洗い出すチェックリストとして使用。必要に応じてここから追加する。</td></tr>'
-               '<tr><td rowspan="3"><a href="https://francfranc.io/design-system-guidelines/design-system/" target="_blank" rel="noopener">フランフラン デザインシステム</a></td>'
-               '<td>対象範囲の設定</td><td>ウェブの部品に限らずブランド表現全体を対象とし、紙・SNS・映像を含める（「媒体ごとの使い方」）。</td></tr>'
-               '<tr><td>ブランドの考え方を先に置く構成</td><td>部品の前に「ブランド」の章を置き、表現上の判断基準とする。</td></tr>'
-               '<tr><td>推奨表現・禁止表現の明文化</td><td>写真と言葉づかいについて、推奨・禁止の基準を簡潔に記載する。未確定の項目には〔案〕を付す。</td></tr>'
+    out.append('<div class="dg-text"><p>形式の模倣ではなく、設計思想と Neutuft の規模に適合する部分のみを採用しています。</p>'
+               '<table class="tk"><thead><tr><th>リファレンス</th><th>採用した部分</th></tr></thead><tbody>'
+               '<tr><td>ヘルムート・シュミットによる大塚製薬の仕事</td><td>文字と余白のみで構成するタイポグラフィ、非対称の配置、和欧・縦横の併用（「ブランド > デザインの考え方」）。</td></tr>'
+               '<tr><td><a href="https://design.digital.go.jp/dads/" target="_blank" rel="noopener">デジタル庁デザインシステム</a></td><td>章立て（はじめに／基本デザイン／コンポーネント／リソース）、基本デザインの項目立て、不足部品を洗い出すチェックリストとしてのコンポーネント一覧。</td></tr>'
+               '<tr><td><a href="https://francfranc.io/design-system-guidelines/design-system/" target="_blank" rel="noopener">フランフラン デザインシステム</a></td><td>ウェブに限らず紙・SNS・映像を含むブランド表現全体を対象とする範囲設定、部品の前にブランドの章を置く構成、推奨・禁止表現の明文化。</td></tr>'
                '</tbody></table></div>')
 
     # ---- ブランド ----
@@ -469,13 +458,11 @@ def render(reg, samples, comps, tokens):
     out.append(f'<table class="tk">{rows}</table>')
 
     out.append(h3("link-text", "リンクテキスト"))
-    out.append('<div class="dg-text"><p>リンクに関する規則の一覧です。</p><ul>'
-               '<li>〔確定〕文中リンクは禁止します。リンクは文から分離し、単独の行（リンク一覧またはボタン）として配置します。文中ではリンク先の名称を地の文で記載するに留めます。</li>'
-               '<li>リンクは下線と「→」で示し、アイコンは用いません。</li>'
-               '<li>文字に緑を用いるのは、リンクのホバーと「必須」表示（<code>accent-ink</code>）のみです。</li>'
-               '<li>別サイトを別タブで開くリンクには「↗」を付します。</li>'
-               '<li>言語切替は「English」の文字で示します。</li></ul>'
-               '<p>部品は A-03 テキストリンクを用います。</p></div>')
+    out.append('<div class="dg-text"><ul>'
+               '<li>〔確定〕文中リンクは禁止します。リンクは文から分離し、単独の行（リンク一覧またはボタン）として配置します。</li>'
+               '<li>リンクは下線と「→」で示します。別サイトを別タブで開くリンクには「↗」を付します。</li>'
+               '<li>言語切替は「English」の文字で示します。</li>'
+               '<li>部品は A-03 テキストリンクを用います。</li></ul></div>')
 
     out.append(h3("spacing", "余白"))
     sp_md = "\n".join(l for l in sec["段組と形"].splitlines() if "余白は" in l)
@@ -493,7 +480,7 @@ def render(reg, samples, comps, tokens):
 
     out.append(h3("elevation", "エレベーション"))
     el_md = "\n".join(l for l in sec["色"].splitlines() if "影" in l)
-    out.append(f'<div class="dg-text">{md(el_md)}<p>使用する色は <code>--surface-raised</code>（上位層）と <code>--surface-sunken</code>（下位層）の2種です（カラー参照）。</p></div>')
+    out.append(f'<div class="dg-text">{md(el_md)}</div>')
 
     # ---- コンポーネント ----
     out.append(h2("components", "コンポーネント"))
