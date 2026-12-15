@@ -604,17 +604,6 @@ def render(reg, samples, comps, tokens):
     out.append(h2("resources", "リソース"))
     out.append(h3("brand-assets", "ブランドアセット"))
     out.append(brand_html())
-    out.append(h3("files", "ファイルの場所"))
-    out.append('<div class="dg-text"><ul>'
-               '<li>デザイントークン：<code>design-system/tokens.json</code>（CSS は <code>design-system/tokens.css</code>）</li>'
-               '<li>部品の CSS：<code>design-system/bundle.css</code>（クラス名の接頭辞は <code>nt-</code>）</li>'
-               '<li>コンポーネントIDの一覧：<code>styleguide/modules.json</code></li>'
-               '<li>store（BASE）の見本：<code>styleguide/store/</code></li>'
-               '<li>原本：Claude の Artifact「Neutuftデザインシステム」</li>'
-               '<li>Figma：ファイル「ウェブサイト」（スケッチ用、任意）</li>'
-               '<li>本ページの生成手順：<code>styleguide/README.md</code></li>'
-               '</ul><p>パスはいずれもリポジトリ neutuft/neutuft-web 内のものです。</p></div>')
-
     # C-41（ParentSection）= h2、S-02（SplitSection）= h3 で組む
     html_out, in_parent, in_split, in_lead = [], False, False, False
 
@@ -659,7 +648,7 @@ PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Neutuft デザインシステム</title>
+<title>Punctum｜Neutuft デザインシステム</title>
 <link rel="stylesheet" href="{A}/ds/tokens.css">
 <link rel="stylesheet" href="{A}/ds/bundle.css">
 <style>
@@ -736,10 +725,10 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;width:100%}} .tk
 <!-- GA4 (Neutuft - GA4; only on *.neutuft.jp) --><script>(function(i){{if(!/(^|\\.)neutuft\\.jp$/.test(location.hostname))return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+i;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config",i)}})("G-89N89RFT4Q");</script>
 </head>
 <body>
-<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・works・store</span><button class="dg-navbtn" type="button" aria-expanded="false">目次</button></div></div>
+<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Punctum</b><span>www・works・store</span><button class="dg-navbtn" type="button" aria-expanded="false">目次</button></div></div>
 <div class="dg-wrap">
 <nav class="dg-nav" aria-label="目次"><ul>{nav}</ul></nav>
-<main><section class="nt-hero is-type dg-kv" data-module="H-02"><div class="nt-hero-text"><p class="nt-hero-kana">［ノイタフト］</p><p class="nt-hero-en">Neutuft</p><p class="nt-hero-catch">デザインシステム</p><p>ブランド ／ 基本デザイン ／ コンポーネント ／ リソース</p></div></section>{body}</main>
+<main><section class="nt-hero is-type dg-kv" data-module="H-02"><div class="nt-hero-text"><p class="nt-hero-kana">［プンクトゥム］</p><p class="nt-hero-en">Punctum</p><p class="nt-hero-catch">Neutuft デザインシステム</p><p>ブランド ／ 基本デザイン ／ コンポーネント ／ リソース</p></div></section>{body}</main>
 </div>
 <script>
 (function(){{
