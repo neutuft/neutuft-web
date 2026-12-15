@@ -342,7 +342,7 @@ def brand_html():
         f'<div class="ba-grid">{"".join(logos)}</div>'
         '<h4 class="ba-h">写真</h4><div class="dg-text"><p>文字・フィルターを重ねず、無加工で使用してください。参加者が写った写真は、掲載の許諾を得たものです。</p></div>'
         f'<div class="ba-grid">{photos}</div>'
-        '<h4 class="ba-h">紹介テキスト</h4><div class="dg-text"><p>題材（Neutuft・ワークショップ・代表者）ごとに、toC 向け／toB 向け、通常版／ショート版（140字以内）の4種を用意しています。用途と文字数に応じて選択してください。文言の変更を希望される場合はご相談ください。</p>'
+        '<h4 class="ba-h">紹介テキスト</h4><div class="dg-text"><p>題材（Neutuft・ワークショップ・代表者）ごとに、toC 向け／toB 向け、通常版／ショート版（80字以内）の4種を用意しています。用途と文字数に応じて選択してください。文言の変更を希望される場合はご相談ください。</p>'
         f'<ul class="ba-links"><li><a href="{B}/neutuft-texts.txt" download>テキストファイルをダウンロード</a></li></ul>'
         f'<table class="tk">{names}</table></div>{texts}'
         '<script>document.querySelectorAll(".ba-copy").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.dataset.target).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent="コピーしました";setTimeout(function(){b.textContent="コピー"},1500)})})});</script>'
