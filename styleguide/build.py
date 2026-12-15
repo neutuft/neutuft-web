@@ -455,7 +455,7 @@ def render(reg, samples, comps, tokens):
                '<li>チラシのデザインを外部に依頼する：本ページのURLを渡し、「ブランド」「基本デザイン」を参照してもらう。</li>'
                '<li>イベント主催者が Neutuft を紹介する：「ブランドアセット」からロゴ・写真・紹介文を取得してもらう。</li>'
                ''
-               '<li>生成AIで案内文を下書きする：「言葉づかい」を指示に添え、公開前に人が確認する。</li></ul></div>')
+               '<li>生成AIで案内文を下書きする：「トーン・オブ・ボイス」を指示に添え、公開前に人が確認する。</li></ul></div>')
 
     out.append(h3("resource-management", "リソース管理"))
     out.append('<div class="dg-text"><p>デザインシステムの正本は、GitHub の非公開リポジトリ neutuft/neutuft-web で一元管理しています。各サイトと本ページは、このリポジトリから生成・公開します。</p>'
@@ -495,8 +495,8 @@ def render(reg, samples, comps, tokens):
     out.append(f'<div class="dg-text">{md(sec["考え方"])}</div>')
     out.append(h3("brand-image", "ブランドイメージ"))
     out.append(f'<div class="dg-text">{md(sec["ブランドイメージ"])}</div>')
-    out.append(h3("voice", "言葉づかい"))
-    out.append(f'<div class="dg-text">{md(sec["言葉づかい"])}</div>')
+    out.append(h3("voice", "トーン・オブ・ボイス"))
+    out.append(f'<div class="dg-text">{md(sec["トーン・オブ・ボイス"])}</div>')
     out.append(h3("wording", "用字用語"))
     out.append(f'<div class="dg-text">{md(sec["用字用語"])}</div>')
 
