@@ -371,11 +371,11 @@ def render(reg, samples, comps, tokens):
 
     def h2(i, t):
         toc.append((1, i, t))
-        return f'<h2 class="dg-h2" id="{i}">{esc(t)}</h2>'
+        return ("H2", i, t)
 
     def h3(i, t):
         toc.append((2, i, t))
-        return f'<h3 class="dg-h3" id="{i}">{badge(esc(t))}</h3>'
+        return ("H3", i, t)
 
     out = []
     # ---- はじめに ----
@@ -554,10 +554,42 @@ def render(reg, samples, comps, tokens):
                '<li>本ページの生成手順：<code>styleguide/README.md</code></li>'
                '</ul><p>パスはいずれもリポジトリ neutuft/neutuft-web 内のものです。</p></div>')
 
+    # S-01（ParentSection）= h2、S-02（SplitSection）= h3 で組む
+    html_out, in_parent, in_split, in_lead = [], False, False, False
+
+    def close_split():
+        nonlocal in_split, in_lead
+        if in_split or in_lead:
+            html_out.append('</div></section>' if in_split else '</div></div>')
+        in_split = in_lead = False
+
+    for item in out:
+        if isinstance(item, tuple):
+            kind, i, t = item
+            close_split()
+            if kind == "H2":
+                if in_parent:
+                    html_out.append('</div></section>')
+                html_out.append(f'<section class="nt-parent dg-sec" id="{i}"><div class="nt-parent-head"><h2>{esc(t)}</h2>'
+                                f'<span class="nt-word">{esc(i)}</span></div><div class="dg-parent-body">')
+                in_parent = True
+            else:
+                word = "" if re.match(r"(group|media)-", i) else f'<span class="nt-word">{esc(i.replace("-", " "))}</span>'
+                html_out.append(f'<section class="nt-split nt-grid dg-split" id="{i}"><div class="nt-side"><h3 class="dg-h3">{badge(esc(t))}</h3>{word}</div><div class="nt-main">')
+                in_split = True
+        else:
+            if not in_split and not in_lead:
+                html_out.append('<div class="nt-grid dg-lead"><div class="nt-main">')
+                in_lead = True
+            html_out.append(item)
+    close_split()
+    if in_parent:
+        html_out.append('</div></section>')
+
     nav = []
     for lv, i, t in toc:
         nav.append(f'<li class="lv{lv}"><a href="#{i}">{esc(re.sub(r"〔[^〕]*〕", "", t))}</a></li>')
-    return PAGE.format(A=A, nav="".join(nav), body="".join(out))
+    return PAGE.format(A=A, nav="".join(nav), body="".join(html_out))
 
 
 PAGE = """<!doctype html>
@@ -585,14 +617,19 @@ body{{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font
 .dg-nav a:hover,.dg-nav a.is-on{{color:var(--ink);text-decoration:underline;text-underline-offset:4px}}
 .dg-navbtn{{display:none}}
 main{{padding:32px 0 160px;min-width:0}}
-.dg-h2{{font-size:24px;font-weight:500;margin:96px 0 24px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:72px}}
-.dg-h2:first-child{{margin-top:0}}
-.dg-h3{{font-size:20px;font-weight:500;margin:64px 0 16px;scroll-margin-top:72px}}
+.dg-sec,.dg-split{{scroll-margin-top:56px}}
+.dg-sec:first-child{{padding-top:0}}
+.dg-split .nt-side .dg-h3{{margin:0;font-size:18px;font-weight:500;line-height:1.6;letter-spacing:.04em}}
+.dg-split .nt-side{{gap:var(--space-1)}} .dg-split .nt-side .nt-word{{color:var(--ink-muted)}}
+.dg-parent-body > .dg-split:first-child{{padding-top:0}}
+.dg-lead{{margin-bottom:var(--space-2)}}
+.dg-sec .nt-main{{align-items:stretch;min-width:0}}
+.dg-sec .nt-main > *{{margin-top:0}}
 .dg-h4,.dg-text h4{{font-size:16px;font-weight:500;margin:32px 0 8px}}
 .st-badge{{display:inline-block;font-family:var(--font-sans);font-size:11px;font-weight:400;line-height:1;padding:4px 6px;margin-right:8px;vertical-align:.2em;border:1px solid var(--line-soft);letter-spacing:.04em}}
 .st-badge.is-draft{{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}} .st-badge.is-open{{color:var(--ink-subtle)}}
-.ba-note{{padding:12px 16px;border:1px solid var(--line);font-size:14px}} .ba-links{{list-style:none;padding:0!important;margin:8px 0 16px;display:flex;flex-wrap:wrap;gap:8px 24px}} .ba-links a::after{{content:none}} .ba-h{{font-size:16px;font-weight:500;margin:40px 0 8px}} .ba-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin:16px 0 8px}} .ba-grid figure{{margin:0}} .ba-logo div{{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px solid var(--line-soft)}} .ba-logo img{{max-width:60%;max-height:40%}} .ba-photo img{{display:block;width:100%;height:auto}} .ba-grid figcaption{{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding-top:8px;color:var(--ink-muted)}} .ba-grid figcaption span{{display:flex;gap:12px;font-family:var(--font-sans);white-space:nowrap}} .ba-texts{{display:grid;gap:16px;max-width:720px}} .ba-text{{border-top:1px solid var(--line-soft);padding-top:12px}} .ba-text-head{{display:flex;align-items:baseline;gap:12px}} .ba-text-head span{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .ba-copy{{margin-left:auto;font:12px var(--font-sans);background:none;color:var(--ink);border:1px solid var(--line-soft);padding:2px 10px;cursor:pointer}} .ba-use{{margin:4px 0;font-size:13px;color:var(--ink-muted)}} .ba-body{{margin:8px 0 0;font-size:15px;line-height:1.9}}
-.dg-text{{max-width:720px;font-size:15px;line-height:1.9}} .dg-text ul{{padding-left:1.2em}} .dg-text li{{margin:4px 0}}
+.ba-note{{padding:12px 16px;border:1px solid var(--line);font-size:14px}} .ba-links{{list-style:none;padding:0!important;margin:8px 0 16px;display:flex;flex-wrap:wrap;gap:8px 24px}} .ba-links a::after{{content:none}} .ba-h{{font-size:16px;font-weight:500;margin:40px 0 8px}} .ba-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin:16px 0 8px}} .ba-grid figure{{margin:0}} .ba-logo div{{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px solid var(--line-soft)}} .ba-logo img{{max-width:60%;max-height:40%}} .ba-photo img{{display:block;width:100%;height:auto}} .ba-grid figcaption{{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding-top:8px;color:var(--ink-muted)}} .ba-grid figcaption span{{display:flex;gap:12px;font-family:var(--font-sans);white-space:nowrap}} .ba-texts{{display:grid;gap:16px}} .ba-text{{border-top:1px solid var(--line-soft);padding-top:12px}} .ba-text-head{{display:flex;align-items:baseline;gap:12px}} .ba-text-head span{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .ba-copy{{margin-left:auto;font:12px var(--font-sans);background:none;color:var(--ink);border:1px solid var(--line-soft);padding:2px 10px;cursor:pointer}} .ba-use{{margin:4px 0;font-size:13px;color:var(--ink-muted)}} .ba-body{{margin:8px 0 0;font-size:15px;line-height:1.9}}
+.dg-text{{font-size:15px;line-height:1.9}} .dg-text ul{{padding-left:1.2em}} .dg-text li{{margin:4px 0}}
 .dg-text code,.tk code{{font-family:ui-monospace,monospace;font-size:.86em;background:var(--surface-sunken);padding:1px 4px}}
 details.dg-fold{{margin:16px 0}} details.dg-fold > summary{{cursor:pointer;font-family:var(--font-sans);font-size:14px;color:var(--ink-muted)}}
 ul.sws,ul.tys,ul.sps{{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px}}
@@ -603,7 +640,7 @@ ul.sws{{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
 .ty-meta b{{display:block;font-family:ui-monospace,monospace;font-weight:400;font-size:13px}} .ty-meta span{{font-size:12px;color:var(--ink-subtle);font-family:var(--font-sans)}}
 .ty-sample{{margin:0}} .ty-use{{grid-column:2;margin:0;font-size:13px;color:var(--ink-muted)}}
 .sp{{display:grid;grid-template-columns:140px 110px 60px 1fr;align-items:center;gap:16px;font-size:13px}} .sp-bar{{display:block;height:12px;background:var(--brand-olive)}} .sp b{{font-family:ui-monospace,monospace;font-weight:400}} .sp span:last-child{{color:var(--ink-muted)}}
-table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;max-width:900px}} .tk td,.tk th{{border-top:1px solid var(--line-soft);padding:6px 16px 6px 0;text-align:left;vertical-align:top;font-weight:400}} .tk th{{color:var(--ink-subtle);font-family:var(--font-sans);font-size:12px}}
+table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;width:100%}} .tk td,.tk th{{border-top:1px solid var(--line-soft);padding:6px 16px 6px 0;text-align:left;vertical-align:top;font-weight:400}} .tk th{{color:var(--ink-subtle);font-family:var(--font-sans);font-size:12px}}
 .logos{{display:flex;gap:16px;margin-top:16px}} .logo{{margin:0;padding:32px;display:grid;justify-items:center;gap:12px;font-size:12px;font-family:var(--font-sans)}} .logo.on-paper{{background:var(--surface-raised);border:1px solid var(--line-soft)}} .logo.on-olive{{background:var(--brand-olive);color:#fff}}
 .g-note{{margin:-8px 0 16px;color:var(--ink-muted);font-size:14px}}
 .sg-frame{{margin:0}} .sg-frame figcaption{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle);margin:0 0 6px;letter-spacing:.04em}}
@@ -626,7 +663,7 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;max-width:900px}
 .mod-tabs button[aria-selected=true]{{color:var(--ink);border-bottom-color:var(--ink)}}
 .mod-tabs button:focus-visible{{outline:2px solid var(--focus-ring);outline-offset:2px}}
 .mod-frames{{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}} .sg-frame{{min-width:0}}
-.sg-index{{border-collapse:collapse;font-size:14px;width:100%;max-width:760px;margin-top:12px}} .sg-index td,.sg-index th{{border-top:1px solid var(--line-soft);padding:6px 12px 6px 0;text-align:left;font-weight:400}} .sg-index th{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .sg-index td:first-child a{{font-family:"EB Garamond",serif;font-size:16px}} .sg-index .en{{font-family:"EB Garamond",serif;color:var(--ink-muted)}} .sg-index .st{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}}
+.sg-index{{border-collapse:collapse;font-size:14px;width:100%;margin-top:12px}} .sg-index td,.sg-index th{{border-top:1px solid var(--line-soft);padding:6px 12px 6px 0;text-align:left;font-weight:400}} .sg-index th{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .sg-index td:first-child a{{font-family:"EB Garamond",serif;font-size:16px}} .sg-index .en{{font-family:"EB Garamond",serif;color:var(--ink-muted)}} .sg-index .st{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}}
 @media (max-width:959px){{
  .dg-wrap{{grid-template-columns:1fr;gap:0}} .dg-top b + span{{display:none}} .dg-mode span{{display:none}} .dg-top b{{white-space:nowrap}} .mod-head{{grid-template-columns:1fr}} .mod-id{{grid-row:auto}}
  .dg-navbtn{{display:block;margin-left:auto;all:unset;cursor:pointer;margin-left:auto;font-family:var(--font-sans);font-size:13px;padding:6px 10px;border:1px solid rgba(255,255,255,.5)}}
