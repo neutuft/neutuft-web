@@ -6,8 +6,6 @@
 .site-stack { display: flex; flex-direction: column; gap: var(--space-6); }
 .site-prose > * + * { margin-top: var(--space-4); }
 .site-prose { max-width: var(--container-text); }
-.nt-split .nt-label { display: block; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: .06em; }
-.nt-split .nt-word { display: block; font-size: 16px; line-height: 1.5; color: var(--ink-muted); }
 .nt-h3 { font-size: 18px; font-weight: 500; line-height: 1.7; letter-spacing: .04em; }
 .nt-split > .site-stack > .nt-card:first-child { border-top: 0; padding-top: 0; }
 @media (max-width: 639px) { .nt-card > .nt-card-media, .nt-card > .nt-card-body { grid-column: 1 / -1 !important; } .nt-card { row-gap: var(--space-4); } }
@@ -16,7 +14,7 @@
 .site-tool { width: 100%; height: 80vh; min-height: 560px; border: var(--border-hairline) solid var(--line-soft); display: block; }
 .nt-table tbody th { white-space: normal; min-width: 8em; }
 .site-section + .site-section { padding-top: 0; }
-.nt-split > .site-stack > .nt-numlist:first-child, .nt-split > .site-stack > .nt-faq:first-child { border-top: 0; }
+.nt-split > .site-stack > :is(.nt-numlist, .nt-numcols, .nt-faq):first-child { border-top: 0; padding-top: 0; }
 .nt-split > .site-prose > .nt-table:first-child, .nt-split > .site-prose > p:first-child + .nt-table { margin-top: var(--space-4); }
 .site-staging { background: #c0392b; color: #fff; font-family: var(--font-sans); font-size: 12px; text-align: center; padding: 4px; }
 /* Olive = dark mode, Paper = light mode; html[data-theme] follows the device setting (prefers-color-scheme), set in Base.astro.
@@ -41,14 +39,7 @@
 .site-pagehero .nt-hero-head .nt-crumb { margin: 0; }
 .site-pagehero .nt-hero-text p { margin: 0; line-height: 2; }
 
-/* Workshop features: 3 points in 3 columns (stacked on small screens) */
-.site-points { display: grid; grid-template-columns: 1fr; gap: var(--space-6) var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
-@media (min-width: 768px) { .site-points { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.site-points li { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); }
-.site-points .nt-n { font-size: 18px; color: var(--ink-muted); }
-.site-points h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.7; }
-.site-points p { margin: 0; font-size: 14px; line-height: 1.9; }
-
+@media (min-width: 768px) { 
 .site-video iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* Unified card (C-10) with a photo placeholder until real photos arrive */

@@ -18,11 +18,11 @@ import { line, lineId, venue } from '../data/site.js';
       <div class="nt-hero-media site-video"><iframe src="https://www.youtube-nocookie.com/embed/cGrUK2KvYno?rel=0&amp;playsinline=1" title="タフティングワークショップの紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     </section>
     <Section label="特徴" word="features" prose={false}>
-      <ol class="site-points" data-module="C-06">
-        <li><span class="nt-n">01</span><h3>デザインシミュレーター／事前準備なし</h3><p>デザインは専用のシミュレーターで選びます。絵を描いたり図案を用意したりする必要はありません。</p></li>
-        <li><span class="nt-n">02</span><h3>手ぶらで参加／作品は後日お届け</h3><p>道具と材料はこちらで用意します。作品は仕上げてから後日お送りするため、帰りも手ぶらです（送料1,200円）。後日、工作室で受け取ることもできます。</p></li>
-        <li><span class="nt-n">03</span><h3>少人数制／練習つき</h3><p>定員は1回4名です。最初の30分ほどで道具の使い方を練習してから、制作に入ります。</p></li>
-      </ol>
+      <div class="nt-numcols" data-module="C-06">
+        <div><span class="nt-n">01</span><h3>デザインシミュレーター／事前準備なし</h3><p>デザインは専用のシミュレーターで選びます。絵を描いたり図案を用意したりする必要はありません。</p></div>
+        <div><span class="nt-n">02</span><h3>手ぶらで参加／作品は後日お届け</h3><p>道具と材料はこちらで用意します。作品は仕上げてから後日お送りするため、帰りも手ぶらです（送料1,200円）。後日、工作室で受け取ることもできます。</p></div>
+        <div><span class="nt-n">03</span><h3>少人数制／練習つき</h3><p>定員は1回4名です。最初の30分ほどで道具の使い方を練習してから、制作に入ります。</p></div>
+      </div>
     </Section>
     <Section label="作品例" word="works" prose={false}>
       <ul class="site-gallery">
@@ -88,7 +88,7 @@ import { line, lineId, venue } from '../data/site.js';
       </ul>
     </Section>
     <Section label="会場・アクセス" word="access" id="access">
-      <h2 class="nt-h3" data-module="C-04" style="margin:0">{venue.name}</h2>
+      <h3 class="nt-h3" data-module="C-04" style="margin:0">{venue.name}</h3>
       <p>{venue.zip} {venue.address}</p>
       <ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
       <p>会場は建物の地下1階です。</p>
@@ -97,7 +97,7 @@ import { line, lineId, venue } from '../data/site.js';
       <p class="site-links"><a class="nt-link" data-module="A-03" href={venue.map} target="_blank" rel="noopener">Google Map</a><a class="nt-link" data-module="A-03" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></p>
     </Section>
     <section class="nt-split nt-grid site-section nt-cta" data-module="S-02" id="reserve">
-      <div class="nt-side"><span class="nt-label">予約</span><span class="nt-word">reservation</span></div>
+      <div class="nt-side"><h2 class="nt-split-head">予約<span class="nt-word">reservation</span></h2></div>
       <div class="nt-main">
         <p class="nt-cta-title" data-module="C-20">日程の確認と予約は、LINE公式アカウントで受け付けています。</p>
         <a class="nt-btn nt-btn-primary" data-module="A-01" href={line} target="_blank" rel="noopener">LINEで予約する</a>
