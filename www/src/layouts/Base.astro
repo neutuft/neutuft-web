@@ -31,6 +31,7 @@ const v = Date.now().toString(36);
   <link rel="stylesheet" href={`/ds/tokens.css?v=${v}`}>
   <link rel="stylesheet" href={`/ds/bundle.css?v=${v}`}>
   <Analytics />
+  <slot name="head" />
 </head>
 <body>
   {staging && <div style="background:#c0392b;color:#fff;font-family:var(--font-sans);font-size:12px;text-align:center;padding:4px">テスト環境　公開前の確認用です</div>}
