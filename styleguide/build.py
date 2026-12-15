@@ -31,6 +31,7 @@ SITE_CSS = {
     "works": [f"{A}/works/tokens.css", f"{A}/works/neutuft.css", f"{A}/works/site.css"],
     "store": [f"{A}/ds/tokens.css", f"{A}/ds/bundle.css", f"{A}/store/store.css"],
 }
+SHOW = {"works": "biz"}  # 表示名（内部キーは works のまま）
 SITE_LABEL = {"www": "www.neutuft.jp", "works": "biz.neutuft.jp", "store": "store.neutuft.jp"}
 
 # 見本の中だけで効かせる調整（画面いっぱいの高さ・固定配置を外す）
@@ -444,7 +445,7 @@ def render(reg, samples, comps, tokens):
                '<li>取材・イベント等で Neutuft を紹介する方</li>'
                '<li>文章・コードを生成する生成AI（指示に添える基準として）</li></ul>'
                '<h4>対象ワークフロー</h4><ul>'
-               '<li>ウェブサイト（www・works・store）のページ新設・改修</li>'
+               '<li>ウェブサイト（www・biz・store）のページ新設・改修</li>'
                '<li>チラシ・冊子・名刺など印刷物の制作</li>'
                '<li>SNS の投稿画像・映像の制作</li>'
                '<li>紹介文・告知文・案内文の執筆</li>'
@@ -566,7 +567,7 @@ def render(reg, samples, comps, tokens):
     out.append(h2("components", "コンポーネント"))
     out.append('<div class="dg-text"><p>コンポーネントは、レイアウト・ページの頭・カラム・コンテンツなどの機能別に部品化し、それぞれにIDを付与しています。見た目ではなく、目的に合ったコンポーネントを使用してください。</p></div>')
     idx = "".join(
-        f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td><td class="st">{" ".join(sorted({u["site"] for u in m["use"]})) or "—"}</td></tr>'
+        f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td><td class="st">{" ".join(sorted({SHOW.get(u["site"], u["site"]) for u in m["use"]})) or "—"}</td></tr>'
         for m in reg["modules"])
     out.append(f'<details class="dg-fold"><summary>IDの一覧を開く（{len(reg["modules"])}個）</summary><table class="sg-index"><thead><tr><th>ID</th><th>名前</th><th>原本の名前</th><th>使っているサイト</th></tr></thead><tbody>{idx}</tbody></table></details>')
     groups = {g["key"]: g for g in reg["groups"]}
@@ -579,7 +580,7 @@ def render(reg, samples, comps, tokens):
         out.append(f'<p class="g-note">{esc(g.get("note", ""))}</p>')
         for m in mods:
             dsn = m.get("ds", [])
-            tags = "".join(f'<span class="site-tag is-{s}">{s}</span>' for s in sorted({u["site"] for u in m["use"]}))
+            tags = "".join(f'<span class="site-tag is-{s}">{SHOW.get(s, s)}</span>' for s in sorted({u["site"] for u in m["use"]}))
             en = f'<span class="mod-en">{esc(" / ".join(dsn))}</span>' if dsn else ""
             body = []
             orig = []
@@ -766,7 +767,7 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;width:100%}} .tk
 <!-- GA4 (Neutuft - GA4; only on *.neutuft.jp) --><script>(function(i){{if(!/(^|\\.)neutuft\\.jp$/.test(location.hostname))return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+i;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config",i)}})("G-89N89RFT4Q");</script>
 </head>
 <body>
-<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・works・store</span><button class="dg-navbtn" type="button" aria-expanded="false"><span class="dg-navicon"></span><span class="pt-vh">目次を開く</span></button></div></div>
+<div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・biz・store</span><button class="dg-navbtn" type="button" aria-expanded="false"><span class="dg-navicon"></span><span class="pt-vh">目次を開く</span></button></div></div>
 <div class="dg-wrap">
 <nav class="dg-nav" aria-label="目次"><ul>{nav}</ul></nav>
 <main><section class="nt-hero is-type dg-kv" data-module="H-02"><div class="nt-hero-text"><p class="nt-hero-kana">［ノイタフト］</p><p class="nt-hero-en">Neutuft</p><p class="nt-hero-catch">デザインシステム</p><p>ブランド ／ 基本デザイン ／ コンポーネント ／ リソース</p></div></section>{body}</main>

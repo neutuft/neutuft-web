@@ -716,3 +716,6 @@ html { scroll-behavior: smooth; }
   .nt-flow-step + .nt-flow-step { padding-top: var(--space-6); }
   .nt-flow-step + .nt-flow-step::before { content: "\2193"; left: 0; top: 0; transform: none; }
 }
+
+/* C-14 リンクリスト：文中に置かないリンクの縦並び（2026-12-15） */
+.nt-linklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }

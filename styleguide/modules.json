@@ -1,940 +1,923 @@
 {
- "groups": [
-  {
-   "key": "L",
-   "name": "レイアウト",
-   "note": "ページの外枠。全ページに配置。"
-  },
-  {
-   "key": "H",
-   "name": "ページの頭",
-   "note": "ページ冒頭に1つのみ配置。"
-  },
-  {
-   "key": "S",
-   "name": "カラム",
-   "note": "12列グリッド上のカラム配置。内容は C・A の部品を入れる。スマートフォン（960px 未満）では縦積み。背景色を変える場合は、パターンを nt-band で囲む。"
-  },
-  {
-   "key": "C",
-   "name": "コンテンツ",
-   "note": "カラム内に配置する内容。"
-  },
-  {
-   "key": "F",
-   "name": "フォーム",
-   "note": "入力と送信の部品。"
-  },
-  {
-   "key": "P",
-   "name": "商品",
-   "note": "store（BASE）の商品関連。"
-  },
-  {
-   "key": "A",
-   "name": "部品",
-   "note": "コンテンツ内で用いる最小単位の部品。"
-  }
- ],
- "modules": [
-  {
-   "id": "L-01",
-   "name": "ヘッダー",
-   "note": "ロゴとナビゲーション。配色はモードに従う。下位階層はメガメニュー（L-07）で展開。",
-   "use": [
+  "groups": [
     {
-     "site": "www",
-     "page": "index.html",
-     "sel": "header.nt-header.site-pc"
+      "key": "L",
+      "name": "レイアウト",
+      "note": "ページの外枠。全ページに配置。"
     },
     {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=L-01]"
+      "key": "H",
+      "name": "ページの頭",
+      "note": "ページ冒頭に1つのみ配置。"
     },
     {
-     "site": "store",
-     "fragment": "store/fragments.html"
-    }
-   ],
-   "ds": [
-    "Header"
-   ]
-  },
-  {
-   "id": "L-02",
-   "name": "モバイルメニュー",
-   "note": "スマートフォン幅のメニュー。3本線で展開、×で閉じる。下位階層はインデント。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": "details.nt-mmenu",
-     "mobile": true
+      "key": "S",
+      "name": "カラム",
+      "note": "12列グリッド上のカラム配置。内容は C・A の部品を入れる。スマートフォン（960px 未満）では縦積み。背景色を変える場合は、パターンを nt-band で囲む。"
     },
     {
-     "site": "works",
-     "page": "index.html",
-     "sel": ".pt-head",
-     "mobile": true
+      "key": "C",
+      "name": "コンテンツ",
+      "note": "カラム内に配置する内容。"
     },
     {
-     "site": "store",
-     "fragment": "store/fragments.html"
-    }
-   ],
-   "ds": [
-    "MobileMenu"
-   ]
-  },
-  {
-   "id": "L-03",
-   "name": "フッター",
-   "note": "当該サイトのリンクと関連サイト（↗付き）。最下行に法的表記と ©。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": "footer.nt-footer"
+      "key": "F",
+      "name": "フォーム",
+      "note": "入力と送信の部品。"
     },
     {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=L-03]"
+      "key": "P",
+      "name": "商品",
+      "note": "store（BASE）の商品関連。"
     },
     {
-     "site": "store",
-     "fragment": "store/fragments.html"
+      "key": "A",
+      "name": "部品",
+      "note": "コンテンツ内で用いる最小単位の部品。"
     }
-   ],
-   "ds": [
-    "Footer"
-   ]
-  },
-  {
-   "id": "L-04",
-   "name": "おしらせ帯",
-   "note": "ページ最上部の緑の帯。最新のお知らせを1件のみ表示。",
-   "use": [
+  ],
+  "modules": [
     {
-     "site": "www",
-     "page": "index.html",
-     "sel": "a.nt-announce"
-    }
-   ],
-   "ds": [
-    "AnnouncementBar"
-   ]
-  },
-  {
-   "id": "L-05",
-   "name": "ページの先頭へ",
-   "note": "長いページの末尾に置く、ページ先頭へのリンク。",
-   "use": [],
-   "ds": [
-    "BackToTop"
-   ]
-  },
-  {
-   "id": "L-06",
-   "name": "ドロワー",
-   "note": "画面右から表示するパネル（カート、絞り込み等）。アニメーションなし、背景を暗転して重ねる。",
-   "use": [],
-   "ds": [
-    "Drawer"
-   ]
-  },
-  {
-   "id": "L-07",
-   "name": "メガメニュー",
-   "note": "ナビゲーション項目から下方にパネルを展開。左3列に説明、右に見出し付きのリンク群。ホバーで開き（100ms）、離れて250ms後・フォーカスの移動・Escで閉じる。高さは内容に合わせ、画面全体は覆わない。",
-   "use": [],
-   "ds": [
-    "MegaMenu"
-   ]
-  },
-  {
-   "id": "H-01",
-   "name": "ヒーロー",
-   "note": "ページ冒頭。左にテキスト（12列中7列）、右に画像または動画（5列、3:4）。メディアがない場合はテキストのみ（全幅）。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": "section.nt-hero.is-media"
+      "id": "L-01",
+      "name": "ヘッダー",
+      "note": "ロゴとナビゲーション。配色はモードに従う。下位階層はメガメニュー（L-07）で展開。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "header.nt-header.site-pc"
+        },
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=L-01]"
+        },
+        {
+          "site": "store",
+          "fragment": "store/fragments.html"
+        }
+      ],
+      "ds": [
+        "Header"
+      ]
     },
     {
-     "site": "www",
-     "page": "workshop.html",
-     "sel": "section.site-pagehero"
-    }
-   ],
-   "ds": [
-    "Hero"
-   ]
-  },
-  {
-   "id": "H-02",
-   "name": "キービジュアル（文字組み）",
-   "note": "読み・欧文ロゴ・キャッチ・一覧で構成。オリーブ地、ビューポートの高さいっぱい。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=H-02]"
-    }
-   ],
-   "ds": [
-    "KeyVisual"
-   ]
-  },
-  {
-   "id": "H-04",
-   "name": "ページタイトル",
-   "note": "下層ページ冒頭。パンくずとタイトル（日本語＋英語）。",
-   "use": [
-    {
-     "site": "www",
-     "page": "tufting.html",
-     "sel": "header.nt-pagetitle"
-    }
-   ],
-   "ds": [
-    "PageTitle"
-   ]
-  },
-  {
-   "id": "S-01",
-   "name": "1カラム（全幅）",
-   "note": "12列すべてを使用。大きな画像、表、ギャラリー。",
-   "use": [],
-   "ds": [
-    "ColumnFull"
-   ]
-  },
-  {
-   "id": "S-02",
-   "name": "セクション（見出し左）",
-   "note": "左列（3列）に見出し、右列（9列）に内容。見出しの番号と英語表記は、それぞれ付けるかどうかを選択する。スマートフォンでは縦積み。",
-   "use": [
-    {
-     "site": "www",
-     "page": "tufting.html",
-     "sel": "section.site-section",
-     "nth": 0
+      "id": "L-02",
+      "name": "モバイルメニュー",
+      "note": "スマートフォン幅のメニュー。3本線で展開、×で閉じる。下位階層はインデント。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "details.nt-mmenu",
+          "mobile": true
+        },
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": ".pt-head",
+          "mobile": true
+        },
+        {
+          "site": "store",
+          "fragment": "store/fragments.html"
+        }
+      ],
+      "ds": [
+        "MobileMenu"
+      ]
     },
     {
-     "site": "works",
-     "page": "index.html",
-     "sel": "#company",
-     "row": true
-    }
-   ],
-   "ds": [
-    "SplitSection"
-   ]
-  },
-  {
-   "id": "S-03",
-   "name": "1カラム（本文幅）",
-   "note": "左3列を空け、右9列に配置。読み物、説明文。",
-   "use": [],
-   "ds": [
-    "ColumnBody"
-   ]
-  },
-  {
-   "id": "S-04",
-   "name": "2カラム（6:6）",
-   "note": "均等の2列。画像と文、比較。",
-   "use": [],
-   "ds": [
-    "Column66"
-   ]
-  },
-  {
-   "id": "S-05",
-   "name": "3カラム（4:4:4）",
-   "note": "均等の3列。カード3枚、特徴3点。",
-   "use": [],
-   "ds": [
-    "Column444"
-   ]
-  },
-  {
-   "id": "S-06",
-   "name": "4カラム（3:3:3:3）",
-   "note": "均等の4列。小さい一覧。タブレットでは2列。",
-   "use": [],
-   "ds": [
-    "Column3333"
-   ]
-  },
-  {
-   "id": "C-01",
-   "name": "本文",
-   "note": "標準の本文。",
-   "use": [
-    {
-     "site": "www",
-     "page": "tufting.html",
-     "sel": ".site-prose > p",
-     "nth": 0
+      "id": "L-03",
+      "name": "フッター",
+      "note": "当該サイトのリンクと関連サイト（↗付き）。最下行に法的表記と ©。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "footer.nt-footer"
+        },
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=L-03]"
+        },
+        {
+          "site": "store",
+          "fragment": "store/fragments.html"
+        }
+      ],
+      "ds": [
+        "Footer"
+      ]
     },
     {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=C-01]"
-    }
-   ],
-   "ds": [
-    "Prose"
-   ]
-  },
-  {
-   "id": "C-04",
-   "name": "中見出し",
-   "note": "セクション内の見出し。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": "#business h2.nt-h3"
-    }
-   ],
-   "ds": [
-    "SectionHeader"
-   ]
-  },
-  {
-   "id": "C-06",
-   "name": "番号つきリスト（横積み）",
-   "note": "番号・見出し・説明の組を横に並べる（3列）。スマートフォンでは縦積み。",
-   "use": [
-    {
-     "site": "www",
-     "page": "workshop.html",
-     "sel": "ol.site-points"
-    }
-   ],
-   "ds": [
-    "NumberedColumns"
-   ]
-  },
-  {
-   "id": "C-07",
-   "name": "番号つきリスト（縦積み）",
-   "note": "番号・見出し・説明の組を1行ずつ縦に積む。手順など。",
-   "use": [
-    {
-     "site": "www",
-     "page": "workshop.html",
-     "sel": "ol.nt-numlist",
-     "nth": 0
-    }
-   ],
-   "ds": [
-    "NumberedList"
-   ]
-  },
-  {
-   "id": "C-08",
-   "name": "スキル一覧",
-   "note": "分類ごとの項目を3列で配置。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=C-08]"
-    }
-   ],
-   "ds": []
-  },
-  {
-   "id": "C-09",
-   "name": "カード",
-   "note": "写真・タグ・名称・説明・罫線下に補足と価格または年。掲載内容に依存しない。レイアウトはカラム数で決定：1カラムは左に写真・右にテキスト、2カラム（各50%）と3カラム（各1/3）は上に写真・下にテキスト。冒頭に上罫線付きの見出し。スマートフォンでは3→2、2・1→1カラム。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "#creative .nt-cards"
-    }
-   ],
-   "ds": [
-    "Card"
-   ]
-  },
-  {
-   "id": "C-11",
-   "name": "おしらせ一覧",
-   "note": "日付と見出しを新着順に表示。右上に「お知らせ一覧」へのリンク。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": "#news"
-    }
-   ],
-   "ds": [
-    "NewsList"
-   ]
-  },
-  {
-   "id": "C-13",
-   "name": "注記",
-   "note": "補足・注意を示す小さめの文。",
-   "use": [
-    {
-     "site": "www",
-     "page": "workshop.html",
-     "sel": "p.nt-muted",
-     "nth": 0
-    }
-   ],
-   "ds": []
-  },
-  {
-   "id": "C-14",
-   "name": "リンクリスト",
-   "note": "ページへのリンクの縦並び。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=C-14]",
-     "nth": 1
-    }
-   ],
-   "ds": []
-  },
-  {
-   "id": "C-15",
-   "name": "表",
-   "note": "料金等の表。",
-   "use": [
-    {
-     "site": "www",
-     "page": "workshop.html",
-     "sel": "table.nt-table",
-     "nth": 0
-    }
-   ],
-   "ds": [
-    "Table"
-   ]
-  },
-  {
-   "id": "C-16",
-   "name": "よくある質問",
-   "note": "質問の選択で回答を展開するアコーディオン。",
-   "use": [
-    {
-     "site": "www",
-     "page": "workshop.html",
-     "sel": ".nt-faq"
-    }
-   ],
-   "ds": [
-    "Faq"
-   ]
-  },
-  {
-   "id": "C-17",
-   "name": "項目リスト",
-   "note": "項目名と内容の組。事業者情報等に使用。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=C-17]"
-    }
-   ],
-   "ds": [
-    "SpecList"
-   ]
-  },
-  {
-   "id": "C-18",
-   "name": "経歴タイムライン",
-   "note": "期間・所属・役割・内容を時系列で表示。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=C-18]"
-    }
-   ],
-   "ds": [
-    "Timeline"
-   ]
-  },
-  {
-   "id": "C-19",
-   "name": "氏名",
-   "note": "日本語の氏名と英語表記。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=C-19]"
-    }
-   ],
-   "ds": []
-  },
-  {
-   "id": "C-20",
-   "name": "お問い合わせ（メール）",
-   "note": "一文と、宛先・件名入りのメールを起動するボタン。",
-   "use": [
-    {
-     "site": "works",
-     "page": "index.html",
-     "sel": "#contact .pt-parent-body"
-    }
-   ],
-   "ds": [
-    "CtaSection"
-   ]
-  },
-  {
-   "id": "C-21",
-   "name": "SNSアイコン",
-   "note": "SNS へのアイコンリンク。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": "footer .site-sns"
-    }
-   ],
-   "ds": [
-    "SocialLinks"
-   ]
-  },
-  {
-   "id": "C-23",
-   "name": "モーダル",
-   "note": "画面上に重ねて開くウィンドウ。www ではデザインシミュレーターに使用。",
-   "use": [
-    {
-     "site": "www",
-     "page": "workshop.html",
-     "sel": "dialog.nt-lightbox",
-     "open": "dialog"
-    }
-   ],
-   "ds": [
-    "Lightbox"
-   ]
-  },
-  {
-   "id": "C-24",
-   "name": "地図",
-   "note": "Google マップの埋め込み。",
-   "use": [
-    {
-     "site": "www",
-     "page": "workshop.html",
-     "sel": "iframe.site-map",
-     "noshot": true
-    }
-   ],
-   "ds": [
-    "Embed"
-   ]
-  },
-  {
-   "id": "C-25",
-   "name": "目次",
-   "note": "長いページ冒頭の、ページ内見出しへのリンク。",
-   "use": [],
-   "ds": [
-    "PageToc"
-   ]
-  },
-  {
-   "id": "C-26",
-   "name": "ページ送り",
-   "note": "一覧を複数ページに分割する際の番号付きリンク。",
-   "use": [],
-   "ds": [
-    "Pagination"
-   ]
-  },
-  {
-   "id": "C-27",
-   "name": "前後のリンク",
-   "note": "お知らせ詳細等の、前後の記事へのリンク。",
-   "use": [],
-   "ds": [
-    "PrevNext"
-   ]
-  },
-  {
-   "id": "C-30",
-   "name": "絞り込み",
-   "note": "一覧をカテゴリで絞り込むリンク群。",
-   "use": [],
-   "ds": [
-    "FilterBar"
-   ]
-  },
-  {
-   "id": "C-31",
-   "name": "引用",
-   "note": "参加者の声等の引用。",
-   "use": [],
-   "ds": [
-    "Quote"
-   ]
-  },
-  {
-   "id": "C-32",
-   "name": "日程リスト",
-   "note": "開催日・時間・残席と予約ボタンの一覧。",
-   "use": [],
-   "ds": [
-    "ScheduleList"
-   ]
-  },
-  {
-   "id": "C-33",
-   "name": "注意ブロック",
-   "note": "枠で囲んだ補足・注意。重要度の高いものは danger の枠。",
-   "use": [],
-   "ds": [
-    "Notice"
-   ]
-  },
-  {
-   "id": "C-34",
-   "name": "空の状態",
-   "note": "一覧の表示対象がない場合の案内。",
-   "use": [],
-   "ds": [
-    "EmptyState"
-   ]
-  },
-  {
-   "id": "C-35",
-   "name": "ギャラリー",
-   "note": "写真のグリッド表示。",
-   "use": [],
-   "ds": [
-    "Gallery"
-   ]
-  },
-  {
-   "id": "C-36",
-   "name": "縦組みキャッチ",
-   "note": "キャッチコピーの縦組み。1ページ1か所まで。",
-   "use": [],
-   "ds": [
-    "VerticalCatch"
-   ]
-  },
-  {
-   "id": "C-37",
-   "name": "イメージスライダー",
-   "note": "写真を1枚ずつ切り替えて表示。サムネイル、枚数表示（1 / 4）、←→ボタンを付す。自動送りなし。",
-   "use": [],
-   "ds": [
-    "ImageSlider"
-   ]
-  },
-  {
-   "id": "C-38",
-   "name": "カルーセル",
-   "note": "カードの横並びと←→による送り。PC は3枚、スマートフォンは1枚＋次の一部を表示。自動送りなし。",
-   "use": [],
-   "ds": [
-    "Carousel"
-   ]
-  },
-  {
-   "id": "C-39",
-   "name": "ステップナビゲーション",
-   "note": "複数画面に分かれた手続きの現在位置を表示。現在の段のみ accent の線。",
-   "use": [],
-   "ds": [
-    "StepNav"
-   ]
-  },
-  {
-   "id": "C-40",
-   "name": "タブ",
-   "note": "同一領域内の内容切り替え。選択中のタブは下線。矢印キーで移動可能。",
-   "use": [],
-   "ds": [
-    "Tabs"
-   ]
-  },
-  {
-   "id": "C-41",
-   "name": "大見出し",
-   "note": "ページを大きく区切る見出し（h2）。上罫線と日本語の見出し、英語表記は任意。直下の内容は S のカラムパターン（主に S-02）で組む。",
-   "use": [],
-   "ds": [
-    "ParentSection"
-   ]
-  },
-  {
-   "id": "C-43",
-   "name": "フロー",
-   "note": "手続きや工程の流れを、矢印でつないだ段階で示す。PC は横並び（→）、スマートフォンは縦積み（↓）。",
-   "use": [],
-   "ds": [
-    "Flow"
-   ]
-  },
-  {
-   "id": "F-01",
-   "name": "入力欄",
-   "note": "ラベル付きの1行入力欄。",
-   "use": [],
-   "ds": [
-    "FormField"
-   ]
-  },
-  {
-   "id": "F-02",
-   "name": "選択肢",
-   "note": "チェックボックスとラジオボタン。",
-   "use": [],
-   "ds": [
-    "Choice"
-   ]
-  },
-  {
-   "id": "F-03",
-   "name": "セレクト",
-   "note": "選択肢が多い場合のプルダウン。",
-   "use": [],
-   "ds": [
-    "Select"
-   ]
-  },
-  {
-   "id": "F-04",
-   "name": "複数行の入力欄",
-   "note": "問い合わせ内容等の複数行入力欄。",
-   "use": [],
-   "ds": [
-    "TextArea"
-   ]
-  },
-  {
-   "id": "F-05",
-   "name": "フォームの組み方",
-   "note": "入力欄を組み合わせたフォーム全体。",
-   "use": [],
-   "ds": [
-    "FormLayout"
-   ]
-  },
-  {
-   "id": "F-06",
-   "name": "送信結果",
-   "note": "送信の成功／失敗の通知。",
-   "use": [],
-   "ds": [
-    "FormStatus"
-   ]
-  },
-  {
-   "id": "F-07",
-   "name": "検索ボックス",
-   "note": "入力欄と「検索」ボタン。虫眼鏡アイコンは用いない。",
-   "use": [],
-   "ds": [
-    "SearchBox"
-   ]
-  },
-  {
-   "id": "F-08",
-   "name": "スイッチ",
-   "note": "即時に反映される設定のオン／オフ。送信を伴うものはチェックボックス（F-02）を用いる。",
-   "use": [],
-   "ds": [
-    "Switch"
-   ]
-  },
-  {
-   "id": "F-09",
-   "name": "コンボボックス",
-   "note": "入力しながら候補から選択できる欄。候補外の値も入力可能。",
-   "use": [],
-   "ds": [
-    "ComboBox"
-   ]
-  },
-  {
-   "id": "F-10",
-   "name": "日付入力",
-   "note": "日付の入力欄。端末標準のカレンダーを使用。",
-   "use": [],
-   "ds": [
-    "DateInput"
-   ]
-  },
-  {
-   "id": "F-11",
-   "name": "ファイル選択",
-   "note": "画像等の選択またはドロップ欄。形式・容量・枚数の上限を必ず明記。",
-   "use": [],
-   "ds": [
-    "FileUpload"
-   ]
-  },
-  {
-   "id": "P-02",
-   "name": "商品詳細",
-   "note": "左に商品画像、右に名称・価格・送料・数量・カート投入ボタン・説明。",
-   "use": [
-    {
-     "site": "store",
-     "fragment": "store/fragments.html"
-    }
-   ],
-   "ds": []
-  },
-  {
-   "id": "A-01",
-   "name": "ボタン（線）",
-   "note": "標準のボタン。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": "a.nt-btn",
-     "nth": 0
-    }
-   ],
-   "ds": [
-    "Button"
-   ]
-  },
-  {
-   "id": "A-03",
-   "name": "テキストリンク",
-   "note": "下線付きのリンク。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": "[data-module=A-03]"
+      "id": "L-04",
+      "name": "おしらせ帯",
+      "note": "ページ最上部の緑の帯。最新のお知らせを1件のみ表示。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "a.nt-announce"
+        }
+      ],
+      "ds": [
+        "AnnouncementBar"
+      ]
     },
     {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=A-03]",
-     "nth": 0
-    }
-   ],
-   "ds": [
-    "TextLink"
-   ]
-  },
-  {
-   "id": "A-04",
-   "name": "チップ",
-   "note": "状態・区分を示す小さなラベル。緑は「受付中」等の強調時のみ。",
-   "use": [
-    {
-     "site": "www",
-     "page": "index.html",
-     "sel": "ul.nt-chips"
+      "id": "L-05",
+      "name": "ページの先頭へ",
+      "note": "長いページの末尾に置く、ページ先頭へのリンク。",
+      "use": [],
+      "ds": [
+        "BackToTop"
+      ]
     },
     {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=A-04]",
-     "nth": 0
-    }
-   ],
-   "ds": [
-    "Tag"
-   ]
-  },
-  {
-   "id": "A-05",
-   "name": "写真",
-   "note": "写真。比率 2000：1242（カード）。",
-   "use": [
+      "id": "L-06",
+      "name": "ドロワー",
+      "note": "画面右から表示するパネル（カート、絞り込み等）。アニメーションなし、背景を暗転して重ねる。",
+      "use": [],
+      "ds": [
+        "Drawer"
+      ]
+    },
     {
-     "site": "works",
-     "page": "index.html",
-     "sel": "[data-module=A-05]",
-     "nth": 0
-    }
-   ],
-   "ds": [
-    "Figure"
-   ]
-  },
-  {
-   "id": "A-07",
-   "name": "区切り線",
-   "note": "内容の区切りに置く 1px の罫線。",
-   "use": [],
-   "ds": [
-    "Divider"
-   ]
-  },
-  {
-   "id": "A-08",
-   "name": "パンくず",
-   "note": "下層ページ冒頭の、上位階層へのリンク。",
-   "use": [
+      "id": "L-07",
+      "name": "メガメニュー",
+      "note": "ナビゲーション項目から下方にパネルを展開。左3列に説明、右に見出し付きのリンク群。ホバーで開き（100ms）、離れて250ms後・フォーカスの移動・Escで閉じる。高さは内容に合わせ、画面全体は覆わない。",
+      "use": [],
+      "ds": [
+        "MegaMenu"
+      ]
+    },
     {
-     "site": "www",
-     "page": "tufting.html",
-     "sel": ".nt-crumb"
-    }
-   ],
-   "ds": [
-    "Breadcrumb"
-   ]
-  },
-  {
-   "id": "A-09",
-   "name": "言語切替",
-   "note": "日本語ページと英語ページの切り替えリンク。",
-   "use": [
+      "id": "H-01",
+      "name": "ヒーロー",
+      "note": "ページ冒頭。左にテキスト（12列中7列）、右に画像または動画（5列、3:4）。メディアがない場合はテキストのみ（全幅）。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "section.nt-hero.is-media"
+        },
+        {
+          "site": "www",
+          "page": "workshop.html",
+          "sel": "section.site-pagehero"
+        }
+      ],
+      "ds": [
+        "Hero"
+      ]
+    },
     {
-     "site": "www",
-     "page": "index.html",
-     "sel": "a.nt-lang"
-    }
-   ],
-   "ds": [
-    "LanguageSwitch"
-   ]
-  },
-  {
-   "id": "A-10",
-   "name": "写真枠",
-   "note": "写真確定前に置く灰色の枠。左下に用途を記載。",
-   "use": [
+      "id": "H-02",
+      "name": "キービジュアル（文字組み）",
+      "note": "読み・欧文ロゴ・キャッチ・一覧で構成。オリーブ地、ビューポートの高さいっぱい。",
+      "use": [
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=H-02]"
+        }
+      ],
+      "ds": [
+        "KeyVisual"
+      ]
+    },
     {
-     "site": "www",
-     "page": "index.html",
-     "sel": ".nt-card-media.nt-ph"
+      "id": "H-04",
+      "name": "ページタイトル",
+      "note": "下層ページ冒頭。パンくずとタイトル（日本語＋英語）。",
+      "use": [
+        {
+          "site": "www",
+          "page": "tufting.html",
+          "sel": "header.nt-pagetitle"
+        }
+      ],
+      "ds": [
+        "PageTitle"
+      ]
+    },
+    {
+      "id": "S-01",
+      "name": "1カラム（全幅）",
+      "note": "12列すべてを使用。大きな画像、表、ギャラリー。",
+      "use": [],
+      "ds": [
+        "ColumnFull"
+      ]
+    },
+    {
+      "id": "S-02",
+      "name": "セクション（見出し左）",
+      "note": "左列（3列）に見出し、右列（9列）に内容。見出しの番号と英語表記は、それぞれ付けるかどうかを選択する。スマートフォンでは縦積み。",
+      "use": [
+        {
+          "site": "www",
+          "page": "tufting.html",
+          "sel": "section.site-section",
+          "nth": 0
+        },
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "#company",
+          "row": true
+        }
+      ],
+      "ds": [
+        "SplitSection"
+      ]
+    },
+    {
+      "id": "S-03",
+      "name": "1カラム（本文幅）",
+      "note": "左3列を空け、右9列に配置。読み物、説明文。",
+      "use": [],
+      "ds": [
+        "ColumnBody"
+      ]
+    },
+    {
+      "id": "S-04",
+      "name": "2カラム（6:6）",
+      "note": "均等の2列。画像と文、比較。",
+      "use": [],
+      "ds": [
+        "Column66"
+      ]
+    },
+    {
+      "id": "S-05",
+      "name": "3カラム（4:4:4）",
+      "note": "均等の3列。カード3枚、特徴3点。",
+      "use": [],
+      "ds": [
+        "Column444"
+      ]
+    },
+    {
+      "id": "S-06",
+      "name": "4カラム（3:3:3:3）",
+      "note": "均等の4列。小さい一覧。タブレットでは2列。",
+      "use": [],
+      "ds": [
+        "Column3333"
+      ]
+    },
+    {
+      "id": "C-01",
+      "name": "本文",
+      "note": "標準の本文。",
+      "use": [
+        {
+          "site": "www",
+          "page": "tufting.html",
+          "sel": ".site-prose > p",
+          "nth": 0
+        },
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=C-01]"
+        }
+      ],
+      "ds": [
+        "Prose"
+      ]
+    },
+    {
+      "id": "C-04",
+      "name": "中見出し",
+      "note": "セクション内の見出し。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "#business h2.nt-h3"
+        },
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=C-04]"
+        }
+      ],
+      "ds": [
+        "SectionHeader"
+      ]
+    },
+    {
+      "id": "C-06",
+      "name": "番号つきリスト（横積み）",
+      "note": "番号・見出し・説明の組を横に並べる（3列）。スマートフォンでは縦積み。",
+      "use": [
+        {
+          "site": "www",
+          "page": "workshop.html",
+          "sel": "ol.site-points"
+        }
+      ],
+      "ds": [
+        "NumberedColumns"
+      ]
+    },
+    {
+      "id": "C-07",
+      "name": "番号つきリスト（縦積み）",
+      "note": "番号・見出し・説明の組を1行ずつ縦に積む。手順など。",
+      "use": [
+        {
+          "site": "www",
+          "page": "workshop.html",
+          "sel": "ol.nt-numlist",
+          "nth": 0
+        }
+      ],
+      "ds": [
+        "NumberedList"
+      ]
+    },
+    {
+      "id": "C-09",
+      "name": "カード",
+      "note": "写真・タグ・名称・説明・罫線下に補足と価格または年。掲載内容に依存しない。レイアウトはカラム数で決定：1カラムは左に写真・右にテキスト、2カラム（各50%）と3カラム（各1/3）は上に写真・下にテキスト。冒頭に上罫線付きの見出し。スマートフォンでは3→2、2・1→1カラム。",
+      "use": [
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "#creative .nt-cards"
+        }
+      ],
+      "ds": [
+        "Card"
+      ]
+    },
+    {
+      "id": "C-11",
+      "name": "おしらせ一覧",
+      "note": "日付と見出しを新着順に表示。右上に「お知らせ一覧」へのリンク。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "#news"
+        }
+      ],
+      "ds": [
+        "NewsList"
+      ]
+    },
+    {
+      "id": "C-13",
+      "name": "注記",
+      "note": "補足・注意を示す小さめの文。",
+      "use": [
+        {
+          "site": "www",
+          "page": "workshop.html",
+          "sel": "p.nt-muted",
+          "nth": 0
+        }
+      ],
+      "ds": [
+        "Note"
+      ]
+    },
+    {
+      "id": "C-14",
+      "name": "リンクリスト",
+      "note": "リンクの縦並び。文中にリンクを置かず、本文の後にこの形で並べる。",
+      "use": [
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=C-14]",
+          "nth": 1
+        }
+      ],
+      "ds": [
+        "LinkList"
+      ]
+    },
+    {
+      "id": "C-15",
+      "name": "表",
+      "note": "料金等の表。",
+      "use": [
+        {
+          "site": "www",
+          "page": "workshop.html",
+          "sel": "table.nt-table",
+          "nth": 0
+        }
+      ],
+      "ds": [
+        "Table"
+      ]
+    },
+    {
+      "id": "C-16",
+      "name": "よくある質問",
+      "note": "質問の選択で回答を展開するアコーディオン。",
+      "use": [
+        {
+          "site": "www",
+          "page": "workshop.html",
+          "sel": ".nt-faq"
+        }
+      ],
+      "ds": [
+        "Faq"
+      ]
+    },
+    {
+      "id": "C-17",
+      "name": "項目リスト",
+      "note": "項目名と内容の組。事業者情報等に使用。",
+      "use": [
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=C-17]"
+        }
+      ],
+      "ds": [
+        "SpecList"
+      ]
+    },
+    {
+      "id": "C-18",
+      "name": "経歴タイムライン",
+      "note": "期間・所属・役割・内容を時系列で表示。",
+      "use": [
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=C-18]"
+        }
+      ],
+      "ds": [
+        "Timeline"
+      ]
+    },
+    {
+      "id": "C-20",
+      "name": "お問い合わせ（メール）",
+      "note": "一文と、宛先・件名入りのメールを起動するボタン。",
+      "use": [
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "#contact .pt-parent-body"
+        }
+      ],
+      "ds": [
+        "CtaSection"
+      ]
+    },
+    {
+      "id": "C-21",
+      "name": "SNSアイコン",
+      "note": "SNS へのアイコンリンク。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "footer .site-sns"
+        }
+      ],
+      "ds": [
+        "SocialLinks"
+      ]
+    },
+    {
+      "id": "C-23",
+      "name": "モーダル",
+      "note": "画面上に重ねて開くウィンドウ。www ではデザインシミュレーターに使用。",
+      "use": [
+        {
+          "site": "www",
+          "page": "workshop.html",
+          "sel": "dialog.nt-lightbox",
+          "open": "dialog"
+        }
+      ],
+      "ds": [
+        "Lightbox"
+      ]
+    },
+    {
+      "id": "C-24",
+      "name": "地図",
+      "note": "Google マップの埋め込み。",
+      "use": [
+        {
+          "site": "www",
+          "page": "workshop.html",
+          "sel": "iframe.site-map",
+          "noshot": true
+        }
+      ],
+      "ds": [
+        "Embed"
+      ]
+    },
+    {
+      "id": "C-25",
+      "name": "目次",
+      "note": "長いページ冒頭の、ページ内見出しへのリンク。",
+      "use": [],
+      "ds": [
+        "PageToc"
+      ]
+    },
+    {
+      "id": "C-26",
+      "name": "ページ送り",
+      "note": "一覧を複数ページに分割する際の番号付きリンク。",
+      "use": [],
+      "ds": [
+        "Pagination"
+      ]
+    },
+    {
+      "id": "C-27",
+      "name": "前後のリンク",
+      "note": "お知らせ詳細等の、前後の記事へのリンク。",
+      "use": [],
+      "ds": [
+        "PrevNext"
+      ]
+    },
+    {
+      "id": "C-30",
+      "name": "絞り込み",
+      "note": "一覧をカテゴリで絞り込むリンク群。",
+      "use": [],
+      "ds": [
+        "FilterBar"
+      ]
+    },
+    {
+      "id": "C-31",
+      "name": "引用",
+      "note": "参加者の声等の引用。",
+      "use": [],
+      "ds": [
+        "Quote"
+      ]
+    },
+    {
+      "id": "C-32",
+      "name": "日程リスト",
+      "note": "開催日・時間・残席と予約ボタンの一覧。",
+      "use": [],
+      "ds": [
+        "ScheduleList"
+      ]
+    },
+    {
+      "id": "C-33",
+      "name": "注意ブロック",
+      "note": "枠で囲んだ補足・注意。重要度の高いものは danger の枠。",
+      "use": [],
+      "ds": [
+        "Notice"
+      ]
+    },
+    {
+      "id": "C-34",
+      "name": "空の状態",
+      "note": "一覧の表示対象がない場合の案内。",
+      "use": [],
+      "ds": [
+        "EmptyState"
+      ]
+    },
+    {
+      "id": "C-35",
+      "name": "ギャラリー",
+      "note": "写真のグリッド表示。",
+      "use": [],
+      "ds": [
+        "Gallery"
+      ]
+    },
+    {
+      "id": "C-36",
+      "name": "縦組みキャッチ",
+      "note": "キャッチコピーの縦組み。1ページ1か所まで。",
+      "use": [],
+      "ds": [
+        "VerticalCatch"
+      ]
+    },
+    {
+      "id": "C-37",
+      "name": "イメージスライダー",
+      "note": "写真を1枚ずつ切り替えて表示。サムネイル、枚数表示（1 / 4）、←→ボタンを付す。自動送りなし。",
+      "use": [],
+      "ds": [
+        "ImageSlider"
+      ]
+    },
+    {
+      "id": "C-38",
+      "name": "カルーセル",
+      "note": "カードの横並びと←→による送り。PC は3枚、スマートフォンは1枚＋次の一部を表示。自動送りなし。",
+      "use": [],
+      "ds": [
+        "Carousel"
+      ]
+    },
+    {
+      "id": "C-39",
+      "name": "ステップナビゲーション",
+      "note": "複数画面に分かれた手続きの現在位置を表示。現在の段のみ accent の線。",
+      "use": [],
+      "ds": [
+        "StepNav"
+      ]
+    },
+    {
+      "id": "C-40",
+      "name": "タブ",
+      "note": "同一領域内の内容切り替え。選択中のタブは下線。矢印キーで移動可能。",
+      "use": [],
+      "ds": [
+        "Tabs"
+      ]
+    },
+    {
+      "id": "C-41",
+      "name": "大見出し",
+      "note": "ページを大きく区切る見出し（h2）。上罫線と日本語の見出し、英語表記は任意。直下の内容は S のカラムパターン（主に S-02）で組む。",
+      "use": [],
+      "ds": [
+        "ParentSection"
+      ]
+    },
+    {
+      "id": "C-43",
+      "name": "フロー",
+      "note": "手続きや工程の流れを、矢印でつないだ段階で示す。PC は横並び（→）、スマートフォンは縦積み（↓）。",
+      "use": [],
+      "ds": [
+        "Flow"
+      ]
+    },
+    {
+      "id": "F-01",
+      "name": "入力欄",
+      "note": "ラベル付きの1行入力欄。",
+      "use": [],
+      "ds": [
+        "FormField"
+      ]
+    },
+    {
+      "id": "F-02",
+      "name": "選択肢",
+      "note": "チェックボックスとラジオボタン。",
+      "use": [],
+      "ds": [
+        "Choice"
+      ]
+    },
+    {
+      "id": "F-03",
+      "name": "セレクト",
+      "note": "選択肢が多い場合のプルダウン。",
+      "use": [],
+      "ds": [
+        "Select"
+      ]
+    },
+    {
+      "id": "F-04",
+      "name": "複数行の入力欄",
+      "note": "問い合わせ内容等の複数行入力欄。",
+      "use": [],
+      "ds": [
+        "TextArea"
+      ]
+    },
+    {
+      "id": "F-05",
+      "name": "フォームの組み方",
+      "note": "入力欄を組み合わせたフォーム全体。",
+      "use": [],
+      "ds": [
+        "FormLayout"
+      ]
+    },
+    {
+      "id": "F-06",
+      "name": "送信結果",
+      "note": "送信の成功／失敗の通知。",
+      "use": [],
+      "ds": [
+        "FormStatus"
+      ]
+    },
+    {
+      "id": "F-07",
+      "name": "検索ボックス",
+      "note": "入力欄と「検索」ボタン。虫眼鏡アイコンは用いない。",
+      "use": [],
+      "ds": [
+        "SearchBox"
+      ]
+    },
+    {
+      "id": "F-08",
+      "name": "スイッチ",
+      "note": "即時に反映される設定のオン／オフ。送信を伴うものはチェックボックス（F-02）を用いる。",
+      "use": [],
+      "ds": [
+        "Switch"
+      ]
+    },
+    {
+      "id": "F-09",
+      "name": "コンボボックス",
+      "note": "入力しながら候補から選択できる欄。候補外の値も入力可能。",
+      "use": [],
+      "ds": [
+        "ComboBox"
+      ]
+    },
+    {
+      "id": "F-10",
+      "name": "日付入力",
+      "note": "日付の入力欄。端末標準のカレンダーを使用。",
+      "use": [],
+      "ds": [
+        "DateInput"
+      ]
+    },
+    {
+      "id": "F-11",
+      "name": "ファイル選択",
+      "note": "画像等の選択またはドロップ欄。形式・容量・枚数の上限を必ず明記。",
+      "use": [],
+      "ds": [
+        "FileUpload"
+      ]
+    },
+    {
+      "id": "P-02",
+      "name": "商品詳細",
+      "note": "左に商品画像、右に名称・価格・送料・数量・カート投入ボタン・説明。",
+      "use": [
+        {
+          "site": "store",
+          "fragment": "store/fragments.html"
+        }
+      ],
+      "ds": []
+    },
+    {
+      "id": "A-01",
+      "name": "ボタン（線）",
+      "note": "標準のボタン。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "a.nt-btn",
+          "nth": 0
+        }
+      ],
+      "ds": [
+        "Button"
+      ]
+    },
+    {
+      "id": "A-03",
+      "name": "テキストリンク",
+      "note": "下線付きのリンク。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "[data-module=A-03]"
+        },
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=A-03]",
+          "nth": 0
+        }
+      ],
+      "ds": [
+        "TextLink"
+      ]
+    },
+    {
+      "id": "A-04",
+      "name": "チップ",
+      "note": "状態・区分を示す小さなラベル。緑は「受付中」等の強調時のみ。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "ul.nt-chips"
+        },
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=A-04]",
+          "nth": 0
+        }
+      ],
+      "ds": [
+        "Tag"
+      ]
+    },
+    {
+      "id": "A-05",
+      "name": "写真",
+      "note": "写真。比率 2000：1242（カード）。",
+      "use": [
+        {
+          "site": "works",
+          "page": "index.html",
+          "sel": "[data-module=A-05]",
+          "nth": 0
+        }
+      ],
+      "ds": [
+        "Figure"
+      ]
+    },
+    {
+      "id": "A-07",
+      "name": "区切り線",
+      "note": "内容の区切りに置く 1px の罫線。",
+      "use": [],
+      "ds": [
+        "Divider"
+      ]
+    },
+    {
+      "id": "A-08",
+      "name": "パンくず",
+      "note": "下層ページ冒頭の、上位階層へのリンク。",
+      "use": [
+        {
+          "site": "www",
+          "page": "tufting.html",
+          "sel": ".nt-crumb"
+        }
+      ],
+      "ds": [
+        "Breadcrumb"
+      ]
+    },
+    {
+      "id": "A-09",
+      "name": "言語切替",
+      "note": "日本語ページと英語ページの切り替えリンク。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "a.nt-lang"
+        }
+      ],
+      "ds": [
+        "LanguageSwitch"
+      ]
+    },
+    {
+      "id": "A-10",
+      "name": "写真枠",
+      "note": "写真確定前に置く灰色の枠。左下に用途を記載。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": ".nt-card-media.nt-ph"
+        }
+      ],
+      "ds": [
+        "PictureSlot"
+      ]
+    },
+    {
+      "id": "A-11",
+      "name": "プログレスインジケーター",
+      "note": "アップロード等の進捗を、細いバーと「3 / 5」で表示。回転・点滅は用いない。",
+      "use": [],
+      "ds": [
+        "Progress"
+      ]
     }
-   ],
-   "ds": [
-    "PictureSlot"
-   ]
-  },
-  {
-   "id": "A-11",
-   "name": "プログレスインジケーター",
-   "note": "アップロード等の進捗を、細いバーと「3 / 5」で表示。回転・点滅は用いない。",
-   "use": [],
-   "ds": [
-    "Progress"
-   ]
-  }
- ]
+  ]
 }

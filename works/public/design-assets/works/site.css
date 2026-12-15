@@ -447,3 +447,8 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .pt-biz-img { display: block; width: 100%; height: auto; margin: 0 0 var(--space-6); }
 .pt-biz .pt-intro + .pt-biz-img + .pt-catch { margin-top: 0; }
 .pt-portrait { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; max-width: 240px; }
+
+/* 2026-12-15: C-19 廃止 → 代表者名は C-04 中見出し（日本語＋英語） */
+.pt-person { margin: var(--space-4) 0 0; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: .06em; }
+.pt-person .nt-word { font-weight: 400; }
+.pt-person + .pt-subblock { margin-top: var(--space-7); }
