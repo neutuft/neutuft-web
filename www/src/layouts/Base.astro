@@ -11,10 +11,10 @@ const staging = import.meta.env.PUBLIC_STAGING === 'true';
 const v = Date.now().toString(36);
 ---
 <!doctype html>
-<html lang={lang} data-theme="olive">
+<html lang={lang} data-theme="olive" style="color-scheme: dark">
 <head>
   <meta charset="utf-8">
-  <script is:inline>(function(){var m=matchMedia("(prefers-color-scheme: dark)");function s(){var d=m.matches;document.documentElement.setAttribute("data-theme",d?"olive":"paper")}s();document.addEventListener("DOMContentLoaded",s);m.addEventListener("change",s)})();</script>
+  <!-- www は Olive 固定（端末のライト／ダーク設定には連動しない。Hisato 2026-12-16） -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
