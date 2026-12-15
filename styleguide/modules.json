@@ -247,7 +247,7 @@
         {
           "site": "works",
           "page": "index.html",
-          "sel": "#company",
+          "sel": "section:has(#company)",
           "row": true
         }
       ],
@@ -371,26 +371,11 @@
         {
           "site": "works",
           "page": "index.html",
-          "sel": "#creative .nt-cards"
+          "sel": "section:has(#creative) .nt-cards"
         }
       ],
       "ds": [
         "Card"
-      ]
-    },
-    {
-      "id": "C-11",
-      "name": "おしらせ一覧",
-      "note": "日付と見出しを新着順に表示。右上に「お知らせ一覧」へのリンク。",
-      "use": [
-        {
-          "site": "www",
-          "page": "index.html",
-          "sel": "#news"
-        }
-      ],
-      "ds": [
-        "NewsList"
       ]
     },
     {
@@ -426,22 +411,6 @@
       ]
     },
     {
-      "id": "C-15",
-      "name": "表",
-      "note": "料金等の表。",
-      "use": [
-        {
-          "site": "www",
-          "page": "workshop.html",
-          "sel": "table.nt-table",
-          "nth": 0
-        }
-      ],
-      "ds": [
-        "Table"
-      ]
-    },
-    {
       "id": "C-16",
       "name": "よくある質問",
       "note": "質問の選択で回答を展開するアコーディオン。",
@@ -459,31 +428,27 @@
     {
       "id": "C-17",
       "name": "項目リスト",
-      "note": "項目名と内容の組。事業者情報等に使用。",
+      "note": "左に項目名、右に内容の罫線行。料金・事業者情報・経歴・おしらせ一覧・日程など、表組みはすべてこれで組む（旧 C-11 おしらせ一覧・C-15 表・C-18 経歴タイムライン・C-32 日程リストを 2026-12-16 に統合）。表の題は p.nt-spec-cap、右上のリンクは div.nt-spec-head。",
       "use": [
         {
           "site": "works",
           "page": "index.html",
           "sel": "[data-module=C-17]"
+        },
+        {
+          "site": "www",
+          "page": "workshop.html",
+          "sel": "dl.nt-spec",
+          "nth": 0
+        },
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "#news ~ .nt-parent-body"
         }
       ],
       "ds": [
         "SpecList"
-      ]
-    },
-    {
-      "id": "C-18",
-      "name": "経歴タイムライン",
-      "note": "期間・所属・役割・内容を時系列で表示。",
-      "use": [
-        {
-          "site": "works",
-          "page": "index.html",
-          "sel": "[data-module=C-18]"
-        }
-      ],
-      "ds": [
-        "Timeline"
       ]
     },
     {
@@ -494,7 +459,7 @@
         {
           "site": "works",
           "page": "index.html",
-          "sel": "#contact .pt-parent-body"
+          "sel": "#contact ~ .pt-parent-body"
         }
       ],
       "ds": [
@@ -597,15 +562,6 @@
       "use": [],
       "ds": [
         "Quote"
-      ]
-    },
-    {
-      "id": "C-32",
-      "name": "日程リスト",
-      "note": "開催日・時間・残席と予約ボタンの一覧。",
-      "use": [],
-      "ds": [
-        "ScheduleList"
       ]
     },
     {
