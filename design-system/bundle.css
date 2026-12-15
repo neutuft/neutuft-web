@@ -198,6 +198,10 @@ img { max-width: 100%; display: block; }
 /* Split section (label left / content right) */
 .nt-split { padding: var(--space-10) 0 0; }
 .nt-split > .nt-side, .nt-split > .nt-main { border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); }
+/* S-02 heading: number and English word are optional */
+.nt-split-head { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6; letter-spacing: .06em; }
+.nt-split-head .nt-split-n { display: block; font-size: 14px; font-weight: 400; color: var(--ink-muted); letter-spacing: .04em; margin-bottom: var(--space-1); }
+.nt-split-head .nt-word { display: block; font-size: 14px; font-weight: 400; color: var(--ink-muted); letter-spacing: .02em; }
 
 /* Light band */
 .nt-band { background: #f3f1ea; color: #2a2b27; --ink: #2a2b27; --ink-muted: #55574f; --ink-subtle: #6b6d66; --line: #2a2b27; --line-soft: rgba(42, 43, 39, 0.2); --accent-ink: #1d7a2e; --surface-sunken: #e8e5dc; --surface-raised: #ffffff; padding: var(--space-10) 0; }
@@ -702,3 +706,16 @@ html { scroll-behavior: smooth; }
 /* フッター：サイト内の規約・資料系のリンク（デザインシステム等）。法的表記と同じ見た目で、関連サイトの上に置く */
 .nt-foot-docs { grid-column: 1 / -1; }
 .nt-foot-legal a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* S カラムパターン（2026-12-15）：12列グリッド上の配置。<960px は縦積み */
+.nt-cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: var(--space-7); }
+.nt-cols > * { grid-column: 1 / -1; min-width: 0; }
+@media (min-width: 960px) {
+  .nt-cols.is-body > * { grid-column: 4 / span 9; }
+  .nt-cols.is-6-6 > * { grid-column: span 6; }
+  .nt-cols.is-7-5 > :nth-child(odd) { grid-column: span 7; }
+  .nt-cols.is-7-5 > :nth-child(even) { grid-column: span 5; }
+  .nt-cols.is-4-4-4 > * { grid-column: span 4; }
+  .nt-cols.is-3-3-3-3 > * { grid-column: span 3; }
+}
+@media (min-width: 640px) and (max-width: 959px) { .nt-cols.is-3-3-3-3 > * { grid-column: span 6; } }

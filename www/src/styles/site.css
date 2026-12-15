@@ -20,7 +20,7 @@
 .nt-split > .site-prose > .nt-table:first-child, .nt-split > .site-prose > p:first-child + .nt-table { margin-top: var(--space-4); }
 .site-staging { background: #c0392b; color: #fff; font-family: var(--font-sans); font-size: 12px; text-align: center; padding: 4px; }
 /* Olive = dark mode, Paper = light mode; html[data-theme] follows the device setting (prefers-color-scheme), set in Base.astro.
-   The about band (S-05, [data-invert]) takes the opposite mode for contrast (pending Hisato's decision). */
+   The about band ([data-invert]) takes the opposite mode for contrast (pending Hisato's decision). */
 .site-band[data-theme] { background: var(--surface); color: var(--ink); }
 /* Simulator popup */
 .site-sim { width: min(1100px, 100vw - 32px); height: min(820px, 100dvh - 32px); max-width: none; max-height: none; border: 0; padding: var(--space-3) var(--space-4); }
