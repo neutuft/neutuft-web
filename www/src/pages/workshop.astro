@@ -33,10 +33,10 @@ import { line, lineId, venue } from '../data/site.js';
     </Section>
     <Apply />
     <Section label="当日の流れ" word="flow" prose={false}>
-      <ol class="nt-numlist" data-module="C-07">
-        <li><span class="nt-n">1</span><span class="nt-t">レクチャー・練習</span><span class="nt-d">制作の流れと道具の使い方を説明し、30分ほど練習します。</span></li>
-        <li><span class="nt-n">2</span><span class="nt-t">本番の制作</span><span class="nt-d">残りの時間で作品をつくります。</span></li>
-        <li><span class="nt-n">3</span><span class="nt-t">仕上げ・発送</span><span class="nt-d">作品はお預かりして仕上げ、1〜2週間ほどで発送します。</span></li>
+      <ol class="nt-flow" data-module="C-43">
+        <li class="nt-flow-step"><span class="nt-n">1</span><h3>レクチャー・練習</h3><p>制作の流れと道具の使い方を説明し、30分ほど練習します。</p></li>
+        <li class="nt-flow-step"><span class="nt-n">2</span><h3>本番の制作</h3><p>残りの時間で作品をつくります。</p></li>
+        <li class="nt-flow-step"><span class="nt-n">3</span><h3>仕上げ・発送</h3><p>作品はお預かりして仕上げ、1〜2週間ほどで発送します。</p></li>
       </ol>
     </Section>
     <Section label="料金" word="price">
@@ -100,7 +100,7 @@ import { line, lineId, venue } from '../data/site.js';
       <div class="nt-side"><span class="nt-label">予約</span><span class="nt-word">reservation</span></div>
       <div class="nt-main">
         <p class="nt-cta-title" data-module="C-20">日程の確認と予約は、LINE公式アカウントで受け付けています。</p>
-        <a class="nt-btn nt-btn-primary" data-module="A-02" href={line} target="_blank" rel="noopener">LINEで予約する</a>
+        <a class="nt-btn nt-btn-primary" data-module="A-01" href={line} target="_blank" rel="noopener">LINEで予約する</a>
         <p class="nt-cta-note">友だち登録すると、開催日程が自動で届きます。</p>
       </div>
     </section>
