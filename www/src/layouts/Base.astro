@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Announce from '../components/Announce.astro';
+import Analytics from '../components/Analytics.astro';
 import '../styles/site.css';
 const { title, description = '文京区のタフティングワークショップ。初めての方向けの入門ワークショップを毎月開いています。', current = '', noindex = false, lang = 'ja' } = Astro.props;
 const fullTitle = title ? `${title}｜Neutuft（ノイタフト）` : 'Neutuft（ノイタフト）｜文京区のタフティングワークショップ';
@@ -30,6 +31,7 @@ const v = Date.now().toString(36);
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href={`/ds/tokens.css?v=${v}`}>
   <link rel="stylesheet" href={`/ds/bundle.css?v=${v}`}>
+  <Analytics />
 </head>
 <body>
   {staging && <div class="site-staging">テスト環境　公開前の確認用です</div>}

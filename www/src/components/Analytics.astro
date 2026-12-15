@@ -1,0 +1,13 @@
+---
+// Google Analytics 4 (property "Neutuft - GA4", shared by www / works / store).
+// Runs only on *.neutuft.jp, so the test env and *.web.app visits are not counted.
+const id = 'G-89N89RFT4Q';
+---
+<script is:inline define:vars={{ id }}>
+if (/(^|\.)neutuft\.jp$/.test(location.hostname)) {
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', id);
+}
+</script>
