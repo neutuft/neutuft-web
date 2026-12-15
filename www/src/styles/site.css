@@ -65,3 +65,8 @@
 
 /* Links never sit inside a sentence (Hisato 2026-12-15): they go on their own line after the text */
 .site-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) 0 0; }
+
+/* Photos */
+.site-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nt-cards.is-1 .nt-card > img { aspect-ratio: 4 / 3; object-fit: cover; }
+.site-photo-wide { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
