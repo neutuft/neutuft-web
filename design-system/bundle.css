@@ -742,7 +742,7 @@ main section.nt-cols { padding-top: var(--space-10); }
 
 /* ===== H-04 記事タイトル（ArticleTitle）2026-12-15 ===== */
 .nt-article-head { padding: var(--space-8) 0 var(--space-7); }
-/* H-04 記事タイトル：白い紙（data-theme="paper" の surface-raised）の縦長のラベル。上下に端まで届く（裁ち落としの）横線。項目は上から Title、Summary、Writer・Published・Updated（横並び）。各項目は上に横罫線、左肩に欧文大文字のラベル。縦罫線は使わない。右端にカテゴリを縦書き。メインビジュアルがあるとき、PC はラベルを画像の上下中央・左端（写真の左端にそろえる、12列中4列の幅）に重ね、959px 以下は画像の下端に重ねる。入力しない項目は出さない */
+/* H-04 記事タイトル：白い紙（data-theme="paper" の surface-raised）の縦長のラベル。上下に端まで届く（裁ち落としの）横線。項目は上から Title、Summary、Writer・Published・Updated（横並び）。各項目は上に横罫線、左肩に欧文大文字のラベル。縦罫線は使わない。右端にカテゴリを縦書き。メインビジュアルがあるとき、PC はラベル（左 4 列）と写真（右 8 列）の2カラムで、高さをそろえる（写真はトリミングして高さに合わせる）。959px 以下は写真の下端にラベルを重ねる。入力しない項目は出さない */
 .nt-article-head > .nt-crumb { margin-bottom: var(--space-6); }
 .nt-article-spec { --trim: var(--space-2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; column-gap: var(--space-5); row-gap: var(--space-5); margin: 0; padding: var(--space-7) var(--space-5) var(--space-6); color: var(--ink); background: linear-gradient(var(--ink), var(--ink)) 0 var(--trim) / 100% 1px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 calc(100% - var(--trim)) / 100% 1px no-repeat, var(--surface-raised); }
 .nt-article-spec > div { grid-column: span 1; padding-top: var(--space-2); border-top: var(--border-hairline) solid var(--ink); }
@@ -762,9 +762,12 @@ main section.nt-cols { padding-top: var(--space-10); }
 @media (min-width: 960px) {
   .nt-article-spec { padding: var(--space-8) var(--space-6) var(--space-7); row-gap: var(--space-6); }
   .nt-article-head:has(> .nt-article-mv) { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .nt-article-head > .nt-article-mv, .nt-article-mv + .nt-article-spec { grid-area: 2 / 1; }
-  .nt-article-mv + .nt-article-spec { align-self: center; justify-self: start; width: calc((100% + var(--grid-gutter)) * 4 / 12 - var(--grid-gutter)); min-width: 360px; margin: var(--space-6) 0; }
-  .nt-article-mv img { aspect-ratio: 16 / 9; }
+  .nt-article-head:has(> .nt-article-mv) { grid-template-columns: minmax(360px, 4fr) 8fr; column-gap: var(--grid-gutter); }
+  .nt-article-head:has(> .nt-article-mv) > .nt-crumb { grid-column: 1 / -1; }
+  .nt-article-mv + .nt-article-spec { grid-area: 2 / 1; margin: 0; }
+  .nt-article-head > .nt-article-mv { grid-area: 2 / 2; }
+  .nt-article-head > .nt-article-mv img { height: 100%; aspect-ratio: auto; min-height: 100%; }
+  .nt-article-mv img { aspect-ratio: 4 / 3; }
 }
 
 /* ページ内リンクの着地位置：アンカー（id）は見出しに付け、見出しを画面上端から 48px の位置に揃える */
