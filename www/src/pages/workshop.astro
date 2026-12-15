@@ -92,6 +92,7 @@ import { line, lineId, venue } from '../data/site.js';
       <p>{venue.zip} {venue.address}</p>
       <ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
       <p>会場は建物の地下1階です。</p>
+      <img class="site-photo-wide" data-module="A-05" src="/images/venue.webp" alt="会場の工作室 もくもくはりねずみ" width="1600" height="1067" loading="lazy">
       <iframe class="site-map" data-module="C-24" src={venue.embed} title="会場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <p class="site-links"><a class="nt-link" data-module="A-03" href={venue.map} target="_blank" rel="noopener">Google Map</a><a class="nt-link" data-module="A-03" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></p>
     </Section>
