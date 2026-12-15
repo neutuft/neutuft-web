@@ -452,3 +452,9 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .pt-person { margin: var(--space-4) 0 0; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: .06em; }
 .pt-person .nt-word { font-weight: 400; }
 .pt-person + .pt-subblock { margin-top: var(--space-7); }
+
+/* 2026-12-15: S-02 を DS の nt-split（h3）に置き換え。親の左寄せ余白は不要 */
+@media (min-width: 960px) { .pt-parent-body.is-split { margin-left: 0; } }
+.pt-parent-body.is-split > .nt-split:first-child { padding-top: 0; }
+.nt-split .pt-subblock + .pt-subblock { margin-top: var(--space-8); }
+.nt-split .pt-subblock > .nt-subhead { margin-bottom: var(--space-3); }
