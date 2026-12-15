@@ -304,7 +304,7 @@ BRAND_PHOTOS = [
     ("profile-portrait.webp", "代表 土屋 恒人（肖像）"),
     ("profile-full.webp", "代表 土屋 恒人（全身）"),
 ]
-CONTACT_NOTE = ('<p class="ba-note">ご使用の際は、事前にお問い合わせフォームから「ブランドアセットの利用申請」としてご連絡ください。</p>'
+CONTACT_NOTE = ('<p class="ba-note">ご使用の際は、事前にお問い合わせフォームから「ブランドアセット利用申請」としてご連絡ください。</p>'
                 '<ul class="ba-links"><li><a href="https://forms.gle/FD72Z1HgcTcabWZb6" target="_blank" rel="noopener">お問い合わせフォーム ↗</a></li></ul>')
 
 
@@ -321,7 +321,7 @@ def make_brand():
         own = src / "photos" / fn
         shutil.copy(own if own.exists() else PUB / "images" / fn, dst / "photos" / fn)
     t = json.loads((src / "texts.json").read_text(encoding="utf-8"))
-    lines = ["Neutuft 紹介テキスト", "ご使用の際は、事前にお問い合わせフォーム（https://forms.gle/FD72Z1HgcTcabWZb6）から「ブランドアセットの利用申請」としてご連絡ください。", ""]
+    lines = ["Neutuft 紹介テキスト", "ご使用の際は、事前にお問い合わせフォーム（https://forms.gle/FD72Z1HgcTcabWZb6）から「ブランドアセット利用申請」としてご連絡ください。", ""]
     lines += [f"{k}：{v}" for k, v in t["names"]] + [""]
     for sk, sv in t["subjects"].items():
       lines += [f"【{sv}】", ""]
