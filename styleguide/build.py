@@ -273,6 +273,9 @@ def main():
 
 BRAND_PHOTOS = [
     ("workshop-scene.webp", "絨毯づくりの技法で座布団をつくるワークショップ（道具と作品）"),
+    ("workshop-participants-01.webp", "ワークショップの様子（作品を囲む参加者）"),
+    ("workshop-participants-02.webp", "ワークショップの様子（制作中の参加者）"),
+    ("workshop-participants-03.webp", "ワークショップの様子（タフティングガンでの制作）"),
     ("cushion-01.webp", "ワークショップの作品（座布団）1"),
     ("cushion-02.webp", "ワークショップの作品（座布団）2"),
     ("cushion-03.webp", "ワークショップの作品（座布団）3"),
@@ -332,9 +335,9 @@ def brand_html():
         '<div class="dg-text"><p>Neutuft の紹介に用いる素材です。協業パートナー、取材・イベント等で Neutuft を紹介される方を対象としています。</p>'
         f'{CONTACT_NOTE}'
         f'<p><a class="nt-btn nt-btn-primary" href="{B}/neutuft-brand-assets.zip" download>一括ダウンロード（zip）</a></p></div>'
-        '<h4 class="ba-h">ロゴ</h4><div class="dg-text"><p>形状・比率の変更は不可です。色はオリーブと白の2種で、明るい背景にはオリーブ、暗い背景および写真上には白を用います。</p></div>'
+        '<h4 class="ba-h">ロゴ</h4><div class="dg-text"><p>SVG が正本です。PNG は SVG から書き出したもので、SVG を扱えない場合に用います。形状・比率の変更は不可です。色はオリーブと白の2種で、明るい背景にはオリーブ、暗い背景および写真上には白を用います。</p></div>'
         f'<div class="ba-grid">{"".join(logos)}</div>'
-        '<h4 class="ba-h">写真</h4><div class="dg-text"><p>文字・フィルターを重ねず、無加工で使用してください。参加者が写った写真は、掲載の許諾を確認したものに限り追加します。</p></div>'
+        '<h4 class="ba-h">写真</h4><div class="dg-text"><p>文字・フィルターを重ねず、無加工で使用してください。参加者が写った写真は、掲載の許諾を得たものです。</p></div>'
         f'<div class="ba-grid">{photos}</div>'
         '<h4 class="ba-h">紹介テキスト 〔案〕</h4><div class="dg-text"><p>用途と文字数に応じて選択してください。文言の変更を希望される場合はご相談ください。</p>'
         f'<ul class="ba-links"><li><a href="{B}/neutuft-texts.txt" download>テキストファイルをダウンロード</a></li></ul>'
