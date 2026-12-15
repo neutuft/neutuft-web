@@ -452,7 +452,7 @@ def render(reg, samples, comps, tokens):
                '<li>外部への素材（ロゴ・写真・紹介文）の提供</li></ul>'
                '<h4>使用するシーン例</h4><ul>'
                '<li>新しいワークショップのページを作る：ページ構成をコンポーネントIDで指定し、既存の部品で組む。</li>'
-               '<li>チラシのデザインを外部に依頼する：本ページのURLを渡し、「ブランド」「基本デザイン」「媒体ごとの使い方」を参照してもらう。</li>'
+               '<li>チラシのデザインを外部に依頼する：本ページのURLを渡し、「ブランド」「基本デザイン」を参照してもらう。</li>'
                '<li>イベント主催者が Neutuft を紹介する：「ブランドアセット」からロゴ・写真・紹介文を取得してもらう。</li>'
                ''
                '<li>生成AIで案内文を下書きする：「言葉づかい」を指示に添え、公開前に人が確認する。</li></ul></div>')
@@ -602,14 +602,6 @@ def render(reg, samples, comps, tokens):
             tabs = '<div class="mod-tabs" role="tablist" aria-label="モード"><button type="button" role="tab" data-mode="paper" aria-selected="true">ライト</button><button type="button" role="tab" data-mode="olive" aria-selected="false">ダーク</button></div>'
             out.append(f'<article class="mod" id="{m["id"]}" data-mode="paper"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><div class="mod-sites">{tags}</div><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
-
-    # ---- 媒体ごとの使い方 ----
-    out.append(h2("application", "媒体ごとの使い方"))
-    out.append('<div class="dg-text"><p>ウェブ以外を含む、媒体別の規則です。</p></div>')
-    for j, part in enumerate(re.split(r"^### ", sec["媒体ごとの使い方"], flags=re.M)[1:]):
-        head, _, body = part.partition("\n")
-        out.append(h3(f"media-{j + 1}", head.strip()))
-        out.append(f'<div class="dg-text">{md(body)}</div>')
 
     # ---- リソース ----
     out.append(h2("resources", "リソース"))
