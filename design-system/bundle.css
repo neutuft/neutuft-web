@@ -240,13 +240,13 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 @media (max-width: 639px) { .nt-numlist li { grid-template-columns: 40px 1fr; } .nt-numlist .nt-d { grid-column: 2; } }
 
 /* FAQ (details) */
-.nt-faq { border-top: var(--border-hairline) solid var(--line); }
-.nt-faq details { border-bottom: var(--border-hairline) solid var(--line-soft); }
-.nt-faq summary { list-style: none; display: grid; grid-template-columns: 1fr 24px; gap: var(--space-4); padding: var(--space-4) 0; cursor: pointer; font-weight: 500; }
-.nt-faq summary::-webkit-details-marker { display: none; }
-.nt-faq summary::after { content: "+"; text-align: right; font-weight: 400; }
-.nt-faq details[open] summary::after { content: "−"; }
-.nt-faq .nt-a { padding: 0 0 var(--space-4); font-size: 14px; line-height: 1.8; color: var(--ink-muted); max-width: var(--container-text); }
+.nt-accordion { border-top: var(--border-hairline) solid var(--line); }
+.nt-accordion details { border-bottom: var(--border-hairline) solid var(--line-soft); }
+.nt-accordion summary { list-style: none; display: grid; grid-template-columns: 1fr 24px; gap: var(--space-4); padding: var(--space-4) 0; cursor: pointer; font-weight: 500; }
+.nt-accordion summary::-webkit-details-marker { display: none; }
+.nt-accordion summary::after { content: "+"; text-align: right; font-weight: 400; }
+.nt-accordion details[open] summary::after { content: "−"; }
+.nt-accordion .nt-a { padding: 0 0 var(--space-4); font-size: 14px; line-height: 1.8; color: var(--ink-muted); max-width: var(--container-text); }
 
 /* Quote / voice */
 .nt-quote { margin: 0; border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
@@ -640,8 +640,8 @@ html { scroll-behavior: smooth; }
 .nt-drawer[open]::backdrop, dialog[open]::backdrop { animation: nt-fade-in var(--motion-slow) var(--ease-out); }
 
 /* 5. 開閉：FAQ などの details は、開いた中身をフェード＋4px。マーカーは回転 */
-.nt-faq details[open] > :not(summary) { animation: nt-reveal var(--motion-base) var(--ease-out); }
-.nt-faq summary::after { transition: rotate var(--motion-base) var(--ease-out); }
+.nt-accordion details[open] > :not(summary) { animation: nt-reveal var(--motion-base) var(--ease-out); }
+.nt-accordion summary::after { transition: rotate var(--motion-base) var(--ease-out); }
 
 /* 6. 状態の切り替え：タブの下線、進捗バー */
 .nt-tabs [role="tabpanel"]:not([hidden]) { animation: nt-fade-in var(--motion-base) var(--ease-out); }
@@ -703,7 +703,7 @@ html { scroll-behavior: smooth; }
 .nt-split > .nt-main > :is(ul, ol, dl, table, figure, section, div, .nt-btn) + *,
 .nt-split > .nt-main > * + :is(ul, ol, dl, table, figure, section, div, .nt-btn) { margin-top: var(--space-6); }
 /* 右列の先頭にある部品は、自身の上罫線を消す（S-02 の右列の罫線と重ねない） */
-.nt-split > .nt-main > :is(.nt-numlist, .nt-numcols, .nt-faq, .nt-spec, .nt-cards-head, .nt-toc, .nt-prevnext):first-child { border-top: 0; }
+.nt-split > .nt-main > :is(.nt-numlist, .nt-numcols, .nt-accordion, .nt-spec, .nt-cards-head, .nt-toc, .nt-prevnext):first-child { border-top: 0; }
 
 /* C-24 埋め込み・H-01 の画像・動画：枠いっぱいに表示 */
 .nt-embed iframe, .nt-hero-media iframe, .nt-hero-media video { display: block; width: 100%; height: 100%; border: 0; }

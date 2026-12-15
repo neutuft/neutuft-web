@@ -89,7 +89,7 @@ const faqLd = {
     </Section>
 
     <Section n={num('faq')} label="よくあるご質問" word="faq" id="faq">
-      <div class="nt-faq" data-module="C-16">
+      <div class="nt-accordion" data-module="C-16">
         {faq.map(([q, a]) => <details><summary>{q}</summary><div class="nt-a">{a}</div></details>)}
       </div>
     </Section>
