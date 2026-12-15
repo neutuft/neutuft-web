@@ -49,19 +49,19 @@
 .site-points h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.7; }
 .site-points p { margin: 0; font-size: 14px; line-height: 1.9; }
 
-/* Top hero: vertical intro video (YouTube Shorts, 9:16) in place of the photo */
-.site-hero-video .nt-hero-media.site-video { aspect-ratio: 9 / 16; max-height: 80svh; justify-self: end; width: 100%; max-width: 360px; background: #000; }
+/* Workshop hero: YouTube Shorts in the DS 3:4 media frame (9:16 on small screens) */
+.site-hero-video .nt-hero-media.site-video { background: #000; }
 .site-video iframe { display: block; width: 100%; height: 100%; border: 0; }
-@media (max-width: 959px) { .site-hero-video .nt-hero-media.site-video { justify-self: center; max-width: 320px; } }
+@media (max-width: 959px) { .site-hero-video .nt-hero-media.site-video { aspect-ratio: 9 / 16; max-width: 320px; justify-self: center; width: 100%; } }
 
 /* Unified card (C-10) with a photo placeholder until real photos arrive */
 .nt-cards.is-1 .nt-card > .nt-ph { grid-column: 1 / span 4; aspect-ratio: 4 / 3; }
 @media (max-width: 959px) { .nt-cards.is-1 .nt-card > .nt-ph { width: 100%; } }
 /* Cards head right under a section's top line: no second line */
 .nt-split > .nt-main > .nt-cards-head:first-child { border-top: 0; padding-top: 0; }
-/* Workshop hero (is-text + video): stack on small screens */
-@media (max-width: 959px) { .nt-hero.is-text .nt-hero-text, .nt-hero.is-text .nt-hero-media { grid-column: 1 / -1; } }
-@media (max-width: 959px) { .nt-hero.is-text .nt-hero-media { margin-top: var(--space-6); } }
+/* Hero: stack on small screens */
+@media (max-width: 959px) { .nt-hero .nt-hero-text, .nt-hero .nt-hero-media { grid-column: 1 / -1; } }
+@media (max-width: 959px) { .nt-hero .nt-hero-media { margin-top: var(--space-6); } }
 
 /* Links never sit inside a sentence (Hisato 2026-12-15): they go on their own line after the text */
 .site-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) 0 0; }
