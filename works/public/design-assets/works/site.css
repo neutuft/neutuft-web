@@ -1,5 +1,5 @@
 /* punctum — page layout on top of the Neutuft (Paper) components */
-html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
+html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .skip { position: absolute; left: -9999px; }
@@ -428,10 +428,7 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .pt-biz .pt-intro + .nt-ph + .pt-catch { margin-top: 0; }
 @media (max-width: 959px) { .pt-biz > h4 { font-size: 18px; padding-top: var(--space-3); border-top: var(--border-hairline) solid var(--line); margin-bottom: var(--space-5); } }
 
-/* KV on Olive (2026-12-13 22:40). Header follows the mode (2026-12-15 統合). */
-.pt-kv { background: var(--brand-olive); color: #ffffff; border-bottom: 0; }
-.pt-kv .nt-hero-en, .pt-kv p.pt-kv-catch, .pt-kv .nt-hero-text p.pt-kv-kana { color: #ffffff; }
-.pt-kv p { color: rgba(255,255,255,.78); }
+/* KV は白（Paper）背景（Hisato 2026-12-16）。上の .pt-kv の Paper 指定がそのまま効く */
 
 /* project photos */
 .nt-pcard img.nt-pcard-media { display: block; width: 100%; height: auto; object-fit: cover; }
@@ -448,13 +445,14 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); }
 .pt-biz .pt-intro + .pt-biz-img + .pt-catch { margin-top: 0; }
 .pt-portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; max-width: none; }
 
-/* 2026-12-15: C-19 廃止 → 代表者名は C-04 中見出し（日本語＋英語） */
+/* 2026-12-15: C-19 廃止 → 代表者名は C-02 中見出し（日本語＋英語） */
 .pt-person { margin: var(--space-4) 0 0; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: .06em; }
 .pt-person .nt-word { font-weight: 400; }
 .pt-person + .pt-subblock { margin-top: var(--space-7); }
 
-/* 2026-12-15: S-02 を DS の nt-split（h3）に置き換え。親の左寄せ余白は不要 */
+/* 2026-12-15: L-03 を DS の nt-split（h3）に置き換え。親の左寄せ余白は不要 */
 @media (min-width: 960px) { .pt-parent-body.is-split { margin-left: 0; } }
 .pt-parent-body.is-split > .nt-split:first-child { padding-top: 0; }
 .nt-split .pt-subblock + .pt-subblock { margin-top: var(--space-8); }
 .nt-split .pt-subblock > .nt-subhead { margin-bottom: var(--space-3); }
+.pt-parent-head[id] { scroll-margin-top: var(--space-7); }
