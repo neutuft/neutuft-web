@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Section from '../../components/Section.astro';
+import ArticleLd from '../../components/ArticleLd.astro';
+import TuftingSource from '../../components/TuftingSource.astro';
+import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
+import TuftingArticles from '../../components/TuftingArticles.astro';
+import { notes } from '../../data/tufting.js';
+const title = 'タフティングフレームの作り方';
+const description = 'タフティングに欠かせないフレームを、ホームセンターで買える材料（SPF材、パネルピン、L字アングル）で自作する方法。材料費は約3,000円。設計のポイント、材料、手順を紹介します。';
+---
+<Base title={title} current="/tufting" description={description}>
+  <ArticleLd slot="head" title={title} description={description} path="/tufting/frame" />
+  <div class="nt-wrap">
+    <PageTitle title={title} en="making a frame" crumbs={[{ label: 'タフティングとは', href: '/tufting' }]} />
+    <Section n="01" label="概要" word="overview">
+      <p>タフティングフレームは、タフティングクロスを強く張るための木枠です。この記事では、作業台にクランプで取り付けて使い、使い終わったら片付けられる、比較的小さなフレームのつくり方を紹介します。50×40cmほどのラグをつくる想定です。</p>
+    </Section>
+    <Section n="02" label="寸法" word="size">
+      <div class="nt-table-box">
+        <table class="nt-table" data-module="C-15">
+          <tbody>
+            <tr><th scope="row">横の材（上下）</th><td>920mm（SPF材をカットせずに使用）</td></tr>
+            <tr><th scope="row">縦の柱（左右）</th><td>500mm。縦横の比が3：2ほどになる長さです。</td></tr>
+            <tr><th scope="row">使う布</th><td>1m幅のタフティングクロス。左右に10cmほどの引っ掛けしろを取ります。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>高さは好みで変えられますが、高すぎると構造が不安定になります。</p>
+    </Section>
+    <Section n="03" label="設計のポイント" word="points">
+      <h4 class="nt-subhead" data-module="C-04">最初は小さめにつくる</h4>
+      <p>タフティングは、基本的にフレーム一面を埋めないと仕上げに進めません。余った布がもったいないためです。大きなフレームで小さな作品をつくると、空いた場所に何をつくるか考えている間に仕上げが止まり、制作の意欲が下がりがちです。まずは小さなフレームで作品を完成させ、成功体験を積むのがおすすめです。</p>
+      <h4 class="nt-subhead" data-module="C-04">布の幅から逆算する</h4>
+      <p>使うタフティングクロスの規格から逆算して、布が無駄にならない大きさにします。たとえば1m、1.5m、2mのように0.5m刻みの幅で売られている布なら、1m幅に合わせて設計できます。</p>
+    </Section>
+    <Section n="04" label="材料" word="materials">
+      <p>どれもホームセンターで手に入り、材料費は3,000円ほどです。組み立てには、のこぎり、金づち、インパクトドライバーなど、DIYの基本的な工具を使います。</p>
+      <div class="nt-table-box">
+        <table class="nt-table" data-module="C-15">
+          <tbody>
+            <tr><th scope="row">SPF材（1×3）</th><td>920×63×19mm、4本。全国のホームセンターで手に入り、加工しやすく安価な木材です。</td></tr>
+            <tr><th scope="row">パネルピン</th><td>25mm、200本程度。石膏ボードなどを留める釘で、枠の周りに打って布を引っ掛けます。頭が小さいので、布の付け外しが簡単です。</td></tr>
+            <tr><th scope="row">L字アングル</th><td>4個。枠の内側に取り付けて補強します。</td></tr>
+            <tr><th scope="row">クランプ</th><td>2個。フレームを作業台に固定します。</td></tr>
+            <tr><th scope="row">ビス</th><td>適量。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>布を引っ掛ける部材には、針山のような「カーペットグリッパー」を使う方法もあります。ここでは、使い終わったあと安全に収納できるようにパネルピンを使っています。</p>
+    </Section>
+    <Section n="05" label="つくり方" word="steps">
+      <ol class="nt-numlist" data-module="C-07">
+        <li><span class="nt-n">1</span><span class="nt-t">SPF材を切る</span><span class="nt-d">柱にする2本を500mmに切ります。</span></li>
+        <li><span class="nt-n">2</span><span class="nt-t">L字アングルを付ける</span><span class="nt-d">切っていない2本の両端に、L字アングルを取り付けます。</span></li>
+        <li><span class="nt-n">3</span><span class="nt-t">枠に組む</span><span class="nt-d">切った柱で2本をつなぎ、枠の形にします。</span></li>
+        <li><span class="nt-n">4</span><span class="nt-t">パネルピンを打つ</span><span class="nt-d">20mm間隔で、ジグザグにパネルピンを打ちます。ピンは5mmほど出ていれば十分です。</span></li>
+        <li><span class="nt-n">5</span><span class="nt-t">完成</span><span class="nt-d">クランプで作業台に固定して使います。制作中は布の張りを常に強く保つと、きれいに仕上がります。</span></li>
+      </ol>
+    </Section>
+    <TuftingSource n="06" items={[notes.frame]} />
+    <TuftingWorkshop n="07" />
+    <TuftingArticles n="08" current="frame" label="ほかの記事" word="other articles" />
+  </div>
+</Base>

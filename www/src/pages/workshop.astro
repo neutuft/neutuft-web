@@ -88,7 +88,7 @@ import { line, lineId, venue } from '../data/site.js';
       </ul>
     </Section>
     <Section label="会場・アクセス" word="access" id="access">
-      <h3 class="nt-subhead" data-module="C-04">{venue.name}</h3>
+      <h4 class="nt-subhead" data-module="C-04">{venue.name}</h4>
       <p>{venue.zip} {venue.address}</p>
       <ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
       <p>会場は建物の地下1階です。</p>
@@ -97,7 +97,7 @@ import { line, lineId, venue } from '../data/site.js';
       <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href={venue.map} target="_blank" rel="noopener">Google Map</a></li><li><a class="nt-link" data-module="A-03" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></li></ul>
     </Section>
     <section class="nt-split nt-grid nt-cta" data-module="S-02" id="reserve">
-      <div class="nt-side"><h2 class="nt-split-head">予約<span class="nt-word">reservation</span></h2></div>
+      <div class="nt-side"><h3 class="nt-split-head">予約<span class="nt-word">reservation</span></h3></div>
       <div class="nt-main">
         <p class="nt-cta-title" data-module="C-20">日程の確認と予約は、LINE公式アカウントで受け付けています。</p>
         <a class="nt-btn nt-btn-primary" data-module="A-01" href={line} target="_blank" rel="noopener">LINEで予約する</a>

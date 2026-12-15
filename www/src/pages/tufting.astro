@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Section from '../components/Section.astro';
+import TuftingWorkshop from '../components/TuftingWorkshop.astro';
+import TuftingArticles from '../components/TuftingArticles.astro';
+import { articles, magazine as mag, notes } from '../data/tufting.js';
 
 // note magazine 「自宅ではじめる“ホームタフティング”入門」 (Hisato's own articles; this page summarizes them)
 const note = 'https://note.com/193centimetre';
@@ -18,11 +21,7 @@ const art = {
 const toc = [
   ['about', 'タフティングとは'],
   ['process', '制作の流れ'],
-  ['tools', '必要な道具'],
-  ['materials', '必要な材料'],
-  ['yarn', '毛糸の選び方'],
-  ['frame', 'タフティングフレームの作り方'],
-  ['gun', 'タフティングガンとほかの道具'],
+  ['articles', '記事一覧'],
   ['pros', '魅力と向き・不向き'],
   ['faq', 'よくあるご質問'],
   ['workshop', 'まずはワークショップで体験'],
@@ -74,96 +73,18 @@ const faqLd = {
       </ol>
     </Section>
 
-    <Section n={num('tools')} label="必要な道具" word="tools" id="tools">
-      <p>自宅でタフティングを始めるときに、最低限そろえたい道具です。</p>
-      <div class="nt-table-box">
-        <table class="nt-table" data-module="C-15">
-          <tbody>
-            <tr><th scope="row">タフティングガン</th><td>毛糸を布に打ち込む電動工具。カットパイル用とループパイル用があります。</td></tr>
-            <tr><th scope="row">タフティングフレーム</th><td>布を強く張るための木枠。ガンを押し付けても動かない頑丈さが要ります。</td></tr>
-            <tr><th scope="row">糸通し</th><td>ガンに毛糸を通す道具。消耗品なので、カラーワイヤーなどで自作できます。</td></tr>
-            <tr><th scope="row">糸巻き機</th><td>市販の毛糸を玉巻きに巻き直したり、必要な分量を取り分けたりします。</td></tr>
-            <tr><th scope="row">プロジェクター</th><td>デザインを布に映して下書きします。</td></tr>
-            <tr><th scope="row">チャコペン</th><td>下書き用。太めで、時間がたつと消えるものが向いています。</td></tr>
-            <tr><th scope="row">裁縫用具</th><td>糸切りばさみ、裁ちばさみなど。布や毛糸のカットに使います。</td></tr>
-            <tr><th scope="row">電子はかり</th><td>必要な毛糸の量を見積もるときに使います。</td></tr>
-            <tr><th scope="row">ハンドミキサー</th><td>接着剤を泡立てて粘度を上げ、塗りやすくします。</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href={art.tools} target="_blank" rel="noopener">note：ホームタフティングに必要な道具・材料</a></li></ul>
-    </Section>
-
-    <Section n={num('materials')} label="必要な材料" word="materials" id="materials">
-      <div class="nt-table-box">
-        <table class="nt-table" data-module="C-15">
-          <tbody>
-            <tr><th scope="row">タフティングクロス（第1基布）</th><td>毛糸を打ち込む布。綿とポリエステルの混紡や、ジュートなどの平織りの布が使われます。市販の布で代用するなら、目の粗さ、繊維の強さ、柔らかさが条件に合うものを選びます。</td></tr>
-            <tr><th scope="row">裏地（第2基布）</th><td>打ち込み面を守り、床に接する布。フェルト、化繊のメッシュ、滑り止めのラバーなどを使います。</td></tr>
-            <tr><th scope="row">毛糸</th><td>タフティング用の毛糸のほか、市販の毛糸も使えます。仕上がりの風合いと材料費を最も左右します。</td></tr>
-            <tr><th scope="row">裏地用の接着剤</th><td>パイルを固定し、第1基布と第2基布を貼り合わせます。柔らかさと耐水性から、ラテックスがよく使われます。</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </Section>
-
-    <Section n={num('yarn')} label="毛糸の選び方" word="yarn" id="yarn">
-      <p>市販の毛糸から選ぶときは、太さ（番手）、色数、素材の構成の3点を見ます。まず番手で候補を絞り、色数と構成は予算や作りたい風合いに合わせて選びます。</p>
-      <h3 class="nt-subhead" data-module="C-04">太さ（番手）</h3>
-      <p>番手は「長さ（m）÷重さ（g）」で表し、数字が大きいほど細い毛糸です。タフティングでは毛糸の太さで仕上がりの密度が決まり、細すぎるとすかすかに、太すぎると布がたわんでうまく刺さりません。2本どりなら2.3〜2.7番手、1本どりなら1.2〜1.3番手前後が目安です。</p>
-      <h3 class="nt-subhead" data-module="C-04">色数</h3>
-      <p>毛糸は絵の具のように混色できないため、使える色はその商品の色展開で決まります。色数が多いほど表現の幅は広がりますが、色数の少ない商品は色同士を合わせやすく、配色に迷う方にはかえって向いています。</p>
-      <h3 class="nt-subhead" data-module="C-04">素材の構成</h3>
-      <p>ウールなどの天然素材は手触りと風合いがよく、アクリルなどの化学繊維は洗濯など手入れがしやすい素材です。天然素材の比率が高いほど価格も上がる傾向があります。</p>
-      <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href={art.yarn} target="_blank" rel="noopener">note：タフティングに適した毛糸の選び方</a></li></ul>
-    </Section>
-
-    <Section n={num('frame')} label="タフティングフレームの作り方" word="frame" id="frame">
-      <p>フレームはホームセンターの材料で自作できます。作業台にクランプで固定し、使わないときは片付けられる大きさが扱いやすいです。50×40cmほどのラグをつくる大きさなら、材料費は3,000円前後です。</p>
-      <h3 class="nt-subhead" data-module="C-04">設計のポイント</h3>
-      <ul>
-        <li>最初は小さめにつくる。フレーム一面を埋めないと仕上げに進めないため、大きすぎると完成までが遠くなります。</li>
-        <li>布の幅から逆算する。タフティングクロスは0.5m刻みの幅で売られていることが多く、左右に10cmほどの引っ掛けしろを取ると無駄が出ません。</li>
-      </ul>
-      <h3 class="nt-subhead" data-module="C-04">材料</h3>
-      <ul>
-        <li>SPF材（1×3、920×63×19mm）4本</li>
-        <li>パネルピン（25mm）200本程度。布を引っ掛けるために、20mm間隔で枠に打ちます。</li>
-        <li>L字アングル 4個（補強用）</li>
-        <li>クランプ 2個、ビス</li>
-      </ul>
-      <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href={art.frame} target="_blank" rel="noopener">note：タフティングフレームの作り方（図面つき）</a></li></ul>
-    </Section>
-
-    <Section n={num('gun')} label="タフティングガンとほかの道具" word="tools for tufting" id="gun">
-      <p>タフティングガンは大きな面を早く埋められる一方、音と振動が大きく、細かい部分は苦手です。電源を使わない道具と組み合わせると、表現の幅が広がります。</p>
-      <div class="nt-table-box">
-        <table class="nt-table" data-module="C-15">
-          <tbody>
-            <tr><th scope="row">タフティングガン</th><td>電動。大きな作品を早くつくれます。音と振動が出るため、作業場所に防音の工夫が要ります。</td></tr>
-            <tr><th scope="row">ニードルパンチ</th><td>筒状の針を布に刺してループパイルをつくります。時間はかかりますが、小回りが利き、音もほとんど出ません。</td></tr>
-            <tr><th scope="row">手動のタフティングツール</th><td>仕組みはガンと同じで、進む速さを手で調整できます。作業音は少し出ます。</td></tr>
-            <tr><th scope="row">ダネラ</th><td>デンマークの工芸品。持ち手のリールを回して針を動かし、パイルをつくります。</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <ul class="nt-linklist" data-module="C-14">
-        <li><a class="nt-link" data-module="A-03" href={art.other} target="_blank" rel="noopener">note：タフティングガン“以外”のタフティングツール</a></li>
-        <li><a class="nt-link" data-module="A-03" href={art.gun} target="_blank" rel="noopener">note：タフティングガンの解剖学（各部の名称）</a></li>
-        <li><a class="nt-link" data-module="A-03" href={art.loop} target="_blank" rel="noopener">note：タフティングガンをカット→ループパイルに換装</a></li>
-      </ul>
-    </Section>
+    <TuftingArticles n={num('articles')} />
 
     <Section n={num('pros')} label="魅力と向き・不向き" word="pros and cons" id="pros">
-      <h3 class="nt-subhead" data-module="C-04">「使える絵」を一点ずつつくれる</h3>
+      <h4 class="nt-subhead" data-module="C-04">「使える絵」を一点ずつつくれる</h4>
       <p>平面のイラストを、毎日使うラグにできます。実用性を持った絵画という点がファブリックアートの面白さで、一点もののラグには愛着もわきます。</p>
-      <h3 class="nt-subhead" data-module="C-04">やり直しがきく</h3>
+      <h4 class="nt-subhead" data-module="C-04">やり直しがきく</h4>
       <p>仕上げの前なら、打ち込んだ毛糸を抜いて打ち直せます。絵が少しゆがんでも、それが味になる技法です。仕上がりを細かく制御するのは難しい一方、出たとこ勝負を楽しめる人とは相性がいいと感じています。</p>
-      <h3 class="nt-subhead" data-module="C-04">材料をたくさん使う</h3>
+      <h4 class="nt-subhead" data-module="C-04">材料をたくさん使う</h4>
       <p>大量の毛糸を使うため、ほかの手芸に比べると材料費がかさみます。始めた方のほとんどが、材料の減り方に驚きます。</p>
-      <h3 class="nt-subhead" data-module="C-04">表現できることに限りがある</h3>
+      <h4 class="nt-subhead" data-module="C-04">表現できることに限りがある</h4>
       <p>細かい柄、グラデーション、鋭い角、一定の太さの線は苦手です。小さな作品ほど、下書きどおりに仕上がらないことが多くなります。</p>
-      <h3 class="nt-subhead" data-module="C-04">機械の手入れが必要</h3>
+      <h4 class="nt-subhead" data-module="C-04">機械の手入れが必要</h4>
       <p>タフティングガンは多くの部品が組み合わさった機械で、調整や手入れにはある程度の知識が要ります。</p>
     </Section>
 
@@ -173,20 +94,7 @@ const faqLd = {
       </div>
     </Section>
 
-    <Section n={num('workshop')} label="まずはワークショップで体験" word="workshop" id="workshop">
-      <p>道具をそろえる前に、一度体験してみるのがおすすめです。Neutuft のワークショップでは、タフティングガンで座布団を1枚つくります。道具と材料はすべて用意し、デザインはシミュレーターで選ぶので、初めての方も手ぶらで参加できます。</p>
-      <ul class="nt-cards is-1" data-module="C-09">
-        <li><a class="nt-card" href="/workshop">
-          <img data-module="A-05" src="/images/workshop-kv.webp" alt="図案カードと、ワークショップでつくった2枚の座布団" width="1600" height="994" loading="lazy">
-          <div class="nt-card-body">
-            <ul class="nt-chips" data-module="A-04"><li class="nt-chip is-accent">受付中</li><li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
-            <h3>絨毯づくりの技法で座布団をつくるワークショップ</h3>
-            <p>東京・文京区の工作室で開く、3〜4時間の入門ワークショップです。最初に30分ほど練習してから制作に入ります。</p>
-            <div class="nt-card-meta"><span>3〜4時間・定員4名</span><span class="nt-price">10,000〜13,000円</span></div>
-          </div>
-        </a></li>
-      </ul>
-    </Section>
+    <TuftingWorkshop n={num('workshop')} />
 
     <Section n={num('more')} label="もっと詳しく知りたい方へ" word="read more" id="more">
       <p>このページの内容は、note のマガジン「自宅ではじめる“ホームタフティング”入門」の記事をもとにまとめています。道具の選び方や制作の手順を、写真つきで詳しく紹介しています。</p>

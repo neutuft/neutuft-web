@@ -1,0 +1,19 @@
+---
+// 「タフティングとは」の各ページ末尾：ワークショップへの誘導（S-02 + C-09 カード）
+import Section from './Section.astro';
+const { n } = Astro.props;
+---
+<Section n={n} label="まずはワークショップで体験" word="workshop" id="workshop">
+  <p>道具をそろえる前に、一度体験してみるのがおすすめです。Neutuft のワークショップでは、タフティングガンで座布団を1枚つくります。道具と材料はすべて用意し、デザインはシミュレーターで選ぶので、初めての方も手ぶらで参加できます。</p>
+  <ul class="nt-cards is-1" data-module="C-09">
+    <li><a class="nt-card" href="/workshop">
+      <img data-module="A-05" src="/images/workshop-kv.webp" alt="図案カードと、ワークショップでつくった2枚の座布団" width="1600" height="994" loading="lazy">
+      <div class="nt-card-body">
+        <ul class="nt-chips" data-module="A-04"><li class="nt-chip is-accent">受付中</li><li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
+        <h3>絨毯づくりの技法で座布団をつくるワークショップ</h3>
+        <p>東京・文京区の工作室で開く、3〜4時間の入門ワークショップです。最初に30分ほど練習してから制作に入ります。</p>
+        <div class="nt-card-meta"><span>3〜4時間・定員4名</span><span class="nt-price">10,000〜13,000円</span></div>
+      </div>
+    </a></li>
+  </ul>
+</Section>

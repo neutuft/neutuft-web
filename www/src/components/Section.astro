@@ -3,6 +3,6 @@
 const { label, word, id, n } = Astro.props;
 ---
 <section class="nt-split nt-grid" data-module="S-02" id={id}>
-  <div class="nt-side">{label && <h2 class="nt-split-head">{n && <span class="nt-split-n">{n}</span>}{label}{word && <span class="nt-word">{word}</span>}</h2>}</div>
+  <div class="nt-side">{label && <h3 class="nt-split-head">{n && <span class="nt-split-n">{n}</span>}{label}{word && <span class="nt-word">{word}</span>}</h3>}</div>
   <div class="nt-main"><slot /></div>
 </section>

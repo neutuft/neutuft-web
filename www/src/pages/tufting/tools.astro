@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Section from '../../components/Section.astro';
+import ArticleLd from '../../components/ArticleLd.astro';
+import TuftingSource from '../../components/TuftingSource.astro';
+import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
+import TuftingArticles from '../../components/TuftingArticles.astro';
+import { notes } from '../../data/tufting.js';
+const title = 'タフティングに必要な道具と材料';
+const description = 'タフティングを自宅で始めるときに最低限そろえたい道具9点（タフティングガン、フレーム、プロジェクターなど）と材料4点（タフティングクロス、裏地、毛糸、接着剤）を、用途とあわせて紹介します。';
+---
+<Base title={title} current="/tufting" description={description}>
+  <ArticleLd slot="head" title={title} description={description} path="/tufting/tools" />
+  <div class="nt-wrap">
+    <PageTitle title={title} en="tools and materials" crumbs={[{ label: 'タフティングとは', href: '/tufting' }]} />
+    <Section n="01" label="概要" word="overview">
+      <p>自宅やアトリエで個人的にタフティングを楽しむ、いわゆる「ホームタフティング」を始める人が増えています。この記事では、始めるときに最低限必要な道具と材料を紹介します。材料は作りたいものによって変わるため、ここでは代表的なものに絞っています。</p>
+    </Section>
+    <Section n="02" label="必要な道具" word="tools">
+      <div class="nt-table-box">
+        <table class="nt-table" data-module="C-15">
+          <tbody>
+            <tr><th scope="row">タフティングガン</th><td>銃の形をした電動工具で、タフティングマシン、フッキングガンとも呼ばれます。引き金を引くと先端の針が往復し、毛糸を布に打ち込んでパイル（毛足）をつくります。手持ちのミシンのような機械です。つくれるパイルの形によって、カットパイル用とループパイル用があります。</td></tr>
+            <tr><th scope="row">タフティングフレーム</th><td>タフティングクロスを張る木枠です。布は強く張る必要があり、ガンを押し付けても動かない頑丈さが求められます。自作もできます。</td></tr>
+            <tr><th scope="row">糸通し</th><td>ガンに毛糸を通す道具です。消耗品なので、カラーワイヤーなどで自作するのがおすすめです。</td></tr>
+            <tr><th scope="row">糸巻き機</th><td>市販の俵巻きの毛糸を玉巻きに巻き直したり、コーン巻きの毛糸から必要な分量を取り分けたりします。</td></tr>
+            <tr><th scope="row">プロジェクター</th><td>パソコンでつくったデザインを布に映して下書きします。布の裏から打ち込むため、デザインは左右反転して映します。</td></tr>
+            <tr><th scope="row">裁縫用具</th><td>糸切りばさみや裁ちばさみなど。タフティングクロスや毛糸を切るときに使います。</td></tr>
+            <tr><th scope="row">チャコペン</th><td>下書きに使います。布に描きやすい太めのもので、時間がたつと消えるタイプが向いています。</td></tr>
+            <tr><th scope="row">電子はかり</th><td>制作に必要な材料の量を見積もるときに使います。</td></tr>
+            <tr><th scope="row">ハンドミキサー</th><td>裏地用の接着剤を泡立てます。泡立てると粘度が上がり、接着しやすくなります。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href="/tufting/frame">タフティングフレームの作り方</a></li><li><a class="nt-link" data-module="A-03" href="/tufting/gun">タフティングガンの仕組みとほかの道具</a></li></ul>
+    </Section>
+    <Section n="03" label="必要な材料" word="materials">
+      <div class="nt-table-box">
+        <table class="nt-table" data-module="C-15">
+          <tbody>
+            <tr><th scope="row">タフティングクロス（第1基布）</th><td>毛糸を打ち込む布で、基布、タフティングファブリックとも呼ばれます。綿とポリエステルの混紡や、ヘシアン、ジュートなどの平織りの布がよく使われます。市販の布でも代用できますが、目の粗さ、繊維の強さ、柔らかさが条件に合うものを選ぶ必要があります。</td></tr>
+            <tr><th scope="row">裏地（第2基布）</th><td>打ち込み面を守り、床に接する布です。フェルト、化繊のメッシュ、滑り止めのラバーなど、さまざまな素材が使われます。第1基布と第2基布で打ち込み面を挟むのが一般的です。</td></tr>
+            <tr><th scope="row">毛糸</th><td>タフティング用の毛糸のほか、市販の毛糸も使えます。太さ、強さ、色数などの条件に合うものを選びます。仕上がりの風合いと材料費を最も左右する要素です。</td></tr>
+            <tr><th scope="row">裏地用の接着剤</th><td>打ち込んだパイルを固定し、第1基布と第2基布を貼り合わせます。柔らかさと耐水性から、ラテックスがよく使われます。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href="/tufting/yarn">タフティングに適した毛糸の選び方</a></li></ul>
+    </Section>
+    <TuftingSource n="04" items={[notes.tools]} />
+    <TuftingWorkshop n="05" />
+    <TuftingArticles n="06" current="tools" label="ほかの記事" word="other articles" />
+  </div>
+</Base>
