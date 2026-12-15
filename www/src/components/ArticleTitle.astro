@@ -1,17 +1,20 @@
 ---
-// H-04 記事タイトル：パンくず、分類、タイトル、リード、MV
-const { title, cat, catHref, lead, mv, mvAlt = '', mvW = 1200, mvH = 795 } = Astro.props;
+// H-04 記事タイトル：罫線の項目表（Path / Title / Summary / Writer / Published / Updated）＋ MV。渡さない項目は出さない
+const { title, cat, catHref, lead, writer, published, updated, mv, mvAlt = '', mvW = 1200, mvH = 795 } = Astro.props;
+const fmt = (d) => d.replaceAll('-', '.');
 ---
 <header class="nt-article-head" data-module="H-04">
-  <div class="nt-article-text">
-  <ol class="nt-crumb">
-    <li><a href="/">トップ</a></li>
-    {catHref && <li><a href={catHref}>{cat}</a></li>}
-    <li aria-current="page">{title}</li>
-  </ol>
-  {cat && <p class="nt-article-cat">{cat}</p>}
-  <h1>{title}</h1>
-  {lead && <p class="nt-article-lead">{lead}</p>}
-  </div>
+  <dl class="nt-article-spec">
+    <div class="is-path"><dt>Path</dt><dd><ol class="nt-crumb">
+      <li><a href="/">トップ</a></li>
+      {catHref && <li><a href={catHref}>{cat}</a></li>}
+      <li aria-current="page">{title}</li>
+    </ol></dd></div>
+    <div class="is-title"><dt>Title</dt><dd><h1>{title}</h1></dd></div>
+    {lead && <div class="is-summary"><dt>Summary</dt><dd>{lead}</dd></div>}
+    {writer && <div class="is-writer"><dt>Writer</dt><dd>{writer}</dd></div>}
+    {published && <div class="is-date"><dt>Published</dt><dd><time datetime={published}>{fmt(published)}</time></dd></div>}
+    {updated && <div class="is-date"><dt>Updated</dt><dd><time datetime={updated}>{fmt(updated)}</time></dd></div>}
+  </dl>
   {mv && <figure class="nt-article-mv"><img src={mv} alt={mvAlt} width={mvW} height={mvH} fetchpriority="high"></figure>}
 </header>
