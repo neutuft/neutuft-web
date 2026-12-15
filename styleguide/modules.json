@@ -45,7 +45,7 @@
         {
           "site": "www",
           "page": "index.html",
-          "sel": "header.nt-header.site-pc"
+          "sel": "[data-module=\"L-01\"]"
         },
         {
           "site": "works",
@@ -69,7 +69,7 @@
         {
           "site": "www",
           "page": "index.html",
-          "sel": "details.nt-mmenu",
+          "sel": "[data-module=\"L-02\"]",
           "mobile": true
         },
         {
@@ -161,12 +161,12 @@
         {
           "site": "www",
           "page": "index.html",
-          "sel": "section.nt-hero.is-media"
+          "sel": "[data-module=\"H-01\"]"
         },
         {
           "site": "www",
           "page": "workshop.html",
-          "sel": "section.site-pagehero"
+          "sel": "[data-module=\"H-01\"]"
         }
       ],
       "ds": [
@@ -207,7 +207,13 @@
       "id": "H-05",
       "name": "記事タイトル",
       "note": "記事ページ冒頭。パンくず、カテゴリー、タイトル、リード、任意のメタ情報（日付・執筆者）、メインビジュアル。PC はテキストを 8 列、画像を 12 列・16:9、959px 以下は縦積み・3:2。",
-      "use": [],
+      "use": [
+        {
+          "site": "www",
+          "page": "tufting/frame.html",
+          "sel": "header.nt-article-head"
+        }
+      ],
       "ds": [
         "ArticleTitle"
       ]
@@ -229,7 +235,7 @@
         {
           "site": "www",
           "page": "tufting.html",
-          "sel": "section.site-section",
+          "sel": "[data-module=\"S-02\"]",
           "nth": 0
         },
         {
@@ -286,8 +292,8 @@
       "use": [
         {
           "site": "www",
-          "page": "tufting.html",
-          "sel": ".site-prose > p",
+          "page": "index.html",
+          "sel": "[data-module=\"C-01\"]",
           "nth": 0
         },
         {
@@ -308,7 +314,7 @@
         {
           "site": "www",
           "page": "index.html",
-          "sel": "#business h2.nt-h3"
+          "sel": "[data-module=\"C-04\"]"
         },
         {
           "site": "works",
@@ -328,7 +334,7 @@
         {
           "site": "www",
           "page": "workshop.html",
-          "sel": "ol.site-points"
+          "sel": "[data-module=\"C-06\"]"
         }
       ],
       "ds": [
@@ -497,7 +503,7 @@
         {
           "site": "www",
           "page": "index.html",
-          "sel": "footer .site-sns"
+          "sel": "[data-module=\"C-21\"]"
         }
       ],
       "ds": [
@@ -512,7 +518,7 @@
         {
           "site": "www",
           "page": "workshop.html",
-          "sel": "dialog.nt-lightbox",
+          "sel": "[data-module=\"C-23\"]",
           "open": "dialog"
         }
       ],
@@ -528,7 +534,7 @@
         {
           "site": "www",
           "page": "workshop.html",
-          "sel": "iframe.site-map",
+          "sel": "[data-module=\"C-24\"]",
           "noshot": true
         }
       ],
@@ -908,13 +914,7 @@
       "id": "A-10",
       "name": "写真枠",
       "note": "写真確定前に置く灰色の枠。左下に用途を記載。",
-      "use": [
-        {
-          "site": "www",
-          "page": "index.html",
-          "sel": ".nt-card-media.nt-ph"
-        }
-      ],
+      "use": [],
       "ds": [
         "PictureSlot"
       ]

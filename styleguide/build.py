@@ -207,8 +207,9 @@ def main():
     subprocess.run(["node", str(ROOT / "scripts" / "build-tokens.mjs")], check=True, capture_output=True)
     shutil.copy(ROOT / "design-system" / "tokens.css", OUT / "ds" / "tokens.css")
     (OUT / "www").mkdir()
-    base_css = next((WWW / "_astro").glob("Base.*.css"))
-    (OUT / "www" / "base.css").write_text(base_css.read_text(encoding="utf-8").replace("/ds/", f"{A}/ds/"), encoding="utf-8")
+    # www は 2026-12-15 から DS の CSS だけで組まれ、固有の CSS を持たない（無ければ空にする）
+    base_css = next((WWW / "_astro").glob("Base.*.css"), None) if (WWW / "_astro").exists() else None
+    (OUT / "www" / "base.css").write_text(base_css.read_text(encoding="utf-8").replace("/ds/", f"{A}/ds/") if base_css else "", encoding="utf-8")
     # works の見本は、本番の works の CSS ではなくこの版の写しを読む（DS だけを公開できるように）
     (OUT / "works").mkdir()
     for c in ("tokens.css", "neutuft.css", "site.css"):
