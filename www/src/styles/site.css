@@ -65,3 +65,9 @@
 
 /* Links never sit inside a sentence (Hisato 2026-12-15): they go on their own line after the text */
 .site-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) 0 0; }
+
+/* Link arrows (Hisato 2026-12-15): underline on the text only, not under the arrow;
+   in-page jumps (href="#…") get a down arrow to tell them from links to other pages. */
+.nt-link { display: inline; }
+.nt-link::after { margin-left: var(--space-2); text-decoration: none; display: inline-block; }
+.nt-link[href^="#"]::after { content: "\2193"; }
