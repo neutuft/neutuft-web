@@ -741,18 +741,25 @@ main section.nt-cols { padding-top: var(--space-10); }
 .nt-band > .nt-wrap > .nt-split:first-child, .nt-band > .nt-split:first-child { padding-top: 0; }
 
 /* ===== H-04 記事タイトル（ArticleTitle）2026-12-15 ===== */
-.nt-article-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: var(--space-7); padding: var(--space-8) 0 var(--space-7); border-bottom: var(--border-hairline) solid var(--line); }
-.nt-article-text { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--space-4); }
-.nt-article-cat { margin: 0; font-family: var(--font-sans); font-size: 12px; letter-spacing: .06em; color: var(--ink-muted); }
-.nt-article-head h1 { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.5; }
-.nt-article-lead { margin: 0; color: var(--ink-muted); line-height: 1.9; }
-.nt-article-meta { margin: 0; font-family: var(--font-sans); font-size: 12px; letter-spacing: .04em; color: var(--ink-muted); }
-.nt-article-mv { grid-column: 1 / -1; margin: 0; }
+.nt-article-head { padding: var(--space-8) 0 var(--space-7); }
+/* H-04 記事タイトル：履歴書のように罫線で区切った項目表。左に英語のラベル、右に内容。入力しない項目は出さない */
+.nt-article-spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: var(--border-strong) solid var(--ink); }
+.nt-article-spec > div { grid-column: 1 / -1; display: grid; grid-template-columns: 88px minmax(0, 1fr); border-bottom: var(--border-hairline) solid var(--line); }
+.nt-article-spec dt { padding: var(--space-3) var(--space-3) var(--space-3) 0; font-family: var(--font-serif); font-size: 14px; line-height: 1.6; letter-spacing: .02em; color: var(--ink-muted); }
+.nt-article-spec dd { margin: 0; padding: var(--space-3) 0 var(--space-3) var(--space-4); border-left: var(--border-hairline) solid var(--line); font-size: 14px; line-height: 1.8; }
+.nt-article-spec .is-title dd { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+.nt-article-spec h1 { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.5; }
+.nt-article-spec .is-summary dd { line-height: 1.9; color: var(--ink-muted); }
+.nt-article-spec .is-path .nt-crumb { line-height: 1.6; }
+.nt-article-spec time { font-family: var(--font-sans); letter-spacing: .04em; }
+.nt-article-mv { margin: var(--space-7) 0 0; }
 .nt-article-mv img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .nt-article-mv figcaption { margin-top: var(--space-2); font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); }
 @media (min-width: 960px) {
-  .nt-article-text { grid-column: 1 / span 8; }
-  .nt-article-head h1 { font-size: 32px; }
+  .nt-article-spec h1 { font-size: 32px; }
+  .nt-article-spec > div { grid-template-columns: 128px minmax(0, 1fr); }
+  .nt-article-spec > .is-date:is(:has(+ .is-date), .is-date + *) { grid-column: auto; }
+  .nt-article-spec > .is-date + .is-date { border-left: var(--border-hairline) solid var(--line); padding-left: var(--space-4); }
   .nt-article-mv img { aspect-ratio: 16 / 9; }
 }
 
