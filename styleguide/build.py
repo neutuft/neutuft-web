@@ -486,9 +486,6 @@ def render(reg, samples, comps, tokens):
             style = f'font-family:{esc(fam)};font-size:{st["fontSize"]};line-height:{st["lineHeight"]};font-weight:{st["fontWeight"]};letter-spacing:{st.get("letterSpacing", "0")}'
             ty.append(f'<li class="ty"><div class="ty-meta"><b>{esc(st["name"])}</b><span>{esc(g["name"])} / {st["fontSize"]} / {st["fontWeight"]}</span></div><p class="ty-sample" style="{style}">{esc(st.get("sample", ""))}</p><p class="ty-use">{esc(st.get("usage", ""))}</p></li>')
     out.append(f'<ul class="tys">{"".join(ty)}</ul>')
-    if "TypeSpecimen" in comp_src:
-        src, sid = comp_src["TypeSpecimen"]
-        out.append('<h4 class="dg-h4">和文の見え方</h4>' + frame(src, sid))
 
     out.append(h3("icons", "アイコン"))
     out.append(f'<div class="dg-text">{md(sec["アイコン"])}</div>')
