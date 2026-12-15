@@ -1,15 +1,14 @@
 ---
-// C-27 前後のリンク：「タフティングとは」の記事を順につなぐ
-import Section from './Section.astro';
+// C-27 前後のリンク：「タフティングとは」の記事を順につなぐ。S-01（全幅1カラム）で main の最下部に置く
 import { articles } from '../data/tufting.js';
-const { n, current } = Astro.props;
+const { current } = Astro.props;
 const i = articles.findIndex((a) => a.slug === current);
 const prev = articles[i - 1];
 const next = articles[i + 1];
 ---
-<Section n={n} label="前後の記事" word="articles" id="articles">
+<section class="nt-cols" data-module="S-01">
   <nav class="nt-prevnext" data-module="C-27" aria-label="前後の記事">
     {prev ? <a href={`/tufting/${prev.slug}`}><small>前の記事</small><span>{prev.title}</span></a> : <a href="/tufting"><small>記事の一覧</small><span>タフティングとは</span></a>}
     {next ? <a href={`/tufting/${next.slug}`}><small>次の記事</small><span>{next.title}</span></a> : <a href="/tufting"><small>記事の一覧</small><span>タフティングとは</span></a>}
   </nav>
-</Section>
+</section>
