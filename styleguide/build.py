@@ -481,6 +481,7 @@ def render(reg, samples, comps, tokens):
                '<tr><td>ヘルムート・シュミットによる大塚製薬の仕事</td><td>文字と余白のみで構成するタイポグラフィ、非対称の配置、和欧・縦横の併用（「ブランド > デザインの考え方」）。</td></tr>'
                '<tr><td><a href="https://design.digital.go.jp/dads/" target="_blank" rel="noopener">デジタル庁デザインシステム</a></td><td>章立て（はじめに／基本デザイン／コンポーネント／リソース）、基本デザインの項目立て、不足部品を洗い出すチェックリストとしてのコンポーネント一覧。</td></tr>'
                '<tr><td><a href="https://francfranc.io/design-system-guidelines/design-system/" target="_blank" rel="noopener">フランフラン デザインシステム</a></td><td>ウェブに限らず紙・SNS・映像を含むブランド表現全体を対象とする範囲設定、部品の前にブランドの章を置く構成、推奨・禁止表現の明文化。</td></tr>'
+               '<tr><td><a href="https://storage.googleapis.com/prd-about-asset-2020/2020/05/a19a69ad-mercari_guidelines.pdf" target="_blank" rel="noopener">メルカリ ブランドガイドライン</a></td><td>Tone of Voice。ユーザーとの関係性の理想像を共有するために、あるべき「言葉遣い」までをブランドガイドラインの範囲に含めている点。</td></tr>'
                '</tbody></table></div>')
 
     # ---- ブランド ----
