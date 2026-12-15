@@ -22,8 +22,8 @@ jobs:
         run: |
           python3 - <<'PY'
           import glob, re
-          bar = ('<div style="position:sticky;top:0;z-index:9999;background:#c62828;color:#fff;'
-                 'font:600 12px/1.6 sans-serif;text-align:center;padding:4px 8px;letter-spacing:.08em">'
+          bar = ('<div style="position:fixed;left:0;bottom:0;z-index:9999;background:#c62828;color:#fff;pointer-events:none;'
+                 'font:600 12px/1.6 sans-serif;padding:4px 10px;letter-spacing:.08em">'
                  'テスト環境（公開前の確認用）</div>')
           for f in glob.glob('works/public/**/*.html', recursive=True):
               s = open(f, encoding='utf-8').read()

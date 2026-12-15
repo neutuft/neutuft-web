@@ -388,14 +388,23 @@ def render(reg, samples, comps, tokens):
                '<li>継続性：判断の工数を減らし、小規模な体制でも品質を保った発信を続ける。</li></ul>'
                '<p>規則は網羅性より判断の明確さを優先し、必要が生じた時点で追加します。</p></div>')
     out.append(h3("how-to-use", "使い方"))
-    out.append('<div class="dg-text"><ul><li>ページ構成は、コンポーネントIDを上から列挙して指定します（例：L-01 → H-04 → S-02 → C-20 → L-03）。</li>'
-               '<li>新規の部品は、先にIDを採番して <code>styleguide/modules.json</code> に登録します。</li>'
-               f'{md(sec["部品の組み立て"])[4:-5]}'
-               '<li>見本は実装済みの HTML・CSS です。写真は placehold.jp のダミー画像です。</li></ul></div>')
-    idx = "".join(
-        f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td><td class="st">{" ".join(sorted({u["site"] for u in m["use"]})) or "—"}</td></tr>'
-        for m in reg["modules"])
-    out.append(f'<details class="dg-fold"><summary>IDの一覧を開く（{len(reg["modules"])}個）</summary><table class="sg-index"><thead><tr><th>ID</th><th>名前</th><th>原本の名前</th><th>使っているサイト</th></tr></thead><tbody>{idx}</tbody></table></details>')
+    out.append('<div class="dg-text"><h4>対象者</h4><ul>'
+               '<li>Neutuft の代表（制作・運営の当事者）</li>'
+               '<li>協業パートナー（デザイナー、エンジニア、印刷・映像の制作者）</li>'
+               '<li>取材・イベント等で Neutuft を紹介する方</li>'
+               '<li>文章・コードを生成する生成AI（指示に添える基準として）</li></ul>'
+               '<h4>対象ワークフロー</h4><ul>'
+               '<li>ウェブサイト（www・works・store）のページ新設・改修</li>'
+               '<li>チラシ・冊子・名刺など印刷物の制作</li>'
+               '<li>SNS の投稿画像・映像の制作</li>'
+               '<li>紹介文・告知文・案内文の執筆</li>'
+               '<li>外部への素材（ロゴ・写真・紹介文）の提供</li></ul>'
+               '<h4>使用するシーン例</h4><ul>'
+               '<li>新しいワークショップのページを作る：ページ構成をコンポーネントIDで指定し、既存の部品で組む。</li>'
+               '<li>チラシのデザインを外部に依頼する：本ページのURLを渡し、「ブランド」「基本デザイン」「媒体ごとの使い方」を参照してもらう。</li>'
+               '<li>イベント主催者が Neutuft を紹介する：「ブランドアセット」からロゴ・写真・紹介文を取得してもらう。</li>'
+               '<li>Instagram の告知画像を作る：「媒体ごとの使い方 > SNS」のモードと比率に従う。</li>'
+               '<li>生成AIで案内文を下書きする：「言葉づかい」を指示に添え、公開前に人が確認する。</li></ul></div>')
 
     out.append(h3("references", "リファレンス"))
     out.append('<div class="dg-text"><p>形式の模倣ではなく、設計思想と Neutuft の規模に適合する部分のみを採用しています。</p>'
@@ -484,7 +493,11 @@ def render(reg, samples, comps, tokens):
 
     # ---- コンポーネント ----
     out.append(h2("components", "コンポーネント"))
-    out.append('<div class="dg-text"><p>各コンポーネントには3サイト共通のIDを付与し、「原本」と「各サイトでの使用例」を掲載しています。原本はデザインシステムで定義した部品で、文言はサンプルです。使用例は各サイトの実装（HTML・CSS）です。原本名（英語）が同一のものは、同一部品のバリエーションです。</p></div>')
+    out.append('<div class="dg-text"><ul><li>ページ構成は、コンポーネントIDを上から列挙して指定します（例：L-01 → H-04 → S-02 → C-20 → L-03）。新規の部品は、先にIDを採番して <code>styleguide/modules.json</code> に登録します。</li><li>開閉する部品（MobileMenu、Faq）は <code>&lt;details&gt;</code> で実装し、スクリプトに依存しません。右列内の見出しは1階層まで（S-04）とします。</li><li>見本は実装済みの HTML・CSS です。写真は placehold.jp のダミー画像です。</li></ul><p>各コンポーネントには3サイト共通のIDを付与し、「原本」と「各サイトでの使用例」を掲載しています。原本はデザインシステムで定義した部品で、文言はサンプルです。使用例は各サイトの実装（HTML・CSS）です。原本名（英語）が同一のものは、同一部品のバリエーションです。</p></div>')
+    idx = "".join(
+        f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td><td class="st">{" ".join(sorted({u["site"] for u in m["use"]})) or "—"}</td></tr>'
+        for m in reg["modules"])
+    out.append(f'<details class="dg-fold"><summary>IDの一覧を開く（{len(reg["modules"])}個）</summary><table class="sg-index"><thead><tr><th>ID</th><th>名前</th><th>原本の名前</th><th>使っているサイト</th></tr></thead><tbody>{idx}</tbody></table></details>')
     groups = {g["key"]: g for g in reg["groups"]}
     shown = {}
     for key, g in groups.items():
