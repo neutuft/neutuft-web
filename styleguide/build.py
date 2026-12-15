@@ -459,6 +459,8 @@ def render(reg, samples, comps, tokens):
     out.append(f'<div class="dg-text">{md(sec["ブランドイメージ"])}</div>')
     out.append(h3("voice", "言葉づかい"))
     out.append(f'<div class="dg-text">{md(sec["言葉づかい"])}</div>')
+    out.append(h3("wording", "用字用語"))
+    out.append(f'<div class="dg-text">{md(sec["用字用語"])}</div>')
 
     # ---- 基本デザイン ----
     out.append(h2("foundations", "基本デザイン"))
