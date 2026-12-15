@@ -33,10 +33,10 @@ const parts = [
       <p>AK-1カットパイルタイプのタフティングガンを例に、各部の名称とはたらきをまとめます。名称は取扱説明書を参考にしつつ、Neutuft で直感的にわかりやすい呼び方に統一したもので、メーカーの正式名称とは異なる部分があります。</p>
       {parts.map(([group, rows]) => (
         <>
-          <h3 class="nt-subhead" data-module="C-04">{group}</h3>
-          <div class="nt-cols is-6-6" data-module="S-04">
+          <h3 class="nt-subhead" data-module="C-02">{group}</h3>
+          <div class="nt-cols is-6-6" data-module="L-04">
           <div>{partImgs[group].map((src) => <Fig src={`/images/tufting/${src}.webp`} alt={`タフティングガンの${group}の各部名称`} w={1200} h={1200} />)}</div>
-          <dl class="nt-spec" data-module="C-17">
+          <dl class="nt-spec" data-module="C-09">
               {rows.map(([name, role]) => <Fragment><dt>{name}</dt><dd>{role}</dd></Fragment>)}
             </dl>
           </div>
@@ -44,8 +44,8 @@ const parts = [
       ))}
     </Section>
     <Section level={2} n="03" label="ガン以外の道具" word="other tools">
-      <div class="nt-cols is-4-4-4" data-module="S-05"><Fig src="/images/tufting/other-01.webp" alt="ニードルパンチ" cap="ニードルパンチ" w={1200} h={1200} /><Fig src="/images/tufting/other-02.webp" alt="手動のタフティングツール（ループパイル用とカットパイル用）" cap="手動のタフティングツール" w={1200} h={1200} /><Fig src="/images/tufting/other-03.webp" alt="ダネラの道具" cap="ダネラ" w={1200} h={1200} /></div>
-      <dl class="nt-spec" data-module="C-17">
+      <div class="nt-cols is-4-4-4" data-module="L-05"><Fig src="/images/tufting/other-01.webp" alt="ニードルパンチ" cap="ニードルパンチ" w={1200} h={1200} /><Fig src="/images/tufting/other-02.webp" alt="手動のタフティングツール（ループパイル用とカットパイル用）" cap="手動のタフティングツール" w={1200} h={1200} /><Fig src="/images/tufting/other-03.webp" alt="ダネラの道具" cap="ダネラ" w={1200} h={1200} /></div>
+      <dl class="nt-spec" data-module="C-09">
             <dt>ニードルパンチ</dt><dd>筒状の針を、ピンと張った布に刺してパイルをつくります。できるのはループパイルで、先端を仕上げで切ればカットパイルになります。パイルの高さを簡単に変えられる商品が多く、小回りが利きます。制作には時間がかかりますが、音はほとんど出ず、けがの心配もないため、機械が苦手な方にも向いています。</dd>
             <dt>手動のタフティングツール</dt><dd>仕組みはタフティングガンと同じで、ループパイル用とカットパイル用があります。進む速さを手で調整できるので、ニードルパンチほどではないものの小回りが利きます。振動は少ないものの、「パチン」という作業音が出ます（特にカットパイル）。</dd>
             <dt>ダネラ</dt><dd>デンマークの工芸品です。ニードルパンチと同じく筒状の針でパイルをつくり、持ち手のリールを回して針を往復させます。</dd>

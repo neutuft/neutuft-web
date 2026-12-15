@@ -1,5 +1,5 @@
 ---
-// A-05 写真（キャプションつき）
+// P-04 写真（キャプションつき）
 const { src, alt, cap, w = 1200, h = 795 } = Astro.props;
 ---
-<figure class="nt-figure" data-module="A-05"><img src={src} alt={alt} width={w} height={h} loading="lazy">{cap && <figcaption>{cap}</figcaption>}</figure>
+<figure class="nt-figure" data-module="P-04"><img src={src} alt={alt} width={w} height={h} loading="lazy">{cap && <figcaption>{cap}</figcaption>}</figure>

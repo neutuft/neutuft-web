@@ -1,13 +1,13 @@
 ---
-// 記事の元になった note 記事へのリンク（S-02 + C-14）
+// 記事の元になった note 記事へのリンク（L-03 + C-08）
 import Section from './Section.astro';
 import { magazine } from '../data/tufting.js';
 const { n, items = [], level } = Astro.props;
 ---
 <Section level={level} n={n} label="元になった note 記事" word="source" id="source">
   <p>この記事は、note のマガジン「{magazine.title}」の記事をもとにまとめています。写真つきの手順や、試した商品の感想などは note で読めます。</p>
-  <ul class="nt-linklist" data-module="C-14">
-    {items.map((i) => <li><a class="nt-link" data-module="A-03" href={i.href} target="_blank" rel="noopener">{i.title}</a></li>)}
-    <li><a class="nt-link" data-module="A-03" href={magazine.href} target="_blank" rel="noopener">マガジン「{magazine.title}」</a></li>
+  <ul class="nt-linklist" data-module="C-08">
+    {items.map((i) => <li><a class="nt-link" data-module="P-02" href={i.href} target="_blank" rel="noopener">{i.title}</a></li>)}
+    <li><a class="nt-link" data-module="P-02" href={magazine.href} target="_blank" rel="noopener">マガジン「{magazine.title}」</a></li>
   </ul>
 </Section>

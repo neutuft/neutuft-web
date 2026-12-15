@@ -1,16 +1,16 @@
 ---
-// C-41：ページを区切る大見出し（h2・コンテンツ幅いっぱい）。
-// 本文に小見出し（h3.nt-subhead）があれば、それを左カラムの見出しにした S-02 の行で組む。
+// C-01：ページを区切る大見出し（h2・コンテンツ幅いっぱい）。
+// 本文に小見出し（h3.nt-subhead）があれば、それを左カラムの見出しにした L-03 の行で組む。
 import { splitBySubheads } from '../lib/split.js';
 const { label, word, id, n } = Astro.props;
 const html = await Astro.slots.render('default');
 const { intro, rows } = splitBySubheads(html);
 ---
-<section class="nt-parent" data-module="C-41">
+<section class="nt-parent" data-module="C-01">
   {label && <div class="nt-parent-head" id={id}><h2>{n && <span class="nt-split-n">{n}</span>}{label}</h2>{word && <span class="nt-word">{word}</span>}</div>}
   {intro && <div class="nt-parent-body" set:html={intro} />}
   {rows.length > 0 && <div class="nt-parent-body is-split">
-    {rows.map((r) => <section class="nt-split nt-grid" data-module="S-02">
+    {rows.map((r) => <section class="nt-split nt-grid" data-module="L-03">
       <div class="nt-side"><h3 class="nt-split-head" id={r.id} set:html={r.head} /></div>
       <div class="nt-main" set:html={r.body} />
     </section>)}

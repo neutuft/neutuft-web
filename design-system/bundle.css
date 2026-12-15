@@ -98,7 +98,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-pcard h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; letter-spacing: .04em; }
 .nt-pcard .nt-pcard-meta { display: flex; gap: var(--space-3); font-size: 12px; color: var(--ink-muted); border-top: var(--border-hairline) solid var(--line-soft); padding-top: var(--space-2); }
 
-/* 表（C-17 Table）：左に項目、右に内容。横罫線は行ごとに端までつなぐ。表組みはすべてこれで組む（2026-12-16）
+/* 表（C-09 Table）：左に項目、右に内容。横罫線は行ごとに端までつなぐ。表組みはすべてこれで組む（2026-12-16）
    幅：既定＝左列は最も長い項目に合わせる（最大 50%）／ .is-equal＝等幅／ .is-justify＝両端寄せ（右列を右揃え）
    セル（dt・dd）に入れられるのは 見出し（dd は h3・h4、dt は p.nt-spec-h）・本文（p）・テキストリンク（a.nt-link）の3種。入れないものは表示されない */
 .nt-spec { margin: 0; display: grid; grid-template-columns: fit-content(50%) minmax(0, 1fr); border-top: var(--border-hairline) solid var(--line); font-size: 14px; line-height: 1.8; }
@@ -191,7 +191,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 /* Split section (label left / content right) */
 .nt-split { padding: var(--space-10) 0 0; }
 .nt-split > .nt-side, .nt-split > .nt-main { border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); }
-/* S-02 heading: number and English word are optional */
+/* L-03 heading: number and English word are optional */
 .nt-split-head { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6; letter-spacing: .06em; }
 .nt-split-head .nt-split-n { display: block; font-size: 14px; font-weight: 400; color: var(--ink-muted); letter-spacing: .04em; margin-bottom: var(--space-1); }
 .nt-split-head .nt-word { display: block; font-size: 14px; font-weight: 400; color: var(--ink-muted); letter-spacing: .02em; }
@@ -222,7 +222,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 
 /* Numbered list */
 
-/* Feature cards (C-44 特徴カード): 枠で囲んだカードを 1〜4 カラムで並べる。番号は任意。タブレットで 4・3→2、2→1、スマホは 1 カラム（2026-12-16） */
+/* Feature cards (C-12 特徴カード): 枠で囲んだカードを 1〜4 カラムで並べる。番号は任意。タブレットで 4・3→2、2→1、スマホは 1 カラム（2026-12-16） */
 .nt-features { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
 .nt-features.is-1 { --cols: 1; } .nt-features.is-2 { --cols: 2; } .nt-features.is-3 { --cols: 3; } .nt-features.is-4 { --cols: 4; }
 .nt-features > li { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: var(--space-5); border: var(--border-hairline) solid var(--line); }
@@ -413,7 +413,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-arrows button:disabled { color: var(--ink-subtle); cursor: default; border-color: var(--line-soft); }
 .nt-arrows button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-/* C-37 イメージスライダー：1枚ずつ。横スクロール＋サムネイル */
+/* C-15 イメージスライダー：1枚ずつ。横スクロール＋サムネイル */
 .nt-slider { display: grid; gap: var(--space-3); }
 .nt-slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .nt-slider-track::-webkit-scrollbar { display: none; }
@@ -425,7 +425,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-slider-thumbs button[aria-current="true"] { border-color: var(--line); }
 .nt-slider-thumbs img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
-/* C-38 カルーセル：カードを横に並べて送る */
+/* C-16 カルーセル：カードを横に並べて送る */
 .nt-carousel { display: grid; gap: var(--space-4); }
 .nt-carousel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); }
 .nt-carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--grid-gutter) * 2) / 3); gap: var(--grid-gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; margin: 0; padding: 0; }
@@ -433,7 +433,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-carousel-track > * { scroll-snap-align: start; }
 @media (max-width: 639px) { .nt-carousel-track { grid-auto-columns: 80%; } }
 
-/* C-39 ステップナビゲーション */
+/* C-18 ステップナビゲーション */
 .nt-steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; list-style: none; margin: 0; padding: 0; counter-reset: step; font-family: var(--font-sans); font-size: 14px; }
 .nt-steps li { counter-increment: step; display: flex; gap: var(--space-2); align-items: baseline; padding: var(--space-3) var(--space-3) 0 0; border-top: 3px solid var(--line-soft); color: var(--ink-subtle); }
 .nt-steps li::before { content: counter(step); font-family: var(--font-serif); font-size: 18px; }
@@ -441,7 +441,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-steps li[aria-current="step"] { border-top-color: var(--accent); color: var(--ink); }
 @media (max-width: 639px) { .nt-steps li:not([aria-current="step"]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 
-/* C-40 タブ */
+/* C-17 タブ */
 .nt-tabs [role="tablist"] { display: flex; gap: 0; border-bottom: var(--border-hairline) solid var(--line-soft); overflow-x: auto; }
 .nt-tabs [role="tab"] { all: unset; cursor: pointer; padding: var(--space-3) var(--space-4); min-height: 20px; font-size: 16px; color: var(--ink-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
 .nt-tabs [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
@@ -449,15 +449,8 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-tabs [role="tab"]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .nt-tabs [role="tabpanel"] { padding-top: var(--space-5); }
 
-/* L-06 ドロワー：右から出るパネル（動きはつけない） */
-.nt-drawer { position: fixed; inset: 0 0 0 auto; width: min(400px, 100vw); height: 100%; max-height: none; margin: 0; padding: 0; border: 0; border-left: var(--border-hairline) solid var(--line); background: var(--surface); color: var(--ink); box-sizing: border-box; }
-.nt-drawer::backdrop { background: rgba(0, 0, 0, .5); }
-.nt-drawer .nt-drawer-head { display: flex; justify-content: space-between; align-items: center; height: 56px; padding: 0 var(--space-5); border-bottom: var(--border-hairline) solid var(--line-soft); font-family: var(--font-sans); font-size: 14px; }
-.nt-drawer .nt-drawer-head button { all: unset; cursor: pointer; min-height: 44px; font-size: 14px; }
-.nt-drawer .nt-drawer-body { padding: var(--space-5); }
-.nt-drawer.is-inline { position: static; width: 360px; height: auto; display: block; }
 
-/* L-07 メガメニュー：ナビの下に広がる段組のパネル */
+/* G-03 メガメニュー：ナビの下に広がる段組のパネル */
 .nt-mega { position: relative; }
 .nt-mega-panel { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-top: var(--border-hairline) solid var(--line-soft); border-bottom: var(--border-hairline) solid var(--line); padding: var(--space-6); z-index: 20; }
 .nt-mega-item.is-open .nt-mega-panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
@@ -469,7 +462,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-mega-panel a { text-decoration: none; }
 .nt-mega-panel a:hover { text-decoration: underline; text-underline-offset: 4px; color: var(--accent-ink); }
 
-/* A-11 プログレスインジケーター：割合の分かる棒だけ。回転や点滅はしない */
+/* P-09 プログレスインジケーター：割合の分かる棒だけ。回転や点滅はしない */
 .nt-progress { display: grid; gap: var(--space-2); font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
 .nt-progress .nt-progress-row { display: flex; justify-content: space-between; }
 .nt-progress progress { appearance: none; width: 100%; height: 4px; border: 0; background: var(--line-soft); }
@@ -477,7 +470,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-progress progress::-webkit-progress-value { background: var(--ink); }
 .nt-progress progress::-moz-progress-bar { background: var(--ink); }
 
-/* F-07 検索ボックス */
+/* P-14 検索ボックス */
 .nt-search { display: flex; font-family: var(--font-sans); }
 .nt-search input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface-raised); border: var(--border-hairline) solid var(--line-soft); border-right: 0; border-radius: 0; padding: var(--space-3) var(--space-4); min-height: 48px; box-sizing: border-box; }
 .nt-search input::placeholder { color: var(--ink-subtle); }
@@ -485,7 +478,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-search button:hover { background: var(--surface-raised); }
 .nt-search input:focus-visible, .nt-search button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-/* F-08 スイッチ：角の立った四角いつまみ */
+/* P-15 スイッチ：角の立った四角いつまみ */
 .nt-switch { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 44px; font-family: var(--font-sans); font-size: 14px; cursor: pointer; }
 .nt-switch input { appearance: none; margin: 0; flex: none; width: 44px; height: 24px; border: var(--border-hairline) solid var(--line); background: var(--surface-raised); position: relative; cursor: pointer; }
 .nt-switch input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: var(--ink-subtle); }
@@ -494,7 +487,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-switch input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .nt-switch .nt-switch-state { color: var(--ink-muted); font-size: 12px; }
 
-/* F-09 コンボボックス（入力しながら候補から選ぶ）・F-10 日付・F-11 ファイル：nt-field の中で使う */
+/* P-16 コンボボックス（入力しながら候補から選ぶ）・P-17 日付・P-18 ファイル：nt-field の中で使う */
 .nt-field input[list] { background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 17px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 44px; }
 .nt-field input[list]::-webkit-calendar-picker-indicator { opacity: 0; }
 .nt-field input[type="date"] { min-height: 48px; color-scheme: light; }
@@ -629,8 +622,8 @@ html { scroll-behavior: smooth; }
   .nt-mega-item.is-open .nt-mega-panel { opacity: 0; translate: 0 calc(-1 * var(--motion-distance)); }
 }
 .nt-sitemenu[open] nav, .nt-mmenu[open] nav { animation: nt-panel-in var(--motion-slow) var(--ease-out); }
-.nt-drawer[open], dialog[open] { animation: nt-panel-in var(--motion-slow) var(--ease-out); }
-.nt-drawer[open]::backdrop, dialog[open]::backdrop { animation: nt-fade-in var(--motion-slow) var(--ease-out); }
+dialog[open] { animation: nt-panel-in var(--motion-slow) var(--ease-out); }
+dialog[open]::backdrop { animation: nt-fade-in var(--motion-slow) var(--ease-out); }
 
 /* 5. 開閉：FAQ などの details は、開いた中身をフェード＋4px。マーカーは回転 */
 .nt-accordion details[open] > :not(summary) { animation: nt-reveal var(--motion-base) var(--ease-out); }
@@ -677,7 +670,7 @@ html { scroll-behavior: smooth; }
 }
 @media (min-width: 640px) and (max-width: 959px) { .nt-cols.is-3-3-3-3 > * { grid-column: span 6; } }
 
-/* C-43 Flow：常に縦積み。丸の中に STEP と2桁の番号、丸を縦線でつなぎ、右に見出しと説明。2026-12-16 */
+/* C-13 Flow：常に縦積み。丸の中に STEP と2桁の番号、丸を縦線でつなぎ、右に見出しと説明。2026-12-16 */
 .nt-flow { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--space-6); max-width: var(--container-text); }
 .nt-flow-step { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--space-5); align-items: start; }
 .nt-flow-step .nt-n { grid-row: 1 / span 2; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 64px; height: 64px; border: var(--border-hairline) solid var(--line); border-radius: 50%; background: var(--surface); font-size: 20px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
@@ -686,36 +679,36 @@ html { scroll-behavior: smooth; }
 .nt-flow-step p { grid-column: 2; margin: 0; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
 .nt-flow-step:not(:last-child)::after { content: ""; position: absolute; left: 32px; top: 64px; bottom: calc(-1 * var(--space-6)); border-left: var(--border-hairline) solid var(--line); transform: translateX(-50%); }
 
-/* C-14 リンクリスト：文中に置かないリンクの縦並び（2026-12-15） */
+/* C-08 リンクリスト：文中に置かないリンクの縦並び（2026-12-15） */
 .nt-linklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
 
 /* ===== 2026-12-15 汎用ルールの追加（サイト専用 CSS をなくすため） ===== */
-/* S-02 などの右列：内容の縦の流れ。文字どうしは space-4、部品どうしは space-6 */
+/* L-03 などの右列：内容の縦の流れ。文字どうしは space-4、部品どうしは space-6 */
 .nt-split > .nt-main > * { margin-top: 0; margin-bottom: 0; }
 .nt-split > .nt-main > * + * { margin-top: var(--space-4); }
 .nt-split > .nt-main > :is(ul, ol, dl, table, figure, section, div, .nt-btn) + *,
 .nt-split > .nt-main > * + :is(ul, ol, dl, table, figure, section, div, .nt-btn) { margin-top: var(--space-6); }
-/* 右列の先頭にある部品は、自身の上罫線を消す（S-02 の右列の罫線と重ねない） */
+/* 右列の先頭にある部品は、自身の上罫線を消す（L-03 の右列の罫線と重ねない） */
 .nt-split > .nt-main > :is(.nt-accordion, .nt-spec, .nt-cards-head, .nt-toc, .nt-prevnext):first-child { border-top: 0; }
 
-/* C-24 埋め込み・H-01 の画像・動画：枠いっぱいに表示 */
+/* C-27 埋め込み・H-01 の画像・動画：枠いっぱいに表示 */
 .nt-embed iframe, .nt-hero-media iframe, .nt-hero-media video { display: block; width: 100%; height: 100%; border: 0; }
 .nt-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nt-embed.is-map { aspect-ratio: 4 / 3; }
 @media (min-width: 960px) { .nt-embed.is-map { aspect-ratio: 16 / 9; } }
 .nt-embed.is-tall { aspect-ratio: auto; height: calc(100svh - var(--header-height) - var(--space-7)); min-height: 560px; }
 
-/* A-05 写真 */
+/* P-04 写真 */
 .nt-figure img { display: block; width: 100%; height: auto; }
 
-/* C-35 ギャラリー：ライトボックスなし（img を直接置く）と縦長 2:3 */
+/* C-14 ギャラリー：ライトボックスなし（img を直接置く）と縦長 2:3 */
 .nt-gallery > li > img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
 .nt-gallery.is-portrait > li > img, .nt-gallery.is-portrait button { aspect-ratio: 2 / 3; }
 .nt-gallery button img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* C-11 おしらせ一覧：右上の一覧リンク */
 
-/* C-23 モーダル（dialog に iframe を入れる） */
+/* C-26 モーダル（dialog に iframe を入れる） */
 dialog.nt-modal { width: min(1120px, calc(100vw - 2 * var(--space-5))); height: min(840px, calc(100svh - 2 * var(--space-5))); max-width: none; max-height: none; padding: 0; border: 0; background: var(--surface); color: var(--ink); display: none; }
 dialog.nt-modal[open] { display: grid; grid-template-rows: auto 1fr; }
 dialog.nt-modal::backdrop { background: rgba(30, 31, 28, .72); }
@@ -724,7 +717,7 @@ dialog.nt-modal::backdrop { background: rgba(30, 31, 28, .72); }
 dialog.nt-modal iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 639px) { dialog.nt-modal { width: 100vw; height: 100svh; margin: 0; } }
 
-/* A-08 パンくず：H-01 の冒頭に置く */
+/* P-07 パンくず：H-01 の冒頭に置く */
 .nt-hero .nt-hero-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 
 /* 帯（nt-band）：ページと反対のモードで表示する */
@@ -732,7 +725,7 @@ dialog.nt-modal iframe { display: block; width: 100%; height: 100%; border: 0; }
 [data-theme="olive"] .nt-band { background: #f3f1ea; color: #2a2b27; --surface: #f3f1ea; --surface-raised: #ffffff; --surface-sunken: #e8e5dc; --ink: #2a2b27; --ink-muted: #55574f; --ink-subtle: #6b6d66; --line: #2a2b27; --line-soft: rgba(42, 43, 39, 0.2); --accent-ink: #1d7a2e; --focus-ring: #1d7a2e; --danger: #b3261e; }
 [data-theme="paper"] .nt-band .nt-only-dark { display: block; } [data-theme="paper"] .nt-band .nt-only-light { display: none; }
 [data-theme="olive"] .nt-band .nt-only-dark { display: none; } [data-theme="olive"] .nt-band .nt-only-light { display: block; }
-/* C-04 中見出し：カラム内の見出し（1階層のみ）。英語表記は任意 */
+/* C-02 中見出し：カラム内の見出し（1階層のみ）。英語表記は任意 */
 .nt-subhead { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; letter-spacing: .06em; }
 .nt-subhead .nt-word { display: block; font-size: 14px; font-weight: 400; color: var(--ink-muted); letter-spacing: .02em; }
 .nt-split > .nt-main > .nt-subhead + * { margin-top: var(--space-3); }
@@ -740,14 +733,14 @@ dialog.nt-modal iframe { display: block; width: 100%; height: 100%; border: 0; }
 /* H-01 の段落は flex の gap だけで間隔をとる */
 .nt-hero .nt-hero-text p { margin: 0; }
 /* フローも右列の先頭では上罫線を消す */
-/* ページ最後の S-02 とフッターの間 */
+/* ページ最後の L-03 とフッターの間 */
 main > .nt-split:last-of-type, main > :is(div, section):last-of-type > .nt-split:last-of-type, main > :is(div, section):last-of-type > section.nt-cols:last-child { padding-bottom: var(--space-10); }
-/* S パターン（S-01・S-03〜S-06）をページのセクションとして置いたときの上余白（S-02 と同じ） */
+/* S パターン（L-01・L-02〜L-06）をページのセクションとして置いたときの上余白（L-03 と同じ） */
 main section.nt-cols { padding-top: var(--space-10); }
-/* 帯の最初の S-02 は、帯の上余白だけを使う */
+/* 帯の最初の L-03 は、帯の上余白だけを使う */
 .nt-band > .nt-wrap > .nt-split:first-child, .nt-band > .nt-split:first-child { padding-top: 0; }
 
-/* ===== H-05 記事タイトル（ArticleTitle）2026-12-15 ===== */
+/* ===== H-04 記事タイトル（ArticleTitle）2026-12-15 ===== */
 .nt-article-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: var(--space-7); padding: var(--space-8) 0 var(--space-7); border-bottom: var(--border-hairline) solid var(--line); }
 .nt-article-text { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--space-4); }
 .nt-article-cat { margin: 0; font-family: var(--font-sans); font-size: 12px; letter-spacing: .06em; color: var(--ink-muted); }
@@ -765,16 +758,16 @@ main section.nt-cols { padding-top: var(--space-10); }
 
 /* ページ内リンクの着地位置：アンカー（id）は見出しに付け、見出しを画面上端から 48px の位置に揃える */
 [id]:is(h1, h2, h3, h4, h5, h6, .nt-parent-head) { scroll-margin-top: var(--space-7); }
-/* C-41：見出しの前に図版（A-05）を置いたときの間隔 */
+/* C-01：見出しの前に図版（P-04）を置いたときの間隔 */
 .nt-subblock > .nt-figure + h5 { margin-top: var(--space-4); }
-/* C-41（大見出し）をページのセクションとして使うとき：帯の先頭・ページ末尾・CTA */
+/* C-01（大見出し）をページのセクションとして使うとき：帯の先頭・ページ末尾・CTA */
 .nt-band > .nt-wrap > .nt-parent:first-child, .nt-band > .nt-parent:first-child { padding-top: 0; }
 main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-parent:last-child { padding-bottom: var(--space-10); }
 .nt-parent.nt-cta { padding-bottom: 0; padding-top: var(--space-9); }
 @media (min-width: 960px) { .nt-parent.nt-cta { padding-top: var(--space-10); } }
 .nt-parent.nt-cta .nt-parent-body { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
 .nt-parent.nt-cta .nt-parent-body > * { margin: 0; }
-/* C-41 の本文（.nt-parent-body）の縦の流れは S-02 の本文と同じ */
+/* C-01 の本文（.nt-parent-body）の縦の流れは L-03 の本文と同じ */
 .nt-parent-body > * { margin-top: 0; margin-bottom: 0; }
 .nt-parent-body > * + * { margin-top: var(--space-4); }
 .nt-parent-body > :is(ul, ol, dl, table, figure, section, div, .nt-btn) + *,
@@ -784,7 +777,7 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-parent-head .nt-split-n { margin-right: var(--space-3); color: var(--ink-muted); }
 /* 帯（nt-band）の直前のセクションは下余白を取る */
 .nt-wrap:has(+ .nt-band) > :last-child { padding-bottom: var(--space-10); }
-/* C-41 の下に S-02 の行を並べるとき（.nt-parent-body.is-split） */
+/* C-01 の下に L-03 の行を並べるとき（.nt-parent-body.is-split） */
 @media (min-width: 960px) { .nt-parent-body.is-split { margin-left: 0; } }
 .nt-parent-body.is-split > .nt-split:first-child { padding-top: 0; }
 .nt-parent-body + .nt-parent-body.is-split { margin-top: var(--space-9); }

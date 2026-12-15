@@ -1,15 +1,15 @@
 ---
-// 「タフティングとは」の記事一覧（C-09 カード 2カラム、画像なし）。current の記事は除く。
+// 「タフティングとは」の記事一覧（C-11 カード 2カラム、画像なし）。current の記事は除く。
 import Section from './Section.astro';
 import { articles } from '../data/tufting.js';
 const { n, current, label = '記事一覧', word = 'articles' } = Astro.props;
 const list = articles.filter((a) => a.slug !== current);
 ---
 <Section n={n} label={label} word={word} id="articles">
-  <ul class="nt-cards is-1" data-module="C-09">
+  <ul class="nt-cards is-1" data-module="C-11">
     {list.map((a) => (
       <li><a class="nt-card" href={`/tufting/${a.slug}`}>
-        <img data-module="A-05" src={`/images/tufting/${a.img}.webp`} alt="" width="1200" height="795" loading="lazy">
+        <img data-module="P-04" src={`/images/tufting/${a.img}.webp`} alt="" width="1200" height="795" loading="lazy">
         <div class="nt-card-body">
           <h3>{a.title}</h3>
           <p>{a.desc}</p>

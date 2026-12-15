@@ -1,4 +1,4 @@
-// C-41 の本文を S-02 の行に分ける：最上位の h3.nt-subhead（C-04）を左カラムの見出しにし、
+// C-01 の本文を L-03 の行に分ける：最上位の h3.nt-subhead（C-02）を左カラムの見出しにし、
 // 続く内容を右カラムに入れる。最初の小見出しより前の内容は、本文幅のまま先頭に置く。
 const VOID = new Set(['area','base','br','col','embed','hr','img','input','link','meta','source','track','wbr']);
 export function splitBySubheads(html) {

@@ -1,12 +1,12 @@
 ---
-// L-01 header (PC) and L-02 mobile menu, unified design (Hisato 2026-12-15).
+// G-01 header (PC) and G-02 mobile menu, unified design (Hisato 2026-12-15).
 import { nav, lang } from '../data/site.js';
 import SnsIcons from './SnsIcons.astro';
 import Logo from './Logo.astro';
 const { current = '' } = Astro.props;
 const isCur = (href) => current === href || current.startsWith(href + '/');
 ---
-<header class="nt-sitehead" data-module="L-01"><div class="nt-wrap">
+<header class="nt-sitehead" data-module="G-01"><div class="nt-wrap">
   <Logo />
   <nav aria-label="メイン">
     <ul class="nt-nav">
@@ -16,7 +16,7 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
   </nav>
   <SnsIcons />
 </div></header>
-<details class="nt-sitemenu" data-module="L-02">
+<details class="nt-sitemenu" data-module="G-02">
   <summary><Logo as="span" /><span class="nt-sitemenu-icon"><span class="nt-vh">メニューを開く</span></span></summary>
   <nav aria-label="メイン">
     <ul class="nt-sitemenu-list">

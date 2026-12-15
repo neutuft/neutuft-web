@@ -12,18 +12,18 @@ const news = (await getNews()).slice(0, 5);
         <div class="nt-hero-head"><span>文京区のタフティングワークショップ</span></div>
         <p class="nt-hero-en">Neutuft</p>
         <h1>“つくってみる”から<br>はじめよう。</h1>
-        <p class="nt-muted" data-module="C-01" style="margin:0">“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
-        <div class="nt-hero-action"><a class="nt-btn" data-module="A-01" href="/workshop">ワークショップを見る</a></div>
+        <p class="nt-muted" data-module="C-03" style="margin:0">“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
+        <div class="nt-hero-action"><a class="nt-btn" data-module="P-01" href="/workshop">ワークショップを見る</a></div>
       </div>
     </section>
 
     <Section label="タフティングワークショップ" word="workshop" id="workshop">
-        <h3 class="nt-subhead" data-module="C-04">開催中のワークショップ</h3>
-        <ul class="nt-cards is-1" data-module="C-09">
+        <h3 class="nt-subhead" data-module="C-02">開催中のワークショップ</h3>
+        <ul class="nt-cards is-1" data-module="C-11">
           <li><a class="nt-card" href="/workshop">
-            <img data-module="A-05" src="/images/workshop-kv.webp" alt="図案カードと、ワークショップでつくった2枚の座布団" width="1600" height="994" loading="lazy">
+            <img data-module="P-04" src="/images/workshop-kv.webp" alt="図案カードと、ワークショップでつくった2枚の座布団" width="1600" height="994" loading="lazy">
             <div class="nt-card-body">
-              <ul class="nt-chips" data-module="A-04"><li class="nt-chip is-accent">受付中</li><li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
+              <ul class="nt-chips" data-module="P-03"><li class="nt-chip is-accent">受付中</li><li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
               <h3>絨毯づくりの技法で座布団をつくるワークショップ</h3>
               <p>絨毯づくりの技法“タフティング”を体験する、初めての方向けの3〜4時間の入門ワークショップです。デザインは専用のシミュレーターで作成するため、事前の準備はいりません。</p>
               <div class="nt-card-meta"><span>3〜4時間・定員4名</span><span class="nt-price">10,000〜13,000円</span></div>
@@ -32,22 +32,22 @@ const news = (await getNews()).slice(0, 5);
         </ul>
     </Section>
 
-    <section class="nt-parent" data-module="C-41">
+    <section class="nt-parent" data-module="C-01">
       <div class="nt-parent-head" id="news"><h2>おしらせ</h2><span class="nt-word">news</span></div>
       <div class="nt-parent-body">
-        <div class="nt-spec-head" data-module="C-17"><a class="nt-link" data-module="A-03" href="/news">おしらせ一覧</a></div>
-        <dl class="nt-spec" data-module="C-17">
+        <div class="nt-spec-head" data-module="C-09"><a class="nt-link" data-module="P-02" href="/news">おしらせ一覧</a></div>
+        <dl class="nt-spec" data-module="C-09">
           {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
         </dl>
       </div>
     </section>
 
-    <section class="nt-parent nt-cta" data-module="C-41">
+    <section class="nt-parent nt-cta" data-module="C-01">
       <div class="nt-parent-head" id="business"><h2>法人・団体の方へ</h2><span class="nt-word">for business</span></div>
       <div class="nt-parent-body">
-        <p class="nt-cta-title" data-module="C-20">出張ワークショップ・企画のご相談</p>
+        <p class="nt-cta-title" data-module="C-24">出張ワークショップ・企画のご相談</p>
         <p class="nt-lead">企業や自治体のイベント、店舗、学校、福利厚生など、タフティングをはじめとしたものづくりのワークショップを、会場への出張も含めてお引き受けしています。ご予算や参加される方、目的をうかがったうえで、内容をご提案します。</p>
-        <a class="nt-btn nt-btn-primary" data-module="A-01" href="https://forms.gle/FD72Z1HgcTcabWZb6" target="_blank" rel="noopener">お問い合わせフォームで相談する</a>
+        <a class="nt-btn nt-btn-primary" data-module="P-01" href="https://forms.gle/FD72Z1HgcTcabWZb6" target="_blank" rel="noopener">お問い合わせフォームで相談する</a>
         <p class="nt-cta-note">ご依頼内容や時期、ご予算をフォームでうかがってから、こちらからご連絡します。</p>
       </div>
     </section>
@@ -57,13 +57,13 @@ const news = (await getNews()).slice(0, 5);
   <div class="nt-band">
     <div class="nt-wrap">
       <Section label="Neutuftについて" word="about" id="about">
-        <p class="nt-lead" data-module="C-01">Neutuft（ノイタフト）は、タフティングという技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
+        <p class="nt-lead" data-module="C-03">Neutuft（ノイタフト）は、タフティングという技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
         <p>「つくってみる」から始まるものづくりの場をつくること。そして、その場づくりから、運営する自分自身も生きていくための学びを得ること。このふたつを目標に活動しています。</p>
-        <h3 class="nt-subhead" data-module="C-04">代表者</h3>
-        <figure class="nt-figure" data-module="A-05"><img src="/images/profile.webp" alt="代表 土屋 恒人" width="1600" height="1067" loading="lazy" decoding="async" /></figure>
-        <h4 class="nt-subhead" data-module="C-04">土屋 恒人<span class="nt-word">Tsuchiya Hisato</span></h4>
+        <h3 class="nt-subhead" data-module="C-02">代表者</h3>
+        <figure class="nt-figure" data-module="P-04"><img src="/images/profile.webp" alt="代表 土屋 恒人" width="1600" height="1067" loading="lazy" decoding="async" /></figure>
+        <h4 class="nt-subhead" data-module="C-02">土屋 恒人<span class="nt-word">Tsuchiya Hisato</span></h4>
         <p>1991年生まれ。筑波大学芸術専門学群卒業。ワークショップの企画・運営のほか、デザインの受託制作や講師もしています。経歴やそのほかの事業は、Neutuft 事業案内で紹介しています。</p>
-        <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href="https://biz.neutuft.jp/" target="_blank" rel="noopener">Neutuft 事業案内</a></li></ul>
+        <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="https://biz.neutuft.jp/" target="_blank" rel="noopener">Neutuft 事業案内</a></li></ul>
       </Section>
     </div>
   </div>

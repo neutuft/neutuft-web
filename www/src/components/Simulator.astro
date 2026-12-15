@@ -4,7 +4,7 @@
 import { simulator } from '../data/site.js';
 const { en = false } = Astro.props;
 ---
-<dialog class="nt-modal" data-module="C-23" id="simulator" aria-label={en ? 'Design simulator' : 'デザインシミュレーター'}>
+<dialog class="nt-modal" data-module="C-26" id="simulator" aria-label={en ? 'Design simulator' : 'デザインシミュレーター'}>
   <div class="nt-modal-bar"><span>{en ? 'Design simulator' : 'デザインシミュレーター'}</span><button type="button" data-close-simulator>{en ? 'Close' : '閉じる'} ×</button></div>
   <iframe data-src={simulator} title={en ? 'Design simulator' : 'デザインシミュレーター'}></iframe>
 </dialog>
