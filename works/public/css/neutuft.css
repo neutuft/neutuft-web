@@ -778,3 +778,19 @@ dialog.nt-modal iframe { display: block; width: 100%; height: 100%; border: 0; }
 main > .nt-split:last-of-type, main > :is(div, section):last-of-type > .nt-split:last-of-type { padding-bottom: var(--space-10); }
 /* 帯の最初の S-02 は、帯の上余白だけを使う */
 .nt-band > .nt-wrap > .nt-split:first-child, .nt-band > .nt-split:first-child { padding-top: 0; }
+
+/* ===== H-05 記事タイトル（ArticleTitle）2026-12-15 ===== */
+.nt-article-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: var(--space-7); padding: var(--space-8) 0 var(--space-7); border-bottom: var(--border-hairline) solid var(--line); }
+.nt-article-text { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--space-4); }
+.nt-article-cat { margin: 0; font-family: var(--font-sans); font-size: 12px; letter-spacing: .06em; color: var(--ink-muted); }
+.nt-article-head h1 { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.5; }
+.nt-article-lead { margin: 0; color: var(--ink-muted); line-height: 1.9; }
+.nt-article-meta { margin: 0; font-family: var(--font-sans); font-size: 12px; letter-spacing: .04em; color: var(--ink-muted); }
+.nt-article-mv { grid-column: 1 / -1; margin: 0; }
+.nt-article-mv img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.nt-article-mv figcaption { margin-top: var(--space-2); font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); }
+@media (min-width: 960px) {
+  .nt-article-text { grid-column: 1 / span 8; }
+  .nt-article-head h1 { font-size: 32px; }
+  .nt-article-mv img { aspect-ratio: 16 / 9; }
+}
