@@ -98,19 +98,21 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-pcard h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; letter-spacing: .04em; }
 .nt-pcard .nt-pcard-meta { display: flex; gap: var(--space-3); font-size: 12px; color: var(--ink-muted); border-top: var(--border-hairline) solid var(--line-soft); padding-top: var(--space-2); }
 
-/* Spec list (C-17 項目リスト): 左に項目名、右に内容の罫線行。表・経歴・おしらせ一覧・日程もすべてこれで組む（2026-12-16 統合） */
-.nt-spec { margin: 0; display: grid; grid-template-columns: fit-content(40%) 1fr; column-gap: var(--space-7); border-top: var(--border-hairline) solid var(--line); font-size: 14px; line-height: 1.8; }
-.nt-spec dt, .nt-spec dd { margin: 0; padding: var(--space-3) 0; border-bottom: var(--border-hairline) solid var(--line-soft); }
-.nt-spec dt { color: var(--ink-muted); }
-.nt-spec dd > :first-child { margin-top: 0; }
-.nt-spec dd > :last-child { margin-bottom: 0; }
-.nt-spec dd :is(h3, h4) { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.8; }
-.nt-spec dd :is(h3, h4) small { font-family: var(--font-sans); font-size: 12px; font-weight: 400; color: var(--ink-muted); margin-left: var(--space-2); }
-.nt-spec dd :is(h3, h4) + p { margin: var(--space-1) 0 0; color: var(--ink-muted); }
-.nt-spec dd > a:only-child { text-decoration: none; }
-.nt-spec dd > a:only-child:hover { text-decoration: underline; text-underline-offset: 4px; }
-.nt-spec .nt-num { font-size: 18px; line-height: 1; margin-right: var(--space-1); }
-.nt-spec .nt-note { display: block; font-family: var(--font-sans); font-size: 12px; line-height: 1.5; color: var(--ink-subtle); }
+/* 表（C-17 Table）：左に項目、右に内容。横罫線は行ごとに端までつなぐ。表組みはすべてこれで組む（2026-12-16）
+   幅：既定＝左列は最も長い項目に合わせる（最大 50%）／ .is-equal＝等幅／ .is-justify＝両端寄せ（右列を右揃え）
+   セル（dt・dd）に入れられるのは 見出し（dd は h3・h4、dt は p.nt-spec-h）・本文（p）・テキストリンク（a.nt-link）の3種。入れないものは表示されない */
+.nt-spec { margin: 0; display: grid; grid-template-columns: fit-content(50%) minmax(0, 1fr); border-top: var(--border-hairline) solid var(--line); font-size: 14px; line-height: 1.8; }
+.nt-spec.is-equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nt-spec.is-justify dd { text-align: right; }
+.nt-spec dt, .nt-spec dd { margin: 0; padding: var(--space-3) 0; border-bottom: var(--border-hairline) solid var(--line-soft); min-width: 0; }
+.nt-spec dt { padding-right: var(--space-7); color: var(--ink-muted); }
+.nt-spec :is(dt, dd) > :is(h3, h4, .nt-spec-h) { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.8; color: var(--ink); }
+.nt-spec :is(dt, dd) > p { margin: 0; }
+.nt-spec :is(dt, dd) > * + * { margin-top: var(--space-1); }
+.nt-spec :is(dt, dd) > :is(h3, h4, .nt-spec-h) + p { color: var(--ink-muted); }
+.nt-spec :is(dt, dd) > .nt-link { display: inline-block; }
+.nt-spec dd > a:only-child:not(.nt-link) { text-decoration: none; }
+.nt-spec dd > a:only-child:not(.nt-link):hover { text-decoration: underline; text-underline-offset: 4px; }
 .nt-spec-cap { margin: 0 0 var(--space-2); font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
 .nt-spec-head { display: flex; justify-content: flex-end; margin-bottom: var(--space-3); font-size: 14px; }
 
