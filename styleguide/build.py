@@ -739,7 +739,7 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;width:100%}} .tk
 <div class="dg-top"><div class="in"><b><img src="{A}/ds/logos/neutuft-symbol-white.svg" alt="">Neutuft デザインシステム</b><span>www・works・store</span><button class="dg-navbtn" type="button" aria-expanded="false">目次</button></div></div>
 <div class="dg-wrap">
 <nav class="dg-nav" aria-label="目次"><ul>{nav}</ul></nav>
-<main>{body}</main>
+<main><section class="nt-hero is-type dg-kv" data-module="H-02"><div class="nt-hero-text"><p class="nt-hero-kana">［ノイタフト］</p><p class="nt-hero-en">Neutuft</p><p class="nt-hero-catch">デザインシステム</p><p>ブランド ／ 基本デザイン ／ コンポーネント ／ リソース</p></div></section>{body}</main>
 </div>
 <script>
 (function(){{
