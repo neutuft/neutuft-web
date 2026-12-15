@@ -15,7 +15,7 @@ const v = Date.now().toString(36);
 <html lang={lang} data-theme="olive">
 <head>
   <meta charset="utf-8">
-  <script is:inline>(function(){var m=matchMedia("(prefers-color-scheme: dark)");function s(){var d=m.matches;document.documentElement.setAttribute("data-theme",d?"olive":"paper");document.querySelectorAll("[data-invert]").forEach(function(e){e.setAttribute("data-theme",d?"paper":"olive")})}s();document.addEventListener("DOMContentLoaded",s);m.addEventListener("change",s)})();</script>
+  <script is:inline>(function(){var m=matchMedia("(prefers-color-scheme: dark)");function s(){var d=m.matches;document.documentElement.setAttribute("data-theme",d?"olive":"paper")}s();document.addEventListener("DOMContentLoaded",s);m.addEventListener("change",s)})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
@@ -34,10 +34,10 @@ const v = Date.now().toString(36);
   <Analytics />
 </head>
 <body>
-  {staging && <div class="site-staging">テスト環境　公開前の確認用です</div>}
+  {staging && <div style="background:#c0392b;color:#fff;font-family:var(--font-sans);font-size:12px;text-align:center;padding:4px">テスト環境　公開前の確認用です</div>}
   <Announce />
   <Header current={current} />
-  <main class="site-main">
+  <main>
     <slot />
   </main>
   <Footer />

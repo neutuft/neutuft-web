@@ -16,7 +16,7 @@ const form = 'https://forms.gle/7fQby88iL293GsfQ8';
         <li>Design is created beforehand using our online simulator</li>
         <li>Session time: 2 to 3 hours</li>
       </ul>
-      <img class="site-photo-wide" data-module="A-05" src="/images/en-workshop.webp" alt="Participants tufting at the workshop" width="1600" height="1067" loading="lazy">
+      <figure class="nt-figure" data-module="A-05"><img src="/images/en-workshop.webp" alt="Participants tufting at the workshop" width="1600" height="1067" loading="lazy"></figure>
     </Section>
     <Section label="Price" word="tax included">
       <p>Total cost = [Workshop &amp; Materials] + [Express Finishing &amp; Hotel Delivery]</p>
@@ -28,7 +28,7 @@ const form = 'https://forms.gle/7fQby88iL293GsfQ8';
       </table>
       <p>Payment: I’ll send you a secure link for advance payment by credit card.</p>
     </Section>
-    <Section label="How to book" word="booking" prose={false}>
+    <Section label="How to book" word="booking">
       <ol class="nt-numlist" data-module="C-07">
         <li><span class="nt-n">1</span><span class="nt-t">Choose your design</span><span class="nt-d">Use the online simulator to create your tufting pattern.<br><a class="nt-link" data-module="A-03" href={simulator} data-open-simulator>Open the design simulator</a></span></li>
         <li><span class="nt-n">2</span><span class="nt-t">Send the form</span><span class="nt-d">Fill in the form with your preferred date and the required information.<br><a class="nt-link" data-module="A-03" href={form} target="_blank" rel="noopener">Workshop booking form</a></span></li>
@@ -44,14 +44,14 @@ const form = 'https://forms.gle/7fQby88iL293GsfQ8';
       </ul>
     </Section>
     <Section label="Access" word="venue">
-      <h3 class="nt-h3" data-module="C-04" style="margin:0">{venue.nameEn}</h3>
+      <h3 class="nt-h3" data-module="C-04">{venue.nameEn}</h3>
       <p>{venue.addressEn}<br>10 minutes on foot from Edogawabashi Station (Yurakucho Line)<br>15 minutes on foot from Iidabashi Station (multiple lines)</p>
       <p>A quiet neighborhood workshop with a café and shared kitchen.</p>
-      <p><a class="nt-link" data-module="A-03" href={venue.map} target="_blank" rel="noopener">Google Map</a>　<a class="nt-link" data-module="A-03" href={venue.site} target="_blank" rel="noopener">Mokumoku Harinezumi website</a></p>
+      <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href={venue.map} target="_blank" rel="noopener">Google Map</a></li><li><a class="nt-link" data-module="A-03" href={venue.site} target="_blank" rel="noopener">Mokumoku Harinezumi website</a></li></ul>
     </Section>
     <Section label="Contact" word="contact">
       <p>Have questions or want to book? Feel free to message me. I’ll do my best to respond promptly.</p>
-      <p><a class="nt-link" data-module="A-03" href={`mailto:${email}`}>Email</a>　<a class="nt-link" data-module="A-03" href="https://www.instagram.com/neutuft/" target="_blank" rel="noopener">Instagram</a></p>
+      <ul class="nt-linklist" data-module="C-14"><li><a class="nt-link" data-module="A-03" href={`mailto:${email}`}>Email</a></li><li><a class="nt-link" data-module="A-03" href="https://www.instagram.com/neutuft/" target="_blank" rel="noopener">Instagram</a></li></ul>
     </Section>
   </div>
   <Simulator en />

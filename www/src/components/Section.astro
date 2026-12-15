@@ -1,8 +1,8 @@
 ---
 // S-02: heading on the left 3/12 (JP + optional EN word), content on the right.
-const { label, word, id, prose = true } = Astro.props;
+const { label, word, id } = Astro.props;
 ---
-<section class="nt-split nt-grid site-section" data-module="S-02" id={id}>
+<section class="nt-split nt-grid" data-module="S-02" id={id}>
   <div class="nt-side">{label && <h2 class="nt-split-head">{label}{word && <span class="nt-word">{word}</span>}</h2>}</div>
-  <div class:list={['nt-main', prose ? 'site-prose' : 'site-stack']}><slot /></div>
+  <div class="nt-main"><slot /></div>
 </section>
