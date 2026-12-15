@@ -422,13 +422,13 @@ img { max-width: 100%; display: block; }
 @media (min-width: 640px) { .nt-foot-site { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .nt-foot-map .nt-foot-nav { align-content: start; }
 .nt-foot-nav li.nt-foot-sub a { padding-left: var(--space-4); color: var(--ink-muted); font-size: 14px; }
-.nt-foot-ext { display: grid; grid-template-columns: 1fr; gap: var(--space-4) var(--grid-gutter); padding-top: var(--space-4); border-top: var(--border-hairline) solid var(--line-soft); font-family: var(--font-sans); }
+.nt-foot-ext { display: grid; grid-template-columns: 1fr; gap: var(--space-4) var(--grid-gutter); padding-top: var(--space-4); border-top: var(--border-hairline) solid var(--line-soft); }
 @media (min-width: 640px) { .nt-foot-ext { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.nt-foot-label { grid-column: 1 / -1; margin: 0; font-size: 12px; letter-spacing: .08em; color: var(--ink-subtle); }
-.nt-foot-exth { margin: 0 0 var(--space-2); font-size: 14px; font-weight: 700; line-height: 1.6; }
+.nt-foot-label { grid-column: 1 / -1; margin: 0; font-family: var(--font-sans); font-size: 12px; letter-spacing: .08em; color: var(--ink-subtle); }
+.nt-foot-exth { margin: 0 0 var(--space-2); font-weight: 400; line-height: 1.6; }
 .nt-foot-ext a { text-decoration: none; color: var(--ink-muted); }
 .nt-foot-ext a::after { content: "↗"; margin-left: .3em; font-size: .9em; color: var(--ink-subtle); }
-.nt-foot-exth a { color: var(--ink); }
+.nt-foot-exth a { color: inherit; }
 .nt-foot-ext .nt-foot-nav { font-size: 12px; gap: 2px; }
 
 /* ===== 2026-12-15 追加：デジタル庁デザインシステムにあったもの ===== */
