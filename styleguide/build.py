@@ -354,7 +354,7 @@ def brand_html():
         by = {x["id"]: x for x in t["texts"]}
         VER = (("n", "通常版"), ("s", "ショート版（80字以内）"))
         rows = "".join(f'<dt>{lab}・{vl}</dt>{cell(by[f"{sk}-{a}-{v}"])}' for a, lab in AUD for v, vl in VER)
-        return (f'<h5 class="ba-sub">{esc(sv)}</h5><dl class="nt-spec ba-table" data-module="C-17">{rows}</dl>')
+        return (f'<h5 class="ba-sub">{esc(sv)}</h5><dl class="nt-spec ba-table" data-module="C-09">{rows}</dl>')
     texts = "".join(table(sk, sv) for sk, sv in t["subjects"].items())
     return badge(
         '<div class="dg-text"><p>Neutuft の紹介に用いる素材です。協業パートナー、取材・イベント等で Neutuft を紹介される方を対象としています。</p>'
@@ -395,12 +395,12 @@ def frame(src, sid, mobile=False, label=""):
 
 # デジタル庁デザインシステムのコンポーネントのうち、まだ Neutuft にないもの（2026-12-15 時点）
 DADS_GAP = [
-    ("緊急時バナー", "おしらせ帯（L-04）はあるが、休講などの緊急用の型はない。"),
+    ("緊急時バナー", "おしらせ帯（G-05）はあるが、休講などの緊急用の型はない。"),
     ("テーブルコントロール", ""),
     ("ボトムナビゲーション", ""),
     ("メニューリストボックス", ""),
     ("ユーティリティリンク", ""),
-    ("リソースリスト", "リンクリスト（C-14）が近い。"),
+    ("リソースリスト", "リンクリスト（C-08）が近い。"),
 ]
 
 
@@ -549,7 +549,7 @@ def render(reg, samples, comps, tokens):
                '<li>リンクは下線と矢印で示します。下線はリンクテキストのみに付け、矢印には付けません。</li>'
                '<li>矢印はリンク先で使い分けます。サイト内・外部ページへは「→」、同じページ内の見出しへは「↓」、別サイトを別タブで開く場合は「↗」です。</li>'
                '<li>言語切替は「English」の文字で示します。</li>'
-               '<li>部品は A-03 テキストリンクを用います。</li></ul></div>')
+               '<li>部品は P-02 テキストリンクを用います。</li></ul></div>')
 
     out.append(h3("spacing", "余白"))
     sp_md = "\n".join(l for l in sec["段組と形"].splitlines() if "余白は" in l)
@@ -574,7 +574,7 @@ def render(reg, samples, comps, tokens):
 
     # ---- コンポーネント ----
     out.append(h2("components", "コンポーネント"))
-    out.append('<div class="dg-text"><p>コンポーネントは、共通パーツ・カラム・ヒーローセクション・コンテンツ・パーツの5つに分け、それぞれにIDを付与しています。IDの英字は付けたときの分類で、いまの区分とは一致しないものがあります（IDは各サイトの HTML から参照しているため変えていません）。どのコンポーネントもサイトを問わず使用できます。見た目ではなく、目的に合ったコンポーネントを使用してください。</p></div>')
+    out.append('<div class="dg-text"><p>コンポーネントは、共通パーツ・カラム・ヒーローセクション・コンテンツ・パーツの5つに分け、それぞれにIDを付与しています。IDの英字は区分を表します（G 共通パーツ、L カラム、H ヒーローセクション、C コンテンツ、P パーツ）。どのコンポーネントもサイトを問わず使用できます。見た目ではなく、目的に合ったコンポーネントを使用してください。</p></div>')
     idx = "".join(
         f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td></tr>'
         for m in reg["modules"])
@@ -626,7 +626,7 @@ def render(reg, samples, comps, tokens):
     out.append(h3("downloads", "ロゴ・写真・紹介テキスト"))
     out.append(brand_html())
 
-    # C-41（ParentSection）= h2、S-02（SplitSection）= h3 で組む
+    # C-01（ParentSection）= h2、L-03（SplitSection）= h3 で組む
     html_out, in_parent, in_split, in_lead = [], False, False, False
 
     def close_split():

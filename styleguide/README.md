@@ -9,4 +9,4 @@
   モジュールは画面写真ではなく、実サイトの HTML と CSS をそのまま iframe で表示する。写真は placehold.jp のダミーに置き換える。
 
 更新するとき：www を build（`cd www && npm run build`）→ `python3 styleguide/build.py www/dist`（bs4 と markdown が必要）。
-www と works のページの HTML には `data-module="C-09"` のように同じ ID を入れている。新しいモジュールを作ったら、`modules.json` に ID を足してから使う。
+www と works のページの HTML には `data-module="C-11"` のように同じ ID を入れている。新しいモジュールを作ったら、`modules.json` に ID を足してから使う。

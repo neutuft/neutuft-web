@@ -445,12 +445,12 @@ html { scroll-behavior: smooth; }
 .pt-biz .pt-intro + .pt-biz-img + .pt-catch { margin-top: 0; }
 .pt-portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; max-width: none; }
 
-/* 2026-12-15: C-19 廃止 → 代表者名は C-04 中見出し（日本語＋英語） */
+/* 2026-12-15: C-19 廃止 → 代表者名は C-02 中見出し（日本語＋英語） */
 .pt-person { margin: var(--space-4) 0 0; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: .06em; }
 .pt-person .nt-word { font-weight: 400; }
 .pt-person + .pt-subblock { margin-top: var(--space-7); }
 
-/* 2026-12-15: S-02 を DS の nt-split（h3）に置き換え。親の左寄せ余白は不要 */
+/* 2026-12-15: L-03 を DS の nt-split（h3）に置き換え。親の左寄せ余白は不要 */
 @media (min-width: 960px) { .pt-parent-body.is-split { margin-left: 0; } }
 .pt-parent-body.is-split > .nt-split:first-child { padding-top: 0; }
 .nt-split .pt-subblock + .pt-subblock { margin-top: var(--space-8); }
