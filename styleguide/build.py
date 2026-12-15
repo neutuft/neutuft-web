@@ -301,8 +301,8 @@ BRAND_PHOTOS = [
     ("cushion-01.webp", "ワークショップの作品（座布団）1"),
     ("cushion-02.webp", "ワークショップの作品（座布団）2"),
     ("cushion-03.webp", "ワークショップの作品（座布団）3"),
-    ("profile-portrait.webp", "代表 土屋 恒人（肖像）"),
-    ("profile-full.webp", "代表 土屋 恒人（全身）"),
+    ("profile-portrait.webp", "代表 土屋 恒人（肖像）Photo：Tsunaki Mizunoya"),
+    ("profile-full.webp", "代表 土屋 恒人（全身）Photo：Tsunaki Mizunoya"),
 ]
 CONTACT_NOTE = ('<p class="ba-note">ご使用の際は、事前にお問い合わせフォームから「ブランドアセット利用申請」としてご連絡ください。</p>'
                 '<ul class="ba-links"><li><a href="https://forms.gle/FD72Z1HgcTcabWZb6" target="_blank" rel="noopener">お問い合わせフォーム ↗</a></li></ul>')

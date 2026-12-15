@@ -456,3 +456,6 @@ html { scroll-behavior: smooth; }
 .nt-split .pt-subblock + .pt-subblock { margin-top: var(--space-8); }
 .nt-split .pt-subblock > .nt-subhead { margin-bottom: var(--space-3); }
 .pt-parent-head[id] { scroll-margin-top: var(--space-7); }
+/* 2026-12-16: 代表者の肖像はクレジットつきの P-04 写真（figure）で置く */
+.nt-figure:has(> .pt-photo) { margin-bottom: var(--space-5); }
+.nt-figure > .pt-photo { margin-bottom: 0; }
