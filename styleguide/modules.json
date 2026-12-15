@@ -222,13 +222,7 @@
       "id": "S-01",
       "name": "1カラム（全幅）",
       "note": "12列すべてを使用。大きな画像、表、ギャラリー。",
-      "use": [
-        {
-          "site": "www",
-          "page": "tufting/yarn.html",
-          "sel": "section[data-module=\"S-01\"]"
-        }
-      ],
+      "use": [],
       "ds": [
         "ColumnFull"
       ]
