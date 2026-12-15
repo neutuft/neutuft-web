@@ -380,39 +380,39 @@ def render(reg, samples, comps, tokens):
     out = []
     # ---- はじめに ----
     out.append(h2("introduction", "はじめに"))
-    out.append(f'<div class="dg-text">{md(intro_md)}'
-               '<p>このページは、デザインシステム（部品の原本と決まりごと）と、www・works・store の3つのサイトでの使われ方（スタイルガイド）を1つにまとめたものです。'
-               '構成はデジタル庁デザインシステムにならい、はじめに／ガイダンス／基本デザイン／コンポーネント／リソースの順に並べています。</p>'
-               '<p>コンポーネントには3サイト共通のIDを振っています。見本はすべて実際の HTML と CSS で表示していて、写真は placehold.jp のダミー画像です。</p></div>')
-
-    # ---- ガイダンス ----
-    out.append(h2("guidance", "ガイダンス"))
+    out.append(f'<div class="dg-text">{md(intro_md)}</div>')
     out.append(h3("design-system", "デザインシステムとは"))
-    out.append(f'<div class="dg-text">{md(sec["考え方"])}</div>')
+    out.append('<div class="dg-text"><p>Neutuft のデザインシステムは、だれが、どの媒体でつくっても、同じ「Neutuft らしさ」で届けるための共通の土台です。次の3つのために整えています。</p>'
+               '<ul>'
+               '<li>そろえる：ウェブサイト、オンラインストア、紙、SNS、映像のどこで出会っても、同じ屋号の、同じ考え方のものだとわかるようにします。</li>'
+               '<li>いっしょにつくる：協業するパートナーが、Neutuft に毎回たずねなくても、同じ拠りどころから判断できるようにします。</li>'
+               '<li>つづける：見た目や言葉をそのつど一から決めずに済むようにして、小さな事業でも品質を保ったまま発信をつづけられるようにします。</li>'
+               '</ul>'
+               '<p>決まりごとは、増やすことより、迷わないことを大切にします。必要になったものから足していきます。</p></div>')
     out.append(h3("how-to-use", "使い方"))
     out.append('<div class="dg-text"><p>ページの構成は、コンポーネントのIDを上から順に並べて指定します。例：「L-01 → H-04 → S-02（C-01, C-15）→ C-20 → L-03」。'
                '新しい部品が要るときは、先にIDを決めて <code>styleguide/modules.json</code> に足してから作ります。</p>'
-               f'{md(sec["部品の組み立て"])}</div>')
+               f'{md(sec["部品の組み立て"])}'
+               '<p>見本はすべて実際の HTML と CSS で表示していて、写真は placehold.jp のダミー画像です。</p></div>')
     idx = "".join(
         f'<tr><td><a href="#{m["id"]}">{m["id"]}</a></td><td>{esc(m["name"])}</td><td class="en">{esc(" / ".join(m.get("ds", [])))}</td><td class="st">{" ".join(sorted({u["site"] for u in m["use"]})) or "—"}</td></tr>'
         for m in reg["modules"])
     out.append(f'<details class="dg-fold"><summary>IDの一覧を開く（{len(reg["modules"])}個）</summary><table class="sg-index"><thead><tr><th>ID</th><th>名前</th><th>原本の名前</th><th>使っているサイト</th></tr></thead><tbody>{idx}</tbody></table></details>')
-    out.append(h3("local-design-system", "ローカルデザインシステム（スタイルガイド）"))
-    out.append('<div class="dg-text"><p>このシステムを、3つのサイトに当てはめたものです。どのサイトも同じ部品と同じIDで組み、サイトごとの見本は「コンポーネント」の使用例に載せています。</p>'
-               '<table class="tk"><tr><td>www.neutuft.jp</td><td>ワークショップのサイト</td></tr><tr><td>works.neutuft.jp</td><td>事業案内（1ページ）</td></tr><tr><td>store.neutuft.jp</td><td>オンラインストア（BASE のテーマ）</td></tr></table>'
-               '<p>ウェブ以外の媒体での使い方は「媒体ごとの使い方」にまとめています。</p></div>')
 
-    out.append(h3("references", "参考にしたデザインシステム"))
-    out.append('<div class="dg-text"><p>このデザインシステムは、2つのデザインシステムを参考にしています。どちらも、そのまま写すのではなく、Neutuft の規模に合う部分だけを取り入れています。</p>'
-               '<table class="tk"><thead><tr><th>参考にしたもの</th><th>参考にした部分</th><th>どう取り入れたか</th></tr></thead><tbody>'
-               '<tr><td rowspan="4"><a href="https://design.digital.go.jp/dads/" target="_blank" rel="noopener">デジタル庁デザインシステム（DADS）</a></td>'
-               '<td>文書の構成（もくじ）</td><td>はじめに／ガイダンス／基本デザイン／コンポーネント／リソースの順を、このページの構成にそのまま使っています。</td></tr>'
-               '<tr><td>デザインシステムとローカルデザインシステムの役割分担</td><td>全体で共通のルールと部品を「デザインシステム」、3つのサイトへの当てはめを「ローカルデザインシステム（スタイルガイド）」として分けています。</td></tr>'
+    out.append(h3("references", "リファレンス"))
+    out.append('<div class="dg-text"><p>このデザインシステムは、次の3つを参考にしています。形をそのまま写すのではなく、考え方と、Neutuft の規模に合う部分だけを取り入れています。</p>'
+               '<table class="tk"><thead><tr><th>リファレンス</th><th>参考にした部分</th><th>どう取り入れたか</th></tr></thead><tbody>'
+               '<tr><td rowspan="3">ヘルムート・シュミットによる大塚製薬の仕事</td>'
+               '<td>文字と余白だけで成り立つ静かなタイポグラフィ</td><td>装飾を足さず、文字の大きさの差を小さく保ち、情報の強弱を位置・余白・線で表します。</td></tr>'
+               '<tr><td>非対称の配置</td><td>左右対称に並べず、12列の段組の上で左に寄せて組み、余白を残すものとして設計します。</td></tr>'
+               '<tr><td>和文と欧文の共存</td><td>和文と欧文、縦組みと横組みを、同じ段組と同じ行送りの上で並べます。</td></tr>'
+               '<tr><td rowspan="3"><a href="https://design.digital.go.jp/dads/" target="_blank" rel="noopener">デジタル庁デザインシステム</a></td>'
+               '<td>文書の構成（もくじ）</td><td>はじめに／基本デザイン／コンポーネント／リソースの順を、このページの構成に使っています。</td></tr>'
                '<tr><td>基本デザインの項目</td><td>カラー、タイポグラフィ、アイコン、レイアウト、リンクテキスト、余白、角の形状、エレベーションの見出しを借りています。中身は Neutuft で決めているものだけを書き、無理に埋めていません。</td></tr>'
-               '<tr><td>コンポーネントの一覧</td><td>足りない部品を洗い出すための点検表として使っています。2026年12月に、ここからイメージスライダーやタブなど12個を足しました。ほかは、必要になったときに足します。</td></tr>'
-               '<tr><td rowspan="3"><a href="https://francfranc.io/design-system-guidelines/design-system/" target="_blank" rel="noopener">Francfranc のデザインシステム</a></td>'
+               '<tr><td>コンポーネントの一覧</td><td>足りない部品を洗い出すための点検表として使っています。必要になったときに、ここから足します。</td></tr>'
+               '<tr><td rowspan="3"><a href="https://francfranc.io/design-system-guidelines/design-system/" target="_blank" rel="noopener">フランフラン デザインシステム</a></td>'
                '<td>扱う範囲の取り方</td><td>ウェブの部品だけでなく、ブランドそのものの表現を扱う考え方を取り入れ、紙・SNS・映像も範囲に入れています（「媒体ごとの使い方」）。</td></tr>'
-               '<tr><td>ブランドの考え方を先に置く構成</td><td>部品より先に「ブランド」（アイデンティティ、ブランドイメージ、言葉づかい）を置き、見た目の判断の拠りどころにしています。</td></tr>'
+               '<tr><td>ブランドの考え方を先に置く構成</td><td>部品より先に「ブランド」を置き、見た目の判断の拠りどころにしています。</td></tr>'
                '<tr><td>好ましい表現・避ける表現を言葉で示すこと</td><td>写真や言葉づかいについて、「こうする／こうしない」を短く書いています。まだ案のものには〔案〕をつけています。</td></tr>'
                '</tbody></table></div>')
 
@@ -423,6 +423,8 @@ def render(reg, samples, comps, tokens):
     out.append('<div class="logos">' + "".join(
         f'<figure class="logo {cls}"><img src="{A}/ds/logos/{fn}" alt="" width="64" height="64"><figcaption>{fn}</figcaption></figure>'
         for fn, cls in [("neutuft-symbol-ink.svg", "on-paper"), ("neutuft-symbol-white.svg", "on-olive")]) + '</div>')
+    out.append(h3("principles", "デザインの考え方"))
+    out.append(f'<div class="dg-text">{md(sec["考え方"])}</div>')
     out.append(h3("brand-image", "ブランドイメージ"))
     out.append(f'<div class="dg-text">{md(sec["ブランドイメージ"])}</div>')
     out.append(h3("voice", "言葉づかい"))
