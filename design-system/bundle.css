@@ -343,6 +343,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-parent-head { display: flex; align-items: baseline; gap: var(--space-4); border-top: var(--border-strong) solid var(--line); padding-top: var(--space-4); margin-bottom: var(--space-7); }
 .nt-parent-head h2 { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.5; letter-spacing: .04em; }
 .nt-parent-head .nt-word { color: var(--ink-muted); }
+@media (max-width: 639px) { .nt-parent-head { margin-inline: calc(-1 * var(--page-margin)); padding-inline: var(--page-margin); } } /* スマホは C-01 の線を画面の端から端まで（Hisato 2026-12-16） */
 @media (min-width: 960px) { .nt-parent-body { margin-left: calc((100% + var(--grid-gutter)) / 12 * 3); } }
 .nt-block + .nt-block { margin-top: var(--space-7); }
 .nt-block > h4 { margin: 0 0 var(--space-5); padding-top: var(--space-3); border-top: var(--border-hairline) solid var(--line); font-size: 18px; font-weight: 500; line-height: 1.6; letter-spacing: .04em; }
