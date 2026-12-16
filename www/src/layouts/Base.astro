@@ -5,7 +5,9 @@ import Announce from '../components/Announce.astro';
 import Analytics from '../components/Analytics.astro';
 const { title, description = '文京区のタフティングワークショップ。初めての方向けの入門ワークショップを毎月開いています。', current = '', noindex = false, lang = 'ja' } = Astro.props;
 const fullTitle = title ? `${title}｜Neutuft（ノイタフト）` : 'Neutuft（ノイタフト）｜文京区のタフティングワークショップ';
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// 正規URLは拡張子なし（/workshop）、トップは /
+const canonicalPath = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/') || '/';
+const canonical = new URL(canonicalPath, Astro.site);
 const staging = import.meta.env.PUBLIC_STAGING === 'true';
 // Cache-busting for the design-system CSS (Firebase CDN can serve stale copies).
 const v = Date.now().toString(36);
