@@ -16,9 +16,12 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
   </nav>
   <SnsIcons />
 </div></header>
-<details class="nt-sitemenu" data-module="G-02">
-  <summary><Logo as="span" /><span class="nt-sitemenu-icon"><span class="nt-vh">メニューを開く</span></span></summary>
-  <nav aria-label="メイン">
+<div class="nt-sitemenu" data-module="G-02">
+  <div class="nt-sitemenu-bar">
+    <Logo />
+    <button type="button" class="nt-sitemenu-btn" aria-expanded="false" aria-controls="nt-sitemenu-nav"><span class="nt-sitemenu-icon"><span class="nt-vh">メニューを開く</span></span></button>
+  </div>
+  <nav id="nt-sitemenu-nav" aria-label="メイン" hidden>
     <ul class="nt-sitemenu-list">
       <li><a href="/">トップ</a></li>
       {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
@@ -26,4 +29,11 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
     </ul>
     <SnsIcons />
   </nav>
-</details>
+</div>
+<script is:inline>(function () {
+  var m = document.querySelector('.nt-sitemenu'); if (!m) return;
+  var b = m.querySelector('.nt-sitemenu-btn'), n = m.querySelector('nav'), t = b.querySelector('.nt-vh');
+  function set(open) { m.classList.toggle('is-open', open); n.hidden = !open; b.setAttribute('aria-expanded', open); t.textContent = open ? 'メニューを閉じる' : 'メニューを開く'; }
+  b.addEventListener('click', function () { set(n.hidden); });
+  n.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+})();</script>
