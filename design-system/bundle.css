@@ -177,7 +177,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-lang-switch span.sep { color: var(--ink-subtle); }
 
 /* Hero */
-.nt-hero { padding: var(--space-9) 0 var(--space-10); align-items: start; }
+.nt-hero { padding: var(--space-9) 0 var(--space-10); align-items: start; row-gap: var(--space-7); } /* 縦積み時（959px 以下）に文と写真・動画が接しないように */
 .nt-hero .nt-hero-text { display: flex; flex-direction: column; gap: var(--space-5); }
 /* text 1-7, photo 8-12 (3:4). Single layout since 2026-12-15; is-media / is-text are no longer distinct. */
 .nt-hero .nt-hero-text { grid-column: 1 / span 7; }
@@ -269,6 +269,9 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 /* Figure / gallery / lightbox */
 .nt-figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .nt-figure figcaption { font-family: var(--font-sans); font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
+/* 写真の後に続く要素、写真の連続は接しないように（2026-12-16 点検） */
+.nt-figure + .nt-figure { margin-top: var(--grid-gutter); }
+.nt-figure + :not(.nt-figure, figcaption) { margin-top: var(--space-4); }
 .nt-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
 .nt-gallery button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 1 / 1; }
 .nt-lightbox { background: #1e1f1c; color: #ffffff; display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-4); padding: var(--space-4) var(--space-5); box-sizing: border-box; }
