@@ -4,11 +4,11 @@ import Simulator from './Simulator.astro';
 import { line, simulator } from '../data/site.js';
 ---
 <Section label="お申し込み" word="apply" id="apply">
-  <ol class="nt-numlist" data-module="C-07">
-    <li><span class="nt-n">1</span><span class="nt-t">デザインを選ぶ</span><span class="nt-d">デザインシミュレーターで、つくりたいデザインと配色を選びます。<br><a class="nt-link" data-module="P-02" href={simulator} data-open-simulator>デザインシミュレーターを開く</a></span></li>
-    <li><span class="nt-n">2</span><span class="nt-t">LINEで申し込む</span><span class="nt-d">LINE公式アカウントを友だち登録すると、開催日程と申し込み手順が自動で届きます。<br><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></span></li>
+  <ol class="nt-flow" data-module="C-13">
+    <li class="nt-flow-step"><span class="nt-n">01</span><h3>デザインを選ぶ</h3><p>デザインシミュレーターで、つくりたいデザインと配色を選びます。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={simulator} data-open-simulator>デザインシミュレーターを開く</a></li></ul></li>
+    <li class="nt-flow-step"><span class="nt-n">02</span><h3>LINEで申し込む</h3><p>LINE公式アカウントを友だち登録すると、開催日程と申し込み手順が自動で届きます。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul></li>
   </ol>
-  <ul class="nt-muted" style="margin:0;padding-left:1.5em;font-size:14px">
+  <ul class="nt-notes" data-module="C-04">
     <li>お名前・ご住所・電話番号は正しく入力してください。事実と異なる場合は、参加をお断りすることがあります。</li>
     <li>電動工具と刃物を使います。ワークショップ中の事故やけがについては、責任を負いかねます。</li>
     <li>お申し込みの前に、よくあるご質問とキャンセル規定をご確認ください。<ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="#faq">よくあるご質問</a></li><li><a class="nt-link" data-module="P-02" href="#cancellation">キャンセル規定</a></li></ul></li>
