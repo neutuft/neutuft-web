@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="css/tokens.css?v=f58c6715" rel="stylesheet"/>
-<link href="css/neutuft.css?v=e95a76a7" rel="stylesheet"/>
-<link href="css/site.css?v=f4313e04" rel="stylesheet"/>
+<link href="css/neutuft.css?v=1451305d" rel="stylesheet"/>
+<link href="css/site.css?v=d3a0c189" rel="stylesheet"/>
 <!-- GA4 (Neutuft - GA4; only on *.neutuft.jp) --><script>(function(i){if(!/(^|\.)neutuft\.jp$/.test(location.hostname))return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+i;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",i)})("G-89N89RFT4Q");</script>
 </head>
 <body>
@@ -36,9 +36,9 @@
 </nav>
 <ul aria-label="SNS" class="nt-sns" data-module="C-25"><li><a aria-label="Instagram" href="https://www.instagram.com/neutuft/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" fill="currentColor" r="1" stroke="none"></circle></svg></a></li></ul>
 </div></header>
-<details class="nt-sitemenu" data-module="G-02">
-<summary><span class="nt-logo"><img alt="" class="nt-only-dark" height="24" src="images/logos/neutuft-symbol-white.svg" width="24"/><img alt="" class="nt-only-light" height="24" src="images/logos/neutuft-symbol-ink.svg" width="24"/><span>Neutuft 事業案内</span></span><span class="nt-sitemenu-icon"><span class="pt-vh">メニューを開く</span></span></summary>
-<nav aria-label="ページ内">
+<div class="nt-sitemenu" data-module="G-02">
+<div class="nt-sitemenu-bar"><a class="nt-logo" href="/"><img alt="" class="nt-only-dark" height="24" src="images/logos/neutuft-symbol-white.svg" width="24"/><img alt="" class="nt-only-light" height="24" src="images/logos/neutuft-symbol-ink.svg" width="24"/><span>Neutuft 事業案内</span></a><button type="button" class="nt-sitemenu-btn" aria-expanded="false" aria-controls="nt-sitemenu-nav"><span class="nt-sitemenu-icon"><span class="nt-vh">メニューを開く</span></span></button></div>
+<nav id="nt-sitemenu-nav" aria-label="ページ内" hidden>
 <ul class="nt-sitemenu-list">
 <li><a href="#services">事業内容</a></li>
 <li class="is-sub"><a href="#workshop">タフティングワークショップ</a></li>
@@ -51,7 +51,7 @@
 </ul>
 <ul aria-label="SNS" class="nt-sns" data-module="C-25"><li><a aria-label="Instagram" href="https://www.instagram.com/neutuft/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" fill="currentColor" r="1" stroke="none"></circle></svg></a></li></ul>
 </nav>
-</details>
+</div>
 </div>
 <main id="main">
 <div class="pt-wrap" id="top">
@@ -233,9 +233,42 @@
     panel.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); a.blur(); }); });
     top.addEventListener('click', function () { set(false); });
   });
-  document.querySelectorAll('.nt-sitemenu a').forEach(function (a) {
-    a.addEventListener('click', function () { a.closest('details').removeAttribute('open'); });
-  });
+  (function () {
+    var m = document.querySelector('.nt-sitemenu'); if (!m) return;
+    var b = m.querySelector('.nt-sitemenu-btn'), n = m.querySelector('nav'), t = b.querySelector('.nt-vh');
+    function set(open) { m.classList.toggle('is-open', open); n.hidden = !open; b.setAttribute('aria-expanded', open); t.textContent = open ? 'メニューを閉じる' : 'メニューを開く'; }
+    b.addEventListener('click', function () { set(n.hidden); });
+    n.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  })();
 </script>
+<script>/* ページ内リンク：一定時間（約0.7秒）でなめらかにスクロール。動きを減らす設定では即時 */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function go(el) {
+    var mt = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    var to = Math.max(0, el.getBoundingClientRect().top + scrollY - mt), from = scrollY, d = to - from;
+    if (reduce.matches || Math.abs(d) < 2) { scrollTo(0, to); return; }
+    var dur = Math.min(900, 400 + Math.abs(d) * 0.15), t0 = null;
+    document.documentElement.style.scrollBehavior = 'auto';
+    requestAnimationFrame(function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      scrollTo(0, from + d * ease(k));
+      if (k < 1) requestAnimationFrame(step); else document.documentElement.style.scrollBehavior = '';
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.pathname.replace(/\.html$/, '') !== location.pathname.replace(/\.html$/, '') || !u.hash) return;
+    var el = document.getElementById(decodeURIComponent(u.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    history.pushState(null, '', u.hash);
+    requestAnimationFrame(function () { go(el); });
+  });
+})();</script>
 </body>
 </html>
