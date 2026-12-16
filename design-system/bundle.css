@@ -139,11 +139,11 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 
 /* Mobile menu (details/summary, no script) */
 .nt-mmenu { border-bottom: var(--border-hairline) solid var(--line); }
-.nt-mmenu summary { list-style: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--space-5); cursor: pointer; font-size: 14px; }
+.nt-mmenu summary { list-style: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--page-margin); cursor: pointer; font-size: 14px; }
 .nt-mmenu summary::-webkit-details-marker { display: none; }
 .nt-mmenu summary .nt-mm-label::after { content: "メニュー"; font-family: var(--font-sans); font-size: 12px; border: var(--border-hairline) solid var(--line-soft); padding: var(--space-1) var(--space-3); }
 .nt-mmenu[open] summary .nt-mm-label::after { content: "閉じる"; }
-.nt-mmenu ul { list-style: none; margin: 0; padding: 0 var(--space-5) var(--space-5); }
+.nt-mmenu ul { list-style: none; margin: 0; padding: 0 var(--page-margin) var(--space-5); }
 .nt-mmenu li a { display: block; padding: var(--space-3) 0; border-top: var(--border-hairline) solid var(--line-soft); text-decoration: none; font-size: 16px; }
 
 /* Breadcrumb */
@@ -500,7 +500,10 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-file .nt-help { font-size: 12px; color: var(--ink-subtle); }
 
 /* ==== 統合デザイン（2026-12-15 Hisato 承認）：www・works・store で共通の見え方 ==== */
-.nt-wrap { max-width: calc(var(--container-max) + var(--space-5) * 2); margin: 0 auto; padding: 0 var(--space-5); box-sizing: border-box; }
+/* スマホ（639px 以下）の左右余白は 10px（Hisato 2026-12-16）。それ以上は space-5、1280px から space-8 */
+:root { --page-margin: 10px; }
+@media (min-width: 640px) { :root { --page-margin: var(--space-5); } }
+.nt-wrap { max-width: calc(var(--container-max) + var(--page-margin) * 2); margin: 0 auto; padding: 0 var(--page-margin); box-sizing: border-box; }
 @media (min-width: 1280px) { .nt-wrap { max-width: calc(var(--container-max) + var(--space-8) * 2); padding: 0 var(--space-8); } }
 .nt-logo { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; color: var(--ink); }
 .nt-logo img { width: 24px; height: 24px; }
@@ -515,9 +518,9 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-sitehead .nt-cart { font-family: var(--font-sans); font-size: 12px; border: var(--border-hairline) solid var(--line-soft); padding: var(--space-1) var(--space-2); text-decoration: none; }
 /* モバイルメニュー */
 .nt-sitemenu { border-bottom: var(--border-hairline) solid var(--line); background: var(--surface); }
-.nt-sitemenu summary { list-style: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--space-5); cursor: pointer; }
+.nt-sitemenu summary { list-style: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--page-margin); cursor: pointer; }
 .nt-sitemenu summary::-webkit-details-marker { display: none; }
-.nt-sitemenu nav { padding: 0 var(--space-5) var(--space-6); }
+.nt-sitemenu nav { padding: 0 var(--page-margin) var(--space-6); }
 .nt-sitemenu ul.nt-sitemenu-list { list-style: none; margin: 0; padding: 0; }
 .nt-sitemenu .nt-sitemenu-list a { display: block; padding: var(--space-3) 0; border-top: var(--border-hairline) solid var(--line-soft); text-decoration: none; font-size: 16px; }
 .nt-sitemenu .nt-sitemenu-list li.is-sub a { padding-left: var(--space-5); font-size: 14px; }
