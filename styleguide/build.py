@@ -695,7 +695,7 @@ def render(reg, samples, comps, tokens):
 
 
 PAGE = """<!doctype html>
-<html lang="ja" data-theme="paper">
+<html lang="ja" data-theme="neutral">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
