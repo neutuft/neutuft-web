@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A4ドキュメントのレイアウト見本</title>
+<meta name="claude:search" content="A4縦の文書の型を9ページ並べたレイアウト見本。表紙、目次、中表紙、見出しと本文、引用と数字、表、図、文字サイズと余白のルール、アクセントカラーと印刷のルールを、実寸のページとして見比べられる。明朝体の落ち着いた組版で、テーマをNeutral、Paper、Oliveに切り替えられる。テンプレート、版面設計、スタイルガイドとも呼べる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Shippori+Mincho+B1:wght@400;500&display=swap">
+<style>
+/* A4ドキュメントの型（Neutuftデザインシステム準拠）
+   文字サイズ：8pt（柱・注記・表の見出し）/ 10pt（本文）/ 13pt（リード・小見出し）/ 17pt（見出し）/ 26pt（表紙・中表紙の題）。例外は大きな数字の48ptのみ
+   余白：天15mm、地18mm、左右15mm。版面180×264mm。柱は天から7mm、ノンブルは地から8mm。文章の段落は160mm（10ptで1行43字前後）
+   アクセント：強調したい情報の塗りにだけ使う。1ページ1か所まで。罫線・帯・背景・飾りには使わない
+   値：色・書体・文字サイズ・余白・印刷の色は下の tokens 区間の変数を使う。区間は npm run templates で書き出す（元は design-system/tokens.json と templates/tokens.json） */
+/* tokens:start — scripts/build-templates.mjs が design-system/tokens.json と templates/tokens.json から書き出す。この区間は手で直さない */
+:root {
+  --accent: #74ff77;
+  --on-accent: #2a2b27;
+  --brand-olive: #42443f;
+  --font-serif: "EB Garamond", "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-latin: "EB Garamond", "Shippori Mincho B1", serif;
+  --fs-sup: 7pt;
+  --fs-note: 8pt;
+  --fs-folio: 9pt;
+  --fs-body: 10pt;
+  --fs-lead: 13pt;
+  --fs-heading: 17pt;
+  --fs-title: 26pt;
+  --fs-number: 48pt;
+  --margin-top: 15mm;
+  --margin-bottom: 18mm;
+  --margin-x: 15mm;
+  --run-top: 7mm;
+  --foot-bottom: 8mm;
+  --fn-bottom: 15mm;
+  --measure: 160mm;
+  --content-width: 180mm;
+}
+.t-neutral {
+  --surface: #efefef;
+  --surface-raised: #ffffff;
+  --surface-sunken: #e3e3e3;
+  --ink: #222222;
+  --ink-muted: #4f4f4f;
+  --ink-subtle: #5f5f5f;
+  --line: #222222;
+  --line-soft: rgba(34,34,34,0.2);
+}
+.t-olive {
+  --surface: #42443f;
+  --surface-raised: #4b4d48;
+  --surface-sunken: #383a35;
+  --ink: #ffffff;
+  --ink-muted: #d7d7d7;
+  --ink-subtle: #b5b7b0;
+  --line: #ffffff;
+  --line-soft: rgba(255, 255, 255, 0.24);
+}
+.t-paper {
+  --surface: #f3f1ea;
+  --surface-raised: #ffffff;
+  --surface-sunken: #e8e5dc;
+  --ink: #2a2b27;
+  --ink-muted: #55574f;
+  --ink-subtle: #6b6d66;
+  --line: #2a2b27;
+  --line-soft: rgba(42, 43, 39, 0.2);
+}
+@media print {
+  .sheet {
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+    --surface-sunken: #f2f2f2;
+    --ink: #222222;
+    --ink-muted: #4f4f4f;
+    --ink-subtle: #5f5f5f;
+    --line: #222222;
+    --line-soft: rgba(34, 34, 34, 0.25);
+  }
+}
+/* tokens:end */
+/* 画面で見るときの机の色（見本の閲覧用で、資料の色ではない） */
+:root{
+  color-scheme:light dark;
+  --desk:light-dark(#d6d6d6,#1c1c1c);
+  --desk-ink:light-dark(#222222,#e6e6e6);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--desk-ink);font:15px/1.6 var(--font-serif);overflow-x:clip}
+
+/* 画面用の操作部（印刷しない） */
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--desk);border-bottom:1px solid light-dark(rgba(0,0,0,.15),rgba(255,255,255,.15))}
+.bar h1{margin:0;font-size:17px;font-weight:500;letter-spacing:.04em}
+.bar p{margin:0;font-size:13px;opacity:.8}
+.themes{display:flex;gap:0}
+.themes button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;border-radius:0}
+.themes button+button{border-left:none}
+.themes button[aria-pressed=true]{background:var(--desk-ink);color:var(--desk)}
+.themes button:focus-visible{outline:2px solid #1d7a2e;outline-offset:2px}
+
+.desk{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 16px 64px}
+.sheet-wrap{zoom:var(--z,1)}
+.cap{font-size:13px;margin:0 0 6px;opacity:.75}
+
+/* 用紙 */
+.sheet{position:relative;width:210mm;height:297mm;overflow:hidden;padding:var(--margin-top) var(--margin-x) var(--margin-bottom);background:var(--surface);color:var(--ink);font-family:var(--font-serif);font-size:var(--fs-body);line-height:1.85;letter-spacing:.04em;font-variant-numeric:lining-nums;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.sheet h1,.sheet h2,.sheet h3,.sheet p,.sheet ul,.sheet ol,.sheet figure,.sheet blockquote{margin:0}
+.sheet h1,.sheet h2,.sheet h3{font-weight:500}
+.lat{font-family:var(--font-latin);letter-spacing:0}
+.hl{background:var(--accent);color:var(--on-accent);padding:0 .15em}
+
+/* 柱とノンブル（本文のページのみ） */
+.run,.foot{position:absolute;left:var(--margin-x);right:var(--margin-x);display:flex;justify-content:space-between;font-size:var(--fs-note);line-height:1.5;color:var(--ink-muted)}
+.run{top:var(--run-top)}
+.foot{bottom:var(--foot-bottom)}
+.foot .pg{font-family:var(--font-latin);letter-spacing:0;font-size:var(--fs-folio);color:var(--ink)}
+
+/* 見出しブロック（1カラム） */
+.head{border-top:2px solid var(--line);padding-top:4mm}
+.eyebrow{display:flex;gap:4mm;align-items:baseline;font-size:var(--fs-note);line-height:1.5}
+.eyebrow .lbl{font-weight:500;letter-spacing:.06em}
+.eyebrow .word{color:var(--ink-muted);font-family:var(--font-latin);letter-spacing:0}
+.head h2{font-size:var(--fs-heading);line-height:1.5;letter-spacing:.02em;margin-top:3mm}
+.content{margin-top:10mm}
+
+/* 文章 */
+.lead{font-size:var(--fs-lead);line-height:1.75;width:var(--measure)}
+.body{width:var(--measure);color:var(--ink-muted)}
+.body+.body{margin-top:3.5mm}
+.lead+.body{margin-top:6mm}
+.content h3{font-size:var(--fs-lead);line-height:1.6;margin-top:9mm;margin-bottom:3mm}
+.note{font-size:var(--fs-note);line-height:1.7;color:var(--ink-subtle)}
+sup{font-family:var(--font-latin);font-size:var(--fs-sup);line-height:0;letter-spacing:0;margin-left:.1em}
+
+/* 箇条書き：記号は使わず、行と罫線で並べる */
+.rows{list-style:none;padding:0;width:var(--measure);margin-top:4mm;border-bottom:1px solid var(--line-soft)}
+.rows li{border-top:1px solid var(--line-soft);padding:2mm 0;display:grid;grid-template-columns:10mm 1fr}
+.rows .no{font-family:var(--font-latin);letter-spacing:0;color:var(--ink-muted)}
+
+/* 脚注 */
+.fn{position:absolute;left:var(--margin-x);bottom:var(--fn-bottom);width:var(--measure)}
+.fn::before{content:"";display:block;width:30mm;border-top:1px solid var(--line-soft);margin-bottom:2mm}
+.fn p{font-size:var(--fs-note);line-height:1.7;color:var(--ink-subtle);display:grid;grid-template-columns:6mm 1fr}
+
+/* 目次 */
+.toc{list-style:none;padding:0;border-bottom:1px solid var(--line-soft)}
+.toc li{display:grid;grid-template-columns:14mm 1fr 14mm;align-items:baseline;border-top:1px solid var(--line-soft);padding:3.5mm 0}
+.toc .no,.toc .pp{font-family:var(--font-latin);letter-spacing:0;color:var(--ink-muted)}
+.toc .pp{text-align:right}
+.toc .tt{font-size:var(--fs-lead);line-height:1.5}
+.toc .ds{grid-column:2;font-size:var(--fs-note);line-height:1.6;color:var(--ink-muted);margin-top:1mm}
+
+/* 引用 */
+blockquote{width:var(--measure);border-left:1px solid var(--line);padding-left:7mm;font-size:var(--fs-lead);line-height:1.8}
+.cite{font-size:var(--fs-note);line-height:1.5;color:var(--ink-muted);margin-top:4mm;padding-left:7.3mm}
+
+/* 大きな数字 */
+.big{display:flex;align-items:baseline;gap:3mm}
+.big .num{font-family:var(--font-latin);font-size:var(--fs-number);line-height:1.1;letter-spacing:-.01em;font-weight:400;padding:0 3mm}
+.big .unit{font-size:var(--fs-heading);line-height:1.4}
+
+/* 補足の枠 */
+.box{width:var(--measure);background:var(--surface-raised);border:1px solid var(--line-soft);padding:5mm 6mm}
+.box .bt{font-size:var(--fs-note);line-height:1.5;font-weight:500;letter-spacing:.06em;margin-bottom:2mm}
+.box p+p{margin-top:2mm}
+.box .bd{color:var(--ink-muted)}
+
+/* 表 */
+.tbl{width:100%;border-collapse:collapse;line-height:1.6}
+.tbl th{text-align:left;font-size:var(--fs-note);font-weight:500;color:var(--ink-muted);padding:2.5mm 4mm 2.5mm 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+.tbl td{text-align:left;padding:2.5mm 4mm 2.5mm 0;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.tbl .r{text-align:right;padding-right:0}
+.tbl td.key{font-weight:500}
+.tbl td.mut{color:var(--ink-muted)}
+.tbl td.hl{padding-left:2mm}
+.tbl caption{caption-side:top;text-align:left;font-size:var(--fs-note);line-height:1.5;color:var(--ink-muted);padding-bottom:2mm}
+.after{margin-top:6mm}
+
+/* 図 */
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:var(--fs-note);line-height:1.6;color:var(--ink-muted);margin-top:3mm;display:grid;grid-template-columns:12mm 1fr}
+.fig figcaption b{font-weight:500;color:var(--ink);font-family:var(--font-latin);letter-spacing:0}
+.fig .stroke{stroke:var(--line)}
+.fig .soft{stroke:var(--line-soft)}
+.fig .fill-s{fill:var(--surface)}
+.fig .fill-r{fill:var(--surface-raised)}
+.fig .fill-a{fill:var(--accent)}
+.fig text{font-family:var(--font-serif);font-size:9px;fill:var(--ink-muted);letter-spacing:.04em}
+.fig text.on{fill:var(--on-accent)}
+.photo{height:52mm;background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;color:var(--ink-subtle);font-size:var(--fs-note)}
+.two-fig{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:9mm}
+
+/* 表紙・中表紙（2カラム） */
+.cover,.divider{display:flex;flex-direction:column;justify-content:space-between;padding:var(--margin-top) var(--margin-x) var(--margin-bottom)}
+.divider{background:var(--surface-sunken)}
+.cv-top,.cv-main,.cv-foot,.dv-main{display:grid;grid-template-columns:40mm 1fr;column-gap:6mm}
+.cv-top{border-top:2px solid var(--line);padding-top:4mm;font-size:var(--fs-body);line-height:1.5}
+.cv-top .word,.cv-main .word,.dv-main .word{color:var(--ink-muted);font-family:var(--font-latin);letter-spacing:0}
+.cv-main .word,.dv-main .word{font-size:var(--fs-lead);line-height:1.5;margin-bottom:5mm}
+.cover h1,.divider h2{font-size:var(--fs-title);line-height:1.45;letter-spacing:.02em;margin-bottom:8mm}
+.cv-lead{font-size:var(--fs-body);line-height:1.85;color:var(--ink-muted);width:100mm}
+.cv-foot{border-top:1px solid var(--line-soft);padding-top:3.5mm;font-size:var(--fs-note);line-height:1.6;color:var(--ink-muted)}
+.dv-num{font-family:var(--font-latin);font-size:var(--fs-title);line-height:1.2;letter-spacing:0}
+.dv-list{list-style:none;padding:0;margin-top:2mm;border-bottom:1px solid var(--line-soft);width:100mm}
+.dv-list li{border-top:1px solid var(--line-soft);padding:2mm 0;color:var(--ink-muted)}
+
+.sample{font-size:13px;opacity:.75;margin:0;max-width:210mm;text-align:center}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 印刷・PDF：画面用の部品を消し、用紙1枚を1ページにする。地は紙の白 */
+@page{size:A4 portrait;margin:0}
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff}
+  .bar,.cap,.sample{display:none}
+  .desk{display:block;padding:0}
+  .sheet-wrap{zoom:1!important}
+  .sheet{box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet-wrap:last-of-type .sheet{break-after:auto}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div>
+    <h1>A4ドキュメントのレイアウト見本</h1>
+    <p>A4縦・全9ページ。余白は天15・地18・左右15mm。表紙と中表紙は2カラム、本文のページは1カラム</p>
+  </div>
+  <div class="themes" role="group" aria-label="テーマ">
+    <button type="button" id="th-neutral" data-t="neutral" aria-pressed="true">Neutral</button>
+    <button type="button" id="th-paper" data-t="paper" aria-pressed="false">Paper</button>
+    <button type="button" id="th-olive" data-t="olive" aria-pressed="false">Olive</button>
+  </div>
+</header>
+
+<main class="desk" id="desk">
+
+<!-- 1 表紙 -->
+<div class="sheet-wrap"><p class="cap">1　表紙（2カラム）</p>
+<section class="sheet cover t-neutral">
+  <div class="cv-top"><p>レイアウト見本</p><p class="word">document layouts</p></div>
+  <div class="cv-main">
+    <p></p>
+    <div>
+      <p class="word">template</p>
+      <h1>A4ドキュメントの<br>レイアウト見本</h1>
+      <p class="cv-lead">表紙と中表紙は2カラム、本文のページは1カラムで組む型の一覧です。色と書体はNeutuftデザインシステムに従い、文字サイズと余白はスライドの見本をA4に置き換えています。</p>
+    </div>
+  </div>
+  <div class="cv-foot"><p class="lat">2026.12.20</p><p>土屋 恒人</p></div>
+</section></div>
+
+<!-- 2 目次 -->
+<div class="sheet-wrap"><p class="cap">2　目次</p>
+<section class="sheet t-neutral">
+  <div class="run"><p>A4ドキュメントのレイアウト見本</p><p>目次</p></div>
+  <div class="head">
+    <div class="eyebrow"><p class="lbl">目次</p><p class="word">contents</p></div>
+    <h2>この見本に入っている型</h2>
+  </div>
+  <div class="content">
+    <ol class="toc">
+      <li><span class="no">01</span><span class="tt">見出しと本文</span><span class="pp">04</span><span class="ds">見出し、リード文、本文、小見出し、箇条書き、脚注</span></li>
+      <li><span class="no">02</span><span class="tt">引用と数字</span><span class="pp">05</span><span class="ds">引用、大きな数字、補足の枠</span></li>
+      <li><span class="no">03</span><span class="tt">表</span><span class="pp">06</span><span class="ds">表題、見出しの行、数値の右寄せ、注記</span></li>
+      <li><span class="no">04</span><span class="tt">図</span><span class="pp">07</span><span class="ds">版面の図、写真の枠、図番号とキャプション</span></li>
+      <li><span class="no">05</span><span class="tt">文字サイズと余白</span><span class="pp">08</span><span class="ds">5段階の文字サイズ、余白と版面の数値</span></li>
+      <li><span class="no">06</span><span class="tt">アクセントカラーと印刷</span><span class="pp">09</span><span class="ds">強調の使い方、印刷とPDF書き出しの扱い</span></li>
+    </ol>
+  </div>
+  <div class="foot"><p>型：目次</p><p class="pg">02</p></div>
+</section></div>
+
+<!-- 3 中表紙 -->
+<div class="sheet-wrap"><p class="cap">3　中表紙（2カラム）</p>
+<section class="sheet divider t-neutral">
+  <div class="cv-top"><p>第1章</p><p class="word">chapter 01</p></div>
+  <div class="dv-main">
+    <p class="dv-num">01</p>
+    <div>
+      <p class="word">text</p>
+      <h2>文章で伝える型</h2>
+      <p class="cv-lead">章の始まりに置くページです。左の列に章番号、右の列に章の題と、この章で扱う内容を置きます。</p>
+      <ul class="dv-list"><li>見出しと本文</li><li>引用と数字</li></ul>
+    </div>
+  </div>
+  <div class="cv-foot"><p>A4ドキュメントのレイアウト見本</p><p class="lat">03</p></div>
+</section></div>
+
+<!-- 4 見出しと本文 -->
+<div class="sheet-wrap"><p class="cap">4　見出しと本文</p>
+<section class="sheet t-neutral">
+  <div class="run"><p>A4ドキュメントのレイアウト見本</p><p>01 見出しと本文</p></div>
+  <div class="head">
+    <div class="eyebrow"><p class="lbl">見出しと本文</p><p class="word">text</p></div>
+    <h2>本文は1カラムで、左端をそろえて組む</h2>
+  </div>
+  <div class="content">
+    <p class="lead">見出しから本文まで<span class="hl">左端をそろえ、上から下へ読む流れ</span>にします。最初の段落はリード文として13ptで結論を書きます。</p>
+    <p class="body">続く段落は10ptの本文で、理由や補足を書きます。段落の幅は160mmにそろえ、1行を43字前後に収めます。版面いっぱいの180mmで組むと1行が49字前後になり、行の頭を目で探しにくくなるためです。表と図だけは180mmの幅を使います。</p>
+    <p class="body">段落と段落の間は1行空けず、3.5mmの間をとります。字下げはしません。文章が長くなって1ページに収まらないときは、文字や行間を詰めずに次のページへ送ります。</p>
+    <h3>小見出しは13ptで、前に9mmの間をとる</h3>
+    <p class="body">小見出しはリード文と同じ大きさで、太さだけを500にします。見出しの階層は、章の見出し（17pt）と小見出し（13pt）の2段までにします<sup>1</sup>。それより細かい区切りが要るときは、箇条書きにします。</p>
+    <ol class="rows">
+      <li><span class="no">1</span><span>箇条書きは中黒や丸の記号を使わず、番号と罫線で並べる</span></li>
+      <li><span class="no">2</span><span>1項目は2行まで。それより長いときは本文の段落にする</span></li>
+      <li><span class="no">3</span><span>1か所に並べるのは7項目まで</span></li>
+    </ol>
+  </div>
+  <div class="fn">
+    <p><span class="lat">1</span><span>脚注は本文の段落と同じ160mm幅で、ページの下、ノンブルの上に8ptで置きます。上に30mmの細い線を引きます。</span></p>
+  </div>
+  <div class="foot"><p>型：見出しと本文</p><p class="pg">04</p></div>
+</section></div>
+
+<!-- 5 引用と数字 -->
+<div class="sheet-wrap"><p class="cap">5　引用と数字</p>
+<section class="sheet t-neutral">
+  <div class="run"><p>A4ドキュメントのレイアウト見本</p><p>02 引用と数字</p></div>
+  <div class="head">
+    <div class="eyebrow"><p class="lbl">引用と数字</p><p class="word">quote &amp; figure</p></div>
+    <h2>引用は出典と一緒に、数字は1つだけ大きく</h2>
+  </div>
+  <div class="content">
+    <h3 style="margin-top:0">引用</h3>
+    <blockquote>「［引用する文章をここに入れます。発言や記事の一節など、3行に収まる長さにします。］」</blockquote>
+    <p class="cite">［発言者の名前、肩書き、出典、年］</p>
+
+    <h3>大きな数字</h3>
+    <div class="big"><p class="num hl">43</p><p class="unit">字</p></div>
+    <p class="body" style="margin-top:4mm">例：10ptの本文を160mm幅で組んだときの1行の字数。数字の下に、何の数字か、いつの時点かを1行で添えます。48ptは数字だけに使う例外の大きさで、1ページに1つまでです。</p>
+    <p class="note" style="margin-top:2mm">出典や集計期間は、この位置に8ptで書きます。</p>
+
+    <h3>補足の枠</h3>
+    <div class="box">
+      <p class="bt">補足</p>
+      <p class="bd">本文の流れから外れる注意や前提を書く枠です。地より一段明るい面と細い線で区切り、影や角の丸みは付けません。1ページに1つまでにします。</p>
+    </div>
+  </div>
+  <div class="foot"><p>型：引用と数字</p><p class="pg">05</p></div>
+</section></div>
+
+<!-- 6 表 -->
+<div class="sheet-wrap"><p class="cap">6　表</p>
+<section class="sheet t-neutral">
+  <div class="run"><p>A4ドキュメントのレイアウト見本</p><p>03 表</p></div>
+  <div class="head">
+    <div class="eyebrow"><p class="lbl">表</p><p class="word">table</p></div>
+    <h2>型の使い分けと1ページの上限</h2>
+  </div>
+  <div class="content">
+    <p class="lead">表は版面いっぱいの180mmで組み、<span class="lat">縦の罫線は引きません。</span></p>
+    <table class="tbl" style="margin-top:8mm">
+      <caption><span class="lat">表1</span>　型の使い分け</caption>
+      <tr><th style="width:36mm">型</th><th>使う場面</th><th class="r" style="width:36mm">1ページの上限</th></tr>
+      <tr><td class="key">見出しと本文</td><td>考え方や結論を文章で伝える</td><td class="mut r">6段落</td></tr>
+      <tr><td class="key">箇条書き</td><td>同じ重さの項目を並べる</td><td class="mut r">7項目</td></tr>
+      <tr><td class="key">引用</td><td>人の言葉や記事の一節を見せる</td><td class="mut r">3行</td></tr>
+      <tr><td class="key">大きな数字</td><td>1つの数字で印象を残す</td><td class="hl r">数字1つ</td></tr>
+      <tr><td class="key">表</td><td>数値や属性、案の違いを並べる</td><td class="mut r">15行×5列</td></tr>
+      <tr><td class="key">図</td><td>仕組みや要素の関係、写真を見せる</td><td class="mut r">図2つ</td></tr>
+      <tr><td class="key">補足の枠</td><td>本文から外れる注意や前提を書く</td><td class="mut r">1つ</td></tr>
+    </table>
+    <p class="note after">表題は表の上に「表1」のように番号を付けて8ptで置き、出典や注記は表の下に置きます。見出しの行の下だけ濃い線、ほかの行は薄い線で区切ります。数値の列は右に寄せ、桁をそろえます。上限を超える表は2つに分けるか、付録に回します。</p>
+  </div>
+  <div class="foot"><p>型：表</p><p class="pg">06</p></div>
+</section></div>
+
+<!-- 7 図 -->
+<div class="sheet-wrap"><p class="cap">7　図</p>
+<section class="sheet t-neutral">
+  <div class="run"><p>A4ドキュメントのレイアウト見本</p><p>04 図</p></div>
+  <div class="head">
+    <div class="eyebrow"><p class="lbl">図</p><p class="word">figure</p></div>
+    <h2>図には番号とキャプションを付ける</h2>
+  </div>
+  <div class="content">
+    <figure class="fig">
+      <svg viewBox="0 0 480 300" role="img" aria-label="A4の版面図。天15mm、地18mm、左右15mmの余白の内側に版面180×264mmがあり、その中の左側160mm幅が文章の段落の幅。柱は天から7mm、ノンブルは地から8mmに置く。">
+        <rect class="fill-r stroke" x="150" y="6" width="198" height="280" stroke-width="1"/>
+        <rect class="fill-s soft" x="164.1" y="20.1" width="169.7" height="248.9" stroke-width="1" stroke-dasharray="3 3"/>
+        <rect class="fill-a" x="164.1" y="35" width="150.9" height="234"/>
+        <line class="soft" x1="164.1" y1="12.6" x2="333.8" y2="12.6" stroke-width="1"/>
+        <line class="soft" x1="164.1" y1="278.5" x2="333.8" y2="278.5" stroke-width="1"/>
+        <text class="on" x="172" y="53">文章の段落</text>
+        <text class="on" x="172" y="67">幅160mm・1行43字前後</text>
+        <text x="20" y="11">柱　天から7mm</text>
+        <line class="soft" x1="110" y1="8" x2="166" y2="12.6" stroke-width="1"/>
+        <text x="20" y="27">天の余白　15mm</text>
+        <line class="soft" x1="110" y1="24" x2="156" y2="17" stroke-width="1"/>
+        <text x="20" y="150">左の余白　15mm</text>
+        <line class="soft" x1="110" y1="147" x2="157" y2="147" stroke-width="1"/>
+        <text x="20" y="272">地の余白　18mm</text>
+        <line class="soft" x1="110" y1="269" x2="156" y2="274" stroke-width="1"/>
+        <text x="20" y="292">ノンブル　地から8mm</text>
+        <line class="soft" x1="118" y1="289" x2="166" y2="278.5" stroke-width="1"/>
+        <text x="356" y="20">版面　180×264mm</text>
+        <line class="soft" x1="336" y1="22" x2="352" y2="17" stroke-width="1"/>
+        <text x="356" y="150">右の余白　15mm</text>
+        <line class="soft" x1="341" y1="147" x2="352" y2="147" stroke-width="1"/>
+        <text x="356" y="200">表と図は版面の</text>
+        <text x="356" y="213">幅180mmまで</text>
+      </svg>
+      <figcaption><b>図1</b><span>この見本の版面。図はアクセントカラーを中心の要素1つにだけ塗り、残りは地の色と線で描きます。</span></figcaption>
+    </figure>
+    <div class="two-fig">
+      <figure class="fig"><div class="photo">写真</div><figcaption><b>図2</b><span>写真は角を立て、枠線を付けずに置きます。</span></figcaption></figure>
+      <figure class="fig"><div class="photo">写真</div><figcaption><b>図3</b><span>2点並べるときは同じ大きさにそろえます。</span></figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><p>型：図</p><p class="pg">07</p></div>
+</section></div>
+
+<!-- 8 文字サイズと余白 -->
+<div class="sheet-wrap"><p class="cap">8　ルール：文字サイズと余白</p>
+<section class="sheet t-neutral">
+  <div class="run"><p>A4ドキュメントのレイアウト見本</p><p>05 文字サイズと余白</p></div>
+  <div class="head">
+    <div class="eyebrow"><p class="lbl">ルール</p><p class="word">type &amp; space</p></div>
+    <h2>文字サイズは5段階、余白は4つの数値で決める</h2>
+  </div>
+  <div class="content">
+    <table class="tbl">
+      <caption><span class="lat">表2</span>　文字サイズ</caption>
+      <tr><th style="width:22mm">サイズ</th><th style="width:22mm">行送り</th><th>使うところ</th><th style="width:44mm">スライドでの大きさ</th></tr>
+      <tr><td class="lat">26pt</td><td class="mut lat">1.45</td><td>表紙と中表紙の題</td><td class="mut lat">72px</td></tr>
+      <tr><td class="lat">17pt</td><td class="mut lat">1.5</td><td>章の見出し、大きな数字の単位</td><td class="mut lat">48px</td></tr>
+      <tr><td class="lat">13pt</td><td class="mut lat">1.75</td><td>リード文、小見出し、引用、目次の項目</td><td class="mut lat">36px</td></tr>
+      <tr><td class="hl lat">10pt</td><td class="mut lat">1.85</td><td>本文、表の中身</td><td class="mut lat">28px</td></tr>
+      <tr><td class="lat">8pt</td><td class="mut lat">1.5〜1.7</td><td>柱、ラベル、表の見出し、キャプション、注記、脚注</td><td class="mut lat">24px</td></tr>
+      <tr><td class="lat">48pt</td><td class="mut lat">1.1</td><td>大きな数字だけに使う例外。1ページに1つ</td><td class="mut lat">144px</td></tr>
+    </table>
+    <table class="tbl" style="margin-top:9mm">
+      <caption><span class="lat">表3</span>　余白と間隔</caption>
+      <tr><th style="width:44mm">箇所</th><th style="width:30mm">数値</th><th>補足</th></tr>
+      <tr><td>天・地・左右</td><td class="lat">15・18・15mm</td><td class="mut">柱は天から7mm、ノンブルは地から8mmに置く</td></tr>
+      <tr><td>版面</td><td class="lat">180×264mm</td><td class="mut">表と図はこの幅まで</td></tr>
+      <tr><td>文章の段落の幅</td><td class="lat">160mm</td><td class="mut">10ptで1行43字前後</td></tr>
+      <tr><td>見出しと本文の間</td><td class="lat">10mm</td><td class="mut">見出しの上には2pxの線を引く</td></tr>
+      <tr><td>小見出しの前</td><td class="lat">9mm</td><td class="mut">後ろは3mm</td></tr>
+      <tr><td>段落の間</td><td class="lat">3.5mm</td><td class="mut">空行と字下げは使わない</td></tr>
+    </table>
+    <p class="note after">書体は本文も見出しも明朝（Shippori Mincho B1）で、欧文と数字はEB Garamondで混植します。太さは400と500だけを使います。</p>
+  </div>
+  <div class="foot"><p>ルール：文字サイズと余白</p><p class="pg">08</p></div>
+</section></div>
+
+<!-- 9 アクセントカラーと印刷 -->
+<div class="sheet-wrap"><p class="cap">9　ルール：アクセントカラーと印刷</p>
+<section class="sheet t-neutral">
+  <div class="run"><p>A4ドキュメントのレイアウト見本</p><p>06 アクセントカラーと印刷</p></div>
+  <div class="head">
+    <div class="eyebrow"><p class="lbl">ルール</p><p class="word">accent &amp; print</p></div>
+    <h2>アクセントカラーの使い方と、印刷の扱い</h2>
+  </div>
+  <div class="content">
+    <p class="lead">アクセントカラーは<span class="hl">情報を強調するためだけに使い</span>、ページの装飾には使いません。</p>
+    <table class="tbl" style="margin-top:8mm">
+      <tr><th style="width:30mm">区分</th><th>対象</th></tr>
+      <tr><td class="key">使う</td><td>いちばん伝えたい語句、数字、選ぶ案のセル、図の中心の要素</td></tr>
+      <tr><td class="key">使わない</td><td>罫線、見出しの上の線、帯、背景、見出しの飾り、柱、ノンブル</td></tr>
+      <tr><td class="key">量</td><td>1ページに1か所まで。強調する情報がないページには使わない</td></tr>
+      <tr><td class="key">形</td><td>塗りとして使い、上の文字は濃い色（<span class="lat">#2a2b27</span>）にする。文字の色には使わない</td></tr>
+    </table>
+    <h3>印刷とPDF書き出し</h3>
+    <ol class="rows">
+      <li><span class="no">1</span><span>印刷とPDFでは、地の色を紙の白にする。画面のテーマの地は刷らない</span></li>
+      <li><span class="no">2</span><span>アクセントカラーの緑は、家庭用やオフィスのプリンターではくすんで出ることがある。強調は塗りだけに頼らず、文章でも伝わるように書く</span></li>
+      <li><span class="no">3</span><span>白黒で印刷すると、緑の塗りは薄い灰色になる。上の文字は読める濃さのまま残る</span></li>
+      <li><span class="no">4</span><span>写真や色の面を紙の端まで伸ばさない。版面の内側に収めれば、塗り足しを用意しなくてよい</span></li>
+    </ol>
+  </div>
+  <div class="foot"><p>ルール：アクセントカラーと印刷</p><p class="pg">09</p></div>
+</section></div>
+
+<p class="sample">本文の文章はこの見本自体の説明です。引用のページの［ ］と写真の枠は仮のものです。</p>
+</main>
+
+<script>
+{
+  const sheets = [...document.querySelectorAll('.sheet')];
+  const btns = [...document.querySelectorAll('.themes button')];
+  const setTheme = t => {
+    for (const s of sheets) { s.classList.remove('t-neutral','t-paper','t-olive'); s.classList.add('t-' + t); }
+    for (const b of btns) b.setAttribute('aria-pressed', String(b.dataset.t === t));
+    try { localStorage.setItem('a4-theme', t); } catch (e) {}
+  };
+  for (const b of btns) b.addEventListener('click', () => setTheme(b.dataset.t));
+  let saved = null;
+  try { saved = localStorage.getItem('a4-theme'); } catch (e) {}
+  if (['neutral','paper','olive'].includes(saved)) setTheme(saved);
+
+  // 画面の幅に合わせて用紙を縮める（印刷では等倍）
+  const desk = document.getElementById('desk');
+  const mm = 96 / 25.4;
+  const fit = () => {
+    const avail = desk.clientWidth - 32;
+    const z = Math.min(1, avail / (210 * mm));
+    document.documentElement.style.setProperty('--z', z.toFixed(3));
+  };
+  const ro = new ResizeObserver(fit);
+  ro.observe(desk);
+  fit();
+}
+</script>
+</body>
+</html>
