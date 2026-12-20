@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>配色比確認ツール｜デザインプレビュー・ツール｜文京区のタフティングワークショプ - Neutuft（ノイタフト）</title>
+
+    <meta property="og:title" content="配色比確認ツール｜デザインプレビュー・ツール｜文京区のタフティングワークショプ - Neutuft（ノイタフト）">
+    <meta property="og:description" content="画像ファイルを選択すると、使用されているピクセルの情報を表示します。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.neutuft.jp">
+    <meta property="og:image"
+        content="https://storage.googleapis.com/production-os-assets/assets/1e2f77c8-9166-47e3-86bc-06fe4b5cecd3">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card用のメタタグ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="配色比確認ツール｜デザインプレビュー・ツール｜文京区のタフティングワークショプ - Neutuft（ノイタフト）">
+    <meta name="twitter:description" content="画像ファイルを選択すると、使用されているピクセルの情報を表示します。">
+    <meta name="twitter:image"
+        content="https://storage.googleapis.com/production-os-assets/assets/1e2f77c8-9166-47e3-86bc-06fe4b5cecd3">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #bbb;
+        }
+
+        .wrapper {
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .file-input {
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .drop-zone {
+            border: 2px dashed #ccc;
+            border-radius: 6px;
+            margin: 20px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .drop-zone.dragover {
+            background-color: #e1e1e1;
+            border-color: #999;
+        }
+
+        .preview-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            display: none;
+        }
+
+        .processed-preview {
+            max-width: 100%;
+            border: 1px solid #ccc;
+            display: none;
+        }
+
+        .result {
+            margin-top: 20px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .color-sample {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border: 1px solid #000;
+        }
+
+        .instructions {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #e1e1e1;
+            border-radius: 5px;
+        }
+
+        .instructions h2,
+        .instructions h3 {
+            color: #333;
+            margin-top: 0;
+        }
+
+        .instructions ol,
+        .instructions ul {
+            padding-left: 20px;
+        }
+
+        .instructions p {
+            margin-bottom: 0;
+        }
+
+        .analyze-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .analyze-btn:hover {
+            background-color: #45a049;
+        }
+
+        .analyze-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .file-status {
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .color-settings {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+        }
+        
+        .setting-row {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .setting-row label {
+            flex: 0 0 30%;
+        }
+        
+        .setting-row input[type="range"] {
+            flex: 0 0 45%;
+        }
+        
+        .setting-value {
+            flex: 0 0 20%;
+            text-align: right;
+        }
+        
+        .color-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .color-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 5px;
+            border-radius: 3px;
+            background-color: #f9f9f9;
+        }
+        
+        .color-info {
+            flex: 1;
+        }
+
+        .preview-label {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <h1>配色比確認ツール</h1>
+        <p>画像ファイルを選択すると、使用されているピクセルの情報を表示します。</p>
+        <input type="file" class="file-input" accept=".png, image/png">
+        <div class="drop-zone">
+            <p>ここにPNG画像をドラッグ＆ドロップしてください</p>
+        </div>
+        <div class="file-status"></div>
+        <div class="color-settings">
+            <div class="setting-row">
+                <label for="blockSize">平均ブロックサイズ:</label>
+                <input type="range" id="blockSize" min="1" max="5" value="3" step="1">
+                <span class="setting-value" id="blockSizeValue">3×3</span>
+            </div>
+            <div class="setting-row">
+                <label for="colorThreshold">色の類似度閾値:</label>
+                <input type="range" id="colorThreshold" min="0" max="50" value="15" step="1">
+                <span class="setting-value" id="colorThresholdValue">15</span>
+            </div>
+        </div>
+        <button class="analyze-btn" disabled>解析開始</button>
+        <div class="instructions">
+            <ol>
+                <li>画像を透過pngで用意</li>
+                <li>「ファイルを選択」かドラッグ＆ドロップで読み込み</li>
+                <li>必要に応じて設定を調整:
+                    <ul>
+                        <li><strong>平均ブロックサイズ</strong>: 大きいほど周辺ピクセルの平均を取る範囲が広がります (例: 3×3 = 9ピクセルの平均)</li>
+                        <li><strong>色の類似度閾値</strong>: 大きいほど似た色をまとめます</li>
+                    </ul>
+                </li>
+                <li>「解析開始」ボタンをクリック</li>
+            </ol>
+            <p>※ 全体の1%未満の色は表示されません</p>
+            <p>アップロードデータはデバイス内でのみ処理されます。サーバー送信や外部保存はされませんのでご安心ください。</p>
+        </div>
+        <div class="preview-container">
+            <canvas class="processed-preview"></canvas>
+        </div>
+        <div class="result"></div>
+    </div>
+
+    <script>
+        // グローバル変数
+        let selectedFile = null;
+
+        function rgbToHex(r, g, b) {
+            return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+        
+        // 2つの色の距離を計算（色の類似度を判定するため）
+        function colorDistance(r1, g1, b1, r2, g2, b2) {
+            return Math.sqrt(
+                Math.pow(r1 - r2, 2) + 
+                Math.pow(g1 - g2, 2) + 
+                Math.pow(b1 - b2, 2)
+            );
+        }
+
+        // ブロック単位で画像を処理し、各ブロックの平均色を求める
+        function processImageByBlocks(imageData, blockSize) {
+            const width = imageData.width;
+            const height = imageData.height;
+            const data = imageData.data;
+            
+            // 結果を格納する配列 (座標ごとにブロックの色を記録)
+            const blockColors = new Array(Math.ceil(height / blockSize));
+            for (let i = 0; i < blockColors.length; i++) {
+                blockColors[i] = new Array(Math.ceil(width / blockSize)).fill(null);
+            }
+            
+            // 色とその出現回数を記録する配列
+            const colorCounts = [];
+            
+            // ブロックごとに処理
+            for (let y = 0; y < height; y += blockSize) {
+                const blockY = Math.floor(y / blockSize);
+                for (let x = 0; x < width; x += blockSize) {
+                    const blockX = Math.floor(x / blockSize);
+                    let r = 0, g = 0, b = 0;
+                    let count = 0;
+                    
+                    // ブロック内の各ピクセルを処理
+                    for (let by = 0; by < blockSize && y + by < height; by++) {
+                        for (let bx = 0; bx < blockSize && x + bx < width; bx++) {
+                            const pixelIndex = ((y + by) * width + (x + bx)) * 4;
+                            
+                            // 完全に透明でない場合のみ計算に含める
+                            if (data[pixelIndex + 3] > 0) {
+                                r += data[pixelIndex];
+                                g += data[pixelIndex + 1];
+                                b += data[pixelIndex + 2];
+                                count++;
+                            }
+                        }
+                    }
+                    
+                    // ブロック内に透明でないピクセルがある場合
+                    if (count > 0) {
+                        const avgR = Math.round(r / count);
+                        const avgG = Math.round(g / count);
+                        const avgB = Math.round(b / count);
+                        
+                        // このブロックの色を記録
+                        blockColors[blockY][blockX] = [avgR, avgG, avgB, count];
+                        
+                        // 色とその出現回数を記録
+                        colorCounts.push({
+                            color: [avgR, avgG, avgB],
+                            count: count
+                        });
+                    }
+                }
+            }
+            
+            return { blockColors, colorCounts };
+        }
+        
+        // 類似した色をグループ化
+        function groupSimilarColors(colorCounts, threshold) {
+            const groups = [];
+            const groupWeights = [];
+            
+            // 各色について
+            for (let i = 0; i < colorCounts.length; i++) {
+                const { color: [r, g, b], count: weight } = colorCounts[i];
+                let foundGroup = false;
+                
+                // 既存のグループと比較
+                for (let j = 0; j < groups.length; j++) {
+                    const [groupR, groupG, groupB] = groups[j];
+                    
+                    // 色の距離が閾値以下なら同じグループ
+                    if (colorDistance(r, g, b, groupR, groupG, groupB) <= threshold) {
+                        // グループの色を重み付き平均で更新
+                        const totalWeight = groupWeights[j] + weight;
+                        groups[j] = [
+                            Math.round((groupR * groupWeights[j] + r * weight) / totalWeight),
+                            Math.round((groupG * groupWeights[j] + g * weight) / totalWeight),
+                            Math.round((groupB * groupWeights[j] + b * weight) / totalWeight)
+                        ];
+                        groupWeights[j] += weight;
+                        foundGroup = true;
+                        break;
+                    }
+                }
+                
+                // どのグループにも属さない場合は新しいグループを作成
+                if (!foundGroup) {
+                    groups.push([r, g, b]);
+                    groupWeights.push(weight);
+                }
+            }
+            
+            return { groups, groupWeights };
+        }
+        
+        // 処理した画像をプレビュー表示 (透明部分を保持)
+        function displayProcessedImage(canvas, img, blockColors, blockSize, threshold) {
+            const ctx = canvas.getContext('2d');
+            
+            // 元画像のサイズでキャンバスを設定
+            canvas.width = img.width;
+            canvas.height = img.height;
+            
+            // 一旦クリア
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 元画像を描画して画像データを取得
+            ctx.drawImage(img, 0, 0);
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imageData.data;
+            
+            // 類似色をグループ化
+            const colorCounts = blockColors.flat().filter(block => block !== null).map(([r, g, b, count]) => ({
+                color: [r, g, b],
+                count: count
+            }));
+            
+            const { groups } = groupSimilarColors(colorCounts, threshold);
+            
+            // 各ブロックを処理
+            for (let y = 0; y < blockColors.length; y++) {
+                for (let x = 0; x < blockColors[y].length; x++) {
+                    // このブロックに色がある場合
+                    if (blockColors[y][x] !== null) {
+                        const [blockR, blockG, blockB] = blockColors[y][x];
+                        
+                        // このブロックの色に最も近いグループを見つける
+                        let closestGroup = [blockR, blockG, blockB];
+                        let minDistance = Infinity;
+                        
+                        for (const group of groups) {
+                            const [groupR, groupG, groupB] = group;
+                            const distance = colorDistance(blockR, blockG, blockB, groupR, groupG, groupB);
+                            
+                            if (distance < minDistance) {
+                                minDistance = distance;
+                                closestGroup = group;
+                            }
+                        }
+                        
+                        // このブロック内の各ピクセルを処理
+                        const [groupR, groupG, groupB] = closestGroup;
+                        
+                        for (let by = 0; by < blockSize && y * blockSize + by < canvas.height; by++) {
+                            for (let bx = 0; bx < blockSize && x * blockSize + bx < canvas.width; bx++) {
+                                const pixelX = x * blockSize + bx;
+                                const pixelY = y * blockSize + by;
+                                const pixelIndex = (pixelY * canvas.width + pixelX) * 4;
+                                
+                                // 透明でないピクセルのみ色を変更
+                                if (data[pixelIndex + 3] > 0) {
+                                    data[pixelIndex] = groupR;
+                                    data[pixelIndex + 1] = groupG;
+                                    data[pixelIndex + 2] = groupB;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // 処理後の画像を描画
+            ctx.putImageData(imageData, 0, 0);
+        }
+
+        function analyzeImage() {
+            if (!selectedFile) {
+                return;
+            }
+
+            const resultDiv = document.querySelector('.result');
+            const processedPreview = document.querySelector('.processed-preview');
+
+            // PNG形式のみに対応
+            if (!selectedFile.type.match('image/png')) {
+                resultDiv.innerHTML = '<p class="error">対応していない拡張子です。PNG形式のファイルを選択してください</p>';
+                processedPreview.style.display = 'none';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const img = new Image();
+                img.onload = function () {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0);
+
+                        // 設定値を取得
+                        const blockSize = parseInt(document.getElementById('blockSize').value);
+                        const colorThreshold = parseInt(document.getElementById('colorThreshold').value);
+                        const minPixelPercent = 1; // 固定で1%
+
+                        try {
+                            // 画像データを取得
+                            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                            
+                            // ブロック処理
+                            const { blockColors, colorCounts } = processImageByBlocks(imageData, blockSize);
+                            
+                            // 類似色のグループ化
+                            const { groups, groupWeights } = groupSimilarColors(colorCounts, colorThreshold);
+                            
+                            // 処理結果の画像をプレビュー表示
+                            displayProcessedImage(processedPreview, img, blockColors, blockSize, colorThreshold);
+                            processedPreview.style.display = 'block';
+                            
+                            // 総ピクセル数（透明でない）
+                            const totalPixels = groupWeights.reduce((sum, weight) => sum + weight, 0);
+                            
+                            // 最小表示割合を下回る色を除外
+                            const minPixelCount = totalPixels * (minPixelPercent / 100);
+                            
+                            // 結果を表示用に整形
+                            const colorEntries = groups.map((color, index) => {
+                                return {
+                                    color,
+                                    weight: groupWeights[index],
+                                    percentage: (groupWeights[index] / totalPixels) * 100
+                                };
+                            }).filter(entry => entry.weight >= minPixelCount)
+                              .sort((a, b) => b.weight - a.weight);
+                            
+                            let resultHTML = `
+                                <h2>解析結果:</h2>
+                                <h3>透明でないピクセルの数:</h3>
+                                <p>${totalPixels}</p>
+                                <h3>検出された色の数:</h3>
+                                <p>${colorEntries.length}</p>
+                                <h3>色の構成比:</h3>
+                                <ul class="color-list">
+                            `;
+
+                            colorEntries.forEach(({ color, weight, percentage }) => {
+                                const [r, g, b] = color;
+                                const hexColor = rgbToHex(r, g, b);
+                                resultHTML += `
+                                    <li>
+                                        <span class="color-sample" style="background-color:${hexColor}"></span>
+                                        <div class="color-info">
+                                            <strong>${hexColor}</strong> - ${weight}ピクセル (${percentage.toFixed(2)}%)
+                                        </div>
+                                    </li>
+                                `;
+                            });
+
+                            resultHTML += '</ul>';
+                            resultDiv.innerHTML = resultHTML;
+                        } catch (error) {
+                            resultDiv.innerHTML = `<p class="error">画像の解析中にエラーが発生しました: ${error.message}</p>`;
+                            console.error('画像解析エラー:', error);
+                        }
+                    } catch (error) {
+                        resultDiv.innerHTML = `<p class="error">画像の処理中にエラーが発生しました: ${error.message}</p>`;
+                        console.error('Canvas処理エラー:', error);
+                    }
+                };
+                img.onerror = function () {
+                    resultDiv.innerHTML = '<p class="error">画像の読み込みに失敗しました</p>';
+                };
+                img.src = event.target.result;
+            };
+            reader.onerror = function () {
+                resultDiv.innerHTML = '<p class="error">ファイルの読み込みに失敗しました</p>';
+            };
+            reader.readAsDataURL(selectedFile);
+        }
+
+        // ファイル選択リスナー
+        document.querySelector('.file-input').addEventListener('change', function (e) {
+            const analyzeBtn = document.querySelector('.analyze-btn');
+            const fileStatus = document.querySelector('.file-status');
+
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                if (file.type.match('image/png')) {
+                    selectedFile = file;
+                    fileStatus.textContent = `選択されたファイル: ${selectedFile.name}`;
+                    analyzeBtn.disabled = false;
+                } else {
+                    fileStatus.textContent = `対応していない拡張子です。PNG形式のファイルを選択してください`;
+                    selectedFile = null;
+                    analyzeBtn.disabled = true;
+                }
+            } else {
+                selectedFile = null;
+                fileStatus.textContent = '';
+                analyzeBtn.disabled = true;
+            }
+        });
+
+        // 解析ボタンリスナー
+        document.querySelector('.analyze-btn').addEventListener('click', analyzeImage);
+
+        // スライダーの値を表示
+        document.getElementById('blockSize').addEventListener('input', function () {
+            document.getElementById('blockSizeValue').textContent = this.value + '×' + this.value;
+        });
+        
+        document.getElementById('colorThreshold').addEventListener('input', function () {
+            document.getElementById('colorThresholdValue').textContent = this.value;
+        });
+
+        const dropZone = document.querySelector('.drop-zone');
+
+        dropZone.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.remove('dragover');
+
+            const analyzeBtn = document.querySelector('.analyze-btn');
+            const fileStatus = document.querySelector('.file-status');
+
+            if (e.dataTransfer.files.length > 0) {
+                const file = e.dataTransfer.files[0];
+                if (file.type.match('image/png')) {
+                    selectedFile = file;
+                    fileStatus.textContent = `選択されたファイル: ${selectedFile.name}`;
+                    analyzeBtn.disabled = false;
+                } else {
+                    fileStatus.textContent = `対応していない拡張子です。PNG形式のファイルを選択してください`;
+                    selectedFile = null;
+                    analyzeBtn.disabled = true;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

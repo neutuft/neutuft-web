@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Nunito+Sans:opsz,wght@6..12,200..1000&display=swap');
+
+        html {
+            font-size: 62.5%;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            font-family: "Nunito Sans", "Noto Sans JP", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1.4rem;
+            color: #333;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 30px;
+        }
+
+        .wrapper>* {
+            width: 100%;
+        }
+
+        .preview {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .code {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            background-color: #ccc;
+            padding: 5px 0;
+            gap: 15px;
+        }
+
+        .code span {
+            background-color: #fff;
+            padding: 5px 15px;
+        }
+
+        .button {
+            width: 60px;
+            height: 30px;
+            padding: 5px 10px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            border-radius: 30px;
+            color: #333;
+        }
+
+        .select {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-sizing: border-box;
+        }
+
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .option-label {
+            margin: 0;
+        }
+
+        input[type="range"] {
+            width: calc(100% - 30px);
+            /* 全体の幅から左右15pxずつ引く */
+            margin: 0 15px;
+            /* 左右に15pxの余白を追加 */
+        }
+
+        .color-radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .color-radio-group input[type="radio"] {
+            display: none;
+        }
+
+        .color-radio-group label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: calc((100vw - 35px) / 8);
+            height: calc((100vw - 35px) / 8);
+            padding: 10px;
+            box-sizing: border-box;
+            color: #fff;
+            font-size: 1.4rem;
+            border: 1px solid #ccc;
+            border-radius: 15%;
+            cursor: pointer;
+        }
+
+        .color-radio-group input[type="radio"]:checked+label {
+            border-color: #00813a;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="preview">
+            <svg width="100%" height="100%" viewBox="0 0 6000 4000" preserveAspectRatio="xMidYMid meet"
+                id="svgContainer">
+                <rect id="background" width="6000" height="4000" fill="#f6f5f1" />
+                <g id="gridLines" stroke="#000000">
+                    <!-- Grid lines will be dynamically added here -->
+                </g>
+            </svg>
+        </div>
+        <div class="code">
+            <p>グリッドコード：<span id="codeDisplay">00000</span></p>
+            <button id="copyButton" class="button">copy</button>
+        </div>
+        <div class="select">
+            <div class="option-group">
+                <p class="option-label">縦線の数：<span id="verticalLineCount">1</span></p>
+                <input type="range" id="verticalLines" min="1" max="6" value="1">
+            </div>
+            <div class="option-group">
+                <p class="option-label">横線の数：<span id="horizontalLineCount">1</span></p>
+                <input type="range" id="horizontalLines" min="1" max="6" value="1">
+            </div>
+            <div class="option-group">
+                <p class="option-label">線の太さ：<span id="lineThicknessDisplay">1</span></p>
+                <input type="range" id="lineThickness" min="0" max="4" value="0">
+            </div>
+            <div class="option-group">
+                <p class="option-label">背景色：</p>
+                <div class="color-radio-group" id="backgroundColorGroup">
+                    <!-- Radio buttons for background color will be dynamically added here -->
+                </div>
+            </div>
+            <div class="option-group">
+                <p class="option-label">グリッド線の色：</p>
+                <div class="color-radio-group" id="gridColorGroup">
+                    <!-- Radio buttons for grid color will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+        <script>
+            const COLORS = ["#f6f5f1", "#c7bebd", "#e4c551", "#ea4d96", "#610d2f", "#c2a8e9", "#31235f", "#517230", "#1f3934", "#1ac5d9", "#0c4ea0", "#baa49b", "#3f383a", "#a8a8a8", "#505456", "#202020"];
+            const COLOR_LABELS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F"];
+            const LINE_THICKNESS_VALUES = [100, 200, 300, 400, 500];
+
+            const GridGenerator = {
+                init() {
+                    this.createColorGroups();
+                    this.setInitialState();
+                    this.addEventListeners();
+                    this.initCopyButton();
+                    this.updateGrid();
+                },
+
+                createColorGroups() {
+                    ["backgroundColorGroup", "gridColorGroup"].forEach((groupId, groupIndex) => {
+                        const colorGroup = document.getElementById(groupId);
+                        if (colorGroup) {
+                            COLORS.forEach((color, i) => {
+                                const input = document.createElement("input");
+                                input.type = "radio";
+                                input.name = groupId;
+                                input.value = i;
+                                input.id = `${groupId}-${i}`;
+
+                                const label = document.createElement("label");
+                                label.setAttribute("for", input.id);
+                                label.style.backgroundColor = color;
+                                label.textContent = COLOR_LABELS[i];
+
+                                colorGroup.appendChild(input);
+                                colorGroup.appendChild(label);
+                            });
+                        }
+                    });
+                },
+
+                setInitialState() {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    if (urlParams.has('code')) {
+                        const code = urlParams.get('code');
+                        if (code.length === 5) {
+                            const [verticalLines, horizontalLines, lineThickness, bgColor, gridColor] = code.split('').map(char =>
+                                isNaN(char) ? COLOR_LABELS.indexOf(char) : parseInt(char, 10)
+                            );
+
+                            if (this.isValidCode(verticalLines, horizontalLines, lineThickness, bgColor, gridColor)) {
+                                document.getElementById("verticalLines").value = verticalLines;
+                                document.getElementById("horizontalLines").value = horizontalLines;
+                                document.getElementById("lineThickness").value = lineThickness;
+                                document.getElementById(`backgroundColorGroup-${bgColor}`).checked = true;
+                                document.getElementById(`gridColorGroup-${gridColor}`).checked = true;
+                                this.updateGrid();
+                                return;
+                            }
+                        }
+                    }
+
+                    // デフォルト値の設定
+                    document.getElementById("verticalLines").value = 1;
+                    document.getElementById("horizontalLines").value = 1;
+                    document.getElementById("lineThickness").value = 0;
+                    document.getElementById("backgroundColorGroup-0").checked = true;
+                    document.getElementById("gridColorGroup-15").checked = true;
+                },
+                isValidCode(verticalLines, horizontalLines, lineThickness, bgColor, gridColor) {
+                    return (
+                        verticalLines >= 1 && verticalLines <= 6 &&
+                        horizontalLines >= 1 && horizontalLines <= 6 &&
+                        lineThickness >= 0 && lineThickness <= 4 &&
+                        bgColor >= 0 && bgColor < COLORS.length &&
+                        gridColor >= 0 && gridColor < COLORS.length
+                    );
+                },
+
+                addEventListeners() {
+                    const verticalLines = document.getElementById("verticalLines");
+                    const horizontalLines = document.getElementById("horizontalLines");
+                    const lineThickness = document.getElementById("lineThickness");
+                    const backgroundColorGroup = document.getElementById("backgroundColorGroup");
+                    const gridColorGroup = document.getElementById("gridColorGroup");
+
+                    if (verticalLines) verticalLines.addEventListener("input", this.updateGrid.bind(this));
+                    if (horizontalLines) horizontalLines.addEventListener("input", this.updateGrid.bind(this));
+                    if (lineThickness) lineThickness.addEventListener("input", this.updateGrid.bind(this));
+                    if (backgroundColorGroup) backgroundColorGroup.addEventListener("change", this.updateColors.bind(this));
+                    if (gridColorGroup) gridColorGroup.addEventListener("change", this.updateColors.bind(this));
+                },
+
+                initCopyButton() {
+                    const copyButton = document.getElementById('copyButton');
+                    if (copyButton) {
+                        copyButton.addEventListener('click', () => {
+                            const codeDisplay = document.getElementById('codeDisplay');
+                            if (codeDisplay) {
+                                navigator.clipboard.writeText(codeDisplay.textContent).then(() => {
+                                    copyButton.textContent = '✓';
+                                    setTimeout(() => {
+                                        copyButton.textContent = 'copy';
+                                    }, 2000);
+                                }).catch(err => {
+                                    console.error('Failed to copy: ', err);
+                                });
+                            }
+                        });
+                    }
+                },
+
+                updateGrid() {
+                    const verticalLines = parseInt(document.getElementById("verticalLines")?.value || "1");
+                    const horizontalLines = parseInt(document.getElementById("horizontalLines")?.value || "1");
+                    const lineThicknessIndex = parseInt(document.getElementById("lineThickness")?.value || "0");
+
+                    const verticalLineCount = document.getElementById("verticalLineCount");
+                    const horizontalLineCount = document.getElementById("horizontalLineCount");
+                    const lineThicknessDisplay = document.getElementById("lineThicknessDisplay");
+
+                    if (verticalLineCount) verticalLineCount.textContent = verticalLines;
+                    if (horizontalLineCount) horizontalLineCount.textContent = horizontalLines;
+                    if (lineThicknessDisplay) lineThicknessDisplay.textContent = lineThicknessIndex + 1;
+
+                    const lineThickness = LINE_THICKNESS_VALUES[lineThicknessIndex];
+
+                    const gridLines = document.getElementById("gridLines");
+                    if (gridLines) {
+                        gridLines.innerHTML = "";
+
+                        // 縦線を描画
+                        const verticalSpacing = 6000 / (verticalLines + 1);
+                        for (let i = 1; i <= verticalLines; i++) {
+                            const x = verticalSpacing * i;
+                            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                            line.setAttribute("x1", x);
+                            line.setAttribute("y1", 0);
+                            line.setAttribute("x2", x);
+                            line.setAttribute("y2", 4000);
+                            line.setAttribute("stroke-width", lineThickness);
+                            gridLines.appendChild(line);
+                        }
+
+                        // 横線を描画
+                        const horizontalSpacing = 4000 / (horizontalLines + 1);
+                        for (let i = 1; i <= horizontalLines; i++) {
+                            const y = horizontalSpacing * i;
+                            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                            line.setAttribute("x1", 0);
+                            line.setAttribute("y1", y);
+                            line.setAttribute("x2", 6000);
+                            line.setAttribute("y2", y);
+                            line.setAttribute("stroke-width", lineThickness);
+                            gridLines.appendChild(line);
+                        }
+                    }
+
+                    this.updateColors();
+                },
+                updateColors() {
+                    const backgroundColorInput = document.querySelector('input[name="backgroundColorGroup"]:checked');
+                    const gridColorInput = document.querySelector('input[name="gridColorGroup"]:checked');
+
+                    const backgroundColor = backgroundColorInput ? COLORS[backgroundColorInput.value] : COLORS[0];
+                    const gridColor = gridColorInput ? COLORS[gridColorInput.value] : COLORS[15];
+
+                    const background = document.getElementById("background");
+                    const gridLines = document.getElementById("gridLines");
+
+                    if (background) background.setAttribute("fill", backgroundColor);
+                    if (gridLines) gridLines.setAttribute("stroke", gridColor);
+
+                    this.updateCode();
+                },
+
+                updateCode() {
+                    const verticalLines = document.getElementById("verticalLines")?.value || "3";
+                    const horizontalLines = document.getElementById("horizontalLines")?.value || "3";
+                    const lineThickness = document.getElementById("lineThickness")?.value || "1";
+                    const backgroundColorIndex = document.querySelector('input[name="backgroundColorGroup"]:checked')?.value || "0";
+                    const gridColorIndex = document.querySelector('input[name="gridColorGroup"]:checked')?.value || "15";
+
+                    const code = `${verticalLines}${horizontalLines}${COLOR_LABELS[lineThickness]}${COLOR_LABELS[backgroundColorIndex]}${COLOR_LABELS[gridColorIndex]}`;
+                    const codeDisplay = document.getElementById("codeDisplay");
+                    if (codeDisplay) codeDisplay.textContent = code;
+
+                    // URLを更新
+                    const newURL = `${window.location.origin}${window.location.pathname}?code=${code}`;
+                    window.history.replaceState({}, '', newURL);
+                }
+            };
+
+            // DOMContentLoadedイベントを使用して、DOMの読み込みが完了してからスクリプトを実行
+            document.addEventListener("DOMContentLoaded", () => {
+                GridGenerator.init();
+            });
+        </script>
+</body>
+
+</html>

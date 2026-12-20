@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>デザインプレビュー｜文京区のタフティングワークショプ - Neutuft（ノイタフト）</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta property="og:title" content="デザインプレビュー｜文京区のタフティングワークショプ - Neutuft（ノイタフト）">
+    <meta property="og:description" content="デザインをカスタマイズして作成できるツールです。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.neutuft.jp">
+    <meta property="og:image"
+        content="https://storage.googleapis.com/production-os-assets/assets/1e2f77c8-9166-47e3-86bc-06fe4b5cecd3">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="デザインプレビュー｜文京区のタフティングワークショプ - Neutuft（ノイタフト）">
+    <meta name="twitter:description" content="デザインをカスタマイズして作成できるツールです。">
+    <meta name="twitter:image"
+        content="https://storage.googleapis.com/production-os-assets/assets/1e2f77c8-9166-47e3-86bc-06fe4b5cecd3">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Nunito+Sans:opsz,wght@6..12,200..1000&family=Waiting+for+the+Sunrise&display=swap');
+
+        :root {
+            --bg: #f4f1eb;
+            --surface: rgba(255, 255, 255, 0.82);
+            --surface-strong: rgba(255, 255, 255, 0.96);
+            --line: rgba(51, 51, 51, 0.12);
+            --line-strong: rgba(51, 51, 51, 0.22);
+            --text: #2e2c2a;
+            --muted: #6f6b66;
+            --accent: #2e2c2a;
+            --shadow: 0 18px 48px rgba(46, 44, 42, 0.08);
+            --shadow-soft: 0 10px 28px rgba(46, 44, 42, 0.06);
+            --radius-xl: 28px;
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --control-height: 52px;
+            --selection: #7a7168;
+            --floating-preview-width: 148px;
+            --floating-preview-gap: 16px;
+            --floating-preview-safe-offset: 24px;
+            --floating-preview-reserved-space: calc(var(--floating-preview-width) + (var(--floating-preview-gap) * 2) + var(--floating-preview-safe-offset));
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+            font-size: 62.5%;
+            scroll-behavior: smooth;
+            background-color: #f1ece4;
+            background-image:
+                radial-gradient(circle at top left, rgba(255, 255, 255, 0.7), transparent 30%),
+                linear-gradient(180deg, #f8f5ef 0%, #f1ece4 100%);
+            background-repeat: no-repeat;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            font-family: "Nunito Sans", "Noto Sans JP", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: var(--text);
+            background: transparent;
+        }
+
+        button,
+        input,
+        label {
+            font: inherit;
+        }
+
+        .page {
+            width: 100%;
+            padding: 32px 16px 64px;
+        }
+
+        body.has-floating-preview .page {
+            padding-bottom: max(64px, var(--floating-preview-reserved-space));
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .hero-card,
+        .panel {
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-card {
+            border-radius: 36px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .hero-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.4rem, 3vw, 3.8rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .lead {
+            margin: 10px 0 0;
+            color: var(--muted);
+        }
+
+
+        .preview-shell {
+            position: relative;
+            border-radius: 32px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 245, 240, 0.88));
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            padding: 24px;
+            overflow: visible;
+        }
+
+        .preview-meta {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .preview-label {
+            margin: 0;
+            font-size: 1.3rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+
+        .preview {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+            min-height: 480px;
+        }
+
+
+        .thumbnail-shape-svg {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .preview-stage-svg {
+            display: block;
+            width: min(100%, 620px);
+            max-width: 100%;
+            height: auto;
+            position: relative;
+            z-index: 1;
+            flex: 0 1 auto;
+        }
+
+        .preview svg {
+            width: min(100%, 420px);
+            height: auto;
+            position: relative;
+            z-index: 1;
+            overflow: visible;
+        }
+
+        .hero-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .code-panel {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 20px;
+            border-radius: 24px;
+            background: var(--surface-strong);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-soft);
+        }
+
+
+        .code-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .code-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            min-width: 0;
+            width: 100%;
+        }
+
+        .code-controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            min-width: 0;
+            width: 100%;
+        }
+
+        .code-caption {
+
+            margin: 0;
+            font-size: 1.2rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .code-value {
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            min-height: var(--control-height);
+            padding: 0 18px;
+            border-radius: 16px;
+            background: #fff;
+            border: 1px solid var(--line);
+            font-size: clamp(2rem, 2.4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+
+        .staff-controls {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            width: 100%;
+        }
+
+        .view-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 0 2px;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .view-toggle-label {
+            font-size: 1.2rem;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-flex;
+            width: 44px;
+            height: 26px;
+            flex: 0 0 auto;
+        }
+
+        .switch input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .switch-slider {
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            background: rgba(46, 44, 42, 0.14);
+            border: 1px solid rgba(46, 44, 42, 0.14);
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .switch-slider::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(46, 44, 42, 0.12);
+            transition: transform 0.2s ease;
+        }
+
+        .switch input:checked+.switch-slider {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .switch input:checked+.switch-slider::after {
+            transform: translateX(18px);
+        }
+
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            appearance: none;
+            border: 1px solid var(--line-strong);
+            background: rgba(255, 255, 255, 0.86);
+            color: var(--text);
+            border-radius: 999px;
+            min-height: var(--control-height);
+            padding: 0 18px;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            box-shadow: 0 8px 18px rgba(46, 44, 42, 0.05);
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(46, 44, 42, 0.08);
+            border-color: rgba(46, 44, 42, 0.28);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button-primary {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .button-primary:hover {
+            border-color: var(--accent);
+            background: #1f1d1b;
+        }
+
+        .button-secondary {
+            background: rgba(255, 255, 255, 0.86);
+            color: var(--text);
+            border-color: var(--line-strong);
+        }
+
+        .button-secondary:hover {
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        #copyButton {
+            min-width: 88px;
+        }
+
+        #randomButton {
+            min-width: 138px;
+        }
+
+
+        .panel {
+            border-radius: 28px;
+            padding: 22px;
+        }
+
+        .panel h2 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .panel-head p {
+            margin: 6px 0 0;
+            color: var(--muted);
+        }
+
+        .panel-description {
+            margin: -6px 0 14px;
+            color: var(--muted);
+            font-size: 1.3rem;
+        }
+
+
+        .selectors-inline {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .selectors-inline .panel-head {
+            margin-bottom: 14px;
+        }
+
+        .selector-panel {
+            padding: 18px;
+            overflow: visible;
+        }
+
+        .color-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .design-scroll {
+            overflow-x: auto;
+            overflow-y: visible;
+            padding: 4px;
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(10, minmax(0, 1fr));
+            gap: 6px;
+            padding: 4px;
+        }
+
+        .radio-group input[type="radio"],
+        .color-radio-group input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: auto;
+        }
+
+        .radio-group label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .radio-group .thumbnail {
+            position: relative;
+            overflow: visible;
+            padding: 10px;
+            border-radius: 18px;
+            border: 3px solid var(--line);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(245, 242, 236, 0.92));
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            box-shadow: 0 8px 22px rgba(46, 44, 42, 0.05);
+        }
+
+
+
+        .radio-group label svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .radio-group .difficulty {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+        }
+
+        .radio-group label:hover .thumbnail {
+            box-shadow: 0 14px 28px rgba(46, 44, 42, 0.08);
+            border-color: rgba(46, 44, 42, 0.18);
+            transform: none;
+        }
+
+        .radio-group input[type="radio"]:checked+label .thumbnail {
+            border-width: 3px;
+            border-color: var(--selection);
+            box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.96), 0 8px 22px rgba(46, 44, 42, 0.05);
+            transform: none;
+        }
+
+
+
+
+        .option-label-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .option-label {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+
+        .color-radio-group {
+            display: grid;
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+
+        .color-radio-group label {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            width: 100%;
+            min-height: 48px;
+            padding: 8px 6px 6px;
+            border-radius: 16px;
+            border: 3px solid rgba(46, 44, 42, 0.08);
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(46, 44, 42, 0.05);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            overflow: visible;
+            background: var(--swatch-color, rgba(46, 44, 42, 0.06));
+        }
+
+        .color-radio-group label::before,
+
+
+        .color-radio-group label:hover {
+            box-shadow: 0 12px 22px rgba(46, 44, 42, 0.08);
+            border-color: rgba(46, 44, 42, 0.16);
+            transform: none;
+        }
+
+        .color-radio-group input[type="radio"]:checked+label {
+            border-width: 3px;
+            border-color: var(--selection);
+            box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.96), 0 8px 16px rgba(46, 44, 42, 0.06);
+            transform: none;
+        }
+
+        .color-id {
+            position: absolute;
+            left: 8px;
+            bottom: 8px;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            height: 18px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.82);
+            color: #1f1d1b;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            box-shadow: 0 2px 6px rgba(46, 44, 42, 0.10);
+            line-height: 1;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        #dockDescription {
+            margin: 8px 4px 0;
+            color: rgba(111, 107, 102, 0.78);
+            font-size: 1.1rem;
+            line-height: 1.45;
+        }
+
+        .floating-preview {
+            position: fixed;
+            left: max(12px, env(safe-area-inset-left));
+            bottom: calc(12px + env(safe-area-inset-bottom));
+            z-index: 999;
+            width: min(168px, calc(100vw - 24px));
+            padding: 10px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow: 0 14px 30px rgba(46, 44, 42, 0.14);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            pointer-events: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+                    cursor: pointer;
+}
+
+        .floating-preview.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .floating-preview-label {
+            margin: 0 0 6px;
+            font-size: 1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .floating-preview-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 104px;
+        }
+
+        .floating-preview-stage svg {
+            width: min(100%, 118px);
+            height: auto;
+            display: block;
+        }
+
+        @media (max-width: 1023px) {
+            .page {
+                padding-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 767px) {
+
+            body.has-floating-preview .page {
+                padding-bottom: max(36px, calc(var(--floating-preview-width) + 48px));
+            }
+
+            :root {
+                --floating-preview-width: 132px;
+                --floating-preview-gap: 12px;
+            }
+
+            .staff-controls {
+                justify-content: flex-end;
+            }
+
+            .hero-footer {
+                display: block;
+                width: 100%;
+            }
+
+            .code-copy,
+            .code-main,
+            .code-controls {
+                justify-content: space-between;
+                gap: 12px;
+            }
+
+            .code-main {
+                align-items: center;
+            }
+
+            .code-controls {
+                justify-content: space-between;
+                gap: 12px;
+            }
+
+            .code-value {
+                box-sizing: border-box;
+                flex: 0 1 auto;
+            }
+
+            #copyButton {
+                flex: 0 0 auto;
+                margin-left: auto;
+            }
+
+            #randomButton {
+                width: 100%;
+            }
+
+            .hero-actions {
+                width: 100%;
+                justify-content: stretch;
+                margin-right: 0;
+            }
+
+            .page {
+                padding: 16px 12px 36px;
+            }
+
+            .lead {
+                white-space: normal;
+            }
+
+            .hero-card,
+            .panel {
+                border-radius: 24px;
+            }
+
+            .hero-card {
+                padding: 18px;
+                gap: 18px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .hero-head,
+            .hero-footer,
+            .option-label-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .preview-shell {
+                padding: 16px;
+                border-radius: 24px;
+            }
+
+            .preview {
+                min-height: 380px;
+            }
+
+            .code-panel {
+                width: 100%;
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+
+            .hero-actions {
+                width: 100%;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .hero-actions .button {
+                flex: 0 0 auto;
+                justify-content: center;
+            }
+
+            .view-toggle {
+                min-height: auto;
+                padding: 0;
+            }
+
+            .radio-group {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .color-radio-group {
+                grid-template-columns: repeat(8, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .radio-group .thumbnail {
+                padding: 6px;
+                border-radius: 12px;
+            }
+
+            .radio-group .difficulty {
+                font-size: 0.9rem;
+                letter-spacing: 0.03em;
+            }
+
+            .color-radio-group label {
+                min-height: 56px;
+                padding: 8px 6px 6px;
+            }
+
+            .color-radio-group .color-id {
+                left: 6px;
+                bottom: 6px;
+                min-width: 22px;
+                height: 16px;
+                padding: 0 5px;
+                font-size: 1rem;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.84);
+                color: #1f1d1b;
+                box-shadow: 0 2px 6px rgba(46, 44, 42, 0.10);
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 560px) {
+
+            body.has-floating-preview .page {
+                padding-bottom: max(36px, calc(var(--floating-preview-width) + 48px));
+            }
+
+            :root {
+                --floating-preview-width: 118px;
+                --floating-preview-gap: 10px;
+            }
+
+            .page {
+                padding-bottom: 36px;
+            }
+
+            .preview {
+                min-height: 380px;
+            }
+
+            .floating-preview {
+                left: max(10px, env(safe-area-inset-left));
+                bottom: calc(10px + env(safe-area-inset-bottom));
+                width: min(144px, calc(100vw - 20px));
+                padding: 8px;
+                border-radius: 16px;
+            }
+
+            .floating-preview-stage {
+                min-height: 88px;
+            }
+
+            .floating-preview-stage svg {
+                width: min(100%, 96px);
+            }
+
+            .radio-group {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+
+            .color-radio-group {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        /* Floating preview */
+        .floating-preview {
+            position: fixed;
+            left: var(--floating-preview-gap);
+            bottom: calc(env(safe-area-inset-bottom, 0px) + var(--floating-preview-gap));
+            width: var(--floating-preview-width);
+            padding: 10px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 28px rgba(46, 44, 42, 0.14);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 30;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+            pointer-events: auto;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .floating-preview.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .floating-preview .preview-label {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .floating-preview .preview {
+            min-height: auto;
+        }
+
+        .floating-preview svg {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .staff-tools {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .icon-button {
+            appearance: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            background: rgba(255, 255, 255, 0.86);
+            color: var(--text);
+            box-shadow: 0 8px 18px rgba(46, 44, 42, 0.05);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .icon-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(46, 44, 42, 0.08);
+            border-color: rgba(46, 44, 42, 0.28);
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .icon-button:active {
+            transform: translateY(0);
+        }
+
+        .icon-button svg {
+            width: 18px;
+            height: 18px;
+            display: block;
+        }
+
+        .icon-button.is-loading {
+            pointer-events: none;
+            opacity: 0.72;
+        }
+
+        .icon-button.is-loading svg {
+            animation: icon-spin 0.9s linear infinite;
+        }
+
+        @keyframes icon-spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        .staff-tools {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .material-icons {
+            font-family: 'Material Icons';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            -moz-osx-font-smoothing: grayscale;
+            font-feature-settings: 'liga';
+        }
+
+        .export-card-render {
+            position: fixed;
+            left: -99999px;
+            top: 0;
+            width: 1050px;
+            height: 1480px;
+            background: #ffffff;
+            color: #2e2c2a;
+            font-family: "Nunito Sans", "Noto Sans JP", sans-serif;
+            overflow: hidden;
+            box-shadow: none;
+            filter: none;
+        }
+
+        .export-card-sheet {
+            width: 1050px;
+            height: 1480px;
+            padding: 66px 64px 56px;
+            box-sizing: border-box;
+            background: #ffffff;
+            display: grid;
+            grid-template-rows: auto auto 1fr auto;
+            row-gap: 34px;
+            transform: none;
+            transform-origin: top left;
+            box-shadow: none;
+            filter: none;
+        }
+
+        .export-card-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+        }
+
+        .export-field-label {
+            margin: 0 0 10px;
+            font-size: 18px;
+            line-height: 1.2;
+            font-weight: 700;
+            color: #2e2c2a;
+        }
+
+        .export-field-value {
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2px 1px;
+            border-bottom: 1px solid rgba(46, 44, 42, 0.45);
+            font-size: 44px;
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #1f1d1b;
+        }
+
+        .export-card-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+        }
+
+        .export-option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .export-option-title {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .export-option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .export-option-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            line-height: 1.2;
+            font-weight: 700;
+            color: #1f1d1b;
+        }
+
+        .export-option-row .material-icons {
+            font-size: 31px;
+            color: #1f1d1b;
+        }
+
+        .export-card-preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+            padding: 8px 0;
+        }
+
+        .export-preview-frame {
+            width: 570px;
+            height: 570px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .export-preview-frame img,
+        .export-preview-frame svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+
+        .export-card-bottom {
+            display: grid;
+            grid-template-columns: 160px 1fr 180px;
+            column-gap: 42px;
+            align-items: start;
+        }
+
+        .export-bottom-title {
+            margin: 0 0 18px;
+            font-size: 18px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .export-color-stack,
+        .export-weight-stack,
+        .export-total-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .export-color-chip {
+            width: 160px;
+            height: 54px;
+            border: 1px solid rgba(46, 44, 42, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .export-color-chip-inner {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            height: 30px;
+            padding: 0 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.84);
+            color: #1f1d1b;
+            font-size: 21px;
+            line-height: 1;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(46, 44, 42, 0.10);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        .export-line-row {
+            height: 54px;
+            border-bottom: 1px solid rgba(46, 44, 42, 0.45);
+        }
+
+        .export-footer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-top: 12px;
+            gap: 24px;
+        }
+
+        .export-footer-logo {
+            width: 45px;
+            height: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 0 0 auto;
+        }
+
+        .export-footer-logo svg {
+            display: block;
+            width: 45px;
+            height: auto;
+            fill: #000000;
+            color: #000000;
+        }
+
+        .export-footer-logo svg * {
+            fill: #000000 !important;
+            stroke: none !important;
+        }
+
+        .export-footer-url {
+            font-size: 18px;
+            line-height: 1.2;
+            font-weight: 700;
+            color: #1f1d1b;
+            margin-left: auto;
+            text-align: right;
+        }
+
+    
+        .export-field-value {
+            font-family: "Waiting for the Sunrise", "Nunito Sans", "Noto Sans JP", sans-serif;
+            font-size: 83px;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            line-height: 1;
+        }
+
+        .export-date-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(46, 44, 42, 0.24);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .export-date-modal.is-open {
+            display: flex;
+        }
+
+        .export-date-dialog {
+            width: min(100%, 420px);
+            max-width: calc(100vw - 48px);
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow: 0 18px 48px rgba(46, 44, 42, 0.12);
+            padding: 22px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .export-date-title {
+            margin: 0 0 8px;
+            font-size: 2rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .export-date-description {
+            margin: 0 0 18px;
+            color: var(--muted);
+        }
+
+        .export-date-input {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            min-height: 52px;
+            height: 52px;
+            border-radius: 16px;
+            border: 1px solid var(--line-strong);
+            background: #fff;
+            color: var(--text);
+            padding: 0 16px;
+            box-sizing: border-box;
+            font: inherit;
+            font-size: 16px;
+            line-height: 52px;
+            text-align: center;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .export-date-input::-webkit-date-and-time-value {
+            min-height: 52px;
+            line-height: 52px;
+            text-align: center;
+        }
+
+        .export-date-input::-webkit-datetime-edit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 52px;
+            padding: 0;
+        }
+
+        .export-date-input::-webkit-datetime-edit-fields-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .export-date-input::-webkit-datetime-edit-year-field,
+        .export-date-input::-webkit-datetime-edit-month-field,
+        .export-date-input::-webkit-datetime-edit-day-field,
+        .export-date-input::-webkit-datetime-edit-text {
+            padding-top: 0;
+            padding-bottom: 0;
+            line-height: 1;
+        }
+
+        .export-date-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 560px) {
+            .export-date-dialog {
+                width: calc(100vw - 32px);
+                max-width: calc(100vw - 32px);
+                padding: 18px;
+            }
+
+            .export-date-input {
+                width: 100%;
+                max-width: 100%;
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .export-date-actions {
+                justify-content: space-between;
+            }
+
+            .export-date-actions .button {
+                flex: 1 1 calc(50% - 5px);
+                min-width: 0;
+            }
+        }
+
+
+    </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body class="has-floating-preview">
+    <main class="page">
+        <div class="wrapper">
+            <section class="hero-card">
+                <div class="hero-head">
+                    <div>
+                        <p class="eyebrow">Design Preview</p>
+                        <h1>プレビュー</h1>
+                        <p class="lead">デザインと3色の組み合わせを選ぶと、プレビューとデザインコードが自動で更新されます。<br>Select a design and a 3-color
+                            combination to automatically update the preview and design code.</p>
+                    </div>
+                </div>
+                <div class="preview-shell">
+                    <div class="preview-meta">
+                        <p class="preview-label">Preview</p>
+                    </div>
+                    <div class="preview" id="previewContainer">
+                        <!-- SVG content will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="hero-footer">
+                    <div class="code-panel">
+                        <div class="code-copy">
+                            <p class="code-caption">Design code</p>
+                            <div class="code-main">
+                                <div class="code-controls">
+                                    <div class="code-value" id="codeDisplay"></div>
+                                    <button id="copyButton" class="button button-primary" type="button">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-actions"><button id="randomButton" class="button button-secondary"
+                                type="button">Random</button></div>
+                    </div>
+                    <div class="staff-controls">
+                        <div class="staff-tools">
+                            <div class="view-toggle"><span class="view-toggle-label">Outline</span><label class="switch"
+                                    for="outlineToggle"><input id="outlineToggle" type="checkbox"
+                                        aria-label="Toggle outline preview"><span class="switch-slider"></span></label>
+                            </div>
+                            <button id="downloadPdfButton" class="icon-button" type="button" aria-label="Download PDF">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 4V14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M8.5 10.5L12 14L15.5 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M5 18.5H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="selectors-inline" aria-label="Design and color selector">
+                <div class="panel selector-panel">
+                    <div class="panel-head">
+                        <h2>Design</h2>
+                    </div>
+                    <p class="panel-description">デザインを選んでください／Please choose a design.</p>
+                    <div class="design-scroll">
+                        <div class="radio-group" id="designGroup">
+                            <!-- Radio buttons for design selection -->
+                        </div>
+                        <p id="dockDescription">★は難易度です。多いほど難しく、時間がかかります。<br>★ indicates difficulty. More stars mean
+                            higher
+                            difficulty and longer completion time.</p>
+                    </div>
+                </div>
+
+                <div class="panel selector-panel color-stack">
+                    <div class="panel-head">
+                        <h2>Color</h2>
+                    </div>
+                    <p class="panel-description">Color 1〜3 をそれぞれ選んでください。／Please choose Color 1–3.</p>
+                    <div class="option-group">
+                        <div class="option-label-row">
+                            <p class="option-label">Color 1</p>
+                        </div>
+                        <div class="color-radio-group" id="colorGroup1">
+                            <!-- Radio buttons for color1 -->
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <div class="option-label-row">
+                            <p class="option-label">Color 2</p>
+                        </div>
+                        <div class="color-radio-group" id="colorGroup2">
+                            <!-- Radio buttons for color2 -->
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <div class="option-label-row">
+                            <p class="option-label">Color 3</p>
+                        </div>
+                        <div class="color-radio-group" id="colorGroup3">
+                            <!-- Radio buttons for color3 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <div class="floating-preview" id="floatingPreview" aria-hidden="true" role="button" tabindex="0" aria-label="ページ上部に戻る">
+        <p class="floating-preview-label">Preview</p>
+        <div class="floating-preview-stage" id="floatingPreviewContainer"></div>
+    </div>
+
+    <div class="export-date-modal" id="exportDateModal" aria-hidden="true">
+        <div class="export-date-dialog" role="dialog" aria-modal="true" aria-labelledby="exportDateTitle">
+            <h2 class="export-date-title" id="exportDateTitle">Dateを入力</h2>
+            <p class="export-date-description">デザインカードに記載する日付を選択してください。</p>
+            <input class="export-date-input" id="exportDateInput" type="date">
+            <div class="export-date-actions">
+                <button id="cancelExportDateButton" class="button button-secondary" type="button">Cancel</button>
+                <button id="confirmExportDateButton" class="button button-primary" type="button">Download</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+
+
+        const CLOTHOID_PATH_D = "M974.304 0.5H2525.7C3063.51 0.500217 3499.5 436.487 3499.5 974.304V2525.7C3499.5 3063.51 3063.51 3499.5 2525.7 3499.5H974.304C436.487 3499.5 0.500217 3063.51 0.5 2525.7V974.304L0.504883 971.154C2.19985 435.835 435.835 2.19985 971.154 0.504883L974.304 0.5Z";
+        const CLOTHOID_VIEWBOX = "0 0 3500 3500";
+
+        const COLORS = [
+            ["01", "#FFFEF1", true], ["02", "#E1C694", true], ["03", "#7B7167", true],
+            ["04", "#FFCA2C", true], ["05", "#FF6600", true], ["06", "#D11111", true],
+            ["07", "#FF9999", true], ["08", "#AFADF7", true], ["09", "#56287E", true],
+            ["10", "#A2DAEF", true], ["11", "#1256AB", true], ["12", "#A5B215", true],
+            ["13", "#3B513D", true], ["14", "#BEBEBE", true], ["15", "#60606A", true],
+            ["16", "#1C1C1C", true]
+        ];
+        const THUMBNAIL_COLOR_IDS = ['15', '01', '14'];
+        const SVG_TEMPLATES = [
+            ['01', 2, '<svg width="100%" height="auto" viewBox="0 0 3500 3500" preserveAspectRatio="xMidYMid meet"><path class="element1 color1" d="M3500 0H0V3500H3500V0Z" /><path class="element2 color2" d="M1600 700H700V2800H1600V700Z"/><path class="element3 color3" fill-rule="evenodd" clip-rule="evenodd" d="M700 1750L2800 700V2800L700 1750Z"/></svg>'],
+            ['02', 2, '<svg width="100%" height="auto" viewBox="0 0 3500 3500" preserveAspectRatio="xMidYMid meet"><path class="element1 color1" d="M3500 0H0V3500H3500V0Z" /><path class="element2 color2" fill-rule="evenodd" clip-rule="evenodd" d="M1150 700C1398.52 700 1600 901.472 1600 1150C1600 1398.53 1398.52 1600 1150 1600C901.48 1600 700 1398.53 700 1150C700 901.47 901.47 700 1150 700ZM2350 700C2598.53 700 2800 901.472 2800 1150C2800 1398.53 2598.53 1600 2350 1600C2101.47 1600 1900 1398.53 1900 1150C1900 901.47 2101.47 700 2350 700ZM1150 1900C1398.52 1900 1600 2101.47 1600 2350C1600 2598.53 1398.52 2800 1150 2800C901.48 2800 700 2598.53 700 2350C700 2101.47 901.47 1900 1150 1900Z"/><path class="element3 color3" d="M2350 2800C2598.53 2800 2800 2598.53 2800 2350C2800 2101.47 2598.53 1900 2350 1900C2101.47 1900 1900 2101.47 1900 2350C1900 2598.53 2101.47 2800 2350 2800Z"/></svg>'],
+            ['03', 1, '<svg width="100%" height="auto" viewBox="0 0 3500 3500" preserveAspectRatio="xMidYMid meet"><path class="element1 color1" d="M3500 0H0V3500H3500V0Z" /><path class="element2 color2" fill-rule="evenodd" clip-rule="evenodd" d="M2600 600H2900V2900H2600V600ZM1267 600H1567V2900H1267V600ZM600 600H900V2900H600V600Z"/><path class="element3 color3" d="M2233 600H1933V2900H2233V600Z"/></svg>'],
+            ['04', 1, '<svg width="100%" height="auto" viewBox="0 0 3500 3500" preserveAspectRatio="xMidYMid meet"><path class="element1 color1" d="M3500 0H0V3500H3500V0Z" /><path class="element2 color2" fill-rule="evenodd" clip-rule="evenodd" d="M700 700H1750V1300L1300 1300.2V2200.44L1750 2200V2800H700V700Z"/><path class="element3 color3" fill-rule="evenodd" clip-rule="evenodd" d="M2800 2800H1750V2200L2200 2199.8V1299.56L1750 1300V700H2800V2800Z"/></svg>'],
+            ['05', 2, '<svg width="100%" height="auto" viewBox="0 0 3500 3500" preserveAspectRatio="xMidYMid meet"><path class="element1 color1" d="M3500 0H0V3500H3500V0Z" /><path class="element2 color2" d="M1750 3000C2440.36 3000 3000 2440.36 3000 1750C3000 1059.64 2440.36 500 1750 500C1059.64 500 500 1059.64 500 1750C500 2440.36 1059.64 3000 1750 3000Z"/><path class="element3 color3" d="M1750 2700C2274.67 2700 2700 2274.67 2700 1750C2700 1225.33 2274.67 800 1750 800C1225.33 800 800 1225.33 800 1750C800 2274.67 1225.33 2700 1750 2700Z"/></svg>'],
+            ['06', 1, '<svg width="100%" height="auto" viewBox="0 0 3500 3500" preserveAspectRatio="xMidYMid meet"><path class="element1 color1" d="M3500 0H0V3500H3500V0Z" /><g class="element2 color2"><path d="M335 0H935V3500H335V0Z" /><path d="M1450 0H2050V3500H1450V0Z" /><path d="M2565 0H3165V3500H2565V0Z" /></g><g class="element3 color3"><path d="M585 0H685V3500H585V0Z" /><path d="M1700 0H1800V3500H1700V0Z" /><path d="M2815 0H2915V3500H2815V0Z" /></g></svg>'],
+            ['07', 3, '<svg width="100%" height="auto" viewBox="0 0 3500 3500" preserveAspectRatio="xMidYMid meet"><path class="element1 color1" d="M3500 0H0V3500H3500V0Z" /><path class="element2 color2" fill-rule="evenodd" clip-rule="evenodd" d="M0 0V583H583V1167H0V1750H583V2333H0V2917H583V3500H1167V2917H1750V3500H2333V2917H2917V3500H3500V0H0ZM2917 583H2333V1167H2917V583ZM2917 1750H2333V2333H2917V1750ZM1750 1750V2333H1167V1750H1750ZM1750 583V1167H1167V583H1750Z"/><g class="element3 color3"><path d="M583 0H1167V583H583V0Z"/><path d="M583 1167H1167V1750H583V1167Z"/><path d="M583 2333H1167V2917H583V2333Z"/><path d="M1750 0H2333V583H1750V0Z"/><path d="M1750 1167H2333V1750H1750V1167Z"/><path d="M1750 2333H2333V2917H1750V2333Z"/><path d="M2917 0H3500V583H2917V0Z"/><path d="M2917 1167H3500V1750H2917V1167Z"/><path d="M2917 2333H3500V2917H2917V2333Z"/></g></svg>'],
+            ['08', 3, '<svg width="100%" height="auto" viewBox="0 0 3500 3500" preserveAspectRatio="xMidYMid meet"><path class="element1 color1" d="M0 3500L3500 3500L3500 0L0.00030598 -0.00030598L0 3500Z" /><path class="element2 color2" fill-rule="evenodd" clip-rule="evenodd" d="M765 1.13212e-05L765 595L1249 595V0L1508 1.13212e-05V595L1992 595V0L2251 1.13212e-05V595L2735 595V0L2994 1.13212e-05V595L3499 595V1593H2994V1907H3499V2905H2994V3500H2735V2905H2251V3500H1992V2905L1508 2905V3500H1249V2905H765L765 3500H506L506 2905H0L8.72479e-05 1907H506V1593H0L8.72479e-05 595L506 595L506 0L765 1.13212e-05ZM765 1907L1249 1907V1593H765V1907ZM1508 1907H1992V1593L1508 1593V1907ZM2251 1907L2735 1907V1593H2251V1907Z"/><g class="element3 color3"><path d="M1249 595H1508V1593H1249V595Z"/><path d="M1249 1907H1508V2905H1249V1907Z"/><path d="M1992 595H2251V1593H1992V595Z"/><path d="M506 595H765V1593H506V595Z"/><path d="M1992 1907H2251V2905H1992V1907Z"/><path d="M506 1907H765V2905H506V1907Z"/><path d="M2735 595H2994V1593H2735V595Z"/><path d="M2735 1907H2994V2905H2735V1907Z"/></g></svg>'],
+            ['09', 3, '<svg width="100%" height="auto" viewBox="0 0 3500 3500" preserveAspectRatio="xMidYMid meet"><path class="element1 color1" d="M3500 0H0V3500H3500V0Z" /><g class="element2 color2"><path d="M1750 0H875V875H1750V0Z"/><path d="M1750 1750H875V2625L3.82474e-05 2625L0 3500H875L875 2625H1750V1750Z"/><path d="M875 875V1750L0 1750L3.82474e-05 875L875 875Z"/><path d="M2625 875V1750L1750 1750V875L2625 875Z"/><path d="M2625 3500V2625L3500 2625V1750L2625 1750V2625L1750 2625L1750 3500H2625Z"/><path d="M2625 0H3500V875L2625 875V0Z"/></g><g class="element3 color3"><path d="M1312.5 0H1750V875H1312.5V0Z"/><path d="M3500 0H3062.5V875H3500V0Z"/><path d="M3500 1750H3062.5V2625H3500V1750Z"/><path d="M1750 1750H1312.5V2625H1750V1750Z"/><path d="M875 1312.5V1750H0L1.91237e-05 1312.5H875Z"/><path d="M875 3500V3062.5H1.91237e-05L0 3500H875Z"/><path d="M2625 1312.5V1750L1750 1750V1312.5H2625Z"/><path d="M2625 3500V3062.5H1750V3500H2625Z"/></g></svg>'],
+            ['10', 3, '<svg width="100%" height="auto" viewBox="0 0 3500 3500" preserveAspectRatio="xMidYMid meet"><path class="element1 color1" d="M3500 0H0V3500H3500V0Z" /><g class="element2 color2"><path d="M3500 3500L3000 3500V0.00030603L3500 0V3500Z"/><path d="M1501 3500L1000 3500L1000 0.000306642L1501 0V3500Z"/><path d="M2501 3500L2001 3500V0.00030603L2501 0V3500Z"/><path d="M500 3500L1.00004 3500L1 0.000305418L500 0L500 3500Z"/></g><g class="element3 color3"><path d="M1.00002 1000L1 500L1501 500V1000L1.00002 1000Z"/><path d="M2001 1000V500L3500 500V1000L2001 1000Z"/><path d="M1 2500L1.00002 3000H1501V2500H1Z"/><path d="M3000 2000V1501H3500V2000H3000Z"/><path d="M-1 1501L-0.999978 2000H500L500 1501H-1Z"/><path d="M2001 3000V2500H3500V3000H2001Z"/><path d="M1000 1501V2000L2501 2000V1501L1000 1501Z"/></g></svg>']
+        ];
+
+        const DesignSimulator = {
+            init() {
+                this.createDesignGroup();
+                this.createColorGroups();
+                this.setInitialState();
+                this.addEventListeners();
+                this.initCopyButton();
+                this.initOutlineToggle();
+                this.initPdfDownloadButton();
+                document.getElementById('randomButton').addEventListener('click', this.randomizeSelection.bind(this));
+            },
+
+            createDesignGroup() {
+                const designGroup = document.getElementById("designGroup");
+                SVG_TEMPLATES.forEach((template, index) => {
+                    const input = document.createElement("input");
+                    input.type = "radio";
+                    input.name = "design";
+                    input.value = template[0];
+                    input.id = `design-${index + 1}`;
+
+                    const label = document.createElement("label");
+                    label.setAttribute("for", `design-${index + 1}`);
+
+                    const thumbnailDiv = document.createElement("div");
+                    thumbnailDiv.className = "thumbnail";
+
+                    const thumbnailSvg = this.createClothoidSVG(template[2], {
+                        outlineMode: false,
+                        className: 'thumbnail-shape-svg'
+                    });
+                    if (thumbnailSvg) {
+                        thumbnailDiv.appendChild(thumbnailSvg);
+                        this.applyColorIdsToContainer(thumbnailDiv, THUMBNAIL_COLOR_IDS);
+                    }
+
+                    const difficultyDiv = document.createElement("div");
+                    difficultyDiv.className = "difficulty";
+                    const difficulty = template[1];
+                    difficultyDiv.innerHTML = '★'.repeat(difficulty) + '☆'.repeat(3 - difficulty);
+
+                    label.appendChild(thumbnailDiv);
+                    label.appendChild(difficultyDiv);
+
+                    designGroup.appendChild(input);
+                    designGroup.appendChild(label);
+                });
+            },
+
+            createColorGroups() {
+                ["colorGroup1", "colorGroup2", "colorGroup3"].forEach((groupId, groupIndex) => {
+                    const colorGroup = document.getElementById(groupId);
+                    COLORS.forEach((color, i) => {
+                        const [id, hex, available] = color;
+                        if (!available) return;
+
+                        const input = document.createElement("input");
+                        input.type = "radio";
+                        input.name = `color${groupIndex + 1}`;
+                        input.value = i;
+                        input.id = `color${groupIndex + 1}-${i + 1}`;
+
+                        const label = document.createElement("label");
+                        label.setAttribute("for", input.id);
+                        label.style.backgroundColor = hex;
+                        if (this.isDarkColor(hex)) {
+                            label.classList.add('dark-chip');
+                        }
+
+                        label.style.setProperty('--swatch-color', hex);
+
+                        const swatch = document.createElement("span");
+                        swatch.className = 'color-swatch';
+
+                        const chip = document.createElement("span");
+                        chip.className = 'color-id';
+                        chip.textContent = id;
+
+                        label.appendChild(swatch);
+                        label.appendChild(chip);
+
+                        colorGroup.appendChild(input);
+                        colorGroup.appendChild(label);
+                    });
+                });
+            },
+
+            isDarkColor(hex) {
+                const normalized = hex.replace('#', '');
+                const value = normalized.length === 3
+                    ? normalized.split('').map(char => char + char).join('')
+                    : normalized;
+                const r = parseInt(value.substring(0, 2), 16);
+                const g = parseInt(value.substring(2, 4), 16);
+                const b = parseInt(value.substring(4, 6), 16);
+                const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                return luminance < 0.45;
+            },
+
+            getColorHexById(colorId) {
+                const match = COLORS.find(color => color[0] === colorId);
+                return match ? match[1] : null;
+            },
+
+            applyColorIdsToContainer(container, colorIds = []) {
+                if (!container) return;
+                ['color1', 'color2', 'color3'].forEach((colorClass, index) => {
+                    const hex = this.getColorHexById(colorIds[index]);
+                    if (!hex) return;
+                    const elements = container.querySelectorAll(`.${colorClass}`);
+                    elements.forEach(element => {
+                        if (element instanceof SVGElement) {
+                            element.setAttribute('fill', hex);
+                        }
+                    });
+                });
+            },
+
+            setInitialState() {
+                const defaultSelections = {
+                    design: '01',
+                    colors: ['15', '01', '14']
+                };
+
+                const urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.has('code')) {
+                    const code = urlParams.get('code');
+                    if (code.length === 8) {
+                        const designIndex = code.substring(0, 2);
+                        const colorIds = [
+                            code.substring(2, 4),
+                            code.substring(4, 6),
+                            code.substring(6, 8)
+                        ];
+                        if (this.isValidCode(designIndex, ...colorIds)) {
+                            document.querySelector(`input[name="design"][value="${designIndex}"]`).checked = true;
+                            colorIds.forEach((colorId, i) => {
+                                const colorIndex = COLORS.findIndex(color => color[0] === colorId);
+                                if (colorIndex !== -1) {
+                                    document.getElementById(`color${i + 1}-${colorIndex + 1}`).checked = true;
+                                }
+                            });
+                            this.updateSVG();
+                            return;
+                        }
+                    }
+                }
+
+                // fallback: パラメータがない or 無効な場合
+                document.querySelector(`input[name="design"][value="${defaultSelections.design}"]`).checked = true;
+                defaultSelections.colors.forEach((colorId, i) => {
+                    const colorIndex = COLORS.findIndex(color => color[0] === colorId);
+                    if (colorIndex !== -1) {
+                        document.getElementById(`color${i + 1}-${colorIndex + 1}`).checked = true;
+                    }
+                });
+                this.updateSVG();
+            },
+
+            isValidCode(designIndex, ...colorIds) {
+                const designExists = SVG_TEMPLATES.some(template => template[0] === designIndex);
+                const colorsExist = colorIds.every(id => COLORS.some(color => color[0] === id));
+                return designExists && colorsExist;
+            },
+
+            randomizeSelection() {
+                // ランダムなデザインを選択
+                const designs = document.querySelectorAll('input[name="design"]');
+                const randomDesign = designs[Math.floor(Math.random() * designs.length)];
+                randomDesign.checked = true;
+                // 各色グループでランダムな色を選択（非表示の選択肢を除外）
+                ['color1', 'color2', 'color3'].forEach(colorName => {
+                    const colors = Array.from(document.querySelectorAll(`input[name="${colorName}"]`))
+                        .filter(input => {
+                            const label = document.querySelector(`label[for="${input.id}"]`);
+                            return window.getComputedStyle(label).display !== 'none';
+                        });
+                    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                    randomColor.checked = true;
+                });
+                this.updateSVG();
+            },
+
+            addEventListeners() {
+                document.getElementById("designGroup").addEventListener("change", this.updateSVG.bind(this));
+                ["colorGroup1", "colorGroup2", "colorGroup3"].forEach(groupId => {
+                    document.getElementById(groupId).addEventListener("change", this.updateColors.bind(this));
+                });
+            },
+
+
+            initOutlineToggle() {
+                const outlineToggle = document.getElementById('outlineToggle');
+                outlineToggle.addEventListener('change', () => {
+                    this.updateAppearance();
+                });
+            },
+
+            isOutlineMode() {
+                const outlineToggle = document.getElementById('outlineToggle');
+                return Boolean(outlineToggle && outlineToggle.checked);
+            },
+
+            updateAppearance() {
+                const rawSVG = this.getCurrentTemplateSVG();
+                if (rawSVG) {
+                    this.renderPreviewSVG(rawSVG);
+                }
+
+                this.updateAllSVGColors();
+
+                if (this.isOutlineMode()) {
+                    this.applyOutlineMode();
+                } else {
+                    this.resetOutlineMode();
+                    this.updateAllSVGColors();
+                }
+            },
+
+            resetOutlineMode() {
+                const preview = document.getElementById('previewContainer');
+                if (!preview) return;
+                preview.classList.remove('is-outline');
+
+                const stageSvg = preview.querySelector('.preview-stage-svg');
+                if (stageSvg) {
+                    const outerStroke = stageSvg.querySelector('.outline-frame-stroke');
+                    if (outerStroke) outerStroke.remove();
+                    const outerFill = stageSvg.querySelector('.outline-frame-fill');
+                    if (outerFill) outerFill.remove();
+                }
+
+                const targets = preview.querySelectorAll('svg [class*="color"], svg [class*="color"] *');
+                targets.forEach(element => {
+                    if (element instanceof SVGElement) {
+                        element.removeAttribute('stroke');
+                        element.removeAttribute('stroke-width');
+                        element.removeAttribute('stroke-linejoin');
+                        element.removeAttribute('stroke-linecap');
+                        element.removeAttribute('vector-effect');
+                        element.removeAttribute('fill');
+                    }
+                });
+            },
+
+            applyOutlineMode() {
+                const preview = document.getElementById('previewContainer');
+                if (!preview) return;
+                preview.classList.add('is-outline');
+
+                const stageSvg = preview.querySelector('.preview-stage-svg');
+                const strokeColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#2e2c2a';
+
+                if (stageSvg && !stageSvg.querySelector('.outline-frame-fill')) {
+                    const frameFill = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    frameFill.setAttribute('class', 'outline-frame-fill');
+                    frameFill.setAttribute('d', CLOTHOID_PATH_D);
+
+                    frameFill.setAttribute('fill', '#ffffff');
+                    stageSvg.insertBefore(frameFill, stageSvg.firstChild.nextSibling);
+
+                    const frameStroke = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    frameStroke.setAttribute('class', 'outline-frame-stroke');
+                    frameStroke.setAttribute('d', CLOTHOID_PATH_D);
+
+                    frameStroke.setAttribute('fill', 'none');
+                    frameStroke.setAttribute('stroke', strokeColor);
+                    frameStroke.setAttribute('stroke-width', '2');
+                    frameStroke.setAttribute('style', 'stroke-alignment: inner;');
+                    frameStroke.setAttribute('stroke-linejoin', 'round');
+                    frameStroke.setAttribute('vector-effect', 'non-scaling-stroke');
+                    stageSvg.insertBefore(frameStroke, stageSvg.firstChild.nextSibling.nextSibling);
+                }
+
+                const allTargets = preview.querySelectorAll('.color1, .color1 *, .color2, .color2 *, .color3, .color3 *');
+                allTargets.forEach(element => {
+                    if (element instanceof SVGElement) {
+                        element.setAttribute('fill', '#ffffff');
+                        element.removeAttribute('stroke');
+                        element.removeAttribute('stroke-width');
+                        element.removeAttribute('stroke-linejoin');
+                        element.removeAttribute('stroke-linecap');
+                        element.removeAttribute('vector-effect');
+                    }
+                });
+
+                const innerTargets = preview.querySelectorAll('.element2, .element2 *, .element3, .element3 *');
+                innerTargets.forEach(element => {
+                    if (element instanceof SVGElement) {
+                        element.setAttribute('fill', '#ffffff');
+                        element.setAttribute('stroke', strokeColor);
+                        element.setAttribute('stroke-width', '2');
+                        element.setAttribute('stroke-linejoin', 'round');
+                        element.setAttribute('stroke-linecap', 'round');
+                        element.setAttribute('vector-effect', 'non-scaling-stroke');
+                    }
+                });
+            },
+
+
+            createClothoidSVG(rawSVG, options = {}) {
+                const { outlineMode = false, className = "" } = options;
+                const parser = new DOMParser();
+                const parsed = parser.parseFromString(rawSVG, 'image/svg+xml');
+                const sourceSvg = parsed.querySelector('svg');
+                if (!sourceSvg) return null;
+
+                const shapeId = `clothoidClip-${Math.random().toString(36).slice(2, 10)}`;
+                const sourceInner = sourceSvg.innerHTML;
+
+                const stageSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                stageSvg.setAttribute('width', '100%');
+                stageSvg.setAttribute('height', 'auto');
+                stageSvg.setAttribute('viewBox', CLOTHOID_VIEWBOX);
+                stageSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+                if (className) stageSvg.setAttribute('class', className);
+                stageSvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+
+                const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+                const clipPath = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+                clipPath.setAttribute('id', shapeId);
+                clipPath.setAttribute('clipPathUnits', 'userSpaceOnUse');
+
+                const clipPathShape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                clipPathShape.setAttribute('d', CLOTHOID_PATH_D);
+
+                clipPath.appendChild(clipPathShape);
+                defs.appendChild(clipPath);
+                stageSvg.appendChild(defs);
+
+                if (outlineMode) {
+                    const frameFill = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    frameFill.setAttribute('class', 'outline-frame-fill');
+                    frameFill.setAttribute('d', CLOTHOID_PATH_D);
+
+                    frameFill.setAttribute('fill', '#ffffff');
+                    stageSvg.appendChild(frameFill);
+
+                    const frameStroke = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    frameStroke.setAttribute('class', 'outline-frame-stroke');
+                    frameStroke.setAttribute('d', CLOTHOID_PATH_D);
+
+                    frameStroke.setAttribute('fill', 'none');
+                    frameStroke.setAttribute('stroke', getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#2e2c2a');
+                    frameStroke.setAttribute('stroke-width', '4');
+                    frameStroke.setAttribute('style', 'stroke-alignment: inner;');
+                    frameStroke.setAttribute('stroke-linejoin', 'round');
+                    frameStroke.setAttribute('vector-effect', 'non-scaling-stroke');
+                    stageSvg.appendChild(frameStroke);
+                }
+
+                const clippedGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                clippedGroup.setAttribute('clip-path', `url(#${shapeId})`);
+                clippedGroup.innerHTML = sourceInner;
+                stageSvg.appendChild(clippedGroup);
+
+                return stageSvg;
+            },
+
+            applyColorsToContainer(container) {
+                if (!container) return;
+                const colorClasses = ['color1', 'color2', 'color3'];
+                const selectedColors = colorClasses.map((_, i) =>
+                    COLORS[document.querySelector(`input[name="color${i + 1}"]:checked`).value][1]
+                );
+
+                colorClasses.forEach((colorClass, i) => {
+                    const elements = container.querySelectorAll(`.${colorClass}`);
+                    elements.forEach(element => {
+                        if (element instanceof SVGElement) {
+                            element.setAttribute('fill', selectedColors[i]);
+                        }
+                    });
+                });
+            },
+
+            renderPreviewSVG(rawSVG) {
+                const previewContainer = document.getElementById('previewContainer');
+                if (!previewContainer) return;
+                const stageSvg = this.createClothoidSVG(rawSVG, {
+                    outlineMode: this.isOutlineMode(),
+                    className: 'preview-stage-svg'
+                });
+                if (!stageSvg) {
+                    previewContainer.innerHTML = rawSVG;
+                    this.syncFloatingPreview(rawSVG);
+                    return;
+                }
+                previewContainer.innerHTML = '';
+                previewContainer.appendChild(stageSvg);
+                this.syncFloatingPreview(rawSVG);
+            },
+
+
+            getCurrentTemplateSVG() {
+                const selectedDesign = document.querySelector('input[name="design"]:checked');
+                if (!selectedDesign) return null;
+                const designIndex = SVG_TEMPLATES.findIndex(template => template[0] === selectedDesign.value);
+                if (designIndex === -1) return null;
+                return SVG_TEMPLATES[designIndex][2];
+            },
+
+
+            syncFloatingPreview(rawSVG = null) {
+                const floatingContainer = document.getElementById('floatingPreviewContainer');
+                if (!floatingContainer) return;
+
+                const sourceSVG = rawSVG || this.getCurrentTemplateSVG();
+                if (!sourceSVG) {
+                    floatingContainer.innerHTML = '';
+                    return;
+                }
+
+                const stageSvg = this.createClothoidSVG(sourceSVG, {
+                    outlineMode: false,
+                    className: 'floating-preview-svg'
+                });
+
+                if (!stageSvg) {
+                    floatingContainer.innerHTML = sourceSVG;
+                } else {
+                    floatingContainer.innerHTML = '';
+                    floatingContainer.appendChild(stageSvg);
+                }
+
+                this.applyColorsToContainer(floatingContainer);
+            },
+
+            updateFloatingPreviewVisibility() {
+                const previewShell = document.querySelector('.preview-shell');
+                const floatingPreview = document.getElementById('floatingPreview');
+                if (!previewShell || !floatingPreview) return;
+
+                const rect = previewShell.getBoundingClientRect();
+                const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+                const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+                const isCompletelyOutOfView = rect.bottom <= 0 || rect.top >= viewportHeight || rect.right <= 0 || rect.left >= viewportWidth;
+
+                floatingPreview.classList.toggle('is-visible', isCompletelyOutOfView);
+                floatingPreview.setAttribute('aria-hidden', String(!isCompletelyOutOfView));
+            },
+
+            initFloatingPreview() {
+                const previewShell = document.querySelector('.preview-shell');
+                if (!previewShell) return;
+
+                const handleVisibility = () => this.updateFloatingPreviewVisibility();
+
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver(() => {
+                        handleVisibility();
+                    }, {
+                        threshold: [0]
+                    });
+                    observer.observe(previewShell);
+                }
+
+                window.addEventListener('scroll', handleVisibility, { passive: true });
+                window.addEventListener('resize', handleVisibility);
+                handleVisibility();
+                this.syncFloatingPreview();
+            },
+
+            initCopyButton() {
+                const copyButton = document.getElementById('copyButton');
+                copyButton.addEventListener('click', () => {
+                    const codeDisplay = document.getElementById('codeDisplay');
+                    navigator.clipboard.writeText(codeDisplay.textContent).then(() => {
+                        copyButton.textContent = '✓';
+                        setTimeout(() => {
+                            copyButton.textContent = 'Copy';
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy: ', err);
+                    });
+                });
+            },
+
+            updateSVG() {
+                const selectedDesign = document.querySelector('input[name="design"]:checked');
+                if (selectedDesign) {
+                    const designValue = selectedDesign.value;
+                    const designIndex = SVG_TEMPLATES.findIndex(template => template[0] === designValue);
+                    if (designIndex !== -1) {
+                        this.renderPreviewSVG(SVG_TEMPLATES[designIndex][2]);
+                        this.updateColors();
+                    }
+                }
+            },
+
+            updateAllSVGColors() {
+                this.applyColorsToContainer(document.getElementById('previewContainer'));
+                this.applyColorsToContainer(document.getElementById('floatingPreviewContainer'));
+                document.querySelectorAll('#designGroup .thumbnail').forEach(thumbnail => {
+                    this.applyColorsToContainer(thumbnail);
+                });
+            },
+            updateColors() {
+                this.updateAppearance();
+
+                const designIndex = document.querySelector('input[name="design"]:checked').value;
+                const colorIndices = [1, 2, 3].map(i => document.querySelector(`input[name="color${i}"]:checked`).value);
+                const code = designIndex + colorIndices.map(i => COLORS[i][0]).join('');
+                document.getElementById("codeDisplay").textContent = code;
+                this.updateURL(code);
+            },
+
+            updateURL(code) {
+                const newURL = `${window.location.origin}${window.location.pathname}?code=${code}`;
+                window.history.replaceState({}, '', newURL);
+            },
+
+            initPdfDownloadButton() {
+                const downloadButton = document.getElementById('downloadPdfButton');
+                const modal = document.getElementById('exportDateModal');
+                const dateInput = document.getElementById('exportDateInput');
+                const confirmButton = document.getElementById('confirmExportDateButton');
+                const cancelButton = document.getElementById('cancelExportDateButton');
+                if (!downloadButton || !modal || !dateInput || !confirmButton || !cancelButton) return;
+
+                const originalLabel = downloadButton.getAttribute('aria-label') || 'Download PDF';
+
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                dateInput.value = `${yyyy}-${mm}-${dd}`;
+
+                const openModal = () => {
+                    modal.classList.add('is-open');
+                    modal.setAttribute('aria-hidden', 'false');
+                    window.requestAnimationFrame(() => dateInput.focus());
+                };
+
+                const closeModal = () => {
+                    modal.classList.remove('is-open');
+                    modal.setAttribute('aria-hidden', 'true');
+                };
+
+                downloadButton.addEventListener('click', () => {
+                    openModal();
+                });
+
+                cancelButton.addEventListener('click', () => {
+                    closeModal();
+                });
+
+                modal.addEventListener('click', (event) => {
+                    if (event.target === modal) {
+                        closeModal();
+                    }
+                });
+
+                dateInput.addEventListener('keydown', async (event) => {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        confirmButton.click();
+                    }
+                });
+
+                confirmButton.addEventListener('click', async () => {
+                    if (!dateInput.value) {
+                        dateInput.focus();
+                        return;
+                    }
+
+                    try {
+                        closeModal();
+                        downloadButton.classList.add('is-loading');
+                        downloadButton.setAttribute('aria-label', 'Generating PDF');
+                        await this.downloadCurrentSelectionAsPDF(dateInput.value);
+                    } catch (error) {
+                        console.error('Failed to generate PDF:', error);
+                        alert('PDFの生成に失敗しました。もう一度お試しください。');
+                    } finally {
+                        downloadButton.classList.remove('is-loading');
+                        downloadButton.setAttribute('aria-label', originalLabel);
+                    }
+                });
+            },
+
+            getCurrentSelectionData() {
+                const selectedDesign = document.querySelector('input[name="design"]:checked');
+                const selectedColorInputs = [1, 2, 3].map(index => document.querySelector(`input[name="color${index}"]:checked`));
+                if (!selectedDesign || selectedColorInputs.some(input => !input)) {
+                    return null;
+                }
+
+                const template = SVG_TEMPLATES.find(item => item[0] === selectedDesign.value);
+                const colorIds = selectedColorInputs.map(input => COLORS[Number(input.value)][0]);
+                const colorHexes = selectedColorInputs.map(input => COLORS[Number(input.value)][1]);
+
+                return {
+                    designId: selectedDesign.value,
+                    difficulty: template ? template[1] : null,
+                    code: document.getElementById('codeDisplay')?.textContent?.trim() || '',
+                    colorIds,
+                    colorHexes,
+                    rawSVG: template ? template[2] : null
+                };
+            },
+
+            getFormattedExportDate(inputValue) {
+                if (!inputValue) return '';
+                const parsed = new Date(`${inputValue}T00:00:00`);
+                if (Number.isNaN(parsed.getTime())) return '';
+                return `${parsed.getFullYear()}.${parsed.getMonth() + 1}.${parsed.getDate()}`;
+            },
+
+            createPdfPreviewSVG(rawSVG, colorIds) {
+                const stageSvg = this.createClothoidSVG(rawSVG, {
+                    outlineMode: false,
+                    className: 'pdf-export-svg'
+                });
+                if (!stageSvg) return null;
+                this.applyColorIdsToContainer(stageSvg, colorIds);
+
+                const clippedGroup = stageSvg.querySelector('g[clip-path]');
+                if (clippedGroup) {
+                    const mirrorGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                    mirrorGroup.setAttribute('transform', 'translate(3500 0) scale(-1 1)');
+                    while (clippedGroup.firstChild) {
+                        mirrorGroup.appendChild(clippedGroup.firstChild);
+                    }
+                    clippedGroup.appendChild(mirrorGroup);
+                }
+
+                return stageSvg;
+            },
+
+            createPdfPreviewImage(rawSVG, colorIds) {
+                const stageSvg = this.createPdfPreviewSVG(rawSVG, colorIds);
+                if (!stageSvg) return null;
+                stageSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+                stageSvg.setAttribute('width', '570');
+                stageSvg.setAttribute('height', '570');
+                stageSvg.setAttribute('viewBox', CLOTHOID_VIEWBOX);
+                stageSvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                const serialized = new XMLSerializer().serializeToString(stageSvg);
+                const encoded = btoa(unescape(encodeURIComponent(serialized)));
+                return `data:image/svg+xml;base64,${encoded}`;
+            },
+
+            appendPdfOnlyFrameStroke(svgRoot) {
+                if (!svgRoot) return;
+                const existing = svgRoot.querySelector('.pdf-frame-stroke');
+                if (existing) existing.remove();
+                const frameStroke = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                frameStroke.setAttribute('class', 'pdf-frame-stroke');
+                frameStroke.setAttribute('d', CLOTHOID_PATH_D);
+                frameStroke.setAttribute('fill', 'none');
+                frameStroke.setAttribute('stroke', '#8f877f');
+                frameStroke.setAttribute('stroke-opacity', '0.72');
+                frameStroke.setAttribute('stroke-width', '1');
+                frameStroke.setAttribute('stroke-linejoin', 'round');
+                frameStroke.setAttribute('vector-effect', 'non-scaling-stroke');
+                svgRoot.appendChild(frameStroke);
+            },
+
+            async loadExportLogoMarkup() {
+                if (this._exportLogoMarkup !== undefined) return this._exportLogoMarkup;
+                try {
+                    const response = await fetch('logo.svg', { cache: 'no-store' });
+                    if (!response.ok) throw new Error('logo.svg could not be loaded');
+                    const svgText = await response.text();
+                    this._exportLogoMarkup = svgText;
+                } catch (error) {
+                    console.warn(error);
+                    this._exportLogoMarkup = '';
+                }
+                return this._exportLogoMarkup;
+            },
+
+            applyLogoToContainer(container, logoMarkup) {
+                if (!container || !logoMarkup) return;
+                container.innerHTML = logoMarkup;
+                const svg = container.querySelector('svg');
+                if (!svg) return;
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.setAttribute('width', '60');
+                svg.setAttribute('height', 'auto');
+                svg.setAttribute('preserveAspectRatio', 'xMinYMid meet');
+                svg.style.width = '60px';
+                svg.style.height = 'auto';
+                svg.style.fill = '#000000';
+                svg.style.color = '#000000';
+                svg.querySelectorAll('*').forEach((node) => {
+                    if (!(node instanceof SVGElement)) return;
+                    node.setAttribute('fill', '#000000');
+                    if (node.hasAttribute('stroke')) node.setAttribute('stroke', 'none');
+                    node.style.fill = '#000000';
+                    node.style.stroke = 'none';
+                });
+            },
+
+            buildExportCard(selection, exportDate, logoMarkup = '') {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'export-card-render';
+
+                const card = document.createElement('div');
+                card.className = 'export-card-sheet';
+
+                const top = document.createElement('div');
+                top.className = 'export-card-top';
+                top.innerHTML = `
+                    <div class="export-field">
+                        <p class="export-field-label">Date</p>
+                        <div class="export-field-value">${this.getFormattedExportDate(exportDate)}</div>
+                    </div>
+                    <div class="export-field">
+                        <p class="export-field-label">Design Code</p>
+                        <div class="export-field-value">${selection.code}</div>
+                    </div>
+                `;
+
+                const options = document.createElement('div');
+                options.className = 'export-card-options';
+
+                const createCheckboxIcon = () => {
+                    const icon = document.createElement('span');
+                    icon.className = 'material-icons';
+                    icon.setAttribute('aria-hidden', 'true');
+                    icon.textContent = 'check_box_outline_blank';
+                    return icon;
+                };
+
+                const createOptionGroup = (title, items) => {
+                    const group = document.createElement('div');
+                    group.className = 'export-option-group';
+
+                    const heading = document.createElement('p');
+                    heading.className = 'export-option-title';
+                    heading.textContent = title;
+                    group.appendChild(heading);
+
+                    const list = document.createElement('div');
+                    list.className = 'export-option-list';
+
+                    items.forEach((item) => {
+                        const row = document.createElement('div');
+                        row.className = 'export-option-row';
+                        row.appendChild(createCheckboxIcon());
+
+                        const text = document.createElement('span');
+                        text.textContent = item;
+                        row.appendChild(text);
+                        list.appendChild(row);
+                    });
+
+                    group.appendChild(list);
+                    return group;
+                };
+
+                options.appendChild(createOptionGroup('Material', ['WOOL', 'COTTON', 'ACRYLIC', 'OTHER（　　　　　　）']));
+                options.appendChild(createOptionGroup('Finishing', ['STITCHING', 'TAPESTRY', 'OTHER（　　　　　　）']));
+
+                const previewSection = document.createElement('div');
+                previewSection.className = 'export-card-preview';
+                const previewFrame = document.createElement('div');
+                previewFrame.className = 'export-preview-frame';
+                const previewSvg = this.createPdfPreviewSVG(selection.rawSVG, selection.colorIds);
+                if (previewSvg) {
+                    this.appendPdfOnlyFrameStroke(previewSvg);
+                    previewSvg.setAttribute('class', 'pdf-export-svg');
+                    previewSvg.setAttribute('width', '100%');
+                    previewSvg.setAttribute('height', '100%');
+                    previewSvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    previewFrame.appendChild(previewSvg);
+                }
+                previewSection.appendChild(previewFrame);
+
+                const bottom = document.createElement('div');
+                bottom.className = 'export-card-bottom';
+
+                const colorColumn = document.createElement('div');
+                colorColumn.innerHTML = '<p class="export-bottom-title">Color</p>';
+                const colorStack = document.createElement('div');
+                colorStack.className = 'export-color-stack';
+                selection.colorIds.forEach((colorId, index) => {
+                    const chip = document.createElement('div');
+                    chip.className = 'export-color-chip';
+                    chip.style.background = selection.colorHexes[index];
+                    chip.innerHTML = `<span class="export-color-chip-inner">${colorId}</span>`;
+                    colorStack.appendChild(chip);
+                });
+                colorColumn.appendChild(colorStack);
+
+                const weightColumn = document.createElement('div');
+                weightColumn.innerHTML = '<p class="export-bottom-title">Weight</p>';
+                const weightStack = document.createElement('div');
+                weightStack.className = 'export-weight-stack';
+                for (let i = 0; i < 3; i += 1) {
+                    const line = document.createElement('div');
+                    line.className = 'export-line-row';
+                    weightStack.appendChild(line);
+                }
+                weightColumn.appendChild(weightStack);
+
+                const totalColumn = document.createElement('div');
+                totalColumn.innerHTML = '<p class="export-bottom-title">TOTAL</p>';
+                const totalStack = document.createElement('div');
+                totalStack.className = 'export-total-stack';
+                for (let i = 0; i < 3; i += 1) {
+                    const line = document.createElement('div');
+                    line.className = 'export-line-row';
+                    totalStack.appendChild(line);
+                }
+                totalColumn.appendChild(totalStack);
+
+                bottom.appendChild(colorColumn);
+                bottom.appendChild(weightColumn);
+                bottom.appendChild(totalColumn);
+
+                const footer = document.createElement('div');
+                footer.className = 'export-footer';
+                const logoSlot = document.createElement('div');
+                logoSlot.className = 'export-footer-logo';
+                footer.appendChild(logoSlot);
+
+                const footerUrl = document.createElement('div');
+                footerUrl.className = 'export-footer-url';
+                footerUrl.textContent = 'https://www.neutuft.jp';
+                footer.appendChild(footerUrl);
+
+                this.applyLogoToContainer(logoSlot, logoMarkup);
+
+                card.appendChild(top);
+                card.appendChild(options);
+                card.appendChild(previewSection);
+                card.appendChild(bottom);
+                card.appendChild(footer);
+                wrapper.appendChild(card);
+
+                return wrapper;
+            },
+
+            async downloadCurrentSelectionAsPDF(exportDate) {
+                const selection = this.getCurrentSelectionData();
+                if (!selection || !selection.rawSVG) {
+                    throw new Error('Current selection could not be resolved.');
+                }
+
+                const { jsPDF } = window.jspdf || {};
+                if (!jsPDF) {
+                    throw new Error('jsPDF is not available.');
+                }
+                if (typeof window.html2canvas !== 'function') {
+                    throw new Error('html2canvas is not available.');
+                }
+
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+
+                const logoMarkup = await this.loadExportLogoMarkup();
+                const exportCard = this.buildExportCard(selection, exportDate, logoMarkup);
+                document.body.appendChild(exportCard);
+
+                await new Promise(resolve => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)));
+
+                const exportImages = Array.from(exportCard.querySelectorAll('img'));
+                await Promise.all(exportImages.map((img) => new Promise((resolve) => {
+                    if (img.complete) {
+                        resolve();
+                        return;
+                    }
+                    img.addEventListener('load', resolve, { once: true });
+                    img.addEventListener('error', resolve, { once: true });
+                })));
+
+                const exportCardSheet = exportCard.querySelector('.export-card-sheet') || exportCard;
+                const canvas = await window.html2canvas(exportCardSheet, {
+                    backgroundColor: '#ffffff',
+                    scale: 2,
+                    width: exportCardSheet.offsetWidth,
+                    height: exportCardSheet.offsetHeight,
+                    useCORS: true,
+                    logging: false,
+                    removeContainer: true
+                });
+
+                exportCard.remove();
+
+                const imageDataUrl = canvas.toDataURL('image/png', 1.0);
+                const pdf = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a6'
+                });
+
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                pdf.setFillColor(255, 255, 255);
+                pdf.rect(0, 0, pageWidth, pageHeight, 'F');
+                pdf.addImage(imageDataUrl, 'PNG', 0, 0, pageWidth, pageHeight, undefined, 'FAST');
+
+                const safeDate = String(exportDate || '').replace(/[^0-9]/g, '') || 'undated';
+                const filename = `${safeDate}-${selection.code}.pdf`;
+                pdf.save(filename);
+            },
+
+            hexToRgb(hex) {
+                const normalized = String(hex || '').replace('#', '');
+                const value = normalized.length === 3
+                    ? normalized.split('').map(char => char + char).join('')
+                    : normalized;
+                return {
+                    r: parseInt(value.substring(0, 2), 16) || 0,
+                    g: parseInt(value.substring(2, 4), 16) || 0,
+                    b: parseInt(value.substring(4, 6), 16) || 0
+                };
+            }
+        };
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+            DesignSimulator.init();
+            DesignSimulator.initFloatingPreview();
+        });
+
+
+        const floatingPreview = document.getElementById('floatingPreview');
+
+        function scrollToPageTop(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        if (floatingPreview) {
+            floatingPreview.addEventListener('click', scrollToPageTop, true);
+            floatingPreview.addEventListener('pointerup', scrollToPageTop, true);
+            floatingPreview.addEventListener('touchend', scrollToPageTop, { passive: false, capture: true });
+            floatingPreview.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    scrollToPageTop(event);
+                }
+            });
+        }
+
+    </script>
+</body>
+
+</html>

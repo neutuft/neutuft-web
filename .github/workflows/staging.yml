@@ -38,3 +38,14 @@ jobs:
           target: www
           projectId: neutuft-web
       - run: echo "Test URL ${{ steps.deploy.outputs.details_url }}"
+      - name: Deploy to the test channel (simulator, redirects only)
+        id: deploy-simulator
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: test
+          expires: 30d
+          target: simulator
+          projectId: neutuft-web
+      - run: echo "Simulator redirect test URL ${{ steps.deploy-simulator.outputs.details_url }}"
