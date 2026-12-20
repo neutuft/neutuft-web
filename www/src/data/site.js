@@ -29,7 +29,7 @@ export const footer = {
 
 export const line = 'https://lin.ee/ZUmjWSy';
 export const lineId = '@638sysgp';
-export const simulator = 'https://neutuft-web.web.app/clothoid.html';
+export const simulator = '/simulator/clothoid';
 export const email = 'info@neutuft.jp';
 
 export const venue = {

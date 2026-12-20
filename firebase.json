@@ -125,6 +125,22 @@
           "type": 301
         }
       ]
+    },
+    {
+      "target": "simulator",
+      "public": "simulator-redirect/public",
+      "redirects": [
+        {
+          "source": "/",
+          "destination": "https://www.neutuft.jp/simulator/clothoid",
+          "type": 301
+        },
+        {
+          "source": "/:path*",
+          "destination": "https://www.neutuft.jp/simulator/:path*",
+          "type": 301
+        }
+      ]
     }
   ]
 }

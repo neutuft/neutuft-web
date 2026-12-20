@@ -1,4 +1,5 @@
 # Builds the sites and deploys them to Firebase Hosting.
+# Sites: www (www.neutuft.jp), works (biz.neutuft.jp), simulator (neutuft-web.web.app, 301 to www.neutuft.jp/simulator).
 # Runs on: push to main, microCMS webhook (repository_dispatch "microcms-update"), daily at 05:00 JST, or by hand.
 # Needs repository secrets: FIREBASE_SERVICE_ACCOUNT, MICROCMS_SERVICE_DOMAIN, MICROCMS_API_KEY.
 # Until FIREBASE_SERVICE_ACCOUNT is set, the deploy step is skipped and only the build runs.
@@ -46,6 +47,15 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: live
           target: works
+          projectId: neutuft-web
+      - name: Deploy to Firebase Hosting (simulator, redirects only)
+        if: ${{ env.HAS_FIREBASE == 'true' }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          target: simulator
           projectId: neutuft-web
     env:
       HAS_FIREBASE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}

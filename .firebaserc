@@ -2,7 +2,7 @@
   "projects": { "default": "neutuft-web" },
   "targets": {
     "neutuft-web": {
-      "hosting": { "www": ["neutuft"], "works": ["neutuft-works"] }
+      "hosting": { "www": ["neutuft"], "works": ["neutuft-works"], "simulator": ["neutuft-web"] }
     }
   }
 }
