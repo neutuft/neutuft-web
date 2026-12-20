@@ -5,6 +5,7 @@
   "scripts": {
     "ds": "node scripts/build-tokens.mjs && node scripts/sync-ds.mjs",
     "dev": "npm run ds && npm --prefix www run dev",
-    "build": "npm run ds && npm --prefix www run build"
+    "build": "npm run ds && npm --prefix www run build",
+    "templates": "node scripts/build-templates.mjs"
   }
 }
