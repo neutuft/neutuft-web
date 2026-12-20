@@ -208,6 +208,13 @@ def main():
         (OUT / "templates" / sub).mkdir(parents=True)
         for fn in files:
             shutil.copy(ROOT / "templates" / sub / fn, OUT / "templates" / sub / fn)
+    # biz は cleanUrls・trailingSlash:false なので …/slides/index.html は …/slides に転送され、
+    # 相対の deck.css が /design-assets/templates/deck.css を指して読めなくなる。絶対パスに書き換える
+    deck = OUT / "templates" / "slides" / "deck.css"
+    sp = OUT / "templates" / "slides" / "index.html"
+    st = sp.read_text(encoding="utf-8")
+    assert 'href="deck.css"' in st
+    sp.write_text(st.replace('href="deck.css"', f'href="{A}/templates/slides/deck.css?v={hashlib.md5(deck.read_bytes()).hexdigest()[:8]}"'), encoding="utf-8")
     shutil.copy(ROOT / "design-system" / "bundle.css", OUT / "ds" / "bundle.css")  # このブランチの原本を使う
     subprocess.run(["node", str(ROOT / "scripts" / "build-tokens.mjs")], check=True, capture_output=True)
     shutil.copy(ROOT / "design-system" / "tokens.css", OUT / "ds" / "tokens.css")
@@ -279,7 +286,6 @@ def main():
     (PUB / "design.html").write_text(render(reg, samples, comps, tokens), encoding="utf-8")
     n = sum(len(v) for v in samples.values())
     # CDN キャッシュ対策：bundle.css / tokens.css に内容のハッシュを付ける
-    import hashlib
     for css in ("bundle.css", "tokens.css"):
         cp = OUT / "ds" / css
         if cp.exists():
@@ -515,8 +521,9 @@ def render(reg, samples, comps, tokens):
 
     # ---- 基本デザイン ----
     out.append(h2("foundations", "基本デザイン"))
-    # テーマは tokens.json の themes から順に並べる（Paper を先頭に。3テーマ以上に対応：2026-12-20）
-    themes = sorted(tokens["color"]["themes"], key=lambda th: th["id"] != "paper")
+    # テーマは tokens.json の themes から並べる（3テーマ以上に対応：2026-12-20）
+    _order = {"neutral": 0, "paper": 1, "olive": 2}  # Neutral を先頭（初期表示）に：2026-12-20
+    themes = sorted(tokens["color"]["themes"], key=lambda th: _order.get(th["id"], 9))
     theme_label = lambda th: re.sub(r"^.*（(.+)）$", r"\1", th["name"])
     out.append(h3("mode", "モード"))
     out.append(f'<div class="dg-text">{md(sec["モード"])}<p>「コンポーネント」の各見本は、タブでテーマを切り替えて確認できます。</p></div>')
@@ -619,7 +626,7 @@ def render(reg, samples, comps, tokens):
             tabs = '<div class="mod-tabs" role="tablist" aria-label="テーマ">' + "".join(
                 f'<button type="button" role="tab" data-mode="{th["id"]}" aria-selected="{str(i == 0).lower()}">{esc(theme_label(th))}</button>'
                 for i, th in enumerate(themes)) + '</div>'
-            out.append(f'<article class="mod" id="{m["id"]}" data-mode="paper"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
+            out.append(f'<article class="mod" id="{m["id"]}" data-mode="{themes[0]["id"]}"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
 
     # ---- 資料の型（スライドとA4の見本。正本は templates/：2026-12-20） ----
