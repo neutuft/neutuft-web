@@ -8,7 +8,8 @@ www.neutuft.jp と biz.neutuft.jp のソース。Firebase Hosting に置く静�
 | `styleguide/` | デザインシステムのガイドライン（`ds-README.md`）、コンポーネントID一覧（`modules.json`）、スタイルガイドのページを作る `build.py` |
 | `www/` | www.neutuft.jp（Astro）。おしらせとプロジェクトはビルド時に microCMS から取り込む |
 | `works/public/` | biz.neutuft.jp（事業案内の1ページ、静的HTML）。公開は保留中 |
-| `scripts/` | tokens.json から tokens.css を作る（`works/public/css/tokens.css` にも書き出す）、デザインシステムを www に写す |
+| `templates/` | スライドとA4ドキュメントのレイアウト見本の正本。サイトには公開しない（`templates/README.md`） |
+| `scripts/` | tokens.json から tokens.css を作る（`works/public/css/tokens.css` にも書き出す）、デザインシステムを www に写す、資料の見本に値を書き出す（`npm run templates`） |
 
 ## 手元で動かす
 
