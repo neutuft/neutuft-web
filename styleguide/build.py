@@ -510,16 +510,19 @@ def render(reg, samples, comps, tokens):
 
     # ---- 基本デザイン ----
     out.append(h2("foundations", "基本デザイン"))
-    themes = tokens["color"]["themes"]
+    # テーマは tokens.json の themes から順に並べる（Paper を先頭に。3テーマ以上に対応：2026-12-20）
+    themes = sorted(tokens["color"]["themes"], key=lambda th: th["id"] != "paper")
+    theme_label = lambda th: re.sub(r"^.*（(.+)）$", r"\1", th["name"])
     out.append(h3("mode", "モード"))
-    out.append(f'<div class="dg-text">{md(sec["モード"])}<p>「コンポーネント」の各見本は、タブでライト／ダークを切り替えて確認できます。</p></div>')
+    out.append(f'<div class="dg-text">{md(sec["モード"])}<p>「コンポーネント」の各見本は、タブでテーマを切り替えて確認できます。</p></div>')
     out.append(h3("color", "カラー"))
-    out.append(f'<div class="dg-text">{md(sec["色"])}<p>左列がライトモード、右列がダークモードの値です。</p></div>')
+    cols = "、".join(theme_label(th) for th in themes)
+    out.append(f'<div class="dg-text">{md(sec["色"])}<p>左から {cols} の値です。</p></div>')
     sw = []
     for t in tokens["color"]["tokens"]:
         cells = "".join(
             f'<div class="sw-cell"><span class="sw-chip" style="background:{t["value"][th["id"]]}"></span><span class="sw-hex">{th["id"]} {t["value"][th["id"]]}</span></div>'
-            for th in sorted(themes, key=lambda th: th["id"] != "paper"))
+            for th in themes)
         sw.append(f'<li class="sw"><div class="sw-cells">{cells}</div><b>--{esc(t["name"])}</b><p>{esc(t.get("usage", ""))}</p></li>')
     out.append(f'<ul class="sws">{"".join(sw)}</ul>')
 
@@ -608,7 +611,9 @@ def render(reg, samples, comps, tokens):
                 orig = [frame(src, sid, mob) for site, src, mob, sid in first]
             if orig:
                 body.append('<div class="mod-orig">' + "".join(orig) + "</div>")
-            tabs = '<div class="mod-tabs" role="tablist" aria-label="モード"><button type="button" role="tab" data-mode="paper" aria-selected="true">ライト</button><button type="button" role="tab" data-mode="olive" aria-selected="false">ダーク</button></div>'
+            tabs = '<div class="mod-tabs" role="tablist" aria-label="テーマ">' + "".join(
+                f'<button type="button" role="tab" data-mode="{th["id"]}" aria-selected="{str(i == 0).lower()}">{esc(theme_label(th))}</button>'
+                for i, th in enumerate(themes)) + '</div>'
             out.append(f'<article class="mod" id="{m["id"]}" data-mode="paper"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
 
