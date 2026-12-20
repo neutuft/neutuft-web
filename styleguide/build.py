@@ -203,6 +203,11 @@ def main():
     (OUT / "dsc").mkdir(parents=True)
     make_brand()
     copytree(WWW / "ds", OUT / "ds")
+    # スライドとA4の見本（正本は templates/。ここでは写すだけ：2026-12-20）
+    for sub, files in (("slides", ("index.html", "deck.css")), ("a4", ("index.html",))):
+        (OUT / "templates" / sub).mkdir(parents=True)
+        for fn in files:
+            shutil.copy(ROOT / "templates" / sub / fn, OUT / "templates" / sub / fn)
     shutil.copy(ROOT / "design-system" / "bundle.css", OUT / "ds" / "bundle.css")  # このブランチの原本を使う
     subprocess.run(["node", str(ROOT / "scripts" / "build-tokens.mjs")], check=True, capture_output=True)
     shutil.copy(ROOT / "design-system" / "tokens.css", OUT / "ds" / "tokens.css")
@@ -617,6 +622,18 @@ def render(reg, samples, comps, tokens):
             out.append(f'<article class="mod" id="{m["id"]}" data-mode="paper"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
 
+    # ---- 資料の型（スライドとA4の見本。正本は templates/：2026-12-20） ----
+    out.append(h2("templates", "資料の型"))
+    out.append('<div class="dg-text"><p>スライドとA4ドキュメントの型です。色と明朝の書体はサイトと同じ design-system/tokens.json から、文字サイズや余白などの資料に固有の値は templates/tokens.json から取っています。各見本の上のボタンで、テーマを Neutral・Paper・Olive に切り替えられます。</p></div>')
+    for tid, name, desc in (
+        ("slides", "スライド", "1920×1080px、全18枚。表紙と中表紙は2カラム、本文のページは1カラムです。"),
+        ("a4", "A4ドキュメント", "A4縦、全9ページ。余白は天15・地18・左右15mmです。表紙と中表紙は2カラム、本文のページは1カラムです。"),
+    ):
+        src = f"{A}/templates/{tid}/index.html"
+        out.append(h3(f"templates-{tid}", name))
+        out.append(f'<div class="dg-text"><p>{desc}</p><p><a href="{src}" target="_blank" rel="noopener">{name}の見本を全画面で開く</a></p></div>')
+        out.append(f'<div class="tpl-box"><iframe src="{src}" title="{name}の見本" loading="lazy"></iframe></div>')
+
     # ---- 用字用語（ブランドではなく品質の補足のため、リソースの前に独立。2026-12-16） ----
     out.append(h2("wording", "用字用語"))
     _w = re.split(r"^### ", sec["用字用語"], flags=re.M)
@@ -750,6 +767,7 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;width:100%}} .tk
 .mod-orig{{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:24px}}
 .site-tag{{font-family:var(--font-sans);font-size:11px;padding:1px 8px;border:1px solid var(--line-soft);letter-spacing:.04em}}
 .site-tag.is-www{{background:#42443f;color:#fff;border-color:#42443f}} .site-tag.is-store{{background:var(--surface-raised)}}
+.tpl-box{{margin:0 0 48px;border:1px solid var(--line-soft)}} .tpl-box iframe{{display:block;width:100%;height:720px;border:0}}
 .mod-tabs{{display:flex;gap:0;margin:0 0 16px;border-bottom:1px solid var(--line-soft)}}
 .mod-tabs button{{all:unset;cursor:pointer;padding:8px 16px;font-family:var(--font-sans);font-size:13px;letter-spacing:.04em;color:var(--ink-muted);border-bottom:2px solid transparent;margin-bottom:-1px}}
 .mod-tabs button[aria-selected=true]{{color:var(--ink);border-bottom-color:var(--ink)}}
