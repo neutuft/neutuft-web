@@ -1,0 +1,18 @@
+<!-- @dsCard group="Media" height=200 -->
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>ImageSlider — preview</title></head>
+<body>
+<div class="nt-stage col" style="max-width:480px"><div class="nt-slider" aria-roledescription="スライダー" aria-label="作品の写真">
+<div class="nt-slider-track"><figure><img src="photo.jpg" width="800" height="1000" alt=""></figure><figure><img src="photo.jpg" width="800" height="1000" alt=""></figure><figure><img src="photo.jpg" width="800" height="1000" alt=""></figure><figure><img src="photo.jpg" width="800" height="1000" alt=""></figure></div>
+<div class="nt-slider-foot"><ul class="nt-slider-thumbs"><li><button type="button" aria-label="1枚目"><img src="photo.jpg" width="80" height="100" alt=""></button></li><li><button type="button" aria-label="2枚目"><img src="photo.jpg" width="80" height="100" alt=""></button></li><li><button type="button" aria-label="3枚目"><img src="photo.jpg" width="80" height="100" alt=""></button></li><li><button type="button" aria-label="4枚目"><img src="photo.jpg" width="80" height="100" alt=""></button></li></ul>
+<div class="nt-arrows"><span class="nt-slider-count">1 / 4</span><button type="button" data-dir="-1" aria-label="前の写真">←</button><button type="button" data-dir="1" aria-label="次の写真">→</button></div></div></div></div><script>
+document.querySelectorAll('.nt-slider').forEach(function(s){var t=s.querySelector('.nt-slider-track'),n=t.children.length,c=s.querySelector('.nt-slider-count'),th=[].slice.call(s.querySelectorAll('.nt-slider-thumbs button'));
+function go(i){i=Math.max(0,Math.min(n-1,i));t.scrollTo({left:i*t.clientWidth});}
+function cur(){return Math.round(t.scrollLeft/t.clientWidth);}
+function upd(){var i=cur();c.textContent=(i+1)+' / '+n;th.forEach(function(b,j){b.setAttribute('aria-current',j===i);});s.querySelector('[data-dir="-1"]').disabled=i===0;s.querySelector('[data-dir="1"]').disabled=i===n-1;}
+s.querySelectorAll('[data-dir]').forEach(function(b){b.onclick=function(){go(cur()+ +b.getAttribute('data-dir'));};});
+th.forEach(function(b,j){b.onclick=function(){go(j);};});t.addEventListener('scroll',upd);upd();});
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 // Generates design-system/tokens.css from design-system/tokens.json.
 // Olive is the default theme (:root); each theme also has a [data-theme="id"] block so sections can switch back and forth.
+// The band (.nt-band) shows the opposite mode of the page, so its colors are generated here from the other theme's tokens.
+// A copy with ../fonts/ paths is written to works/public/css/tokens.css (biz.neutuft.jp).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../design-system/', import.meta.url));
@@ -21,5 +23,13 @@ lines.push(':root {', ...rootVars, '}');
 for (const th of [first, ...rest]) {
   lines.push(`[data-theme="${th}"] {`, ...t.color.tokens.map(tok => `  --${tok.name}: ${colorVal(tok, th)};`), '}');
 }
-writeFileSync(root + 'tokens.css', lines.join('\n') + '\n');
-console.log('tokens.css written');
+const opposite = th => (th === first ? rest[0] : first);
+const bandVars = th => [`  background: var(--surface);`, `  color: var(--ink);`, ...t.color.tokens.map(tok => `  --${tok.name}: ${colorVal(tok, opposite(th))};`)];
+if (rest.length) {
+  lines.push('.nt-band {', ...bandVars(first), '}');
+  for (const th of [first, ...rest]) lines.push(`[data-theme="${th}"] .nt-band {`, ...bandVars(th), '}');
+}
+const css = lines.join('\n') + '\n';
+writeFileSync(root + 'tokens.css', css);
+writeFileSync(fileURLToPath(new URL('../works/public/css/tokens.css', import.meta.url)), css.replaceAll('url("./fonts/', 'url("../fonts/'));
+console.log('tokens.css written (design-system/ and works/public/css/)');

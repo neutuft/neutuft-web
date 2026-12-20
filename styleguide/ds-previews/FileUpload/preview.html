@@ -1,0 +1,9 @@
+<!-- @dsCard group="Forms" height=200 -->
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>FileUpload — preview</title></head>
+<body>
+<div class="nt-stage col" style="max-width:480px"><div class="nt-file"><span style="font-size:14px">デザインの画像</span><label class="nt-file-drop" for="fu">ここに画像をドロップするか、ファイルを選んでください。<input id="fu" type="file" accept="image/*" multiple></label><span class="nt-help">JPEG・PNG、1枚 10MB まで、3枚まで。</span></div></div>
+<script>document.querySelectorAll('.nt-file-drop').forEach(function(d){['dragenter','dragover'].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();d.classList.add('is-over');});});['dragleave','drop'].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();d.classList.remove('is-over');if(e.dataTransfer&&e.dataTransfer.files.length)d.querySelector('input').files=e.dataTransfer.files;});});});</script>
+</body>
+</html>

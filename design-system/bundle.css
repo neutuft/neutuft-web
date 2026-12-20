@@ -71,7 +71,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-link:hover { color: var(--accent-ink); }
 
 /* Button */
-.nt-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-6); border: var(--border-hairline) solid var(--line); border-radius: var(--radius-none); background: transparent; color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1; letter-spacing: .06em; text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.nt-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-6); border: var(--border-hairline) solid var(--line); border-radius: var(--radius-none); background: transparent; color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1; letter-spacing: .06em; text-decoration: none; cursor: pointer; transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out); }
 .nt-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 .nt-btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .nt-btn[disabled] { border-color: var(--line-soft); background: transparent; color: var(--ink-subtle); cursor: not-allowed; }
@@ -198,7 +198,8 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 .nt-split-head .nt-word { display: block; font-size: 14px; font-weight: 400; color: var(--ink-muted); letter-spacing: .02em; }
 
 /* Light band */
-.nt-band { background: #f3f1ea; color: #2a2b27; --ink: #2a2b27; --ink-muted: #55574f; --ink-subtle: #6b6d66; --line: #2a2b27; --line-soft: rgba(42, 43, 39, 0.2); --accent-ink: #1d7a2e; --surface-sunken: #e8e5dc; --surface-raised: #ffffff; padding: var(--space-10) 0; }
+/* 色は tokens.css が反対のモードのトークンから作る（scripts/build-tokens.mjs） */
+.nt-band { padding: var(--space-10) 0; }
 
 /* CTA section */
 .nt-cta .nt-main { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
@@ -326,7 +327,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 /* Header: one level of dropdown under a nav item (hover / keyboard focus) */
 .nt-nav .nt-has-sub { position: relative; }
 .nt-nav .nt-has-sub::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 20px; }
-.nt-subnav { position: absolute; top: 100%; left: calc(var(--space-4) * -1); margin-top: 20px; min-width: 220px; padding: var(--space-2) 0; list-style: none; background: var(--surface); border: var(--border-hairline) solid var(--line); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .15s, transform .15s, visibility .15s; z-index: 10; }
+.nt-subnav { position: absolute; top: 100%; left: calc(var(--space-4) * -1); margin-top: 20px; min-width: 220px; padding: var(--space-2) 0; list-style: none; background: var(--surface); border: var(--border-hairline) solid var(--line); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity var(--motion-slow) var(--ease-out), transform var(--motion-slow) var(--ease-out), visibility var(--motion-slow) var(--ease-out); z-index: 10; }
 .nt-has-sub:hover .nt-subnav, .nt-has-sub:focus-within .nt-subnav { opacity: 1; visibility: visible; transform: none; }
 .nt-subnav a { display: block; padding: var(--space-2) var(--space-4); white-space: nowrap; }
 
@@ -359,7 +360,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 
 /* ServiceCard: stacked whole-area link cards; the current page's card is filled and unlinked */
 .nt-services { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
-.nt-scard { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border: var(--border-hairline) solid var(--line); text-decoration: none; color: inherit; transition: background-color .2s; }
+.nt-scard { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border: var(--border-hairline) solid var(--line); text-decoration: none; color: inherit; transition: background-color var(--motion-fast) var(--ease-out); }
 .nt-scard:hover { background: var(--surface-sunken); }
 .nt-scard .nt-n { font-size: 16px; color: var(--ink-muted); }
 .nt-scard h3 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6; }
@@ -597,14 +598,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
    時間：fast 120ms（ホバー・押下）／ base 200ms（状態の切り替え）／ slow 320ms（パネルの出入り）
    イージング：入る = ease-out（減速）、出る = ease-in（加速）。弾む・行き過ぎる動きは用いない。
    移動量：最大 8px。 prefers-reduced-motion: reduce では移動をなくし、色の変化だけ残す。 */
-:root {
-  --motion-fast: 120ms;
-  --motion-base: 200ms;
-  --motion-slow: 320ms;
-  --ease-out: cubic-bezier(.2, 0, 0, 1);
-  --ease-in: cubic-bezier(.4, 0, 1, 1);
-  --motion-distance: 8px;
-}
+/* 時間・イージング・移動量は tokens.json の motion（--motion-fast 〜 --motion-distance）で指定 */
 html { scroll-behavior: smooth; }
 
 /* 1. ホバー・フォーカス：色の変化。リンクの矢印は行き先の方向へ 4px 動く */
@@ -738,9 +732,7 @@ dialog.nt-modal iframe { display: block; width: 100%; height: 100%; border: 0; }
 /* P-07 パンくず：H-01 の冒頭に置く */
 .nt-hero .nt-hero-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 
-/* 帯（nt-band）：ページと反対のモードで表示する */
-[data-theme="paper"] .nt-band { background: #42443f; color: #ffffff; --surface: #42443f; --surface-raised: #4b4d48; --surface-sunken: #383a35; --ink: #ffffff; --ink-muted: #d7d7d7; --ink-subtle: #b5b7b0; --line: #ffffff; --line-soft: rgba(255, 255, 255, 0.24); --accent-ink: #74ff77; --focus-ring: #74ff77; --danger: #ff9d8f; }
-[data-theme="olive"] .nt-band { background: #f3f1ea; color: #2a2b27; --surface: #f3f1ea; --surface-raised: #ffffff; --surface-sunken: #e8e5dc; --ink: #2a2b27; --ink-muted: #55574f; --ink-subtle: #6b6d66; --line: #2a2b27; --line-soft: rgba(42, 43, 39, 0.2); --accent-ink: #1d7a2e; --focus-ring: #1d7a2e; --danger: #b3261e; }
+/* 帯（nt-band）：ページと反対のモードで表示する。色は tokens.css で指定 */
 [data-theme="paper"] .nt-band .nt-only-dark { display: block; } [data-theme="paper"] .nt-band .nt-only-light { display: none; }
 [data-theme="olive"] .nt-band .nt-only-dark { display: none; } [data-theme="olive"] .nt-band .nt-only-light { display: block; }
 /* C-02 中見出し：カラム内の見出し（1階層のみ）。英語表記は任意 */
@@ -768,7 +760,7 @@ main section.nt-cols { padding-top: var(--space-10); }
 .nt-article-spec > .is-cat { grid-column: 3; grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding-top: 0; border-top: 0; writing-mode: vertical-rl; }
 .nt-article-spec > .is-cat dt { margin: 0; }
 .nt-article-spec > .is-cat dd { font-family: var(--font-serif); font-size: 18px; line-height: 1; letter-spacing: .24em; }
-.nt-article-spec dt { margin: 0 0 var(--space-3); font-family: var(--font-serif); font-size: 11px; text-transform: uppercase; line-height: 1.4; letter-spacing: .14em; color: var(--ink-muted); }
+.nt-article-spec dt { margin: 0 0 var(--space-3); font-family: var(--font-serif); font-size: 14px; text-transform: uppercase; line-height: 1.4; letter-spacing: .14em; color: var(--ink-muted); }
 .nt-article-spec dd { margin: 0; font-size: 14px; line-height: 1.8; }
 .nt-article-spec h1 { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.6; }
 .nt-article-spec .is-summary dd { line-height: 1.9; color: var(--ink-muted); }
