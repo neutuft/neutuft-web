@@ -13,8 +13,8 @@ img { max-width: 100%; display: block; }
 .nt-stage.flush { padding: 0; }
 .nt-only-dark { display: block; }
 .nt-only-light { display: none; }
-[data-theme="paper"] .nt-only-dark { display: none; }
-[data-theme="paper"] .nt-only-light { display: block; }
+[data-theme="paper"] .nt-only-dark, [data-theme="neutral"] .nt-only-dark { display: none; }
+[data-theme="paper"] .nt-only-light, [data-theme="neutral"] .nt-only-light { display: block; }
 
 /* focus: a 2px gap, then a 2px ring */
 .nt-btn:focus-visible, .nt-link:focus-visible, .nt-nav a:focus-visible, .nt-field input:focus-visible, .nt-field select:focus-visible, .nt-field textarea:focus-visible, .nt-spec a:focus-visible, .nt-pcard:focus-visible {
@@ -373,7 +373,7 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
   .nt-scard .nt-more { grid-column: 3; grid-row: 1; justify-self: end; }
 }
 .nt-scard.is-current { background: var(--ink); border-color: var(--ink); color: var(--surface); cursor: default; }
-[data-theme="paper"] .nt-scard.is-current { background: var(--brand-olive); border-color: var(--brand-olive); color: #ffffff; }
+[data-theme="paper"] .nt-scard.is-current, [data-theme="neutral"] .nt-scard.is-current { background: var(--brand-olive); border-color: var(--brand-olive); color: #ffffff; }
 .nt-scard.is-current .nt-n, .nt-scard.is-current .nt-en, .nt-scard.is-current p { color: inherit; opacity: .78; }
 .nt-scard.is-current .nt-more { text-decoration: none; font-family: var(--font-sans); font-size: 12px; letter-spacing: .04em; border: var(--border-hairline) solid currentColor; padding: 2px var(--space-2); }
 
@@ -733,7 +733,7 @@ dialog.nt-modal iframe { display: block; width: 100%; height: 100%; border: 0; }
 .nt-hero .nt-hero-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 
 /* 帯（nt-band）：ページと反対のモードで表示する。色は tokens.css で指定 */
-[data-theme="paper"] .nt-band .nt-only-dark { display: block; } [data-theme="paper"] .nt-band .nt-only-light { display: none; }
+[data-theme="paper"] .nt-band .nt-only-dark, [data-theme="neutral"] .nt-band .nt-only-dark { display: block; } [data-theme="paper"] .nt-band .nt-only-light, [data-theme="neutral"] .nt-band .nt-only-light { display: none; }
 [data-theme="olive"] .nt-band .nt-only-dark { display: none; } [data-theme="olive"] .nt-band .nt-only-light { display: block; }
 /* C-02 中見出し：カラム内の見出し（1階層のみ）。英語表記は任意 */
 .nt-subhead { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; letter-spacing: .06em; }

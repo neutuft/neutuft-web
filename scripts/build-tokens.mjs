@@ -1,12 +1,13 @@
 // Generates design-system/tokens.css from design-system/tokens.json.
 // Olive is the default theme (:root); each theme also has a [data-theme="id"] block so sections can switch back and forth.
-// The band (.nt-band) shows the opposite mode of the page, so its colors are generated here from the other theme's tokens.
+// The band (.nt-band) shows the opposite mode of the page (dark ↔ light), so its colors are generated here from the first theme of the other mode.
 // A copy with ../fonts/ paths is written to works/public/css/tokens.css (biz.neutuft.jp).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../design-system/', import.meta.url));
 const t = JSON.parse(readFileSync(root + 'tokens.json', 'utf8'));
-const [first, ...rest] = t.color.themes.map(th => th.id);
+const themes = t.color.themes;
+const [first, ...rest] = themes.map(th => th.id);
 const colorVal = (tok, theme) => (typeof tok.value === 'string' ? tok.value : tok.value[theme] ?? tok.value[first]);
 const lines = [`/* ${t.name} — generated from tokens.json */`];
 for (const f of t.type.fonts) {
@@ -23,7 +24,8 @@ lines.push(':root {', ...rootVars, '}');
 for (const th of [first, ...rest]) {
   lines.push(`[data-theme="${th}"] {`, ...t.color.tokens.map(tok => `  --${tok.name}: ${colorVal(tok, th)};`), '}');
 }
-const opposite = th => (th === first ? rest[0] : first);
+const modeOf = id => themes.find(th => th.id === id).mode;
+const opposite = id => themes.find(th => th.mode !== modeOf(id)).id;
 const bandVars = th => [`  background: var(--surface);`, `  color: var(--ink);`, ...t.color.tokens.map(tok => `  --${tok.name}: ${colorVal(tok, opposite(th))};`)];
 if (rest.length) {
   lines.push('.nt-band {', ...bandVars(first), '}');
