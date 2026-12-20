@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>スケジュール画像ジェネレーター</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Old+Mincho:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe8;
+      --panel: #ffffff;
+      --line: #e4ddd4;
+      --text: #1e1e1e;
+      --muted: #6b625a;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+      --radius: 18px;
+      --calendar-text: #111111;
+      --calendar-muted-text: rgba(17, 17, 17, 0.38);
+      --calendar-line: rgba(17, 17, 17, 0.28);
+      --calendar-line-width: 2px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #faf7f3 0%, #f1ebe4 100%);
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    .controls {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      border-right: 1px solid rgba(0,0,0,0.06);
+      padding: 24px;
+      overflow-y: auto;
+      min-width: 0;
+    }
+
+    .preview-wrap {
+      min-width: 0;
+      height: 100vh;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow: visible;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      background: linear-gradient(180deg, #faf7f3 0%, #f1ebe4 100%);
+    }
+
+    .preview-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      padding: 0;
+    }
+
+    .preview-center {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.4;
+      margin: 0 0 18px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0 0 18px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="month"],
+    input[type="color"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      min-height: 42px;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    input[type="color"] {
+      padding: 4px;
+    }
+
+    .row {
+      margin-bottom: 12px;
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+
+    .primary-btn {
+      background: #1e1e1e;
+      color: white;
+    }
+
+    .sub-btn {
+      background: #ece5df;
+      color: #2b2622;
+    }
+
+    .danger-btn {
+      background: #fbe2e2;
+      color: #a63d3d;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .ghost-btn {
+      background: #f5f1ec;
+      color: #554c44;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .icon-btn {
+      min-width: 36px;
+      padding: 8px 10px;
+      font-size: 14px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+      transform: none;
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: end;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fffdfa;
+      min-width: 0;
+    }
+
+    .event-row > div {
+      flex: 1 1 140px;
+      min-width: 0;
+    }
+
+    .event-row > div:nth-child(1) {
+      flex: 0 0 124px;
+      max-width: 124px;
+    }
+
+    .event-row > div:nth-child(2) {
+      flex: 1 1 180px;
+    }
+
+    .event-row > div:nth-child(3) {
+      flex: 0 1 150px;
+      max-width: 150px;
+    }
+
+    .event-row > div:nth-child(4) {
+      flex: 1 1 220px;
+    }
+
+    .repeat-group {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 2px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: normal;
+    }
+
+    .repeat-group label {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .repeat-group input {
+      margin: 0;
+    }
+
+    .color-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+    }
+
+    .color-select-wrap select {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .color-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      flex: 0 0 auto;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    .size-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .size-group label {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .size-custom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .event-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 0;
+      flex-wrap: wrap;
+      flex: 1 1 100%;
+      margin-top: 2px;
+    }
+
+    .add-row-wrap {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    #captureArea {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--capture-font, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+
+    .schedule-inner {
+      padding: 56px 56px 40px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .eyebrow {
+      font-size: 24px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text);
+      opacity: 0.58;
+      font-weight: 700;
+      white-space: pre-wrap;
+      margin-left: auto;
+      text-align: right;
+      max-width: 44%;
+      flex: 0 1 44%;
+    }
+
+    .month-title {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 16px;
+      color: var(--text);
+      line-height: 1;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .title-month-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+
+    .title-year {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      opacity: 0.82;
+      line-height: 1;
+    }
+
+    .title-month-number {
+      font-size: 116px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .title-month-abbr {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.82;
+      line-height: 1;
+    }
+
+    .notice-copy {
+      font-size: 20px;
+      color: var(--text);
+      line-height: 1.7;
+      opacity: 0.78;
+      white-space: pre-wrap;
+      margin-top: 6px;
+    }
+
+    .calendar-shell {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      border: var(--calendar-line-width) solid var(--calendar-line);
+      border-radius: 0;
+      padding: 0;
+      color: var(--calendar-text);
+      overflow: hidden;
+    }
+
+    .weekdays,
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0;
+    }
+
+    .calendar-grid {
+      flex: 1 1 auto;
+      grid-auto-rows: minmax(0, 1fr);
+      align-content: stretch;
+      min-height: 0;
+      --event-badge-scale: 1;
+    }
+
+    .weekday {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--calendar-text);
+      opacity: 0.75;
+      padding: 14px 8px 12px;
+      border-right: var(--calendar-line-width) solid var(--calendar-line);
+      border-bottom: var(--calendar-line-width) solid var(--calendar-line);
+    }
+
+    .weekday:last-child {
+      border-right: none;
+    }
+
+    .day-cell {
+      min-height: 0;
+      background: transparent;
+      border-right: var(--calendar-line-width) solid var(--calendar-line);
+      border-bottom: var(--calendar-line-width) solid var(--calendar-line);
+      padding: 10px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      color: var(--calendar-text);
+    }
+
+    .day-cell:nth-child(7n) {
+      border-right: none;
+    }
+
+    .day-cell:nth-last-child(-n + 7) {
+      border-bottom: none;
+    }
+
+    .day-cell.is-other-month {
+      color: var(--calendar-muted-text);
+    }
+
+    .day-cell.is-other-month .date-num {
+      color: var(--calendar-muted-text);
+    }
+
+    .date-num {
+      font-size: 33px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--calendar-text);
+      align-self: flex-start;
+      flex: 0 0 auto;
+    }
+
+    .event-badges {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--event-badge-gap, 6px) * var(--event-badge-scale));
+      min-width: 0;
+      width: 100%;
+      align-self: stretch;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      padding:
+        calc(var(--badge-padding-block, 4px) * var(--event-badge-scale))
+        calc(var(--badge-padding-inline, 8px) * var(--event-badge-scale));
+      border-radius: 0;
+      font-size: calc(var(--badge-font-size, 21px) * var(--event-badge-scale));
+      font-weight: 700;
+      color: white;
+      line-height: var(--badge-line-height, 1.08);
+      justify-content: center;
+      text-align: center;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+      box-shadow: none;
+    }
+
+    .badge > span {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+
+    .bottom-bar {
+      min-height: 48px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 0;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .logo-wrap img {
+      max-width: 220px;
+      width: auto;
+      height: 45px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .footer-logo.logo-wrap {
+      flex: 0 0 auto;
+      justify-content: flex-end;
+      align-self: flex-end;
+      margin-left: auto;
+      max-width: 240px;
+    }
+
+    .footer-logo:empty {
+      display: none;
+    }
+
+    .scale-frame {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .scale-inner {
+      transform-origin: center center;
+    }
+
+    .logo-preview {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo-preview img {
+      max-width: 140px;
+      max-height: 60px;
+      object-fit: contain;
+      display: block;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .split-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .eyebrow {
+        margin-left: 0;
+        max-width: none;
+        width: 100%;
+        flex: 0 0 auto;
+        text-align: left;
+      }
+
+      .bottom-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-logo.logo-wrap {
+        margin-left: 0;
+        align-self: flex-start;
+      }
+
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        border-right: none;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+      }
+
+      .preview-wrap {
+        position: static;
+        height: auto;
+        min-height: 60vh;
+      }
+
+      .preview-stage {
+        height: auto;
+      }
+
+      .event-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .event-row > div,
+      .event-row > div:nth-child(1),
+      .event-row > div:nth-child(3),
+      .event-row > div:nth-child(4) {
+        flex: 1 1 auto;
+        max-width: none;
+      }
+
+      .event-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .event-row > div:nth-child(4) {
+        flex-basis: 100%;
+      }
+
+      .event-actions {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="controls">
+      <h1>スケジュール画像ジェネレーター</h1>
+
+      <section class="panel">
+        <h2 class="section-title">基本設定</h2>
+        <div class="row">
+          <label for="monthInput">作成したい年月</label>
+          <input id="monthInput" type="month" />
+        </div>
+        <div class="row">
+          <label>サイズ</label>
+          <div class="size-group">
+            <label><input type="radio" name="sizeMode" value="square"> 正方形（1080 x 1080px）</label>
+            <label><input type="radio" name="sizeMode" value="portrait"> 長方形（1080 x 1350px）</label>
+            <label><input type="radio" name="sizeMode" value="custom"> その他</label>
+          </div>
+          <div class="size-custom" id="sizeCustomWrap">
+            <div>
+              <label for="customWidthInput">横 px</label>
+              <input id="customWidthInput" type="number" min="100" step="10" value="1080" />
+            </div>
+            <div>
+              <label for="customHeightInput">縦 px</label>
+              <input id="customHeightInput" type="number" min="100" step="10" value="1350" />
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <label for="eyebrowInput">タイトル上テキスト</label>
+          <input id="eyebrowInput" type="text" value="MONTHLY SCHEDULE" placeholder="MONTHLY SCHEDULE" />
+        </div>
+        <div class="row" hidden>
+          <label for="titleInput">タイトル</label>
+          <input id="titleInput" type="text" placeholder="September 2026" />
+        </div>
+        <div class="row">
+          <label for="fontPresetSelect">フォント</label>
+          <select id="fontPresetSelect">
+            <option value="gothic">ゴシック体</option>
+            <option value="mincho">明朝体</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="noticeInput">注意事項</label>
+          <textarea id="noticeInput" placeholder="※スケジュールは予告なく変更となる場合がございます"></textarea>
+        </div>
+        <div class="row split-row">
+          <div>
+            <label for="bgColorInput">背景色</label>
+            <input id="bgColorInput" type="color" value="#42443f" />
+          </div>
+          <div>
+            <label for="logoInput">ロゴ画像</label>
+            <input id="logoInput" type="file" accept="image/*" />
+            <div class="logo-preview" id="logoPreview"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">イベント入力</h2>
+        <div id="eventList" class="event-list"></div>
+        <div class="add-row-wrap">
+          <button id="addEventBtn" class="sub-btn" type="button">＋ 日程を追加</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">書き出し</h2>
+        <div class="button-row">
+          <button id="downloadBtn" class="primary-btn" type="button">PNGをダウンロード</button>
+          <button id="resetBtn" class="sub-btn" type="button">初期サンプルに戻す</button>
+        </div>
+      </section>
+    </aside>
+
+    <main class="preview-wrap">
+      <div class="preview-stage">
+        <div class="preview-center">
+          <div id="scaleFrame" class="scale-frame">
+            <div id="scaleInner" class="scale-inner">
+              <div id="captureArea">
+                <div class="schedule-inner">
+                  <div class="hero">
+                    <div class="month-title" id="previewTitle" aria-label="September 2026">
+                      <span class="title-month-meta">
+                        <span class="title-year" id="previewYear">2026</span>
+                        <span class="title-month-abbr" id="previewMonthAbbr">SEP</span>
+                      </span>
+                      <span class="title-month-number" id="previewMonthNumber">9</span>
+                    </div>
+                    <div class="eyebrow" id="previewEyebrow">MONTHLY SCHEDULE</div>
+                  </div>
+
+                  <div class="calendar-shell">
+                    <div class="weekdays" id="weekdayRow"></div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                  </div>
+
+                  <div class="bottom-bar">
+                    <div class="notice-copy" id="previewNotice"></div>
+                    <div class="footer-logo logo-wrap" id="previewLogoWrap"></div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    const STORAGE_KEY = 'instagram_schedule_generator_v6';
+
+    const defaultState = () => ({
+      month: '',
+      sizeMode: 'portrait',
+      customWidth: 1080,
+      customHeight: 1350,
+      eyebrow: 'MONTHLY SCHEDULE',
+      title: '',
+      fontPreset: 'gothic',
+      notice: '※スケジュールは予告なく変更となる場合がございます',
+      colors: {
+        bg: '#42443f'
+      },
+      logoDataUrl: '',
+      events: []
+    });
+
+    const state = defaultState();
+    const weekdayNamesEn = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+    const monthInput = document.getElementById('monthInput');
+    const eyebrowInput = document.getElementById('eyebrowInput');
+    const titleInput = document.getElementById('titleInput');
+    const fontPresetSelect = document.getElementById('fontPresetSelect');
+    const noticeInput = document.getElementById('noticeInput');
+    const bgColorInput = document.getElementById('bgColorInput');
+    const logoInput = document.getElementById('logoInput');
+    const logoPreview = document.getElementById('logoPreview');
+    const eventList = document.getElementById('eventList');
+    const weekdayRow = document.getElementById('weekdayRow');
+    const calendarGrid = document.getElementById('calendarGrid');
+    const previewWrap = document.querySelector('.preview-wrap');
+    const previewStage = document.querySelector('.preview-stage');
+    const captureArea = document.getElementById('captureArea');
+    const scaleFrame = document.getElementById('scaleFrame');
+    const scaleInner = document.getElementById('scaleInner');
+    const customWidthInput = document.getElementById('customWidthInput');
+    const customHeightInput = document.getElementById('customHeightInput');
+    const sizeCustomWrap = document.getElementById('sizeCustomWrap');
+    let previewResizeObserver = null;
+    const holidayCache = new Map();
+    const FONT_PRESETS = {
+      gothic: {
+        family: '"Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif',
+        fontLoad: '400 16px "Zen Kaku Gothic New"'
+      },
+      mincho: {
+        family: '"Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif',
+        fontLoad: '400 16px "Zen Old Mincho"'
+      }
+    };
+
+    function init() {
+      loadState();
+      if (!state.month) {
+        const today = new Date();
+        state.month = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+      }
+      if (looksLikeLegacyDemoEvents(state.events) || looksLikePreviousSingleDemoEvent(state.events)) {
+        state.events = demoEvents();
+      }
+      state.title = buildMonthTitlePlaceholder(state.month);
+      if (!FONT_PRESETS[state.fontPreset]) {
+        state.fontPreset = defaultState().fontPreset;
+      }
+      if (!state.notice) {
+        state.notice = defaultState().notice;
+      }
+      if (!state.events.length) {
+        state.events = demoEvents();
+      }
+
+      syncInputsFromState();
+      bindBaseInputs();
+      renderWeekdays();
+      renderEventInputs();
+      loadSelectedFont();
+      renderAll();
+      fitPreview();
+      saveState();
+
+      window.addEventListener('resize', fitPreview);
+      if ('ResizeObserver' in window && previewWrap) {
+        previewResizeObserver = new ResizeObserver(() => fitPreview());
+        previewResizeObserver.observe(previewWrap);
+      }
+      document.getElementById('addEventBtn').addEventListener('click', () => addEvent());
+      document.getElementById('resetBtn').addEventListener('click', resetDemo);
+      document.getElementById('downloadBtn').addEventListener('click', downloadImage);
+    }
+
+    function demoEvents() {
+      return [
+        { id: uid(), date: 10, label: 'WORKSHOP', color: '#d17b49', repeat: 'none' }
+      ];
+    }
+
+    function looksLikeLegacyDemoEvents(events) {
+      if (!Array.isArray(events) || events.length !== 3) return false;
+      const normalized = events.map(event => ({
+        date: clampDay(Number(event.date) || 1),
+        label: String(event.label || ''),
+        color: String(event.color || '').toLowerCase(),
+        repeat: String(event.repeat || 'none')
+      })).sort((a, b) => a.date - b.date);
+
+      return normalized[0].date === 3
+        && normalized[0].label === 'OPEN'
+        && normalized[0].color === '#6b8f71'
+        && normalized[0].repeat === 'none'
+        && normalized[1].date === 10
+        && normalized[1].label === 'WORKSHOP'
+        && normalized[1].color === '#d17b49'
+        && normalized[1].repeat === 'biweekly'
+        && normalized[2].date === 24
+        && normalized[2].label === 'CLOSED'
+        && normalized[2].color === '#7d8597'
+        && normalized[2].repeat === 'weekly';
+    }
+
+    function looksLikePreviousSingleDemoEvent(events) {
+      if (!Array.isArray(events) || events.length !== 1) return false;
+      const event = events[0] || {};
+      return clampDay(Number(event.date) || 1) === 10
+        && String(event.label || '') === 'WORKSHOP'
+        && String(resolveEventColorValue(event)).toLowerCase() === '#d17b49'
+        && String(event.repeat || 'none') === 'biweekly';
+    }
+
+    function getCanvasWidth() {
+      if (state.sizeMode === 'square') return 1080;
+      if (state.sizeMode === 'portrait') return 1080;
+      return Math.max(100, Number(state.customWidth) || 1080);
+    }
+
+    function getCanvasHeight() {
+      if (state.sizeMode === 'square') return 1080;
+      if (state.sizeMode === 'portrait') return 1350;
+      return Math.max(100, Number(state.customHeight) || 1350);
+    }
+
+    function syncInputsFromState() {
+      monthInput.value = state.month;
+      eyebrowInput.value = state.eyebrow;
+      titleInput.value = buildMonthTitlePlaceholder(state.month);
+      fontPresetSelect.value = state.fontPreset;
+      noticeInput.value = state.notice;
+      titleInput.placeholder = buildMonthTitlePlaceholder(state.month);
+      bgColorInput.value = state.colors.bg;
+      customWidthInput.value = state.customWidth;
+      customHeightInput.value = state.customHeight;
+      document.querySelectorAll('input[name="sizeMode"]').forEach(input => {
+        input.checked = input.value === state.sizeMode;
+      });
+      toggleCustomSizeInputs();
+      renderLogoPreview();
+    }
+
+    function bindBaseInputs() {
+      monthInput.addEventListener('input', e => {
+        state.month = e.target.value;
+        state.title = buildMonthTitlePlaceholder(state.month);
+        titleInput.placeholder = state.title;
+        titleInput.value = state.title;
+        clampEventsToSelectedMonth();
+        renderEventInputs();
+        renderAllAndSave();
+      });
+      eyebrowInput.addEventListener('input', e => {
+        state.eyebrow = e.target.value;
+        renderAllAndSave();
+      });
+      fontPresetSelect.addEventListener('change', async e => {
+        state.fontPreset = FONT_PRESETS[e.target.value] ? e.target.value : defaultState().fontPreset;
+        applyCaptureFont();
+        await loadSelectedFont();
+        renderAllAndSave();
+      });
+      noticeInput.addEventListener('input', e => {
+        state.notice = e.target.value;
+        renderAllAndSave();
+      });
+      bgColorInput.addEventListener('input', e => {
+        state.colors.bg = e.target.value;
+        renderAllAndSave();
+      });
+      logoInput.addEventListener('change', handleLogoUpload);
+
+      document.querySelectorAll('input[name="sizeMode"]').forEach(input => {
+        input.addEventListener('change', e => {
+          state.sizeMode = e.target.value;
+          toggleCustomSizeInputs();
+          applyCanvasSize();
+          fitPreview();
+          saveState();
+        });
+      });
+
+      customWidthInput.addEventListener('input', e => {
+        state.customWidth = Math.max(100, Number(e.target.value) || 1080);
+        if (state.sizeMode === 'custom') {
+          applyCanvasSize();
+          fitPreview();
+        }
+        saveState();
+      });
+
+      customHeightInput.addEventListener('input', e => {
+        state.customHeight = Math.max(100, Number(e.target.value) || 1350);
+        if (state.sizeMode === 'custom') {
+          applyCanvasSize();
+          fitPreview();
+        }
+        saveState();
+      });
+    }
+
+    function toggleCustomSizeInputs() {
+      sizeCustomWrap.style.display = state.sizeMode === 'custom' ? 'grid' : 'none';
+    }
+
+    function getSelectedFontPreset() {
+      return FONT_PRESETS[state.fontPreset] ? state.fontPreset : defaultState().fontPreset;
+    }
+
+    function applyCaptureFont() {
+      captureArea.style.setProperty('--capture-font', FONT_PRESETS[getSelectedFontPreset()].family);
+    }
+
+    async function loadSelectedFont() {
+      const preset = FONT_PRESETS[getSelectedFontPreset()];
+      applyCaptureFont();
+      if (document.fonts && preset?.fontLoad) {
+        try {
+          await document.fonts.load(preset.fontLoad);
+        } catch (error) {
+          console.warn('フォントの読み込みに失敗しました', error);
+        }
+      }
+    }
+
+    function applyCanvasSize() {
+      const width = getCanvasWidth();
+      const height = getCanvasHeight();
+      captureArea.style.width = width + 'px';
+      captureArea.style.minHeight = height + 'px';
+      captureArea.style.height = height + 'px';
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.logoDataUrl = reader.result;
+        renderLogoPreview();
+        renderPreviewLogo();
+        saveState();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderLogoPreview() {
+      logoPreview.innerHTML = '';
+      if (!state.logoDataUrl) return;
+      const img = document.createElement('img');
+      img.src = state.logoDataUrl;
+      img.alt = 'ロゴプレビュー';
+      logoPreview.appendChild(img);
+
+      const clear = document.createElement('button');
+      clear.type = 'button';
+      clear.className = 'ghost-btn';
+      clear.textContent = 'ロゴを削除';
+      clear.addEventListener('click', () => {
+        state.logoDataUrl = '';
+        logoInput.value = '';
+        renderLogoPreview();
+        renderPreviewLogo();
+        saveState();
+      });
+      logoPreview.appendChild(clear);
+    }
+
+    function renderPreviewLogo() {
+      const wrap = document.getElementById('previewLogoWrap');
+      wrap.innerHTML = '';
+      if (!state.logoDataUrl) return;
+      const img = document.createElement('img');
+      img.src = state.logoDataUrl;
+      img.alt = 'ロゴ';
+      wrap.appendChild(img);
+    }
+
+    function renderWeekdays() {
+      weekdayRow.innerHTML = '';
+      weekdayNamesEn.forEach(name => {
+        const el = document.createElement('div');
+        el.className = 'weekday';
+        el.textContent = name;
+        weekdayRow.appendChild(el);
+      });
+    }
+
+    function renderHeaderFooter() {
+      document.getElementById('previewEyebrow').textContent = state.eyebrow || '';
+      const titleParts = getMonthTitleParts(state.month);
+      document.getElementById('previewTitle').setAttribute('aria-label', buildMonthTitlePlaceholder(state.month));
+      document.getElementById('previewYear').textContent = titleParts.year;
+      document.getElementById('previewMonthNumber').textContent = titleParts.monthNumber;
+      document.getElementById('previewMonthAbbr').textContent = titleParts.monthAbbr;
+      document.getElementById('previewNotice').textContent = state.notice || '';
+      renderPreviewLogo();
+    }
+
+    function getMonthTitleParts(monthValue) {
+      const monthNames = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      if (!monthValue || !monthValue.includes('-')) {
+        return { year: '2026', monthNumber: '9', monthAbbr: 'SEP' };
+      }
+      const [yearStr, monthStr] = monthValue.split('-');
+      const year = Number(yearStr);
+      const month = Number(monthStr);
+      if (!year || !month || month < 1 || month > 12) {
+        return { year: '2026', monthNumber: '9', monthAbbr: 'SEP' };
+      }
+      return {
+        year: String(year),
+        monthNumber: String(month),
+        monthAbbr: monthNames[month - 1]
+      };
+    }
+
+    function buildMonthTitlePlaceholder(monthValue) {
+      const monthNames = [
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December'
+      ];
+      if (!monthValue || !monthValue.includes('-')) return 'September 2026';
+      const [yearStr, monthStr] = monthValue.split('-');
+      const year = Number(yearStr);
+      const month = Number(monthStr);
+      if (!year || !month || month < 1 || month > 12) return 'September 2026';
+      return `${monthNames[month - 1]} ${year}`;
+    }
+
+    function getTextColor(hex) {
+      const rgb = hexToRgb(hex);
+      if (!rgb) return '#111111';
+      const luminance = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
+      return luminance > 0.62 ? '#111111' : '#ffffff';
+    }
+
+    function applyColors() {
+      const textColor = getTextColor(state.colors.bg);
+      captureArea.style.setProperty('--bg', state.colors.bg);
+      captureArea.style.setProperty('--text', textColor);
+      captureArea.style.setProperty('--calendar-text', textColor);
+      captureArea.style.setProperty('--calendar-muted-text', getMutedCalendarTextColor(textColor));
+      captureArea.style.setProperty('--calendar-line', getCalendarLineColor(textColor));
+      captureArea.style.background = state.colors.bg;
+    }
+
+    function getMutedCalendarTextColor(textColor) {
+      const rgb = hexToRgb(textColor);
+      if (!rgb) return 'rgba(17, 17, 17, 0.38)';
+      return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.38)`;
+    }
+
+    function getCalendarLineColor(textColor) {
+      const rgb = hexToRgb(textColor);
+      if (!rgb) return 'rgba(17, 17, 17, 0.28)';
+      return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.32)`;
+    }
+
+    function clampColorIndex(value) {
+      const number = Number(value);
+      if (!Number.isFinite(number)) return 2;
+      return Math.max(0, Math.min(4, Math.round(number)));
+    }
+
+    function resolveEventColorValue(event, bgHex = state.colors.bg) {
+      if (event?.color) return event.color;
+      return getLegacyPaletteColor(event?.colorIndex, bgHex);
+    }
+
+    function getLegacyPaletteColor(index, bgHex = state.colors.bg) {
+      const palette = getEventPalette(bgHex);
+      const safeIndex = Number.isFinite(Number(index)) ? clampColorIndex(index) : 2;
+      return palette[safeIndex] || '#d17b49';
+    }
+
+    function getEventPalette(bgHex) {
+      const rgb = hexToRgb(bgHex) || { r: 66, g: 68, b: 63 };
+      const { h, s, l } = rgbToHsl(rgb.r, rgb.g, rgb.b);
+      const accentBase = (h + 110) % 360;
+      const saturation = clampNumber(Math.max(46, s * 0.7 + 18), 46, 74);
+      const lightness = l < 38
+        ? clampNumber(60 + (38 - l) * 0.18, 58, 68)
+        : l > 70
+          ? clampNumber(38 - (l - 70) * 0.12, 32, 42)
+          : 54;
+      const offsets = [-44, -22, 0, 22, 44];
+
+      return offsets.map((offset, index) => {
+        const hue = (accentBase + offset + 360) % 360;
+        const sat = clampNumber(saturation - Math.abs(index - 2) * 2, 44, 76);
+        return hslToHex(hue, sat, lightness);
+      });
+    }
+
+    function addEvent(copySource = null) {
+      const base = copySource ? {
+        date: copySource.date,
+        label: copySource.label,
+        color: resolveEventColorValue(copySource),
+        repeat: copySource.repeat || 'none'
+      } : {
+        date: 1,
+        label: 'WORKSHOP',
+        color: '#d17b49',
+        repeat: 'none'
+      };
+
+      state.events.push({ id: uid(), ...base });
+      renderEventInputs();
+      renderCalendar();
+      saveState();
+    }
+
+    function cloneEvent(id) {
+      const source = state.events.find(event => event.id === id);
+      if (!source) return;
+      addEvent(source);
+    }
+
+    function removeEvent(id) {
+      state.events = state.events.filter(event => event.id !== id);
+      renderEventInputs();
+      renderCalendar();
+      saveState();
+    }
+
+    function renderEventInputs() {
+      eventList.innerHTML = '';
+
+      if (!state.events.length) {
+        const empty = document.createElement('p');
+        empty.textContent = 'まだイベントがありません。';
+        eventList.appendChild(empty);
+        return;
+      }
+
+      state.events.forEach((event, index) => {
+        const currentColor = resolveEventColorValue(event);
+        const row = document.createElement('div');
+        row.className = 'event-row';
+        row.innerHTML = `
+          <div>
+            <label>日付</label>
+            <select data-field="date" data-id="${event.id}">${buildDayOptions(event.date)}</select>
+          </div>
+          <div>
+            <label>ラベル</label>
+            <input type="text" value="${escapeHtmlAttr(event.label)}" data-field="label" data-id="${event.id}" placeholder="WORKSHOP" />
+          </div>
+          <div>
+            <label>色</label>
+            <input type="color" value="${currentColor}" data-field="color" data-id="${event.id}" />
+          </div>
+          <div>
+            <label>繰り返し</label>
+            <div class="repeat-group">
+              <label><input type="radio" name="repeat-${event.id}" value="none" data-repeat-id="${event.id}" ${event.repeat === 'none' ? 'checked' : ''}>なし</label>
+              <label><input type="radio" name="repeat-${event.id}" value="weekly" data-repeat-id="${event.id}" ${event.repeat === 'weekly' ? 'checked' : ''}>毎週</label>
+              <label><input type="radio" name="repeat-${event.id}" value="biweekly" data-repeat-id="${event.id}" ${event.repeat === 'biweekly' ? 'checked' : ''}>隔週</label>
+            </div>
+          </div>
+          <div class="event-actions">
+            <button class="ghost-btn icon-btn" type="button" data-move-up-id="${event.id}" aria-label="上に移動" ${index === 0 ? 'disabled' : ''}>↑</button>
+            <button class="ghost-btn icon-btn" type="button" data-move-down-id="${event.id}" aria-label="下に移動" ${index === state.events.length - 1 ? 'disabled' : ''}>↓</button>
+            <button class="ghost-btn" type="button" data-clone-id="${event.id}">複製</button>
+            <button class="danger-btn" type="button" data-remove-id="${event.id}">削除</button>
+          </div>
+        `;
+        eventList.appendChild(row);
+      });
+
+      eventList.querySelectorAll('[data-field]').forEach(input => {
+        const handleFieldUpdate = e => {
+          const id = e.target.dataset.id;
+          const field = e.target.dataset.field;
+          const target = state.events.find(item => item.id === id);
+          if (!target) return;
+          if (field === 'date') {
+            target[field] = Number(e.target.value);
+          } else if (field === 'color') {
+            target.color = e.target.value;
+            delete target.colorIndex;
+          } else {
+            target[field] = e.target.value;
+          }
+          renderCalendar();
+          saveState();
+        };
+
+        input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', handleFieldUpdate);
+      });
+
+      eventList.querySelectorAll('[data-repeat-id]').forEach(input => {
+        input.addEventListener('change', e => {
+          const id = e.target.dataset.repeatId;
+          const target = state.events.find(item => item.id === id);
+          if (!target) return;
+          target.repeat = e.target.value;
+          renderCalendar();
+          saveState();
+        });
+      });
+
+      eventList.querySelectorAll('[data-remove-id]').forEach(btn => {
+        btn.addEventListener('click', e => removeEvent(e.target.dataset.removeId));
+      });
+
+      eventList.querySelectorAll('[data-clone-id]').forEach(btn => {
+        btn.addEventListener('click', e => cloneEvent(e.target.dataset.cloneId));
+      });
+
+      eventList.querySelectorAll('[data-move-up-id]').forEach(btn => {
+        btn.addEventListener('click', e => moveEvent(e.currentTarget.dataset.moveUpId, -1));
+      });
+
+      eventList.querySelectorAll('[data-move-down-id]').forEach(btn => {
+        btn.addEventListener('click', e => moveEvent(e.currentTarget.dataset.moveDownId, 1));
+      });
+    }
+
+    function moveEvent(id, direction) {
+      const currentIndex = state.events.findIndex(event => event.id === id);
+      if (currentIndex === -1) return;
+      const nextIndex = currentIndex + direction;
+      if (nextIndex < 0 || nextIndex >= state.events.length) return;
+
+      const swapped = [...state.events];
+      [swapped[currentIndex], swapped[nextIndex]] = [swapped[nextIndex], swapped[currentIndex]];
+      state.events = swapped;
+      renderEventInputs();
+      renderCalendar();
+      saveState();
+    }
+
+    function buildDayOptions(selected) {
+      const { year, month } = getSelectedYearMonth();
+      const daysInMonth = getDaysInSelectedMonth();
+      let html = '';
+      for (let i = 1; i <= daysInMonth; i++) {
+        const optionLabel = buildDayOptionLabel(year, month, i);
+        html += `<option value="${i}" ${Number(selected) === i ? 'selected' : ''}>${escapeHtmlAttr(optionLabel)}</option>`;
+      }
+      return html;
+    }
+
+    function getDaysInSelectedMonth() {
+      const { year, month } = getSelectedYearMonth();
+      if (!year || !month) return 31;
+      return new Date(year, month, 0).getDate();
+    }
+
+    function getSelectedYearMonth() {
+      if (!state.month || !state.month.includes('-')) {
+        const today = new Date();
+        return {
+          year: today.getFullYear(),
+          month: today.getMonth() + 1
+        };
+      }
+
+      const [yearStr, monthStr] = state.month.split('-');
+      const year = Number(yearStr);
+      const month = Number(monthStr);
+      if (!year || !month) {
+        const today = new Date();
+        return {
+          year: today.getFullYear(),
+          month: today.getMonth() + 1
+        };
+      }
+
+      return { year, month };
+    }
+
+    function buildDayOptionLabel(year, month, day) {
+      const date = new Date(year, month - 1, day);
+      const weekday = ['日', '月', '火', '水', '木', '金', '土'][date.getDay()];
+      return `${day}（${weekday}）`;
+    }
+
+    function clampEventsToSelectedMonth() {
+      const daysInMonth = getDaysInSelectedMonth();
+      state.events = state.events.map(event => ({
+        ...event,
+        date: Math.min(clampDay(Number(event.date) || 1), daysInMonth)
+      }));
+    }
+
+    function getHolidayMap(year) {
+      if (holidayCache.has(year)) {
+        return holidayCache.get(year);
+      }
+
+      const holidayMap = buildHolidayMap(year);
+      holidayCache.set(year, holidayMap);
+      return holidayMap;
+    }
+
+    function buildHolidayMap(year) {
+      const holidays = new Map();
+
+      function setHoliday(month, day, name, type = 'holiday') {
+        holidays.set(toDateKey(year, month, day), { name, type });
+      }
+
+      setHoliday(1, 1, '元日');
+
+      if (year >= 2000) {
+        setHoliday(1, getNthWeekdayOfMonth(year, 1, 1, 2), '成人の日');
+      } else if (year >= 1949) {
+        setHoliday(1, 15, '成人の日');
+      }
+
+      if (year >= 1967) {
+        setHoliday(2, 11, '建国記念の日');
+      }
+
+      if (year >= 2020) {
+        setHoliday(2, 23, '天皇誕生日');
+      } else if (year >= 1989 && year <= 2018) {
+        setHoliday(12, 23, '天皇誕生日');
+      }
+
+      if (year >= 1949) {
+        setHoliday(3, getVernalEquinoxDay(year), '春分の日');
+        setHoliday(9, getAutumnalEquinoxDay(year), '秋分の日');
+      }
+
+      if (year <= 1988) {
+        setHoliday(4, 29, '天皇誕生日');
+      } else if (year <= 2006) {
+        setHoliday(4, 29, 'みどりの日');
+      } else {
+        setHoliday(4, 29, '昭和の日');
+      }
+
+      setHoliday(5, 3, '憲法記念日');
+      if (year >= 2007) {
+        setHoliday(5, 4, 'みどりの日');
+      }
+      setHoliday(5, 5, 'こどもの日');
+
+      if (year === 2020) {
+        setHoliday(7, 23, '海の日');
+      } else if (year === 2021) {
+        setHoliday(7, 22, '海の日');
+      } else if (year >= 2003) {
+        setHoliday(7, getNthWeekdayOfMonth(year, 7, 1, 3), '海の日');
+      } else if (year >= 1996) {
+        setHoliday(7, 20, '海の日');
+      }
+
+      if (year === 2020) {
+        setHoliday(8, 10, '山の日');
+      } else if (year === 2021) {
+        setHoliday(8, 8, '山の日');
+      } else if (year >= 2016) {
+        setHoliday(8, 11, '山の日');
+      }
+
+      if (year >= 2003) {
+        setHoliday(9, getNthWeekdayOfMonth(year, 9, 1, 3), '敬老の日');
+      } else if (year >= 1966) {
+        setHoliday(9, 15, '敬老の日');
+      }
+
+      if (year === 2020) {
+        setHoliday(7, 24, 'スポーツの日');
+      } else if (year === 2021) {
+        setHoliday(7, 23, 'スポーツの日');
+      } else if (year >= 2020) {
+        setHoliday(10, getNthWeekdayOfMonth(year, 10, 1, 2), 'スポーツの日');
+      } else if (year >= 2000) {
+        setHoliday(10, getNthWeekdayOfMonth(year, 10, 1, 2), '体育の日');
+      } else if (year >= 1966) {
+        setHoliday(10, 10, '体育の日');
+      }
+
+      setHoliday(11, 3, '文化の日');
+      setHoliday(11, 23, '勤労感謝の日');
+
+      if (year === 1959) setHoliday(4, 10, '皇太子明仁親王の結婚の儀');
+      if (year === 1989) setHoliday(2, 24, '昭和天皇の大喪の礼');
+      if (year === 1990) setHoliday(11, 12, '即位礼正殿の儀');
+      if (year === 1993) setHoliday(6, 9, '皇太子徳仁親王の結婚の儀');
+      if (year === 2019) {
+        setHoliday(5, 1, '天皇の即位の日');
+        setHoliday(10, 22, '即位礼正殿の儀');
+      }
+
+      let changed = true;
+      while (changed) {
+        changed = false;
+
+        const currentKeys = [...holidays.keys()];
+        currentKeys.forEach(key => {
+          const date = parseDateKey(key);
+          if (date.getDay() !== 0) return;
+
+          const substituteDate = new Date(date);
+          do {
+            substituteDate.setDate(substituteDate.getDate() + 1);
+          } while (holidays.has(toDateKeyFromDate(substituteDate)));
+
+          const substituteKey = toDateKeyFromDate(substituteDate);
+          if (substituteDate.getFullYear() === year && !holidays.has(substituteKey)) {
+            holidays.set(substituteKey, { name: '休日', type: 'substitute' });
+            changed = true;
+          }
+        });
+
+        for (let month = 1; month <= 12; month++) {
+          const lastDay = new Date(year, month, 0).getDate();
+          for (let day = 2; day < lastDay; day++) {
+            const currentKey = toDateKey(year, month, day);
+            if (holidays.has(currentKey)) continue;
+
+            const prevKey = toDateKeyFromDate(new Date(year, month - 1, day - 1));
+            const nextKey = toDateKeyFromDate(new Date(year, month - 1, day + 1));
+
+            if (holidays.has(prevKey) && holidays.has(nextKey)) {
+              holidays.set(currentKey, { name: '休日', type: 'citizens' });
+              changed = true;
+            }
+          }
+        }
+      }
+
+      return holidays;
+    }
+
+    function getNthWeekdayOfMonth(year, month, weekday, nth) {
+      const firstDay = new Date(year, month - 1, 1).getDay();
+      const offset = (weekday - firstDay + 7) % 7;
+      return 1 + offset + (nth - 1) * 7;
+    }
+
+    function getVernalEquinoxDay(year) {
+      if (year <= 1979) {
+        return Math.floor(20.8357 + 0.242194 * (year - 1980) - Math.floor((year - 1983) / 4));
+      }
+      if (year <= 2099) {
+        return Math.floor(20.8431 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
+      }
+      return Math.floor(21.851 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
+    }
+
+    function getAutumnalEquinoxDay(year) {
+      if (year <= 1979) {
+        return Math.floor(23.2588 + 0.242194 * (year - 1980) - Math.floor((year - 1983) / 4));
+      }
+      if (year <= 2099) {
+        return Math.floor(23.2488 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
+      }
+      return Math.floor(24.2488 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
+    }
+
+    function toDateKey(year, month, day) {
+      return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    }
+
+    function toDateKeyFromDate(date) {
+      return toDateKey(date.getFullYear(), date.getMonth() + 1, date.getDate());
+    }
+
+    function parseDateKey(key) {
+      const [yearStr, monthStr, dayStr] = key.split('-');
+      return new Date(Number(yearStr), Number(monthStr) - 1, Number(dayStr));
+    }
+
+    function expandEventsForMonth() {
+      if (!state.month) return [];
+      const [yearStr, monthStr] = state.month.split('-');
+      const year = Number(yearStr);
+      const month = Number(monthStr) - 1;
+      const lastDate = new Date(year, month + 1, 0).getDate();
+      const expanded = [];
+
+      state.events.forEach(event => {
+        const start = clampDay(Number(event.date) || 1);
+        const step = event.repeat === 'weekly' ? 7 : event.repeat === 'biweekly' ? 14 : 0;
+
+        if (!step) {
+          if (start >= 1 && start <= lastDate) expanded.push({ ...event, expandedDate: start });
+          return;
+        }
+
+        for (let d = start; d <= lastDate; d += step) {
+          if (d >= 1 && d <= lastDate) expanded.push({ ...event, expandedDate: d });
+        }
+      });
+
+      return expanded;
+    }
+
+    function renderCalendar() {
+      calendarGrid.innerHTML = '';
+      if (!state.month) return;
+
+      const [yearStr, monthStr] = state.month.split('-');
+      const year = Number(yearStr);
+      const month = Number(monthStr) - 1;
+      if (!yearStr || !monthStr) return;
+
+      const firstDay = new Date(year, month, 1);
+      const lastDate = new Date(year, month + 1, 0).getDate();
+      const startWeekday = firstDay.getDay();
+      const prevMonthLastDate = new Date(year, month, 0).getDate();
+      const totalCells = Math.ceil((startWeekday + lastDate) / 7) * 7;
+      const monthEvents = expandEventsForMonth();
+
+      for (let i = 0; i < totalCells; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'day-cell';
+
+        let dayNumber;
+        let isCurrentMonth = true;
+
+        if (i < startWeekday) {
+          dayNumber = prevMonthLastDate - startWeekday + i + 1;
+          isCurrentMonth = false;
+          cell.classList.add('is-other-month');
+        } else if (i >= startWeekday + lastDate) {
+          dayNumber = i - (startWeekday + lastDate) + 1;
+          isCurrentMonth = false;
+          cell.classList.add('is-other-month');
+        } else {
+          dayNumber = i - startWeekday + 1;
+        }
+
+        const dateNum = document.createElement('div');
+        dateNum.className = 'date-num';
+        dateNum.textContent = dayNumber;
+        cell.appendChild(dateNum);
+
+        if (isCurrentMonth) {
+          const eventsForDay = monthEvents.filter(event => Number(event.expandedDate) === dayNumber);
+          if (eventsForDay.length) {
+            cell.classList.add('has-event');
+            const badges = document.createElement('div');
+            badges.className = 'event-badges';
+            const badgeLayout = getEventBadgeLayout(eventsForDay);
+            badges.style.setProperty('--event-badge-gap', `${badgeLayout.gap}px`);
+            eventsForDay.forEach(event => {
+              const eventColor = resolveEventColorValue(event);
+              const badge = document.createElement('div');
+              badge.className = 'badge';
+              badge.style.background = eventColor;
+              badge.style.color = getTextColor(eventColor);
+              badge.style.setProperty('--badge-font-size', `${badgeLayout.fontSize}px`);
+              badge.style.setProperty('--badge-padding-block', `${badgeLayout.paddingBlock}px`);
+              badge.style.setProperty('--badge-padding-inline', `${badgeLayout.paddingInline}px`);
+              badge.style.setProperty('--badge-line-height', String(badgeLayout.lineHeight));
+
+              const text = document.createElement('span');
+              text.textContent = event.label ? event.label : 'EVENT';
+              badge.appendChild(text);
+              badges.appendChild(badge);
+            });
+            cell.appendChild(badges);
+          }
+        }
+
+        calendarGrid.appendChild(cell);
+      }
+
+      updateCalendarRowHeights();
+    }
+
+    function updateCalendarRowHeights() {
+      const cells = Array.from(calendarGrid.children);
+      if (!cells.length) {
+        calendarGrid.style.gridTemplateRows = '';
+        calendarGrid.style.setProperty('--event-badge-scale', '1');
+        return;
+      }
+
+      const weekCount = Math.ceil(cells.length / 7);
+      if (!weekCount) return;
+
+      calendarGrid.style.gridTemplateRows = `repeat(${weekCount}, minmax(0, 1fr))`;
+      calendarGrid.style.setProperty('--event-badge-scale', '1');
+
+      const availableHeight = calendarGrid.clientHeight;
+      if (!availableHeight) return;
+
+      const baseMinHeight = weekCount <= 5 ? 118 : 94;
+      const floorMinHeight = weekCount <= 5 ? 84 : 70;
+      let rowMinHeights = getCalendarRowMinHeights(cells, weekCount, baseMinHeight);
+      let totalMinHeight = rowMinHeights.reduce((sum, height) => sum + height, 0);
+      let badgeScale = 1;
+
+      if (totalMinHeight > availableHeight) {
+        const minScale = 0.52;
+
+        for (let attempt = 0; attempt < 4 && totalMinHeight > availableHeight && badgeScale > minScale; attempt++) {
+          const pressureRatio = availableHeight / totalMinHeight;
+          badgeScale = clampNumber(badgeScale * pressureRatio, minScale, 1);
+          calendarGrid.style.setProperty('--event-badge-scale', badgeScale.toFixed(3));
+          rowMinHeights = getCalendarRowMinHeights(cells, weekCount, baseMinHeight);
+          totalMinHeight = rowMinHeights.reduce((sum, height) => sum + height, 0);
+        }
+      }
+
+      let resolvedHeights;
+
+      if (totalMinHeight <= availableHeight) {
+        const extraPerRow = (availableHeight - totalMinHeight) / weekCount;
+        resolvedHeights = rowMinHeights.map(height => height + extraPerRow);
+      } else {
+        const floorTotalHeight = floorMinHeight * weekCount;
+
+        if (availableHeight <= floorTotalHeight) {
+          const evenHeight = availableHeight / weekCount;
+          resolvedHeights = Array.from({ length: weekCount }, () => evenHeight);
+        } else {
+          const adjustableHeights = rowMinHeights.map(height => Math.max(0, height - floorMinHeight));
+          const adjustableTotal = adjustableHeights.reduce((sum, height) => sum + height, 0);
+
+          if (!adjustableTotal) {
+            const evenHeight = availableHeight / weekCount;
+            resolvedHeights = Array.from({ length: weekCount }, () => evenHeight);
+          } else {
+            const distributableHeight = availableHeight - floorTotalHeight;
+            resolvedHeights = rowMinHeights.map((_, index) => {
+              const ratio = adjustableHeights[index] / adjustableTotal;
+              return floorMinHeight + distributableHeight * ratio;
+            });
+          }
+        }
+      }
+
+      calendarGrid.style.gridTemplateRows = resolvedHeights
+        .map(height => `${Math.max(1, height)}px`)
+        .join(' ');
+    }
+
+    function getCalendarRowMinHeights(cells, weekCount, baseMinHeight) {
+      return Array.from({ length: weekCount }, (_, rowIndex) => {
+        const rowCells = cells.slice(rowIndex * 7, rowIndex * 7 + 7);
+        return rowCells.reduce((maxHeight, cell) => {
+          return Math.max(maxHeight, getDayCellRequiredHeight(cell));
+        }, baseMinHeight);
+      });
+    }
+
+    function getEventBadgeLayout(events) {
+      const eventCount = Array.isArray(events) ? events.length : 0;
+      const longestLabelLength = (Array.isArray(events) ? events : []).reduce((maxLength, event) => {
+        const labelLength = String(event?.label || 'EVENT').trim().length;
+        return Math.max(maxLength, labelLength);
+      }, 0);
+
+      let fontSize = 21;
+
+      if (eventCount >= 2) fontSize -= 1.2;
+      if (eventCount >= 3) fontSize -= 1.8;
+      if (eventCount >= 4) fontSize -= 1.8;
+      if (eventCount >= 5) fontSize -= 1.4;
+
+      if (longestLabelLength >= 9) fontSize -= 0.8;
+      if (longestLabelLength >= 13) fontSize -= 1.4;
+      if (longestLabelLength >= 17) fontSize -= 1.4;
+
+      fontSize = clampNumber(fontSize, 10, 21);
+
+      return {
+        fontSize,
+        paddingBlock: fontSize <= 12 ? 2 : fontSize <= 15 ? 3 : 4,
+        paddingInline: fontSize <= 12 ? 5 : fontSize <= 15 ? 6 : 8,
+        gap: fontSize <= 12 ? 3 : fontSize <= 15 ? 4 : 6,
+        lineHeight: fontSize <= 12 ? 1 : 1.04
+      };
+    }
+
+    function getDayCellRequiredHeight(cell) {
+      const styles = window.getComputedStyle(cell);
+      const paddingTop = parseFloat(styles.paddingTop) || 0;
+      const paddingBottom = parseFloat(styles.paddingBottom) || 0;
+      const gap = parseFloat(styles.rowGap || styles.gap) || 0;
+      const dateNum = cell.querySelector('.date-num');
+      const badges = cell.querySelector('.event-badges');
+
+      let requiredHeight = paddingTop + paddingBottom;
+
+      if (dateNum) {
+        requiredHeight += dateNum.offsetHeight;
+      }
+
+      if (badges && badges.children.length) {
+        requiredHeight += gap + badges.scrollHeight;
+      }
+
+      return Math.ceil(requiredHeight);
+    }
+
+    function renderAll() {
+      applyCanvasSize();
+      applyCaptureFont();
+      renderHeaderFooter();
+      applyColors();
+      renderCalendar();
+      fitPreview();
+    }
+
+    function renderAllAndSave() {
+      renderAll();
+      saveState();
+    }
+
+    async function downloadImage() {
+      try {
+        await loadSelectedFont();
+        if (document.fonts) {
+          await document.fonts.ready;
+        }
+        const width = getCanvasWidth();
+        const height = getCanvasHeight();
+        const exportRoot = document.createElement('div');
+        exportRoot.style.position = 'fixed';
+        exportRoot.style.left = '-99999px';
+        exportRoot.style.top = '0';
+        exportRoot.style.width = `${width}px`;
+        exportRoot.style.height = `${height}px`;
+        exportRoot.style.pointerEvents = 'none';
+        exportRoot.style.overflow = 'hidden';
+
+        const exportNode = captureArea.cloneNode(true);
+        exportNode.style.width = `${width}px`;
+        exportNode.style.height = `${height}px`;
+        exportNode.style.minHeight = `${height}px`;
+        exportNode.style.transform = 'none';
+        exportNode.style.webkitTextSizeAdjust = '100%';
+        exportNode.style.textSizeAdjust = '100%';
+
+        exportRoot.appendChild(exportNode);
+        document.body.appendChild(exportRoot);
+
+        const canvas = await html2canvas(exportNode, {
+          backgroundColor: null,
+          scale: 1,
+          width,
+          height,
+          windowWidth: width,
+          windowHeight: height,
+          useCORS: true
+        });
+
+        const link = document.createElement('a');
+        link.download = buildExportFilename(state.month);
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        exportRoot.remove();
+      } catch (error) {
+        alert('画像の書き出しに失敗しました。');
+        console.error(error);
+      }
+    }
+
+    function buildExportFilename(monthValue) {
+      if (!monthValue || !monthValue.includes('-')) return 'schedule.png';
+      const [yearStr, monthStr] = monthValue.split('-');
+      const year = String(yearStr || '').padStart(4, '0');
+      const month = String(monthStr || '').padStart(2, '0');
+      return `${year}${month}.png`;
+    }
+
+    function fitPreview() {
+      const center = document.querySelector('.preview-center');
+      if (!previewWrap || !previewStage || !center) return;
+
+      const wrapRect = previewWrap.getBoundingClientRect();
+      const wrapStyle = window.getComputedStyle(previewWrap);
+      const stageStyle = window.getComputedStyle(previewStage);
+      const wrapHorizontalPadding = parseFloat(wrapStyle.paddingLeft) + parseFloat(wrapStyle.paddingRight);
+      const wrapVerticalPadding = parseFloat(wrapStyle.paddingTop) + parseFloat(wrapStyle.paddingBottom);
+      const stageHorizontalPadding = parseFloat(stageStyle.paddingLeft) + parseFloat(stageStyle.paddingRight);
+      const stageVerticalPadding = parseFloat(stageStyle.paddingTop) + parseFloat(stageStyle.paddingBottom);
+      const safetyMargin = 8;
+      const availableWidth = Math.max(
+        100,
+        wrapRect.width - wrapHorizontalPadding - stageHorizontalPadding - safetyMargin
+      );
+      const preferredHeight = previewWrap.offsetHeight || wrapRect.height || window.innerHeight;
+      const availableHeight = Math.max(
+        100,
+        preferredHeight - wrapVerticalPadding - stageVerticalPadding - safetyMargin
+      );
+      const width = getCanvasWidth();
+      const height = getCanvasHeight();
+
+      const scale = Math.min(
+        1,
+        availableWidth / width,
+        availableHeight / height
+      );
+
+      scaleFrame.style.width = `${width * scale}px`;
+      scaleFrame.style.height = `${height * scale}px`;
+      scaleInner.style.transform = `scale(${scale})`;
+      scaleInner.style.width = `${width}px`;
+      scaleInner.style.height = `${height}px`;
+      center.style.alignItems = 'center';
+      center.style.justifyContent = 'center';
+    }
+
+    function resetDemo() {
+      const reset = defaultState();
+      const today = new Date();
+      reset.month = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+      reset.title = buildMonthTitlePlaceholder(reset.month);
+      reset.events = demoEvents();
+      Object.assign(state, reset);
+      syncInputsFromState();
+      applyCanvasSize();
+      logoInput.value = '';
+      renderEventInputs();
+      renderAll();
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        console.warn('保存に失敗しました', error);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        const merged = defaultState();
+        Object.assign(merged, saved);
+        merged.colors = { ...defaultState().colors, ...(saved.colors || {}) };
+        merged.logoDataUrl = saved.logoDataUrl || '';
+        merged.customWidth = Math.max(100, Number(saved.customWidth) || 1080);
+        merged.customHeight = Math.max(100, Number(saved.customHeight) || 1350);
+        merged.fontPreset = FONT_PRESETS[saved.fontPreset] ? saved.fontPreset : defaultState().fontPreset;
+        merged.sizeMode = ['square', 'portrait', 'custom'].includes(saved.sizeMode) ? saved.sizeMode : 'portrait';
+        merged.events = Array.isArray(saved.events) ? normalizeLoadedEvents(saved.events, merged.colors.bg) : [];
+        Object.assign(state, merged);
+      } catch (error) {
+        console.warn('復元に失敗しました', error);
+      }
+    }
+
+    function clampDay(value) {
+      return Math.max(1, Math.min(31, value));
+    }
+
+    function normalizeLoadedEvents(events, bgHex = defaultState().colors.bg) {
+      const normalized = [];
+
+      events.forEach(event => {
+        if (Array.isArray(event?.dates) && event.dates.length) {
+          [...new Set(event.dates.map(value => clampDay(Number(value) || 1)))]
+            .sort((a, b) => a - b)
+            .forEach(date => {
+              normalized.push({
+                id: uid(),
+                date,
+                label: event.label || 'WORKSHOP',
+                color: resolveEventColorValue(event, bgHex),
+                repeat: 'none'
+              });
+            });
+          return;
+        }
+
+        normalized.push({
+          id: event.id || uid(),
+          date: clampDay(Number(event.date) || 1),
+          label: event.label || 'WORKSHOP',
+          color: resolveEventColorValue(event, bgHex),
+          repeat: ['none', 'weekly', 'biweekly'].includes(event.repeat) ? event.repeat : 'none'
+        });
+      });
+
+      return normalized;
+    }
+
+    function uid() {
+      return Math.random().toString(36).slice(2, 10);
+    }
+
+    function escapeHtmlAttr(text) {
+      return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function hexToRgb(hex) {
+      const normalized = String(hex || '').replace('#', '');
+      const full = normalized.length === 3
+        ? normalized.split('').map(char => char + char).join('')
+        : normalized;
+      if (!/^[0-9a-fA-F]{6}$/.test(full)) return null;
+      return {
+        r: parseInt(full.slice(0, 2), 16),
+        g: parseInt(full.slice(2, 4), 16),
+        b: parseInt(full.slice(4, 6), 16)
+      };
+    }
+
+    function rgbToHsl(r, g, b) {
+      const red = r / 255;
+      const green = g / 255;
+      const blue = b / 255;
+      const max = Math.max(red, green, blue);
+      const min = Math.min(red, green, blue);
+      const lightness = (max + min) / 2;
+      const delta = max - min;
+
+      if (!delta) {
+        return { h: 0, s: 0, l: lightness * 100 };
+      }
+
+      const saturation = lightness > 0.5
+        ? delta / (2 - max - min)
+        : delta / (max + min);
+
+      let hue;
+      if (max === red) {
+        hue = ((green - blue) / delta + (green < blue ? 6 : 0)) / 6;
+      } else if (max === green) {
+        hue = ((blue - red) / delta + 2) / 6;
+      } else {
+        hue = ((red - green) / delta + 4) / 6;
+      }
+
+      return {
+        h: hue * 360,
+        s: saturation * 100,
+        l: lightness * 100
+      };
+    }
+
+    function hslToHex(h, s, l) {
+      const hue = ((h % 360) + 360) % 360;
+      const saturation = clampNumber(s, 0, 100) / 100;
+      const lightness = clampNumber(l, 0, 100) / 100;
+      const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+      const segment = hue / 60;
+      const x = chroma * (1 - Math.abs(segment % 2 - 1));
+      const match = lightness - chroma / 2;
+      let red = 0;
+      let green = 0;
+      let blue = 0;
+
+      if (segment >= 0 && segment < 1) {
+        red = chroma;
+        green = x;
+      } else if (segment < 2) {
+        red = x;
+        green = chroma;
+      } else if (segment < 3) {
+        green = chroma;
+        blue = x;
+      } else if (segment < 4) {
+        green = x;
+        blue = chroma;
+      } else if (segment < 5) {
+        red = x;
+        blue = chroma;
+      } else {
+        red = chroma;
+        blue = x;
+      }
+
+      const toHex = value => Math.round((value + match) * 255).toString(16).padStart(2, '0');
+      return `#${toHex(red)}${toHex(green)}${toHex(blue)}`;
+    }
+
+    function clampNumber(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    init();
+  </script>
+</body>
+</html>
