@@ -203,6 +203,18 @@ def main():
     (OUT / "dsc").mkdir(parents=True)
     make_brand()
     copytree(WWW / "ds", OUT / "ds")
+    # スライドとA4の見本（正本は templates/。ここでは写すだけ：2026-12-20）
+    for sub, files in (("slides", ("index.html", "deck.css")), ("a4", ("index.html",))):
+        (OUT / "templates" / sub).mkdir(parents=True)
+        for fn in files:
+            shutil.copy(ROOT / "templates" / sub / fn, OUT / "templates" / sub / fn)
+    # biz は cleanUrls・trailingSlash:false なので …/slides/index.html は …/slides に転送され、
+    # 相対の deck.css が /design-assets/templates/deck.css を指して読めなくなる。絶対パスに書き換える
+    deck = OUT / "templates" / "slides" / "deck.css"
+    sp = OUT / "templates" / "slides" / "index.html"
+    st = sp.read_text(encoding="utf-8")
+    assert 'href="deck.css"' in st
+    sp.write_text(st.replace('href="deck.css"', f'href="{A}/templates/slides/deck.css?v={hashlib.md5(deck.read_bytes()).hexdigest()[:8]}"'), encoding="utf-8")
     shutil.copy(ROOT / "design-system" / "bundle.css", OUT / "ds" / "bundle.css")  # このブランチの原本を使う
     subprocess.run(["node", str(ROOT / "scripts" / "build-tokens.mjs")], check=True, capture_output=True)
     shutil.copy(ROOT / "design-system" / "tokens.css", OUT / "ds" / "tokens.css")
@@ -274,7 +286,6 @@ def main():
     (PUB / "design.html").write_text(render(reg, samples, comps, tokens), encoding="utf-8")
     n = sum(len(v) for v in samples.values())
     # CDN キャッシュ対策：bundle.css / tokens.css に内容のハッシュを付ける
-    import hashlib
     for css in ("bundle.css", "tokens.css"):
         cp = OUT / "ds" / css
         if cp.exists():
@@ -510,16 +521,20 @@ def render(reg, samples, comps, tokens):
 
     # ---- 基本デザイン ----
     out.append(h2("foundations", "基本デザイン"))
-    themes = tokens["color"]["themes"]
+    # テーマは tokens.json の themes から並べる（3テーマ以上に対応：2026-12-20）
+    _order = {"neutral": 0, "paper": 1, "olive": 2}  # Neutral を先頭（初期表示）に：2026-12-20
+    themes = sorted(tokens["color"]["themes"], key=lambda th: _order.get(th["id"], 9))
+    theme_label = lambda th: re.sub(r"^.*（(.+)）$", r"\1", th["name"])
     out.append(h3("mode", "モード"))
-    out.append(f'<div class="dg-text">{md(sec["モード"])}<p>「コンポーネント」の各見本は、タブでライト／ダークを切り替えて確認できます。</p></div>')
+    out.append(f'<div class="dg-text">{md(sec["モード"])}<p>「コンポーネント」の各見本は、タブでテーマを切り替えて確認できます。</p></div>')
     out.append(h3("color", "カラー"))
-    out.append(f'<div class="dg-text">{md(sec["色"])}<p>左列がライトモード、右列がダークモードの値です。</p></div>')
+    cols = "、".join(theme_label(th) for th in themes)
+    out.append(f'<div class="dg-text">{md(sec["色"])}<p>左から {cols} の値です。</p></div>')
     sw = []
     for t in tokens["color"]["tokens"]:
         cells = "".join(
             f'<div class="sw-cell"><span class="sw-chip" style="background:{t["value"][th["id"]]}"></span><span class="sw-hex">{th["id"]} {t["value"][th["id"]]}</span></div>'
-            for th in sorted(themes, key=lambda th: th["id"] != "paper"))
+            for th in themes)
         sw.append(f'<li class="sw"><div class="sw-cells">{cells}</div><b>--{esc(t["name"])}</b><p>{esc(t.get("usage", ""))}</p></li>')
     out.append(f'<ul class="sws">{"".join(sw)}</ul>')
 
@@ -608,9 +623,23 @@ def render(reg, samples, comps, tokens):
                 orig = [frame(src, sid, mob) for site, src, mob, sid in first]
             if orig:
                 body.append('<div class="mod-orig">' + "".join(orig) + "</div>")
-            tabs = '<div class="mod-tabs" role="tablist" aria-label="モード"><button type="button" role="tab" data-mode="paper" aria-selected="true">ライト</button><button type="button" role="tab" data-mode="olive" aria-selected="false">ダーク</button></div>'
-            out.append(f'<article class="mod" id="{m["id"]}" data-mode="paper"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
+            tabs = '<div class="mod-tabs" role="tablist" aria-label="テーマ">' + "".join(
+                f'<button type="button" role="tab" data-mode="{th["id"]}" aria-selected="{str(i == 0).lower()}">{esc(theme_label(th))}</button>'
+                for i, th in enumerate(themes)) + '</div>'
+            out.append(f'<article class="mod" id="{m["id"]}" data-mode="{themes[0]["id"]}"><header class="mod-head"><a class="mod-id" href="#{m["id"]}">{m["id"]}</a><h4>{esc(m["name"])}{en}</h4><p>{esc(m.get("note", ""))}</p></header>{tabs}{"".join(body)}</article>')
 
+
+    # ---- 資料の型（スライドとA4の見本。正本は templates/：2026-12-20） ----
+    out.append(h2("templates", "資料の型"))
+    out.append('<div class="dg-text"><p>スライドとA4ドキュメントの型です。色と明朝の書体はサイトと同じ design-system/tokens.json から、文字サイズや余白などの資料に固有の値は templates/tokens.json から取っています。各見本の上のボタンで、テーマを Neutral・Paper・Olive に切り替えられます。</p></div>')
+    for tid, name, desc in (
+        ("slides", "スライド", "1920×1080px、全18枚。表紙と中表紙は2カラム、本文のページは1カラムです。"),
+        ("a4", "A4ドキュメント", "A4縦、全9ページ。余白は天15・地18・左右15mmです。表紙と中表紙は2カラム、本文のページは1カラムです。"),
+    ):
+        src = f"{A}/templates/{tid}/index.html"
+        out.append(h3(f"templates-{tid}", name))
+        out.append(f'<div class="dg-text"><p>{desc}</p><p><a href="{src}" target="_blank" rel="noopener">{name}の見本を全画面で開く</a></p></div>')
+        out.append(f'<div class="tpl-box"><iframe src="{src}" title="{name}の見本" loading="lazy"></iframe></div>')
 
     # ---- 用字用語（ブランドではなく品質の補足のため、リソースの前に独立。2026-12-16） ----
     out.append(h2("wording", "用字用語"))
@@ -673,7 +702,7 @@ def render(reg, samples, comps, tokens):
 
 
 PAGE = """<!doctype html>
-<html lang="ja" data-theme="paper">
+<html lang="ja" data-theme="neutral">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -745,6 +774,7 @@ table.tk{{border-collapse:collapse;font-size:14px;margin:16px 0;width:100%}} .tk
 .mod-orig{{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:24px}}
 .site-tag{{font-family:var(--font-sans);font-size:11px;padding:1px 8px;border:1px solid var(--line-soft);letter-spacing:.04em}}
 .site-tag.is-www{{background:#42443f;color:#fff;border-color:#42443f}} .site-tag.is-store{{background:var(--surface-raised)}}
+.tpl-box{{margin:0 0 48px;border:1px solid var(--line-soft)}} .tpl-box iframe{{display:block;width:100%;height:720px;border:0}}
 .mod-tabs{{display:flex;gap:0;margin:0 0 16px;border-bottom:1px solid var(--line-soft)}}
 .mod-tabs button{{all:unset;cursor:pointer;padding:8px 16px;font-family:var(--font-sans);font-size:13px;letter-spacing:.04em;color:var(--ink-muted);border-bottom:2px solid transparent;margin-bottom:-1px}}
 .mod-tabs button[aria-selected=true]{{color:var(--ink);border-bottom-color:var(--ink)}}
