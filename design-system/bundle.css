@@ -850,18 +850,28 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
    作品と参加者の写真を画面いっぱい（svh）に並べ、1枚ずつランダムに切り替える（切り替えは不透明度だけ。移動はしない）。
    マス目に揃えず、幅の違う縦の列（--w）に縦横の写真を積み、列ごとに上下をずらす（--o、列の高さに対する%）。
    列の数は画面の幅で決める（3〜9列）。はみ出した写真は隠れる。 */
-.nt-mv {
-  --gap: 3px; --bar: 0px;
-  --mv-h: max(520px, calc(100vh - var(--header-height) - var(--bar)));
-  position: relative; display: flex; align-items: flex-start; gap: var(--gap); height: var(--mv-h); overflow: hidden;
-  background: var(--surface);
+/* 1画面目（.nt-fv）：上にサイト名とリード文、下に写真。2つ合わせて画面の高さ（svh）に収める（Hisato 2026-12-23） */
+.nt-fv {
+  --bar: 0px;
+  --fv-h: max(560px, calc(100vh - var(--header-height) - var(--bar)));
+  display: flex; flex-direction: column; height: var(--fv-h);
 }
-@supports (height: 100svh) { .nt-mv { --mv-h: max(520px, calc(100svh - var(--header-height) - var(--bar))); } }
+@supports (height: 100svh) { .nt-fv { --fv-h: max(560px, calc(100svh - var(--header-height) - var(--bar))); } }
+.is-immersive .nt-fv { --header-height: 0px; }
 @media (max-width: 959px) {
-  .nt-mv { --gap: 2px; --header-height: 56px; --bar: calc(48px + var(--space-3) * 2 + env(safe-area-inset-bottom)); }
-  .nt-mv { --mv-h: max(480px, calc(100vh - var(--header-height) - var(--bar))); }
-  @supports (height: 100svh) { .nt-mv { --mv-h: max(480px, calc(100svh - var(--header-height) - var(--bar))); } }
+  .nt-fv { --bar: calc(48px + var(--space-3) * 2 + env(safe-area-inset-bottom)); }
+  .nt-fv { --fv-h: max(520px, calc(100vh - var(--header-height) - var(--bar))); }
+  @supports (height: 100svh) { .nt-fv { --fv-h: max(520px, calc(100svh - var(--header-height) - var(--bar))); } }
 }
+.nt-fv-text { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--space-5) var(--space-8); padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.nt-fv-text .nt-intro-title { margin-bottom: 0; }
+.nt-fv-text .nt-lead { justify-self: end; max-width: 30em; font-size: 14px; line-height: 1.8; }
+@media (max-width: 959px) {
+  .nt-fv-text { grid-template-columns: 1fr; gap: var(--space-3); padding-top: var(--space-5); padding-bottom: var(--space-4); }
+  .nt-fv-text .nt-lead { justify-self: start; font-size: 13px; line-height: 1.7; }
+}
+.nt-mv { --gap: 3px; position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: flex-start; gap: var(--gap); overflow: hidden; background: var(--surface); }
+@media (max-width: 959px) { .nt-mv { --gap: 2px; } }
 .nt-mv-col { flex: var(--w) 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); transform: translateY(calc(var(--o) * -1%)); }
 .nt-mv-col:nth-child(n+4) { display: none; }
 @media (min-width: 640px) { .nt-mv-col:nth-child(4) { display: flex; } }
@@ -877,10 +887,10 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-intro-title p, .nt-intro-title h1 { margin: 0; }
 .nt-intro-label { font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
 .nt-intro-en { font-size: 48px; line-height: 1; }
-.nt-hero .nt-intro-title h1 { font-size: 22px; font-weight: 500; line-height: 1.5; }
+.nt-intro-title h1 { font-size: 22px; font-weight: 500; line-height: 1.5; }
 @media (max-width: 959px) {
-  .nt-intro-en { font-size: 36px; }
-  .nt-hero .nt-intro-title h1 { font-size: 18px; }
+  .nt-intro-title h1 { font-size: 16px; }
+  .nt-intro-en { font-size: 32px; }
 }
 /* MV の次に置く導入文 */
 .nt-hero.is-intro { padding-top: var(--space-8); }
@@ -902,7 +912,6 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .is-immersive .nt-sitehead:focus-within, .is-immersive .nt-sitemenu:focus-within,
 .is-immersive .nt-sitemenu.is-open { transform: none; }
 .is-immersive .nt-sitemenu.is-open { max-height: 100vh; max-height: 100svh; overflow-y: auto; }
-.is-immersive .nt-mv { --header-height: 0px; }
 .is-immersive main [id] { scroll-margin-top: var(--header-height); }
 @media (max-width: 959px) { .is-immersive main [id] { scroll-margin-top: 56px; } }
 @media (prefers-reduced-motion: reduce) { .is-immersive .nt-sitehead, .is-immersive .nt-sitemenu { transition: none; } }
