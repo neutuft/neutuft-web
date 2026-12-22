@@ -1,9 +1,9 @@
 ---
 // G-01 header (PC) and G-02 mobile menu, unified design (Hisato 2026-12-15).
-import { nav, lang } from '../data/site.js';
+import { nav, lang, line } from '../data/site.js';
 import SnsIcons from './SnsIcons.astro';
 import Logo from './Logo.astro';
-const { current = '' } = Astro.props;
+const { current = '', pageLang = 'ja' } = Astro.props;
 const isCur = (href) => current === href || current.startsWith(href + '/');
 ---
 <header class="nt-sitehead" data-module="G-01"><div class="nt-wrap">
@@ -14,6 +14,7 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
       <li><a class="nt-lang" href={lang.href} lang="en">{lang.label}</a></li>
     </ul>
   </nav>
+  {pageLang === 'ja' && <a class="nt-btn nt-btn-primary nt-sitehead-cta" href={line} target="_blank" rel="noopener">LINEで予約する</a>}
   <SnsIcons />
 </div></header>
 <div class="nt-sitemenu" data-module="G-02">

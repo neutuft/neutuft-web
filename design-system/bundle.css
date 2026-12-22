@@ -819,3 +819,29 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-parent-body + .nt-parent-body.is-split { margin-top: var(--space-9); }
 .nt-parent-body.is-split > .nt-split + .nt-split { padding-top: var(--space-9); }
 .nt-parent-body.is-split > .nt-split { margin: 0; }
+
+/* ===== 2026-12-23: www のファーストビュー（写真・次回の開催・予約ボタン） ===== */
+/* H-01 is-media-first：スマホ（959px 以下）では写真を文より先に、横長（4:3）で置く */
+@media (max-width: 959px) {
+  .nt-hero.is-media-first { padding-top: var(--space-5); }
+  .nt-hero.is-media-first .nt-hero-media { order: -1; aspect-ratio: 4 / 3; }
+}
+/* 次回の開催（H-01 の中） */
+.nt-next { display: flex; flex-direction: column; gap: var(--space-3); border-top: var(--border-hairline) solid var(--line-soft); padding-top: var(--space-4); font-family: var(--font-sans); }
+.nt-next .nt-next-label { display: flex; align-items: center; gap: var(--space-2); font-size: 12px; letter-spacing: .06em; color: var(--ink-muted); }
+.nt-next-list { display: grid; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.nt-next-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.nt-next-list time { font-family: var(--font-serif); font-size: 18px; letter-spacing: .04em; }
+.nt-next-list .nt-next-time { font-size: 14px; color: var(--ink-muted); }
+.nt-next .nt-next-empty { font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
+/* G-01 の予約ボタン（ナビの右） */
+.nt-sitehead .nt-sitehead-cta { min-height: 40px; padding: 0 var(--space-5); font-size: 13px; white-space: nowrap; }
+/* スマホの画面下に固定する予約ボタン（959px 以下） */
+.nt-fixcta { display: none; }
+@media (max-width: 959px) {
+  .nt-fixcta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: var(--space-3) var(--page-margin) calc(var(--space-3) + env(safe-area-inset-bottom)); background: var(--surface); border-top: var(--border-hairline) solid var(--line); }
+  .nt-fixcta .nt-btn { display: flex; width: 100%; }
+  body:has(.nt-fixcta) { padding-bottom: calc(48px + var(--space-3) * 2 + env(safe-area-inset-bottom)); }
+}
+/* C-27 is-short：縦長の動画（YouTube ショート） */
+.nt-embed.is-short { aspect-ratio: 9 / 16; max-width: 360px; }

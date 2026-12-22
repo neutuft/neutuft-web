@@ -3,18 +3,23 @@ import Base from '../layouts/Base.astro';
 import Venue from '../components/Venue.astro';
 import Section from '../components/Section.astro';
 import { getNews, fmtDate } from '../lib/cms.js';
+import NextSession from '../components/NextSession.astro';
+import { accepting } from '../lib/schedule.js';
+import { line } from '../data/site.js';
 const news = (await getNews()).slice(0, 5);
 ---
 <Base current="/">
   <div class="nt-wrap">
-    <section class="nt-hero nt-grid" data-module="H-01">
+    <section class="nt-hero nt-grid is-media-first" data-module="H-01">
       <div class="nt-hero-text">
         <div class="nt-hero-head"><span>文京区のタフティングワークショップ</span></div>
         <p class="nt-hero-en">Neutuft</p>
         <h1>“つくってみる”から<br>はじめよう。</h1>
         <p class="nt-muted" data-module="C-03" style="margin:0">“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
-        <div class="nt-hero-action"><a class="nt-btn" data-module="P-01" href="/workshop">ワークショップを見る</a></div>
+        <NextSession />
+        <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a><a class="nt-btn" data-module="P-01" href="/workshop">ワークショップを見る</a></div>
       </div>
+      <div class="nt-hero-media"><img src="/images/en-workshop.webp" alt="タフティングガンでラグをつくるワークショップの参加者" width="1600" height="1067" fetchpriority="high" decoding="async" style="object-position: 58% 50%"></div>
     </section>
 
     <Section label="タフティングワークショップ" word="workshop" id="workshop">
@@ -23,7 +28,7 @@ const news = (await getNews()).slice(0, 5);
           <li><a class="nt-card" href="/workshop">
             <img data-module="P-04" src="/images/workshop-kv.webp" alt="図案カードと、ワークショップでつくった2枚の座布団" width="1600" height="994" loading="lazy">
             <div class="nt-card-body">
-              <ul class="nt-chips" data-module="P-03"><li class="nt-chip is-accent">受付中</li><li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
+              <ul class="nt-chips" data-module="P-03">{accepting ? <li class="nt-chip is-accent">受付中</li> : <li class="nt-chip">日程調整中</li>}<li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
               <h3>絨毯づくりの技法で座布団をつくるワークショップ</h3>
               <p>絨毯づくりの技法“タフティング”を体験する、初めての方向けの3〜4時間の入門ワークショップです。デザインは専用のシミュレーターで作成するため、事前の準備はいりません。</p>
               <div class="nt-card-meta"><span>3〜4時間・定員4名</span><span class="nt-price">10,000〜13,000円</span></div>
@@ -47,7 +52,7 @@ const news = (await getNews()).slice(0, 5);
       <div class="nt-parent-body">
         <p class="nt-cta-title" data-module="C-24">出張ワークショップ・企画のご相談</p>
         <p class="nt-lead">企業や自治体のイベント、店舗、学校、福利厚生など、タフティングをはじめとしたものづくりのワークショップを、会場への出張も含めてお引き受けしています。ご予算や参加される方、目的をうかがったうえで、内容をご提案します。</p>
-        <a class="nt-btn nt-btn-primary" data-module="P-01" href="https://forms.gle/FD72Z1HgcTcabWZb6" target="_blank" rel="noopener">お問い合わせフォームで相談する</a>
+        <a class="nt-btn" data-module="P-01" href="https://forms.gle/FD72Z1HgcTcabWZb6" target="_blank" rel="noopener">お問い合わせフォームで相談する</a>
         <p class="nt-cta-note">ご依頼内容や時期、ご予算をフォームでうかがってから、こちらからご連絡します。</p>
       </div>
     </section>

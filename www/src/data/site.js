@@ -32,6 +32,13 @@ export const lineId = '@638sysgp';
 export const simulator = '/simulator/clothoid';
 export const email = 'info@neutuft.jp';
 
+// 次回の開催日（トップとワークショップの1画面目に出す）。決まったら足す。
+// 過ぎた日は毎朝5時のビルドで自動的に表示から外れる。空のときは「日程を調整中」と出す。
+// status は '受付中' / '残りわずか' / '満席' のどれか。
+export const schedule = [
+  // { date: '2027-01-17', time: '13:00〜17:00', status: '受付中' },
+];
+
 export const venue = {
   name: '文京区の工作室 もくもくはりねずみ',
   nameEn: 'Workshop “Mokumoku Harinezumi”',

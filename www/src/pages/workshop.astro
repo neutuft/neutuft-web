@@ -3,20 +3,22 @@ import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Apply from '../components/Apply.astro';
 import Venue from '../components/Venue.astro';
+import NextSession from '../components/NextSession.astro';
 import { line, lineId, venue } from '../data/site.js';
 ---
 <Base title="絨毯づくりの技法で座布団をつくるワークショップ｜タフティング体験" current="/workshop" description="絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）をつくる、初めての方向けの3〜4時間のタフティングワークショップ。文京区・江戸川橋。">
   <div class="nt-wrap">
-    <section class="nt-hero nt-grid" data-module="H-01">
+    <section class="nt-hero nt-grid is-media-first" data-module="H-01">
       <div class="nt-hero-text">
         <div class="nt-hero-head"><ol class="nt-crumb"><li><a href="/">トップ</a></li><li aria-current="page">ワークショップ</li></ol><span>初めての方向けのタフティングワークショップ</span></div>
         <h1>絨毯づくりの技法で座布団をつくるワークショップ</h1>
         <ul class="nt-chips" data-module="P-03"><li class="nt-chip is-accent">毎月開催</li><li class="nt-chip">開催日リクエストOK</li><li class="nt-chip">初めての方向け</li></ul>
         <p>江戸川橋駅から徒歩10分の工作室で開く、初めての方向けのワークショップです。絨毯をつくる技法「タフティング」で、35cm角ほどのチェアラグを3〜4時間でつくります。</p>
         <p>デザインはシミュレーターで選ぶため、事前の準備はいりません。作品はお預かりして仕上げ、1〜2週間ほどでご自宅へお送りします。</p>
-        <div class="nt-hero-action"><a class="nt-btn" data-module="P-01" href="#apply">申し込み方法を見る</a></div>
+        <NextSession />
+        <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a><a class="nt-btn" data-module="P-01" href="#apply">申し込み方法を見る</a></div>
       </div>
-      <div class="nt-hero-media"><iframe src="https://www.youtube-nocookie.com/embed/cGrUK2KvYno?rel=0&amp;playsinline=1" title="タフティングワークショップの紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="nt-hero-media"><img src="/images/chairrug-1.webp" alt="ワークショップでつくったチェアラグを椅子に敷いたところ" width="800" height="1200" fetchpriority="high" decoding="async" style="object-position: 50% 62%"></div>
     </section>
     <section class="nt-cols" data-module="L-01">
       <ul class="nt-features is-3" data-module="C-12">
@@ -31,6 +33,9 @@ import { line, lineId, venue } from '../data/site.js';
         <li><img data-module="P-04" src="/images/chairrug-2.webp" alt="チェアラグの作品例2" width="800" height="1200" loading="lazy"></li>
         <li><img data-module="P-04" src="/images/chairrug-3.webp" alt="チェアラグの作品例3" width="800" height="1200" loading="lazy"></li>
       </ul>
+    </Section>
+    <Section label="ワークショップの様子" word="movie">
+      <div class="nt-embed is-short" data-module="C-27"><iframe src="https://www.youtube-nocookie.com/embed/cGrUK2KvYno?rel=0&amp;playsinline=1" title="タフティングワークショップの紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     </Section>
     <Apply />
     <Section label="当日の流れ" word="flow">
