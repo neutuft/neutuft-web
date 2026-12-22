@@ -887,3 +887,5 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 }
 /* MV の次に置く導入文 */
 .nt-hero.is-intro { padding-top: var(--space-8); }
+/* ボタンを横に並べる（本文中） */
+.nt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-5); }
