@@ -1,7 +1,5 @@
 ---
-import Features from '../components/Features.astro';
 import Base from '../layouts/Base.astro';
-import Venue from '../components/Venue.astro';
 import Section from '../components/Section.astro';
 import { getNews, fmtDate } from '../lib/cms.js';
 import NextSession from '../components/NextSession.astro';
@@ -42,18 +40,6 @@ const news = (await getNews()).slice(0, 5);
       </div>
     </section>
 
-    <Section label="はじめての方へ" word="first time" id="first">
-      <p class="nt-lead" data-module="C-03">絵を描いたり図案を用意したりしなくても参加できます。どんなワークショップか、まずはここで確かめてください。</p>
-      <dl class="nt-spec" data-module="C-09">
-        <dt>つくるもの</dt><dd>35cm角ほどのチェアラグ（座布団）</dd>
-        <dt>時間</dt><dd>3〜4時間。最初の30分ほどで道具の使い方を練習してから、制作に入ります。</dd>
-        <dt>料金</dt><dd>1人で参加する場合、合計15,200円（講習・材料費13,000円、送料1,200円、工作室利用料1,000円。税込）<br><span class="nt-muted">2人以上で参加すると、1人あたりの講習・材料費が安くなります。</span></dd>
-        <dt>持ち物</dt><dd>いりません。汚れてもよく、動きやすい服装でお越しください。</dd>
-        <dt>場所</dt><dd>江戸川橋駅から徒歩10分の工作室（文京区）</dd>
-      </dl>
-      <div class="nt-actions"><a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a><a class="nt-btn" data-module="P-01" href="/workshop#apply">料金と申し込み方法を見る</a></div>
-    </Section>
-
     <Section label="タフティングワークショップ" word="workshop" id="workshop">
         <h3 class="nt-subhead" data-module="C-02">開催中のワークショップ</h3>
         <ul class="nt-cards is-1" data-module="C-11">
@@ -85,19 +71,6 @@ const news = (await getNews()).slice(0, 5);
       </ul>
     </Section>
 
-    <Section label="ワークショップの特徴" word="features" id="features">
-      <Features />
-    </Section>
-
-    <Section label="よくあるご質問" word="faq" id="faq">
-      <div class="nt-accordion" data-module="C-10">
-        <details><summary>どんな服装で行けばいいですか？</summary><div class="nt-a">汚れてもよく、動きやすい服装・髪型でお越しください。制作中の衣服の破損や汚れについては、責任を負いかねます。</div></details>
-        <details><summary>ほかの人も会場にいますか？</summary><div class="nt-a">会場はシェアスペースのため、ワークショップの参加者以外の方が作業していることがあります。</div></details>
-        <details><summary>子どもも参加できますか？</summary><div class="nt-a">中学生以下の方の参加は、LINE公式アカウントで個別にご相談ください。</div></details>
-        <details><summary>写真や動画を撮られることはありますか？</summary><div class="nt-a">ワークショップの様子や作品を写真・動画で撮影し、報道や広報などに使わせていただくことがあります。</div></details>
-      </div>
-      <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/workshop#faq">よくあるご質問をすべて見る</a></li></ul>
-    </Section>
   </div>
 
   <div class="nt-band">
@@ -114,9 +87,4 @@ const news = (await getNews()).slice(0, 5);
     </div>
   </div>
 
-  <div class="nt-wrap">
-    <Section label="アクセス" word="access" id="access">
-      <Venue />
-    </Section>
-  </div>
 </Base>
