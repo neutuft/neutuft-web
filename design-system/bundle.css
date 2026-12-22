@@ -909,3 +909,13 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .is-immersive main [id] { scroll-margin-top: var(--header-height); }
 @media (max-width: 959px) { .is-immersive main [id] { scroll-margin-top: 56px; } }
 @media (prefers-reduced-motion: reduce) { .is-immersive .nt-sitehead, .is-immersive .nt-sitemenu { transition: none; } }
+
+/* ============================================================
+   2026-12-23: スクロールでブロックをぼかしから表示（Hisato 2026-12-23。最低限の動きの範囲として本人が承認）
+   対象：main の .nt-hero と、.nt-parent の見出し・本文。読み込み時に画面外にあるものだけ JS が .nt-reveal を付け、
+   画面に入ったら .is-in。JS が動かないとき・動きを減らす設定では付かないので、常に表示される。
+   移動量は --motion-distance（8px）以内。
+   ============================================================ */
+.nt-reveal { opacity: 0; filter: blur(12px); translate: 0 var(--motion-distance); }
+.nt-reveal.is-in { opacity: 1; filter: none; translate: 0 0; transition: opacity 900ms var(--ease-out), filter 900ms var(--ease-out), translate 900ms var(--ease-out); }
+.nt-parent > .nt-parent-body.nt-reveal.is-in { transition-delay: 120ms; }
