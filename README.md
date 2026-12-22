@@ -9,6 +9,7 @@ www.neutuft.jp と biz.neutuft.jp のソース。Firebase Hosting に置く静�
 | `www/` | www.neutuft.jp（Astro）。おしらせとプロジェクトはビルド時に microCMS から取り込む |
 | `works/public/` | biz.neutuft.jp（事業案内の1ページ、静的HTML）。公開は保留中 |
 | `templates/` | スライドとA4ドキュメントのレイアウト見本の正本。サイトには公開しない（`templates/README.md`） |
+| `docs/` | サイトの運用ルール。`utm-rules.md` は3サイト共通のUTM計測URLの決まりの正本 |
 | `scripts/` | tokens.json から tokens.css を作る（`works/public/css/tokens.css` にも書き出す）、デザインシステムを www に写す、資料の見本に値を書き出す（`npm run templates`） |
 
 ## 手元で動かす
