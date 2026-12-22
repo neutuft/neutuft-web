@@ -870,20 +870,15 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-mv-tile img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .nt-mv-tile img.is-next { opacity: 0; transition: opacity 1000ms var(--ease-out); }
 .nt-mv-tile img.is-next.is-in { opacity: 1; }
-.nt-mv-text {
-  grid-column: 1 / span 3; grid-row: -2 / -1; z-index: 1;
-  display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-2);
-  padding: var(--space-5); background: var(--surface); min-width: 0;
-}
-.nt-mv-text p, .nt-mv-text h1 { margin: 0; }
-.nt-mv-head { font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
-.nt-mv-en { font-size: 48px; line-height: 1; }
-.nt-mv-text h1 { font-size: 22px; font-weight: 500; line-height: 1.5; }
+/* サイト名とキャッチコピーは MV の上に置かず、MV の次の導入の先頭に置く（Hisato 2026-12-23） */
+.nt-intro-title { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-6); }
+.nt-intro-title p, .nt-intro-title h1 { margin: 0; }
+.nt-intro-label { font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
+.nt-intro-en { font-size: 48px; line-height: 1; }
+.nt-hero .nt-intro-title h1 { font-size: 22px; font-weight: 500; line-height: 1.5; }
 @media (max-width: 959px) {
-  .nt-mv-text { grid-column: 1 / -1; padding: var(--space-3) var(--page-margin); gap: var(--space-1); }
-  .nt-mv-en { font-size: 28px; }
-  .nt-mv-text h1 { font-size: 16px; }
-  .nt-mv-text h1 br { display: none; }
+  .nt-intro-en { font-size: 36px; }
+  .nt-hero .nt-intro-title h1 { font-size: 18px; }
 }
 /* MV の次に置く導入文 */
 .nt-hero.is-intro { padding-top: var(--space-8); }

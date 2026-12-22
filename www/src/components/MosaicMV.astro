@@ -1,6 +1,7 @@
 ---
 // トップの1画面目（MV）：作品と参加者の写真をタイル状に並べ、ランダムな間隔で1枚ずつ別の写真に切り替える。
 // 高さは画面いっぱい（svh）。枠の数は画面の幅と高さに合わせて CSS が決め、はみ出した枠は隠れる。
+// 文字は置かず写真だけ（Hisato 2026-12-23）。サイト名とキャッチコピーは index.astro の導入にある。
 // 動きを減らす設定（prefers-reduced-motion）のときは切り替えない。
 import { mvPhotos } from '../data/mv.js';
 const src = (p) => `/images/mv/${p.n}.webp`;
@@ -11,7 +12,7 @@ const pools = {
   land: shuffle(mvPhotos.filter((p) => p.k === 'land')),
 };
 // 枠の並び（hero = 2x2、hero-pc = PCだけ2x2、land = 2x1、port = 1x1）
-const pattern = 'hero port port land port port port land port hero-pc port port land port port port port land port port port land port port port port land port port port port port port port'.split(' ');
+const pattern = 'hero port port land port port port land port hero-pc port port land port port port port land port port port land port port port port land port port port port port port port land port port port port port port port port land port port port port'.split(' ');
 const used = { hero: 0, port: 0, land: 0 };
 const tiles = pattern.map((t, i) => {
   const kind = t.startsWith('hero') ? 'hero' : t;
@@ -22,11 +23,6 @@ const poolSrc = Object.fromEntries(Object.entries(pools).map(([k, v]) => [k, v.m
 ---
 <section class="nt-mv" data-pool={JSON.stringify(poolSrc)}>
   {tiles.map((t) => <div class={`nt-mv-tile ${t.cls}`} data-kind={t.kind} aria-hidden="true"><img src={src(t.p)} alt="" width={t.p.w} height={t.p.h} decoding="async" loading={t.eager ? 'eager' : 'lazy'} /></div>)}
-  <div class="nt-mv-text">
-    <p class="nt-mv-head">文京区のタフティングワークショップ</p>
-    <p class="nt-mv-en">Neutuft</p>
-    <h1>“つくってみる”から<br>はじめよう。</h1>
-  </div>
 </section>
 
 <script>
