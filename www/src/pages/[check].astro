@@ -1,0 +1,94 @@
+---
+// テスト環境だけのページ：PCとスマホの見え方を1画面で確かめる。本番のビルドでは作られない。
+export function getStaticPaths() {
+  return import.meta.env.PUBLIC_STAGING === 'true' ? [{ params: { check: 'check' } }] : [];
+}
+---
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>表示の確認（テスト環境）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1e1f1c; color: #eee; font-family: system-ui, sans-serif; font-size: 14px; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; background: #2b2c28; }
+  .bar input { flex: 1 1 160px; min-width: 0; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #555; background: #1e1f1c; color: #eee; }
+  .bar button { font: inherit; padding: 8px 12px; border: 1px solid #666; background: transparent; color: #eee; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: #eee; color: #1e1f1c; border-color: #eee; }
+  .stage { display: flex; gap: 16px; align-items: flex-start; justify-content: center; padding: 12px; }
+  .dev { flex: 0 1 auto; display: flex; flex-direction: column; gap: 6px; }
+  .dev.is-pc { flex: 1 1 0; }
+  .dev[hidden] { display: none; }
+  .dev p { margin: 0; font-size: 12px; color: #aaa; }
+  .frame { position: relative; overflow: hidden; background: #000; }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <input id="path" value="/" aria-label="確認するページ（例：/workshop）">
+  <button type="button" data-mode="pc">PC</button>
+  <button type="button" data-mode="sp">スマホ</button>
+  <button type="button" data-mode="both">両方</button>
+  <button type="button" id="reload">再読み込み</button>
+</div>
+<div class="stage">
+  <div class="dev is-pc" data-w="1440" data-h="900"><p>PC 1440 × 900</p><div class="frame"><iframe title="PCでの表示"></iframe></div></div>
+  <div class="dev is-sp" data-w="390" data-h="844"><p>スマホ 390 × 844</p><div class="frame"><iframe title="スマホでの表示"></iframe></div></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const pathEl = document.getElementById('path');
+  pathEl.value = q.get('path') || '/';
+  const devs = [...document.querySelectorAll('.dev')];
+  const btns = [...document.querySelectorAll('[data-mode]')];
+  let mode = q.get('mode') || (innerWidth >= 900 ? 'both' : 'pc');
+
+  function fit() {
+    const stage = document.querySelector('.stage');
+    const avail = stage.clientWidth - 24;
+    const shown = devs.filter(d => !d.hidden);
+    const gap = shown.length > 1 ? 16 : 0;
+    const maxH = innerHeight - document.querySelector('.bar').offsetHeight - 60;
+    const spW = 390, spH = 844;
+    shown.forEach(d => {
+      const w = +d.dataset.w, h = +d.dataset.h;
+      let box;
+      if (shown.length > 1) {
+        // 両方：スマホは高さに合わせ、残りの幅をPCに使う
+        const spScale = Math.min(maxH / spH, (avail * 0.3) / spW);
+        box = d.classList.contains('is-sp') ? spW * spScale : avail - spW * spScale - gap;
+      } else {
+        box = Math.min(avail, (maxH / h) * w);
+      }
+      const s = box / w;
+      const frame = d.querySelector('.frame'), ifr = frame.querySelector('iframe');
+      frame.style.width = box + 'px'; frame.style.height = h * s + 'px';
+      ifr.style.width = w + 'px'; ifr.style.height = h + 'px';
+      ifr.style.transform = `scale(${s})`;
+    });
+  }
+  function load() {
+    let p = pathEl.value.trim() || '/';
+    if (!p.startsWith('/')) p = '/' + p;
+    devs.forEach(d => { d.querySelector('iframe').src = p; });
+    const u = new URL(location); u.searchParams.set('path', p); u.searchParams.set('mode', mode); history.replaceState(null, '', u);
+  }
+  function setMode(m) {
+    mode = m;
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    devs[0].hidden = m === 'sp'; devs[1].hidden = m === 'pc';
+    fit();
+    const u = new URL(location); u.searchParams.set('mode', m); history.replaceState(null, '', u);
+  }
+  btns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  document.getElementById('reload').addEventListener('click', load);
+  pathEl.addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
+  addEventListener('resize', fit);
+  setMode(mode); load();
+</script>
+</body>
+</html>
