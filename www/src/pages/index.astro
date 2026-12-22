@@ -3,12 +3,15 @@ import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import { getNews, fmtDate } from '../lib/cms.js';
 import NextSession from '../components/NextSession.astro';
+import Features from '../components/Features.astro';
+import Apply from '../components/Apply.astro';
 import MosaicMV from '../components/MosaicMV.astro';
 import { accepting } from '../lib/schedule.js';
 import { line } from '../data/site.js';
+// 1ページ構成（Hisato 2026-12-23）：ワークショップのページの内容をトップにまとめ、参加案内（ご注意・FAQ・キャンセル規定・アクセス）だけ /guide に分ける
 const news = (await getNews()).slice(0, 5);
 ---
-<Base current="/" immersive>
+<Base current="/" immersive description="文京区・江戸川橋のタフティングワークショップ。絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）を3〜4時間でつくる、初めての方向けのワークショップを毎月開いています。">
   <div class="nt-fv">
     <div class="nt-wrap nt-fv-text">
       <div class="nt-intro-title">
@@ -26,7 +29,7 @@ const news = (await getNews()).slice(0, 5);
     <section class="nt-hero is-intro" data-module="H-01">
       <div class="nt-hero-text">
         <NextSession />
-        <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a><a class="nt-btn" data-module="P-01" href="/workshop">ワークショップを見る</a></div>
+        <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a><a class="nt-btn" data-module="P-01" href="#apply">申し込み方法を見る</a></div>
       </div>
     </section>
 
@@ -41,19 +44,62 @@ const news = (await getNews()).slice(0, 5);
     </section>
 
     <Section label="タフティングワークショップ" word="workshop" id="workshop">
-        <h3 class="nt-subhead" data-module="C-02">開催中のワークショップ</h3>
-        <ul class="nt-cards is-1" data-module="C-11">
-          <li><a class="nt-card" href="/workshop">
-            <img data-module="P-04" src="/images/workshop-kv.webp" alt="図案カードと、ワークショップでつくった2枚の座布団" width="1600" height="994" loading="lazy">
-            <div class="nt-card-body">
-              <ul class="nt-chips" data-module="P-03">{accepting ? <li class="nt-chip is-accent">受付中</li> : <li class="nt-chip">日程調整中</li>}<li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
-              <h3>絨毯づくりの技法で座布団をつくるワークショップ</h3>
-              <p>絨毯づくりの技法“タフティング”を体験する、初めての方向けの3〜4時間の入門ワークショップです。デザインは専用のシミュレーターで作成するため、事前の準備はいりません。</p>
-              <div class="nt-card-meta"><span>3〜4時間・定員4名</span><span class="nt-price">10,000〜13,000円</span></div>
-            </div>
-          </a></li>
-        </ul>
+      <ul class="nt-chips" data-module="P-03">{accepting ? <li class="nt-chip is-accent">受付中</li> : <li class="nt-chip">日程調整中</li>}<li class="nt-chip">毎月開催</li><li class="nt-chip">開催日リクエストOK</li><li class="nt-chip">初めての方向け</li></ul>
+      <p class="nt-cta-title" data-module="C-24">絨毯づくりの技法で座布団をつくるワークショップ</p>
+      <p>江戸川橋駅から徒歩10分の工作室で開く、初めての方向けのワークショップです。絨毯をつくる技法「タフティング」で、35cm角ほどのチェアラグを3〜4時間でつくります。</p>
+      <p>デザインはシミュレーターで選ぶため、事前の準備はいりません。作品はお預かりして仕上げ、1〜2週間ほどでご自宅へお送りします。</p>
+      <dl class="nt-spec" data-module="C-09">
+        <dt>所要時間</dt><dd>3〜4時間</dd>
+        <dt>定員</dt><dd>1回4名</dd>
+        <dt>料金</dt><dd>10,000〜13,000円（参加人数で変わります）</dd>
+        <dt>会場</dt><dd>文京区・江戸川橋駅から徒歩10分</dd>
+      </dl>
+      <figure class="nt-figure" data-module="P-04"><img src="/images/workshop-kv.webp" alt="図案カードと、ワークショップでつくった2枚の座布団" width="1600" height="994" loading="lazy" decoding="async"></figure>
     </Section>
+
+    <Section label="このワークショップの強み" word="strengths" id="strengths">
+      <Features />
+    </Section>
+
+    <Section label="参加者の作品" word="works" id="works">
+      <ul class="nt-gallery is-portrait" data-module="C-14">
+        {['sdim1475','sdim4257','sdim1641','sdim4260','sdim5372','sdim5544','sdim0482','sdim4006'].map((n) => <li><img data-module="P-04" src={`/images/mv/${n}.webp`} alt="ワークショップでつくったチェアラグ" width="480" height="720" loading="lazy" decoding="async" /></li>)}
+      </ul>
+    </Section>
+
+    <Section label="ワークショップの様子" word="movie">
+      <div class="nt-embed is-short" data-module="C-27"><iframe src="https://www.youtube-nocookie.com/embed/cGrUK2KvYno?rel=0&amp;playsinline=1" title="タフティングワークショップの紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    </Section>
+
+    <Section label="当日の流れ" word="flow" id="flow">
+      <ol class="nt-flow" data-module="C-13">
+        <li class="nt-flow-step"><span class="nt-n">01</span><h3>レクチャー・練習</h3><p>制作の流れと道具の使い方を説明し、30分ほど練習します。</p></li>
+        <li class="nt-flow-step"><span class="nt-n">02</span><h3>本番の制作</h3><p>残りの時間で作品をつくります。</p></li>
+        <li class="nt-flow-step"><span class="nt-n">03</span><h3>仕上げ・発送</h3><p>作品はお預かりして仕上げ、1〜2週間ほどで発送します。</p></li>
+      </ol>
+    </Section>
+
+    <Section label="料金" word="price" id="price">
+      <p>料金は［講習・材料費］＋［送料］＋［工作室利用料］の合計です（税込）。</p>
+      <dl class="nt-spec" data-module="C-09">
+          <dt>講習・材料費（1人あたり）</dt><dd>1人で参加 13,000円<br>2人で参加 12,000円<br>3人で参加 11,000円<br>4人で参加 10,000円</dd>
+          <dt>送料（発送先1か所あたり）</dt><dd>1,200円<br><span class="nt-muted">後日、工作室で直接受け取る場合はかかりません</span></dd>
+          <dt>工作室利用料</dt><dd>1人 1,000円（18歳以下は無料）</dd>
+        </dl>
+      <p class="nt-muted" data-module="C-04">2回目以降の方は、講習・材料費が定価から2,000円引きになります（人数割引との併用はできません）。</p>
+      <p>お支払いは当日、会場でお願いします。現金、クレジットカード、PayPay、交通系などの電子マネーが使えます。</p>
+    </Section>
+
+    <Apply />
+
+    <section class="nt-parent nt-cta" data-module="C-01">
+      <div class="nt-parent-head" id="reserve"><h2>予約</h2><span class="nt-word">reservation</span></div>
+      <div class="nt-parent-body">
+        <p class="nt-cta-title" data-module="C-24">日程の確認と予約は、LINE公式アカウントで受け付けています。</p>
+        <a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a>
+        <p class="nt-cta-note">友だち登録すると、開催日程が自動で届きます。</p>
+      </div>
+    </section>
 
     <section class="nt-parent nt-cta" data-module="C-01">
       <div class="nt-parent-head" id="business"><h2>法人・団体の方へ</h2><span class="nt-word">for business</span></div>
@@ -65,11 +111,6 @@ const news = (await getNews()).slice(0, 5);
       </div>
     </section>
 
-    <Section label="参加者の作品" word="works" id="works">
-      <ul class="nt-gallery is-portrait" data-module="C-14">
-        {['sdim1475','sdim4257','sdim1641','sdim4260','sdim5372','sdim5544','sdim0482','sdim4006'].map((n) => <li><img data-module="P-04" src={`/images/mv/${n}.webp`} alt="ワークショップでつくったチェアラグ" width="480" height="720" loading="lazy" decoding="async" /></li>)}
-      </ul>
-    </Section>
 
   </div>
 

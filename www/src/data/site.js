@@ -1,6 +1,7 @@
 // Site-wide navigation and shared facts. URL structure decided 2026-12-15 (old STUDIO URLs are 301-redirected in firebase.json).
 export const nav = [
-  { label: 'ワークショップ', href: '/workshop' },
+  { label: 'ワークショップ', href: '/#workshop' },
+  { label: '参加案内', href: '/guide' },
   { label: 'タフティングとは', href: '/tufting' },
   { label: 'おしらせ', href: '/news' },
 ];
@@ -8,8 +9,8 @@ export const lang = { label: 'English', href: '/en' };
 
 export const footer = {
   columns: [
-    [nav[0]],
-    [nav[1], nav[2], { label: 'English', href: '/en' }],
+    [nav[0], nav[1]],
+    [nav[2], nav[3], { label: 'English', href: '/en' }],
   ],
   // SNS: shown as icons in their own area (Hisato 2026-12-15).
   sns: [
