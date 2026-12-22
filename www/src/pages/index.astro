@@ -4,23 +4,43 @@ import Venue from '../components/Venue.astro';
 import Section from '../components/Section.astro';
 import { getNews, fmtDate } from '../lib/cms.js';
 import NextSession from '../components/NextSession.astro';
+import MosaicMV from '../components/MosaicMV.astro';
 import { accepting } from '../lib/schedule.js';
 import { line } from '../data/site.js';
 const news = (await getNews()).slice(0, 5);
 ---
 <Base current="/">
+  <MosaicMV />
   <div class="nt-wrap">
-    <section class="nt-hero nt-grid is-media-first" data-module="H-01">
+    <section class="nt-hero is-intro" data-module="H-01">
       <div class="nt-hero-text">
-        <div class="nt-hero-head"><span>文京区のタフティングワークショップ</span></div>
-        <p class="nt-hero-en">Neutuft</p>
-        <h1>“つくってみる”から<br>はじめよう。</h1>
-        <p class="nt-muted" data-module="C-03" style="margin:0">“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
+        <p class="nt-lead" data-module="C-03">“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。絨毯をつくる技法で、初めての方でも3〜4時間で座布団をつくれるワークショップを開いています。</p>
         <NextSession />
         <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a><a class="nt-btn" data-module="P-01" href="/workshop">ワークショップを見る</a></div>
       </div>
-      <div class="nt-hero-media"><img src="/images/en-workshop.webp" alt="タフティングガンでラグをつくるワークショップの参加者" width="1600" height="1067" fetchpriority="high" decoding="async" style="object-position: 58% 50%"></div>
     </section>
+
+    <section class="nt-parent" data-module="C-01">
+      <div class="nt-parent-head" id="news"><h2>おしらせ</h2><span class="nt-word">news</span></div>
+      <div class="nt-parent-body">
+        <div class="nt-spec-head" data-module="C-09"><a class="nt-link" data-module="P-02" href="/news">おしらせ一覧</a></div>
+        <dl class="nt-spec" data-module="C-09">
+          {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
+        </dl>
+      </div>
+    </section>
+
+    <Section label="はじめての方へ" word="first time" id="first">
+      <p class="nt-lead" data-module="C-03">絵を描いたり図案を用意したりしなくても参加できます。どんなワークショップか、まずはここで確かめてください。</p>
+      <dl class="nt-spec" data-module="C-09">
+        <dt>つくるもの</dt><dd>35cm角ほどのチェアラグ（座布団）</dd>
+        <dt>時間</dt><dd>3〜4時間。最初の30分ほどで道具の使い方を練習してから、制作に入ります。</dd>
+        <dt>料金</dt><dd>1人で参加する場合、合計15,200円（講習・材料費13,000円、送料1,200円、工作室利用料1,000円。税込）<br><span class="nt-muted">2人以上で参加すると、1人あたりの講習・材料費が安くなります。</span></dd>
+        <dt>持ち物</dt><dd>いりません。汚れてもよく、動きやすい服装でお越しください。</dd>
+        <dt>場所</dt><dd>江戸川橋駅から徒歩10分の工作室（文京区）</dd>
+      </dl>
+      <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a><a class="nt-btn" data-module="P-01" href="/workshop#apply">料金と申し込み方法を見る</a></div>
+    </Section>
 
     <Section label="タフティングワークショップ" word="workshop" id="workshop">
         <h3 class="nt-subhead" data-module="C-02">開催中のワークショップ</h3>
@@ -37,16 +57,6 @@ const news = (await getNews()).slice(0, 5);
         </ul>
     </Section>
 
-    <section class="nt-parent" data-module="C-01">
-      <div class="nt-parent-head" id="news"><h2>おしらせ</h2><span class="nt-word">news</span></div>
-      <div class="nt-parent-body">
-        <div class="nt-spec-head" data-module="C-09"><a class="nt-link" data-module="P-02" href="/news">おしらせ一覧</a></div>
-        <dl class="nt-spec" data-module="C-09">
-          {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
-        </dl>
-      </div>
-    </section>
-
     <section class="nt-parent nt-cta" data-module="C-01">
       <div class="nt-parent-head" id="business"><h2>法人・団体の方へ</h2><span class="nt-word">for business</span></div>
       <div class="nt-parent-body">
@@ -57,6 +67,29 @@ const news = (await getNews()).slice(0, 5);
       </div>
     </section>
 
+    <Section label="参加者の作品" word="works" id="works">
+      <ul class="nt-gallery is-portrait" data-module="C-14">
+        {['sdim1475','sdim4257','sdim1641','sdim4260','sdim5372','sdim5544','sdim0482','sdim4006'].map((n) => <li><img data-module="P-04" src={`/images/mv/${n}.webp`} alt="ワークショップでつくったチェアラグ" width="480" height="720" loading="lazy" decoding="async" /></li>)}
+      </ul>
+    </Section>
+
+    <Section label="ワークショップの特徴" word="features" id="features">
+      <ul class="nt-features is-3" data-module="C-12">
+        <li><span class="nt-n">01</span><h3>デザインシミュレーター／事前準備なし</h3><p>デザインは専用のシミュレーターで選びます。絵を描いたり図案を用意したりする必要はありません。</p></li>
+        <li><span class="nt-n">02</span><h3>手ぶらで参加／作品は後日お届け</h3><p>道具と材料はこちらで用意します。作品は仕上げてから後日お送りするため、帰りも手ぶらです（送料1,200円）。後日、工作室で受け取ることもできます。</p></li>
+        <li><span class="nt-n">03</span><h3>少人数制／練習つき</h3><p>定員は1回4名です。最初の30分ほどで道具の使い方を練習してから、制作に入ります。</p></li>
+      </ul>
+    </Section>
+
+    <Section label="よくあるご質問" word="faq" id="faq">
+      <div class="nt-accordion" data-module="C-10">
+        <details><summary>どんな服装で行けばいいですか？</summary><div class="nt-a">汚れてもよく、動きやすい服装・髪型でお越しください。制作中の衣服の破損や汚れについては、責任を負いかねます。</div></details>
+        <details><summary>ほかの人も会場にいますか？</summary><div class="nt-a">会場はシェアスペースのため、ワークショップの参加者以外の方が作業していることがあります。</div></details>
+        <details><summary>子どもも参加できますか？</summary><div class="nt-a">中学生以下の方の参加は、LINE公式アカウントで個別にご相談ください。</div></details>
+        <details><summary>写真や動画を撮られることはありますか？</summary><div class="nt-a">ワークショップの様子や作品を写真・動画で撮影し、報道や広報などに使わせていただくことがあります。</div></details>
+      </div>
+      <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/workshop#faq">よくあるご質問をすべて見る</a></li></ul>
+    </Section>
   </div>
 
   <div class="nt-band">

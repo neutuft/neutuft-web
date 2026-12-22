@@ -845,3 +845,45 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 }
 /* C-27 is-short：縦長の動画（YouTube ショート） */
 .nt-embed.is-short { aspect-ratio: 9 / 16; max-width: 360px; }
+
+/* ===== 2026-12-23: www トップの写真タイル（MV） =====
+   作品と参加者の写真を画面いっぱい（svh）に並べ、1枚ずつランダムに切り替える（切り替えは不透明度だけ。移動はしない）。
+   列の数は、行の高さから縦横比 0.7 の枠が入るだけ自動で決まる。はみ出した枠は隠れる。 */
+.nt-mv {
+  --rows: 3; --gap: 3px; --bar: 0px;
+  --mv-h: max(520px, calc(100vh - var(--header-height) - var(--bar)));
+  position: relative; display: grid; gap: var(--gap); height: var(--mv-h); overflow: hidden;
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); grid-auto-rows: 0; grid-auto-flow: dense;
+  grid-template-columns: repeat(auto-fill, minmax(calc((var(--mv-h) - var(--gap) * (var(--rows) - 1)) / var(--rows) * .7), 1fr));
+  background: var(--surface);
+}
+@supports (height: 100svh) { .nt-mv { --mv-h: max(520px, calc(100svh - var(--header-height) - var(--bar))); } }
+@media (max-width: 959px) {
+  .nt-mv { --rows: 5; --gap: 2px; --header-height: 56px; --bar: calc(48px + var(--space-3) * 2 + env(safe-area-inset-bottom)); }
+  .nt-mv { --mv-h: max(480px, calc(100vh - var(--header-height) - var(--bar))); }
+  @supports (height: 100svh) { .nt-mv { --mv-h: max(480px, calc(100svh - var(--header-height) - var(--bar))); } }
+}
+.nt-mv-tile { position: relative; overflow: hidden; min-width: 0; min-height: 0; background: var(--surface-2, var(--surface)); }
+.nt-mv-tile.is-big { grid-column: span 2; grid-row: span 2; }
+.nt-mv-tile.is-wide { grid-column: span 2; }
+@media (min-width: 960px) { .nt-mv-tile.is-big-pc { grid-column: span 2; grid-row: span 2; } }
+.nt-mv-tile img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.nt-mv-tile img.is-next { opacity: 0; transition: opacity 1000ms var(--ease-out); }
+.nt-mv-tile img.is-next.is-in { opacity: 1; }
+.nt-mv-text {
+  grid-column: 1 / span 3; grid-row: -2 / -1; z-index: 1;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-2);
+  padding: var(--space-5); background: var(--surface); min-width: 0;
+}
+.nt-mv-text p, .nt-mv-text h1 { margin: 0; }
+.nt-mv-head { font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
+.nt-mv-en { font-size: 48px; line-height: 1; }
+.nt-mv-text h1 { font-size: 22px; font-weight: 500; line-height: 1.5; }
+@media (max-width: 959px) {
+  .nt-mv-text { grid-column: 1 / -1; padding: var(--space-3) var(--page-margin); gap: var(--space-1); }
+  .nt-mv-en { font-size: 28px; }
+  .nt-mv-text h1 { font-size: 16px; }
+  .nt-mv-text h1 br { display: none; }
+}
+/* MV の次に置く導入文 */
+.nt-hero.is-intro { padding-top: var(--space-8); }
