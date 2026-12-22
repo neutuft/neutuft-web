@@ -4,7 +4,8 @@ import Footer from '../components/Footer.astro';
 import Announce from '../components/Announce.astro';
 import Analytics from '../components/Analytics.astro';
 import { line } from '../data/site.js';
-const { title, description = '文京区のタフティングワークショップ。初めての方向けの入門ワークショップを毎月開いています。', current = '', noindex = false, lang = 'ja' } = Astro.props;
+const { title, description = '文京区のタフティングワークショップ。初めての方向けの入門ワークショップを毎月開いています。', current = '', noindex = false, lang = 'ja', immersive = false } = Astro.props;
+// immersive：トップページ用。最初はヘッダーを隠し、スクロールしてから出す（Hisato 2026-12-23）
 const fullTitle = title ? `${title}｜Neutuft（ノイタフト）` : 'Neutuft（ノイタフト）｜文京区のタフティングワークショップ';
 // 正規URLは拡張子なし（/workshop）、トップは /
 const canonicalPath = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/') || '/';
@@ -36,7 +37,7 @@ const v = Date.now().toString(36);
   <Analytics />
   <slot name="head" />
 </head>
-<body>
+<body class:list={[{ 'is-immersive': immersive }]}>
   {staging && <div style="background:#c0392b;color:#fff;font-family:var(--font-sans);font-size:12px;text-align:center;padding:4px">テスト環境　公開前の確認用です</div>}
   <Announce />
   <Header current={current} pageLang={lang} />
@@ -44,6 +45,13 @@ const v = Date.now().toString(36);
     <slot />
   </main>
   <Footer />
+  {immersive && <script is:inline>/* スクロールしたらヘッダーを出し、いちばん上に戻ったら隠す */
+(function () {
+  var b = document.body, on = null, tick = false;
+  function upd() { tick = false; var s = scrollY > 24; if (s !== on) { on = s; b.classList.toggle('is-scrolled', s); } }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();</script>}
   {lang === 'ja' && <div class="nt-fixcta"><a class="nt-btn nt-btn-primary" href={line} target="_blank" rel="noopener">LINEで予約する</a></div>}
 <script is:inline>/* ページ内リンク：一定時間（約0.7秒）でなめらかにスクロール。動きを減らす設定では即時 */
 (function () {

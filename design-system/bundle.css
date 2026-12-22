@@ -889,3 +889,23 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-hero.is-intro { padding-top: var(--space-8); }
 /* ボタンを横に並べる（本文中） */
 .nt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-5); }
+
+/* ============================================================
+   2026-12-23: トップはスクロールしてからヘッダーを出す（Hisato 2026-12-23）
+   body.is-immersive（Base の immersive）のページだけ。最初はヘッダーを画面の上に隠し、
+   少しスクロールすると上から出る（is-scrolled）。いちばん上に戻ると隠れる。
+   キーボードでヘッダー内にフォーカスが入ったとき、スマホでメニューを開いているときは出したまま。
+   ============================================================ */
+.is-immersive .nt-sitehead, .is-immersive .nt-sitemenu {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  transform: translateY(calc(-100% - 1px));
+  transition: transform var(--motion-slow) var(--ease-out);
+}
+.is-immersive.is-scrolled .nt-sitehead, .is-immersive.is-scrolled .nt-sitemenu,
+.is-immersive .nt-sitehead:focus-within, .is-immersive .nt-sitemenu:focus-within,
+.is-immersive .nt-sitemenu.is-open { transform: none; }
+.is-immersive .nt-sitemenu.is-open { max-height: 100vh; max-height: 100svh; overflow-y: auto; }
+.is-immersive .nt-mv { --header-height: 0px; }
+.is-immersive main [id] { scroll-margin-top: var(--header-height); }
+@media (max-width: 959px) { .is-immersive main [id] { scroll-margin-top: 56px; } }
+@media (prefers-reduced-motion: reduce) { .is-immersive .nt-sitehead, .is-immersive .nt-sitemenu { transition: none; } }
