@@ -1,7 +1,8 @@
 ---
-// トップの1画面目（MV）：作品と参加者の写真をタイル状に並べ、ランダムな間隔で1枚ずつ別の写真に切り替える。
-// 高さは画面いっぱい（svh）。枠の数は画面の幅と高さに合わせて CSS が決め、はみ出した枠は隠れる。
-// 文字は置かず写真だけ（Hisato 2026-12-23）。サイト名とキャッチコピーは index.astro の導入にある。
+// トップの1画面目（MV）：作品と参加者の写真を、幅の違う縦の列に縦横混ぜて積み、列ごとに上下をずらして並べる
+// （マス目に揃えない。Hisato 2026-12-23）。ランダムな間隔で1枚ずつ別の写真に切り替える。
+// 高さは画面いっぱい（svh）。列の数は画面の幅で CSS が決め、はみ出した写真は隠れる。
+// 文字は置かず写真だけ。サイト名とキャッチコピーは index.astro の導入にある。
 // 動きを減らす設定（prefers-reduced-motion）のときは切り替えない。
 import { mvPhotos } from '../data/mv.js';
 const src = (p) => `/images/mv/${p.n}.webp`;
@@ -11,18 +12,27 @@ const pools = {
   port: shuffle(mvPhotos.filter((p) => p.k === 'port')),
   land: shuffle(mvPhotos.filter((p) => p.k === 'land')),
 };
-// 枠の並び（hero = 2x2、hero-pc = PCだけ2x2、land = 2x1、port = 1x1）
-const pattern = 'hero port port land port port port land port hero-pc port port land port port port port land port port port land port port port port land port port port port port port port land port port port port port port port port land port port port port'.split(' ');
 const used = { hero: 0, port: 0, land: 0 };
-const tiles = pattern.map((t, i) => {
-  const kind = t.startsWith('hero') ? 'hero' : t;
-  const p = pools[kind][used[kind]++ % pools[kind].length];
-  return { cls: t === 'hero' ? 'is-big' : t === 'hero-pc' ? 'is-big-pc' : t === 'land' ? 'is-wide' : '', kind, p, eager: i < 20 };
+const take = (k) => pools[k][used[k]++ % pools[k].length];
+// 列の幅（比）と、列ごとの縦のずれ（列の高さに対する%）。幅の広い列には大きい写真を入れる
+const widths = [1.55, 1, 1.25, 0.85, 1.45, 0.95, 1.2, 0.9, 1.35, 1];
+const cols = widths.map((w, ci) => {
+  const tiles = [];
+  for (let i = 0; i < 6; i++) {
+    const k = w >= 1.4 && i === 1 ? 'hero' : Math.random() < 0.28 ? 'land' : 'port';
+    tiles.push({ k, p: take(k), eager: ci < 8 && i < 4 });
+  }
+  return { w, o: Math.round(Math.random() * 14), tiles };
 });
+const ratio = (k) => (k === 'land' ? '3 / 2' : '2 / 3');
 const poolSrc = Object.fromEntries(Object.entries(pools).map(([k, v]) => [k, v.map(src)]));
 ---
 <section class="nt-mv" data-pool={JSON.stringify(poolSrc)}>
-  {tiles.map((t) => <div class={`nt-mv-tile ${t.cls}`} data-kind={t.kind} aria-hidden="true"><img src={src(t.p)} alt="" width={t.p.w} height={t.p.h} decoding="async" loading={t.eager ? 'eager' : 'lazy'} /></div>)}
+  {cols.map((c) => (
+    <div class="nt-mv-col" style={`--w:${c.w};--o:${c.o}`}>
+      {c.tiles.map((t) => <div class="nt-mv-tile" data-kind={t.k} style={`aspect-ratio:${ratio(t.k)}`} aria-hidden="true"><img src={src(t.p)} alt="" width={t.p.w} height={t.p.h} decoding="async" loading={t.eager ? 'eager' : 'lazy'} /></div>)}
+    </div>
+  ))}
 </section>
 
 <script>
@@ -34,8 +44,8 @@ const poolSrc = Object.fromEntries(Object.entries(pools).map(([k, v]) => [k, v.m
     const recent: HTMLElement[] = [];
     let inView = true;
     let timer = 0;
-    const visible = () => tiles.filter((t) => t.offsetHeight > 0 && t.offsetTop + t.offsetHeight <= mv.clientHeight + 1);
-    const current = () => new Set(tiles.map((t) => t.querySelector('img:last-of-type')?.getAttribute('src')));
+    const visible = () => { const m = mv.getBoundingClientRect(); return tiles.filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && r.top >= m.top - 1 && r.bottom <= m.bottom + 1; }); };
+    const current = () => new Set(tiles.filter((t) => t.offsetWidth > 0).map((t) => t.querySelector('img:last-of-type')?.getAttribute('src')));
     const swap = () => {
       const cand = visible().filter((t) => !recent.includes(t) && !t.dataset.busy);
       if (!cand.length) return;

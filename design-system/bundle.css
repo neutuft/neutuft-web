@@ -848,25 +848,27 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 
 /* ===== 2026-12-23: www トップの写真タイル（MV） =====
    作品と参加者の写真を画面いっぱい（svh）に並べ、1枚ずつランダムに切り替える（切り替えは不透明度だけ。移動はしない）。
-   列の数は、行の高さから縦横比 0.7 の枠が入るだけ自動で決まる。はみ出した枠は隠れる。 */
+   マス目に揃えず、幅の違う縦の列（--w）に縦横の写真を積み、列ごとに上下をずらす（--o、列の高さに対する%）。
+   列の数は画面の幅で決める（3〜9列）。はみ出した写真は隠れる。 */
 .nt-mv {
-  --rows: 4; --gap: 3px; --bar: 0px;
+  --gap: 3px; --bar: 0px;
   --mv-h: max(520px, calc(100vh - var(--header-height) - var(--bar)));
-  position: relative; display: grid; gap: var(--gap); height: var(--mv-h); overflow: hidden;
-  grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); grid-auto-rows: 0; grid-auto-flow: dense;
-  grid-template-columns: repeat(auto-fill, minmax(calc((var(--mv-h) - var(--gap) * (var(--rows) - 1)) / var(--rows) * .7), 1fr));
+  position: relative; display: flex; align-items: flex-start; gap: var(--gap); height: var(--mv-h); overflow: hidden;
   background: var(--surface);
 }
 @supports (height: 100svh) { .nt-mv { --mv-h: max(520px, calc(100svh - var(--header-height) - var(--bar))); } }
 @media (max-width: 959px) {
-  .nt-mv { --rows: 5; --gap: 2px; --header-height: 56px; --bar: calc(48px + var(--space-3) * 2 + env(safe-area-inset-bottom)); }
+  .nt-mv { --gap: 2px; --header-height: 56px; --bar: calc(48px + var(--space-3) * 2 + env(safe-area-inset-bottom)); }
   .nt-mv { --mv-h: max(480px, calc(100vh - var(--header-height) - var(--bar))); }
   @supports (height: 100svh) { .nt-mv { --mv-h: max(480px, calc(100svh - var(--header-height) - var(--bar))); } }
 }
-.nt-mv-tile { position: relative; overflow: hidden; min-width: 0; min-height: 0; background: var(--surface-2, var(--surface)); }
-.nt-mv-tile.is-big { grid-column: span 2; grid-row: span 2; }
-.nt-mv-tile.is-wide { grid-column: span 2; }
-@media (min-width: 960px) { .nt-mv-tile.is-big-pc { grid-column: span 2; grid-row: span 2; } }
+.nt-mv-col { flex: var(--w) 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); transform: translateY(calc(var(--o) * -1%)); }
+.nt-mv-col:nth-child(n+4) { display: none; }
+@media (min-width: 640px) { .nt-mv-col:nth-child(4) { display: flex; } }
+@media (min-width: 960px) { .nt-mv-col:nth-child(-n+6) { display: flex; } }
+@media (min-width: 1440px) { .nt-mv-col:nth-child(7) { display: flex; } }
+@media (min-width: 1920px) { .nt-mv-col:nth-child(-n+9) { display: flex; } }
+.nt-mv-tile { position: relative; overflow: hidden; flex: none; width: 100%; background: var(--surface); }
 .nt-mv-tile img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .nt-mv-tile img.is-next { opacity: 0; transition: opacity 1000ms var(--ease-out); }
 .nt-mv-tile img.is-next.is-in { opacity: 1; }
