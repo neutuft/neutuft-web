@@ -850,7 +850,7 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
    作品と参加者の写真を画面いっぱい（svh）に並べ、1枚ずつランダムに切り替える（切り替えは不透明度だけ。移動はしない）。
    列の数は、行の高さから縦横比 0.7 の枠が入るだけ自動で決まる。はみ出した枠は隠れる。 */
 .nt-mv {
-  --rows: 3; --gap: 3px; --bar: 0px;
+  --rows: 4; --gap: 3px; --bar: 0px;
   --mv-h: max(520px, calc(100vh - var(--header-height) - var(--bar)));
   position: relative; display: grid; gap: var(--gap); height: var(--mv-h); overflow: hidden;
   grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); grid-auto-rows: 0; grid-auto-flow: dense;
