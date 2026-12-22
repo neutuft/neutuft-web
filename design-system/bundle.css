@@ -865,10 +865,13 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 /* 縦並びの flex の中では margin: auto で中身の幅に縮むため、width: 100% でほかの要素と同じコンテンツ幅にする */
 .nt-fv-text { flex: none; width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--space-5) var(--space-8); padding-top: var(--space-6); padding-bottom: var(--space-6); }
 .nt-fv-text .nt-intro-title { margin-bottom: 0; }
-.nt-fv-text .nt-lead { justify-self: end; max-width: 30em; } /* 文字の大きさはほかの本文と同じ 16px（Hisato 2026-12-23） */
+/* 右の列に見出し（1行）とリード文。リード文は右の列の幅いっぱいに流し、PC の広い画面で2行に収める。文字はほかの本文と同じ 16px（Hisato 2026-12-23） */
+.nt-fv-copy { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.nt-fv-copy h1 { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.5; }
+.nt-fv-text .nt-lead { max-width: none; }
 @media (max-width: 959px) {
   .nt-fv-text { grid-template-columns: 1fr; gap: var(--space-3); padding-top: var(--space-5); padding-bottom: var(--space-4); }
-  .nt-fv-text .nt-lead { justify-self: start; }
+  .nt-fv-copy h1 { font-size: 16px; }
 }
 .nt-mv {
   --rows: 3; --gap: 3px;
