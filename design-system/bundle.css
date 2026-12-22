@@ -873,14 +873,17 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
   @supports (height: 100svh) { .nt-fv { --fv-h: max(520px, calc(100svh - var(--header-height) - var(--bar))); } }
 }
 /* 縦並びの flex の中では margin: auto で中身の幅に縮むため、width: 100% でほかの要素と同じコンテンツ幅にする */
-.nt-fv-text { flex: none; width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--space-5) var(--space-8); padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.nt-fv-text { flex: none; width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--space-5) var(--space-8); padding-top: var(--space-8); padding-bottom: var(--space-7); }
 .nt-fv-text .nt-intro-title { margin-bottom: 0; }
 /* 右の列に見出し（1行）とリード文。リード文は右の列の幅いっぱいに流し、PC の広い画面で2行に収める。文字はほかの本文と同じ 16px（Hisato 2026-12-23） */
+/* KV の文字は控えめに、上下の余白をゆったり（Hisato 2026-12-23）：PC は上 64px・下 48px、サイト名 32px、見出し 18px。スマホは上 32px・下 24px、サイト名 24px */
+.nt-fv-text .nt-intro-en { font-size: 32px; }
 .nt-fv-copy { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
-.nt-fv-copy h1 { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.5; }
+.nt-fv-copy h1 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.5; }
 .nt-fv-text .nt-lead { max-width: none; }
 @media (max-width: 959px) {
-  .nt-fv-text { grid-template-columns: 1fr; gap: var(--space-3); padding-top: var(--space-5); padding-bottom: var(--space-4); }
+  .nt-fv-text { grid-template-columns: 1fr; gap: var(--space-3); padding-top: var(--space-6); padding-bottom: var(--space-5); }
+  .nt-fv-text .nt-intro-en { font-size: 24px; }
   .nt-fv-copy h1 { font-size: 16px; }
 }
 .nt-mv {
