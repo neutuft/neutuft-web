@@ -982,3 +982,8 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
   .nt-wsbox { padding: var(--space-5) 0; }
   .nt-wsbox-inner { padding: var(--space-3) var(--space-4); }
 }
+
+/* ===== 2026-12-23: www トップは見出しと本文の2カラムをやめ、PCでも1カラムで組む（Hisato） ===== */
+@media (min-width: 960px) { .nt-onecol .nt-parent-body { margin-left: 0; } }
+.nt-onecol .nt-split.nt-grid > .nt-side, .nt-onecol .nt-split.nt-grid > .nt-main { grid-column: 1 / -1; }
+.nt-onecol .nt-split > .nt-main { border-top: 0; padding-top: var(--space-4); }
