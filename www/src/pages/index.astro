@@ -5,12 +5,11 @@ import { getNews, fmtDate } from '../lib/cms.js';
 import NextSession from '../components/NextSession.astro';
 import Features from '../components/Features.astro';
 import MosaicMV from '../components/MosaicMV.astro';
-import { accepting } from '../lib/schedule.js';
 import { line, email } from '../data/site.js';
 // トップの構成（Hisato 2026-12-23）：MV → 開催中のワークショップ（名前と日程を見せ、詳しくは /workshop へ）→ タフティングとは → Neutuftについて → 法人向け → お問い合わせ
 const news = (await getNews()).slice(0, 5);
 ---
-<Base current="/" immersive description="文京区・江戸川橋のタフティングワークショップ。絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）を3〜4時間でつくる、初めての方向けのワークショップを毎月開いています。">
+<Base current="/" immersive fixCta={false} description="文京区・江戸川橋のタフティングワークショップ。絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）を3〜4時間でつくる、初めての方向けのワークショップを毎月開いています。">
   <div class="nt-fv">
     <div class="nt-wrap nt-fv-text">
       <div class="nt-intro-title">
@@ -29,11 +28,8 @@ const news = (await getNews()).slice(0, 5);
       <div class="nt-hero-text">
         <div class="nt-hero-head"><span>開催中のワークショップ</span></div>
         <h2>絨毯づくりの技法で座布団をつくるワークショップ</h2>
-        <ul class="nt-chips" data-module="P-03">{accepting ? <li class="nt-chip is-accent">受付中</li> : <li class="nt-chip">日程調整中</li>}<li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
-        <p>タフティングガンで、35cm角ほどの座布団（チェアラグ）を1枚つくります。デザインはシミュレーターで選ぶため、事前の準備はいりません。</p>
-        <p class="nt-muted">3〜4時間・定員4名・10,000〜13,000円・江戸川橋駅から徒歩10分</p>
         <NextSession />
-        <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href="/workshop">ワークショップの詳細を見る</a><a class="nt-btn" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a></div>
+        <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href="/workshop">ワークショップの詳細を見る</a></div>
       </div>
     </section>
 
@@ -63,7 +59,6 @@ const news = (await getNews()).slice(0, 5);
     </Section>
   </div>
 
-  <div class="nt-band">
     <div class="nt-wrap">
       <Section label="Neutuftについて" word="about" id="about">
         <h3 class="nt-subhead" data-module="C-02">概要</h3>
@@ -84,7 +79,6 @@ const news = (await getNews()).slice(0, 5);
         <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="https://biz.neutuft.jp/" target="_blank" rel="noopener">Neutuft 事業案内</a></li></ul>
       </Section>
     </div>
-  </div>
 
   <div class="nt-wrap">
     <section class="nt-parent nt-cta" data-module="C-01">
