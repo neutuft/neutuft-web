@@ -57,7 +57,7 @@ const v = Date.now().toString(36);
 <script is:inline>/* スクロールで各ブロックをぼかしから表示（Hisato 2026-12-23）。最初から画面内にあるものと、動きを減らす設定ではそのまま表示 */
 (function () {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var els = document.querySelectorAll('main .nt-hero, main .nt-parent > .nt-parent-head, main .nt-parent > .nt-parent-body');
+  var els = document.querySelectorAll('main .nt-hero, main .nt-wsbox-inner, main .nt-parent > .nt-parent-head, main .nt-parent > .nt-parent-body');
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -12% 0px' });

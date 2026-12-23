@@ -932,14 +932,15 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
    少しスクロールすると上から出る（is-scrolled）。いちばん上に戻ると隠れる。
    キーボードでヘッダー内にフォーカスが入ったとき、スマホでメニューを開いているときは出したまま。
    ============================================================ */
+/* 出るときは、ほかのブロックと同じくぼかしの中からふわっと出す（Hisato 2026-12-23）。移動は --motion-distance（8px）以内 */
 .is-immersive .nt-sitehead, .is-immersive .nt-sitemenu {
   position: fixed; top: 0; left: 0; right: 0; z-index: 60;
-  transform: translateY(calc(-100% - 1px));
-  transition: transform var(--motion-slow) var(--ease-out);
+  opacity: 0; filter: blur(12px); translate: 0 calc(var(--motion-distance) * -1); pointer-events: none;
+  transition: opacity 600ms var(--ease-out), filter 600ms var(--ease-out), translate 600ms var(--ease-out);
 }
 .is-immersive.is-scrolled .nt-sitehead, .is-immersive.is-scrolled .nt-sitemenu,
 .is-immersive .nt-sitehead:focus-within, .is-immersive .nt-sitemenu:focus-within,
-.is-immersive .nt-sitemenu.is-open { transform: none; }
+.is-immersive .nt-sitemenu.is-open { opacity: 1; filter: none; translate: 0 0; pointer-events: auto; }
 .is-immersive .nt-sitemenu.is-open { max-height: 100vh; max-height: 100svh; overflow-y: auto; }
 .is-immersive main [id] { scroll-margin-top: var(--header-height); }
 @media (max-width: 959px) { .is-immersive main [id] { scroll-margin-top: 56px; } }
