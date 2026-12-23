@@ -964,10 +964,7 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-wsbox h2 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6; }
 .nt-wsbox .nt-next { border-top: 0; padding-top: 0; }
 .nt-wsbox-more { margin: 0; }
-@media (min-width: 960px) {
-  .nt-wsbox-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--grid-gutter); align-items: start; }
-  .nt-wsbox-more { grid-column: 2; }
-}
+/* PCでも1カラム（2カラムをやめる：Hisato 2026-12-23） */
 @media (max-width: 959px) {
   .nt-wsbox { padding: var(--space-6) 0; }
   .nt-wsbox-inner { padding: var(--space-4) var(--space-5); }
