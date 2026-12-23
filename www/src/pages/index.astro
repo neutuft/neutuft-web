@@ -24,12 +24,15 @@ const news = (await getNews()).slice(0, 5);
     <MosaicMV />
   </div>
   <div class="nt-wrap">
-    <section class="nt-hero is-intro" data-module="H-01" id="workshop">
-      <div class="nt-hero-text">
-        <div class="nt-hero-head"><span>開催中のワークショップ</span></div>
-        <h2>絨毯づくりの技法で座布団をつくるワークショップ</h2>
+    <!-- 開催中のワークショップ：枠で囲んだコンパクトな案内。名前と日程だけを見せ、詳しくは /workshop へ（Hisato 2026-12-23） -->
+    <section class="nt-wsbox" id="workshop">
+      <div class="nt-wsbox-inner">
+        <div class="nt-wsbox-head">
+          <p class="nt-wsbox-label">開催中のワークショップ</p>
+          <h2>絨毯づくりの技法で座布団をつくるワークショップ</h2>
+        </div>
         <NextSession />
-        <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href="/workshop">ワークショップの詳細を見る</a></div>
+        <ul class="nt-linklist nt-wsbox-more" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/workshop">ワークショップの詳細を見る</a></li></ul>
       </div>
     </section>
 

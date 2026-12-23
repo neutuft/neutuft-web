@@ -954,3 +954,20 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-reveal { opacity: 0; filter: blur(12px); translate: 0 var(--motion-distance); }
 .nt-reveal.is-in { opacity: 1; filter: none; translate: 0 0; transition: opacity 900ms var(--ease-out), filter 900ms var(--ease-out), translate 900ms var(--ease-out); }
 .nt-parent > .nt-parent-body.nt-reveal.is-in { transition-delay: 120ms; }
+
+/* ===== 2026-12-23: www トップの「開催中のワークショップ」（枠で囲んだコンパクトな案内。Hisato） ===== */
+.nt-wsbox { padding: var(--space-8) 0; }
+.nt-wsbox-inner { display: grid; gap: var(--space-4); border: var(--border-hairline) solid var(--line); padding: var(--space-5) var(--space-6); }
+.nt-wsbox-head { display: flex; flex-direction: column; gap: var(--space-2); }
+.nt-wsbox-label { margin: 0; font-family: var(--font-sans); font-size: 12px; letter-spacing: .06em; color: var(--ink-muted); }
+.nt-wsbox h2 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6; }
+.nt-wsbox .nt-next { border-top: 0; padding-top: 0; }
+.nt-wsbox-more { margin: 0; }
+@media (min-width: 960px) {
+  .nt-wsbox-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--grid-gutter); align-items: start; }
+  .nt-wsbox-more { grid-column: 2; }
+}
+@media (max-width: 959px) {
+  .nt-wsbox { padding: var(--space-6) 0; }
+  .nt-wsbox-inner { padding: var(--space-4) var(--space-5); }
+}
