@@ -1,6 +1,8 @@
 ---
 // 次回の開催日（H-01 の中に置く）。日程は microCMS の「開催日程」API で管理する（lib/schedule.js）。
 import { sessions, isSample, fmtSession } from '../lib/schedule.js';
+import { line } from '../data/site.js';
+// 日程がないとき：2名以上なら開催日をリクエストできることを出し、LINE公式へ誘導する（Hisato 2026-12-23）
 ---
 <div class="nt-next">
   <p class="nt-next-label">次回の開催{isSample && <span class="nt-chip is-muted">テスト環境だけの見本</span>}</p>
@@ -11,6 +13,7 @@ import { sessions, isSample, fmtSession } from '../lib/schedule.js';
       ))}
     </ul>
   ) : (
-    <p class="nt-next-empty">日程を調整中です。LINEで友だち登録すると、決まりしだい届きます。</p>
+    <Fragment><p class="nt-next-empty">2名以上で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul></Fragment>
   )}
+  {isSample && <Fragment><p class="nt-next-label">日程がないときの表示<span class="nt-chip is-muted">テスト環境だけの見本</span></p><p class="nt-next-empty">2名以上で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul></Fragment>}
 </div>
