@@ -36,11 +36,6 @@
       ],
       "redirects": [
         {
-          "source": "/workshop",
-          "destination": "/#workshop",
-          "type": 301
-        },
-        {
           "source": "/access",
           "destination": "/guide#access",
           "type": 301
@@ -52,17 +47,17 @@
         },
         {
           "source": "/workshop/chairrug",
-          "destination": "/#workshop",
+          "destination": "/workshop",
           "type": 301
         },
         {
           "source": "/workshop/freedesign",
-          "destination": "/#workshop",
+          "destination": "/workshop",
           "type": 301
         },
         {
           "source": "/workshop/chair-rug",
-          "destination": "/#workshop",
+          "destination": "/workshop",
           "type": 301
         },
         {

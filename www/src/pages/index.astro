@@ -4,11 +4,10 @@ import Section from '../components/Section.astro';
 import { getNews, fmtDate } from '../lib/cms.js';
 import NextSession from '../components/NextSession.astro';
 import Features from '../components/Features.astro';
-import Apply from '../components/Apply.astro';
 import MosaicMV from '../components/MosaicMV.astro';
 import { accepting } from '../lib/schedule.js';
-import { line } from '../data/site.js';
-// 1ページ構成（Hisato 2026-12-23）：ワークショップのページの内容をトップにまとめ、参加案内（ご注意・FAQ・キャンセル規定・アクセス）だけ /guide に分ける
+import { line, email } from '../data/site.js';
+// トップの構成（Hisato 2026-12-23）：MV → 開催中のワークショップ（名前と日程を見せ、詳しくは /workshop へ）→ タフティングとは → Neutuftについて → 法人向け → お問い合わせ
 const news = (await getNews()).slice(0, 5);
 ---
 <Base current="/" immersive description="文京区・江戸川橋のタフティングワークショップ。絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）を3〜4時間でつくる、初めての方向けのワークショップを毎月開いています。">
@@ -26,10 +25,15 @@ const news = (await getNews()).slice(0, 5);
     <MosaicMV />
   </div>
   <div class="nt-wrap">
-    <section class="nt-hero is-intro" data-module="H-01">
+    <section class="nt-hero is-intro" data-module="H-01" id="workshop">
       <div class="nt-hero-text">
+        <div class="nt-hero-head"><span>開催中のワークショップ</span></div>
+        <h2>絨毯づくりの技法で座布団をつくるワークショップ</h2>
+        <ul class="nt-chips" data-module="P-03">{accepting ? <li class="nt-chip is-accent">受付中</li> : <li class="nt-chip">日程調整中</li>}<li class="nt-chip">毎月開催</li><li class="nt-chip">初めての方向け</li></ul>
+        <p>タフティングガンで、35cm角ほどの座布団（チェアラグ）を1枚つくります。デザインはシミュレーターで選ぶため、事前の準備はいりません。</p>
+        <div class="nt-card-meta"><span>3〜4時間・定員4名・江戸川橋駅から徒歩10分</span><span class="nt-price">10,000〜13,000円</span></div>
         <NextSession />
-        <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a><a class="nt-btn" data-module="P-01" href="#apply">申し込み方法を見る</a></div>
+        <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href="/workshop">ワークショップの詳細を見る</a><a class="nt-btn" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a></div>
       </div>
     </section>
 
@@ -43,21 +47,11 @@ const news = (await getNews()).slice(0, 5);
       </div>
     </section>
 
-    <Section label="タフティングワークショップ" word="workshop" id="workshop">
-      <ul class="nt-chips" data-module="P-03">{accepting ? <li class="nt-chip is-accent">受付中</li> : <li class="nt-chip">日程調整中</li>}<li class="nt-chip">毎月開催</li><li class="nt-chip">開催日リクエストOK</li><li class="nt-chip">初めての方向け</li></ul>
-      <p class="nt-cta-title" data-module="C-24">絨毯づくりの技法で座布団をつくるワークショップ</p>
-      <p>江戸川橋駅から徒歩10分の工作室で開く、初めての方向けのワークショップです。絨毯をつくる技法「タフティング」で、35cm角ほどのチェアラグを3〜4時間でつくります。</p>
-      <p>デザインはシミュレーターで選ぶため、事前の準備はいりません。作品はお預かりして仕上げ、1〜2週間ほどでご自宅へお送りします。</p>
-      <dl class="nt-spec" data-module="C-09">
-        <dt>所要時間</dt><dd>3〜4時間</dd>
-        <dt>定員</dt><dd>1回4名</dd>
-        <dt>料金</dt><dd>10,000〜13,000円（参加人数で変わります）</dd>
-        <dt>会場</dt><dd>文京区・江戸川橋駅から徒歩10分</dd>
-      </dl>
-      <figure class="nt-figure" data-module="P-04"><img src="/images/workshop-kv.webp" alt="図案カードと、ワークショップでつくった2枚の座布団" width="1600" height="994" loading="lazy" decoding="async"></figure>
-    </Section>
-
-    <Section label="タフティングがおすすめな人" word="for you" id="for-tufting">
+    <Section label="タフティングとは？" word="what is tufting" id="tufting">
+      <h3 class="nt-subhead" data-module="C-02">技法の概要</h3>
+      <p>タフティング（tufting）は、布に毛糸を打ち込んで房（パイル）をつくり、ラグやマットに仕立てる技法です。市販のラグやカーペットの多くも、この製法でつくられています。</p>
+      <p>個人の制作では「タフティングガン」という手持ちの電動工具を使い、ピンと張った布に毛糸を打ち込んでいきます。毛糸の色や素材を組み合わせて、絵を描くように一点もののラグをつくれます。</p>
+      <h3 class="nt-subhead" data-module="C-02">こんな人に向いている</h3>
       <p>ゴルフや飲み会とは違う過ごし方を探している方に、タフティングをおすすめします。</p>
       <ul class="nt-features is-2" data-module="C-12">
         <li><span class="nt-n">01</span><h3>友人や家族、職場の仲間と一緒に過ごしたい</h3><p>ゴルフや飲み会とは違う集まり方として、隣で同じ作業をしながら過ごせます。</p></li>
@@ -65,61 +59,34 @@ const news = (await getNews()).slice(0, 5);
         <li><span class="nt-n">03</span><h3>自分の手でつくったものを、形に残したい</h3><p>つくった座布団は、椅子に敷いて毎日使えます。</p></li>
         <li><span class="nt-n">04</span><h3>道具をそろえる前に、一度試してみたい</h3><p>道具と材料はこちらで用意するため、何も買わずに体験できます。</p></li>
       </ul>
+      <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/tufting">タフティングとは</a></li><li><a class="nt-link" data-module="P-02" href="/tufting/basics">タフティングの特徴と制作の流れ</a></li></ul>
     </Section>
+  </div>
 
-    <Section label="このワークショップの強み" word="strengths" id="strengths">
-      <Features />
-    </Section>
-
-    <Section label="Neutuftがおすすめな人" word="for you" id="for-neutuft">
-      <ul class="nt-features is-2" data-module="C-12">
-        <li><span class="nt-n">01</span><h3>絵や図案を考えるのが苦手</h3><p>デザインはシミュレーターで選ぶだけです。下絵を描く必要はありません。</p></li>
-        <li><span class="nt-n">02</span><h3>初めてなので、教わりながらつくりたい</h3><p>1回4名までの少人数で、最初に30分ほど練習してから制作に入ります。</p></li>
-        <li><span class="nt-n">03</span><h3>2人以上で一緒に参加したい</h3><p>人数が多いほど1人あたりの講習・材料費が下がり、4人で参加すると1人10,000円です。</p></li>
-        <li><span class="nt-n">04</span><h3>都内で、都合のよい日に参加したい</h3><p>会場は江戸川橋駅から徒歩10分です。毎月開催し、開催日のリクエストも受け付けています。</p></li>
-      </ul>
-    </Section>
-
-    <Section label="参加者の作品" word="works" id="works">
-      <ul class="nt-gallery is-portrait" data-module="C-14">
-        {['sdim1475','sdim4257','sdim1641','sdim4260','sdim5372','sdim5544','sdim0482','sdim4006'].map((n) => <li><img data-module="P-04" src={`/images/mv/${n}.webp`} alt="ワークショップでつくったチェアラグ" width="480" height="720" loading="lazy" decoding="async" /></li>)}
-      </ul>
-    </Section>
-
-    <Section label="ワークショップの様子" word="movie">
-      <div class="nt-embed is-short" data-module="C-27"><iframe src="https://www.youtube-nocookie.com/embed/cGrUK2KvYno?rel=0&amp;playsinline=1" title="タフティングワークショップの紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-    </Section>
-
-    <Section label="当日の流れ" word="flow" id="flow">
-      <ol class="nt-flow" data-module="C-13">
-        <li class="nt-flow-step"><span class="nt-n">01</span><h3>レクチャー・練習</h3><p>制作の流れと道具の使い方を説明し、30分ほど練習します。</p></li>
-        <li class="nt-flow-step"><span class="nt-n">02</span><h3>本番の制作</h3><p>残りの時間で作品をつくります。</p></li>
-        <li class="nt-flow-step"><span class="nt-n">03</span><h3>仕上げ・発送</h3><p>作品はお預かりして仕上げ、1〜2週間ほどで発送します。</p></li>
-      </ol>
-    </Section>
-
-    <Section label="料金" word="price" id="price">
-      <p>料金は［講習・材料費］＋［送料］＋［工作室利用料］の合計です（税込）。</p>
-      <dl class="nt-spec" data-module="C-09">
-          <dt>講習・材料費（1人あたり）</dt><dd>1人で参加 13,000円<br>2人で参加 12,000円<br>3人で参加 11,000円<br>4人で参加 10,000円</dd>
-          <dt>送料（発送先1か所あたり）</dt><dd>1,200円<br><span class="nt-muted">後日、工作室で直接受け取る場合はかかりません</span></dd>
-          <dt>工作室利用料</dt><dd>1人 1,000円（18歳以下は無料）</dd>
+  <div class="nt-band">
+    <div class="nt-wrap">
+      <Section label="Neutuftについて" word="about" id="about">
+        <h3 class="nt-subhead" data-module="C-02">概要</h3>
+        <p class="nt-lead" data-module="C-03">Neutuft（ノイタフト）は、タフティングという技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
+        <p>「つくってみる」から始まるものづくりの場をつくること。そして、その場づくりから、運営する自分自身も生きていくための学びを得ること。このふたつを目標に活動しています。</p>
+        <h3 class="nt-subhead" data-module="C-02">特徴（強み）</h3>
+        <Features />
+        <h3 class="nt-subhead" data-module="C-02">実績</h3>
+        <dl class="nt-spec" data-module="C-09">
+          <dt>活動開始</dt><dd>2022年</dd>
+          <dt>ワークショップの参加者</dt><dd>200名以上</dd>
+          <dt>開催</dt><dd>毎月、文京区の工作室 もくもくはりねずみで開催</dd>
         </dl>
-      <p class="nt-muted" data-module="C-04">2回目以降の方は、講習・材料費が定価から2,000円引きになります（人数割引との併用はできません）。</p>
-      <p>お支払いは当日、会場でお願いします。現金、クレジットカード、PayPay、交通系などの電子マネーが使えます。</p>
-    </Section>
+        <h3 class="nt-subhead" data-module="C-02">代表者</h3>
+        <figure class="nt-figure" data-module="P-04"><img src="/images/profile.webp" alt="代表 土屋 恒人" width="1600" height="1067" loading="lazy" decoding="async" /><figcaption><a class="nt-link" data-module="P-02" href="https://t-mizunoya.com/home" target="_blank" rel="noopener">Photo：Tsunaki Mizunoya</a></figcaption></figure>
+        <h4 class="nt-subhead" data-module="C-02">土屋 恒人<span class="nt-word">Tsuchiya Hisato</span></h4>
+        <p>1991年生まれ。筑波大学芸術専門学群卒業。ワークショップの企画・運営のほか、デザインの受託制作や講師もしています。経歴やそのほかの事業は、Neutuft 事業案内で紹介しています。</p>
+        <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="https://biz.neutuft.jp/" target="_blank" rel="noopener">Neutuft 事業案内</a></li></ul>
+      </Section>
+    </div>
+  </div>
 
-    <Apply />
-
-    <section class="nt-parent nt-cta" data-module="C-01">
-      <div class="nt-parent-head" id="reserve"><h2>予約</h2><span class="nt-word">reservation</span></div>
-      <div class="nt-parent-body">
-        <p class="nt-cta-title" data-module="C-24">日程の確認と予約は、LINE公式アカウントで受け付けています。</p>
-        <a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a>
-        <p class="nt-cta-note">友だち登録すると、開催日程が自動で届きます。</p>
-      </div>
-    </section>
-
+  <div class="nt-wrap">
     <section class="nt-parent nt-cta" data-module="C-01">
       <div class="nt-parent-head" id="business"><h2>法人・団体の方へ</h2><span class="nt-word">for business</span></div>
       <div class="nt-parent-body">
@@ -130,21 +97,16 @@ const news = (await getNews()).slice(0, 5);
       </div>
     </section>
 
-
-  </div>
-
-  <div class="nt-band">
-    <div class="nt-wrap">
-      <Section label="Neutuftについて" word="about" id="about">
-        <p class="nt-lead" data-module="C-03">Neutuft（ノイタフト）は、タフティングという技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
-        <p>「つくってみる」から始まるものづくりの場をつくること。そして、その場づくりから、運営する自分自身も生きていくための学びを得ること。このふたつを目標に活動しています。</p>
-        <h3 class="nt-subhead" data-module="C-02">代表者</h3>
-        <figure class="nt-figure" data-module="P-04"><img src="/images/profile.webp" alt="代表 土屋 恒人" width="1600" height="1067" loading="lazy" decoding="async" /><figcaption><a class="nt-link" data-module="P-02" href="https://t-mizunoya.com/home" target="_blank" rel="noopener">Photo：Tsunaki Mizunoya</a></figcaption></figure>
-        <h4 class="nt-subhead" data-module="C-02">土屋 恒人<span class="nt-word">Tsuchiya Hisato</span></h4>
-        <p>1991年生まれ。筑波大学芸術専門学群卒業。ワークショップの企画・運営のほか、デザインの受託制作や講師もしています。経歴やそのほかの事業は、Neutuft 事業案内で紹介しています。</p>
-        <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="https://biz.neutuft.jp/" target="_blank" rel="noopener">Neutuft 事業案内</a></li></ul>
-      </Section>
-    </div>
+    <section class="nt-parent" data-module="C-01">
+      <div class="nt-parent-head" id="contact"><h2>お問い合わせ</h2><span class="nt-word">contact</span></div>
+      <div class="nt-parent-body">
+        <dl class="nt-spec" data-module="C-09">
+          <dt>ワークショップの予約・ご質問</dt><dd><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></dd>
+          <dt>出張ワークショップ・企画のご相談</dt><dd><a class="nt-link" data-module="P-02" href="https://forms.gle/FD72Z1HgcTcabWZb6" target="_blank" rel="noopener">お問い合わせフォーム</a></dd>
+          <dt>そのほかのお問い合わせ</dt><dd><a class="nt-link" data-module="P-02" href={`mailto:${email}`}>{email}</a></dd>
+        </dl>
+      </div>
+    </section>
   </div>
 
 </Base>
