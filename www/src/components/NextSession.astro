@@ -3,7 +3,8 @@
 import { sessions, isSample, fmtSession } from '../lib/schedule.js';
 import { line } from '../data/site.js';
 // showLine：日程がないときにLINE公式へのリンクを出すか。トップの枠では出さない（Hisato 2026-12-23）
-const { showLine = true } = Astro.props;
+// dateOnly：日付だけを出し、時間と受付状況は出さない。トップの枠で使う（Hisato 2026-12-23）
+const { showLine = true, dateOnly = false } = Astro.props;
 // 日程がないとき：2名以上なら開催日をリクエストできることを出し、LINE公式へ誘導する（Hisato 2026-12-23）
 ---
 <div class="nt-next">
@@ -11,7 +12,7 @@ const { showLine = true } = Astro.props;
   {sessions.length > 0 ? (
     <ul class="nt-next-list">
       {sessions.slice(0, 3).map((s) => (
-        <li><time datetime={s.date}>{fmtSession(s.date)}</time><span class="nt-next-time">{s.time}</span><span class={`nt-chip${s.status === '満席' ? ' is-muted' : s.status === '受付中' ? ' is-accent' : ''}`}>{s.status}</span></li>
+        <li><time datetime={s.date}>{fmtSession(s.date)}</time>{!dateOnly && <Fragment><span class="nt-next-time">{s.time}</span><span class={`nt-chip${s.status === '満席' ? ' is-muted' : s.status === '受付中' ? ' is-accent' : ''}`}>{s.status}</span></Fragment>}</li>
       ))}
     </ul>
   ) : (
