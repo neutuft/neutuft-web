@@ -8,7 +8,7 @@ import { line } from '../data/site.js';
 const { showLine = true, dateOnly = false, variant } = Astro.props;
 const shown = variant === 'empty' ? [] : sessions;
 const preview = isSample && !variant;
-// 日程がないとき：2名以上なら開催日をリクエストできることを出し、LINE公式へ誘導する（Hisato 2026-12-23）
+// 日程がないとき：「現在受け付け期間外です。」と、2名以上なら開催日をリクエストできることを出し、LINE公式へ誘導する（Hisato 2026-12-23）
 ---
 <div class="nt-next">
   <p class="nt-next-label">次回の開催{preview && <span class="nt-chip is-muted">テスト環境だけの見本</span>}</p>
@@ -19,7 +19,7 @@ const preview = isSample && !variant;
       ))}
     </ul>
   ) : (
-    <Fragment><p class="nt-next-empty">2名以上で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</p>{showLine && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul>}</Fragment>
+    <Fragment><p class="nt-next-empty">現在受け付け期間外です。<br>2名以上のご参加で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</p>{showLine && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul>}</Fragment>
   )}
-  {preview && <Fragment><p class="nt-next-label">日程がないときの表示<span class="nt-chip is-muted">テスト環境だけの見本</span></p><p class="nt-next-empty">2名以上で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</p>{showLine && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul>}</Fragment>}
+  {preview && <Fragment><p class="nt-next-label">日程がないときの表示<span class="nt-chip is-muted">テスト環境だけの見本</span></p><p class="nt-next-empty">現在受け付け期間外です。<br>2名以上のご参加で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</p>{showLine && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul>}</Fragment>}
 </div>
