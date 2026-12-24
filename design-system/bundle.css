@@ -1034,3 +1034,6 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
   .nt-guidebox-media { grid-column: 8 / span 5; grid-row: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .nt-guidebox img, .nt-guidebox .nt-link::after { transition: none; } }
+/* 右下のワークショップの幅を8割に（Hisato 2026-12-25） */
+.nt-wsdock { width: min(288px, calc(100vw - var(--space-8))); }
+@media (max-width: 959px) { .nt-wsdock { left: auto; width: calc((100vw - var(--space-3) * 2) * .8); } }
