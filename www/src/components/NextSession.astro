@@ -5,13 +5,14 @@ import { line } from '../data/site.js';
 // showLine：日程がないときにLINE公式へのリンクを出すか。トップの枠では出さない（Hisato 2026-12-23）
 // dateOnly：日付だけを出し、時間と受付状況は出さない。トップの枠で使う（Hisato 2026-12-23）
 // variant：'list'（日程があるとき）か 'empty'（日程がないとき）を指定すると、その見え方だけを出す。テスト環境の見本を2つ並べるのに使う（Hisato 2026-12-25）
-const { showLine = true, dateOnly = false, variant } = Astro.props;
+// label：見出しの文言。トップ右下の枠は「開催日程」（Hisato 2026-12-25）
+const { showLine = true, dateOnly = false, variant, label = '次回の開催' } = Astro.props;
 const shown = variant === 'empty' ? [] : sessions;
 const preview = isSample && !variant;
 // 日程がないとき：「現在受け付け期間外です。」と、2名以上なら開催日をリクエストできることを出し、LINE公式へ誘導する（Hisato 2026-12-23）
 ---
 <div class="nt-next">
-  <p class="nt-next-label">次回の開催{preview && <span class="nt-chip is-muted">テスト環境だけの見本</span>}</p>
+  <p class="nt-next-label">{label}{preview && <span class="nt-chip is-muted">テスト環境だけの見本</span>}</p>
   {shown.length > 0 ? (
     <ul class="nt-next-list">
       {shown.slice(0, 3).map((s) => (
@@ -19,7 +20,7 @@ const preview = isSample && !variant;
       ))}
     </ul>
   ) : (
-    <Fragment><p class="nt-next-empty">現在受け付け期間外です。<br>2名以上のご参加で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</p>{showLine && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul>}</Fragment>
+    <Fragment><p class="nt-next-empty">現在受け付け期間外です。<span class="nt-next-sub">2名以上のご参加で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</span></p>{showLine && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul>}</Fragment>
   )}
-  {preview && <Fragment><p class="nt-next-label">日程がないときの表示<span class="nt-chip is-muted">テスト環境だけの見本</span></p><p class="nt-next-empty">現在受け付け期間外です。<br>2名以上のご参加で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</p>{showLine && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul>}</Fragment>}
+  {preview && <Fragment><p class="nt-next-label">日程がないときの表示<span class="nt-chip is-muted">テスト環境だけの見本</span></p><p class="nt-next-empty">現在受け付け期間外です。<span class="nt-next-sub">2名以上のご参加で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</span></p>{showLine && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul>}</Fragment>}
 </div>

@@ -33,10 +33,10 @@ const news = (await getNews()).slice(0, 5);
       {w.note && <p class="nt-wsbox-sample"><span class="nt-chip is-muted">テスト環境だけの見本</span>{w.note}</p>}
       <div class="nt-wsbox-inner">
         <div class="nt-wsbox-head">
-          <p class="nt-wsbox-label">開催中のワークショップ</p>
+          <p class="nt-wsbox-label">申込受付中</p>
           <h2>絨毯づくりの技法で座布団をつくるワークショップ</h2>
         </div>
-        <NextSession showLine={false} dateOnly variant={w.v} />
+        <NextSession showLine={false} dateOnly variant={w.v} label="開催日程" />
         <ul class="nt-linklist nt-wsbox-more" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/workshop">ワークショップの詳細を見る</a></li></ul>
       </div>
     </section>
