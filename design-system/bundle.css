@@ -1014,7 +1014,7 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 /* 右下のワークショップは白い半透明の上に出すため、中だけ Neutral の文字色にする（2026-12-25） */
 .nt-wsdock { color: var(--ink); }
 /* トップから「自宅ではじめるホームタフティング入門」への誘導：枠囲い、画像と文の2カラム、全体がリンク（2026-12-25） */
-.nt-guidebox { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-7); padding: var(--space-4); background: var(--surface-sunken); /* 背景にSunken、枠線なし（Hisato 2026-12-25） */ border: 0; color: inherit; text-decoration: none; transition: border-color 200ms; }
+.nt-guidebox { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-7); padding: var(--space-4); background: var(--surface-raised); /* 背景にRaised、枠線なし（Hisato 2026-12-25） */ border: 0; color: inherit; text-decoration: none; transition: border-color 200ms; }
 .nt-guidebox:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .nt-guidebox img { display: block; width: 100%; height: auto; }
 .nt-guidebox-body { display: flex; flex-direction: column; gap: var(--space-2); }
