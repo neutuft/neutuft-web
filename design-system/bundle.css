@@ -1058,7 +1058,7 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 
 /* 日程がないときの2文目は改行して1段階小さく（Hisato 2026-12-25） */
 .nt-next .nt-next-sub { display: block; }
-.nt-wsbox .nt-next .nt-next-empty .nt-next-sub { font-size: 12px; }
+.nt-wsbox .nt-next .nt-next-empty .nt-next-sub { font-size: 10px; line-height: 1.6; } /* 13px から3段階下げる（Hisato 2026-12-25） */
 /* 1カラムの本文はリード文も全幅で組む（Hisato 2026-12-25） */
 .nt-parent.is-fullbody .nt-lead { max-width: none; }
 
