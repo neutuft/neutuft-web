@@ -1021,3 +1021,16 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-guidebox-title { font-size: 20px; font-weight: 500; line-height: 1.5; }
 .nt-guidebox-body .nt-link { align-self: flex-start; margin-top: var(--space-2); }
 @media (min-width: 960px) { .nt-guidebox { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); padding: var(--space-5); align-items: center; } }
+/* 誘導の枠：PCは12カラムで文7・画像5、文を左・画像を右。マウスオーバーで画像の拡大と矢印の移動（Hisato 2026-12-25） */
+.nt-guidebox-media { display: block; overflow: hidden; }
+.nt-guidebox img { transition: transform 500ms var(--ease-out, ease-out); }
+.nt-guidebox .nt-link::after { display: inline-block; transition: transform 300ms var(--ease-out, ease-out); }
+.nt-guidebox:hover img, .nt-guidebox:focus-visible img { transform: scale(1.05); }
+.nt-guidebox:hover .nt-link::after, .nt-guidebox:focus-visible .nt-link::after { transform: translateX(6px); }
+.nt-guidebox:hover .nt-guidebox-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (min-width: 960px) {
+  .nt-guidebox { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+  .nt-guidebox-body { grid-column: 1 / span 7; grid-row: 1; }
+  .nt-guidebox-media { grid-column: 8 / span 5; grid-row: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .nt-guidebox img, .nt-guidebox .nt-link::after { transition: none; } }
