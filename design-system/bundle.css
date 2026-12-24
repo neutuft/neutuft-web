@@ -1005,7 +1005,8 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 @media (max-width: 959px) {
   .nt-wsdock { right: var(--space-3); left: var(--space-3); bottom: var(--space-3); width: auto; }
 }
-@media (min-width: 960px) { .nt-onecol .nt-parent.is-2col > .nt-parent-body { margin-left: calc((100% + var(--grid-gutter)) / 12 * 3); } } /* おしらせは2カラムに戻す（Hisato 2026-12-25） */
+/* おしらせは左カラムに h3 見出し、右に一覧（Hisato 2026-12-25） */
+@media (min-width: 960px) { .nt-onecol .nt-split.nt-grid.is-news > .nt-side { grid-column: 1 / span 3; } .nt-onecol .nt-split.nt-grid.is-news > .nt-main { grid-column: 4 / span 9; border-top: var(--border-hairline) solid var(--line); } }
 /* 白い半透明のエリア全体をタップでワークショップのページへ（Hisato 2026-12-25） */
 .nt-wsdock .nt-wsbox-inner { position: relative; cursor: pointer; transition: background-color 200ms var(--ease-out); }
 .nt-wsdock .nt-wsbox-inner:hover { background: rgb(255 255 255 / .95); }
