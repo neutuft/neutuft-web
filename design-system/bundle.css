@@ -227,7 +227,8 @@ a.nt-btn[target="_blank"]::after { content: "\2197"; }
 /* Feature cards (C-12 特徴カード): 枠で囲んだカードを 1〜4 カラムで並べる。番号は任意。タブレットで 4・3→2、2→1、スマホは 1 カラム（2026-12-16） */
 .nt-features { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
 .nt-features.is-1 { --cols: 1; } .nt-features.is-2 { --cols: 2; } .nt-features.is-3 { --cols: 3; } .nt-features.is-4 { --cols: 4; }
-.nt-features > li { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: var(--space-5); border: var(--border-hairline) solid var(--line); }
+/* カードは上下の線だけ（左右の線と左右の余白なし。Hisato 2026-12-25） */
+.nt-features > li { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: var(--space-5) 0; border: 0; border-top: var(--border-hairline) solid var(--line); border-bottom: var(--border-hairline) solid var(--line); }
 .nt-features .nt-n { font-size: 14px; line-height: 1; color: var(--ink-muted); }
 .nt-features h3 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.7; }
 .nt-features p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
@@ -1037,5 +1038,3 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 /* 右下のワークショップの幅を8割に（Hisato 2026-12-25） */
 .nt-wsdock { width: min(288px, calc(100vw - var(--space-8))); }
 @media (max-width: 959px) { .nt-wsdock { left: auto; width: calc((100vw - var(--space-3) * 2) * .8); } }
-/* タフティングの特徴カード：左右の線をなくし上下の線だけにする。下の誘導の枠と別物に見せるため（Hisato 2026-12-25） */
-.nt-features-tb > li { border-left: 0; border-right: 0; padding-left: 0; padding-right: 0; }
