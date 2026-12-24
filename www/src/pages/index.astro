@@ -5,7 +5,6 @@ import { getNews, fmtDate } from '../lib/cms.js';
 import NextSession from '../components/NextSession.astro';
 import { isSample } from '../lib/schedule.js';
 import MosaicMV from '../components/MosaicMV.astro';
-import { line, email } from '../data/site.js';
 // トップの構成（Hisato 2026-12-23）：MV → 開催中のワークショップ（名前と日程を見せ、詳しくは /workshop へ）→ タフティングとは → Neutuftについて → 法人向け → お問い合わせ
 const news = (await getNews()).slice(0, 5);
 ---
@@ -112,9 +111,9 @@ const news = (await getNews()).slice(0, 5);
             <!-- 法人・団体の方へ の末尾で biz.neutuft.jp へ誘導する（Hisato 2026-12-25） -->
             <a class="nt-guidebox is-textonly" href="https://biz.neutuft.jp/" target="_blank" rel="noopener">
               <div class="nt-guidebox-body">
-                <p class="nt-guidebox-label">事業と代表者について</p>
+                <p class="nt-guidebox-label">法人向けの事業内容を紹介しています</p>
                 <p class="nt-guidebox-title">Neutuft 事業案内</p>
-                <p>ワークショップのほか、クリエイティブ支援や講師の仕事、代表者の経歴や掲載・取材の実績を紹介しています。</p>
+                <p>出張ワークショップや企画のご相談のほか、クリエイティブ支援や講師の仕事など、法人・団体の方に向けた事業を事業案内のサイトでまとめています。ご相談もそちらから受け付けています。</p>
                 <span class="nt-link" data-module="P-02">事業案内を見る</span>
               </div>
             </a>
@@ -123,17 +122,6 @@ const news = (await getNews()).slice(0, 5);
   </div>
   </div>
 
-  <div class="nt-wrap nt-onecol">
-    <section class="nt-parent" data-module="C-01">
-      <div class="nt-parent-head" id="contact"><h2>お問い合わせ</h2><span class="nt-word">contact</span></div>
-      <div class="nt-parent-body">
-        <dl class="nt-spec" data-module="C-09">
-          <dt>ワークショップの予約・ご質問</dt><dd><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></dd>
-          <dt>出張ワークショップ・企画のご相談</dt><dd><a class="nt-link" data-module="P-02" href="https://forms.gle/FD72Z1HgcTcabWZb6" target="_blank" rel="noopener">お問い合わせフォーム</a></dd>
-          <dt>そのほかのお問い合わせ</dt><dd><a class="nt-link" data-module="P-02" href={`mailto:${email}`}>{email}</a></dd>
-        </dl>
-      </div>
-    </section>
-  </div>
+  <!-- お問い合わせのパートはサービスサイトには置かない（Hisato 2026-12-25） -->
 
 </Base>
