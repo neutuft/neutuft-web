@@ -1004,3 +1004,4 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 @media (max-width: 959px) {
   .nt-wsdock { right: var(--space-3); left: var(--space-3); bottom: var(--space-3); width: auto; }
 }
+@media (min-width: 960px) { .nt-onecol .nt-parent.is-2col > .nt-parent-body { margin-left: calc((100% + var(--grid-gutter)) / 12 * 3); } } /* おしらせは2カラムに戻す（Hisato 2026-12-25） */
