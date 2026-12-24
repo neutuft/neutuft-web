@@ -1009,3 +1009,5 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-wsdock .nt-wsbox-inner { position: relative; cursor: pointer; transition: background-color 200ms var(--ease-out); }
 .nt-wsdock .nt-wsbox-inner:hover { background: rgb(255 255 255 / .95); }
 .nt-wsdock .nt-wsbox-more .nt-link::after { content: ""; position: absolute; inset: 0; }
+/* 右下のワークショップは白い半透明の上に出すため、中だけ Neutral の文字色にする（2026-12-25） */
+.nt-wsdock { color: var(--ink); }

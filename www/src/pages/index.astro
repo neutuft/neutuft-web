@@ -28,7 +28,7 @@ const news = (await getNews()).slice(0, 5);
     <!-- 開催中のワークショップ：上下に線を引いたコンパクトな案内。名前と日程だけを見せ、詳しくは /workshop へ（Hisato 2026-12-23）
          テスト環境では「日程があるとき」と「日程がないとき」を実際の見え方で2つ並べる（Hisato 2026-12-25） -->
     <!-- 画面の右下に固定し、半透明の白い背景の上に出す（Hisato 2026-12-25） -->
-    <div class="nt-wsdock">
+    <div class="nt-wsdock" data-theme="neutral">
     {(isSample ? [{ v: 'list', note: '日程があるとき' }, { v: 'empty', note: '日程がないとき' }] : [{ v: undefined, note: '' }]).map((w, i) => (
     <section class="nt-wsbox" id={i === 0 ? 'workshop' : undefined}>
       {w.note && <p class="nt-wsbox-sample"><span class="nt-chip is-muted">テスト環境だけの見本</span>{w.note}</p>}
