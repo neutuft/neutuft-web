@@ -98,18 +98,11 @@ const news = (await getNews()).slice(0, 5);
           <li><time datetime="2023-06">2023.6</time><p>個展「Pile EXTRA」を開催</p></li>
           <li><time datetime="2023-09">2023.9</time><p>文京区の工作室 もくもくはりねずみに移転</p></li>
         </ol>
-        <!-- 代表者の話は事業案内に任せ、末尾で biz.neutuft.jp へ誘導する（Hisato 2026-12-25） -->
-        <a class="nt-guidebox is-textonly" href="https://biz.neutuft.jp/" target="_blank" rel="noopener">
-          <div class="nt-guidebox-body">
-            <p class="nt-guidebox-label">事業と代表者について</p>
-            <p class="nt-guidebox-title">Neutuft 事業案内</p>
-            <p>ワークショップのほか、クリエイティブ支援や講師の仕事、代表者の経歴や掲載・取材の実績を紹介しています。</p>
-            <span class="nt-link" data-module="P-02">事業案内を見る</span>
-          </div>
-        </a>
       </Section>
     </div>
 
+  <!-- 法人・団体の方へ は Paper テーマの帯で組む（Hisato 2026-12-25） -->
+  <div class="nt-paperband" data-theme="paper">
   <div class="nt-wrap nt-onecol">
     <section class="nt-parent nt-cta" data-module="C-01">
       <div class="nt-parent-head" id="business"><h2>法人・団体の方へ</h2><span class="nt-word">for business</span></div>
@@ -118,9 +111,21 @@ const news = (await getNews()).slice(0, 5);
         <p class="nt-lead">企業や自治体のイベント、店舗、学校、福利厚生など、タフティングをはじめとしたものづくりのワークショップを、会場への出張も含めてお引き受けしています。ご予算や参加される方、目的をうかがったうえで、内容をご提案します。</p>
         <a class="nt-btn" data-module="P-01" href="https://forms.gle/FD72Z1HgcTcabWZb6" target="_blank" rel="noopener">お問い合わせフォームで相談する</a>
         <p class="nt-cta-note">ご依頼内容や時期、ご予算をフォームでうかがってから、こちらからご連絡します。</p>
+            <!-- 法人・団体の方へ の末尾で biz.neutuft.jp へ誘導する（Hisato 2026-12-25） -->
+            <a class="nt-guidebox is-textonly" href="https://biz.neutuft.jp/" target="_blank" rel="noopener">
+              <div class="nt-guidebox-body">
+                <p class="nt-guidebox-label">事業と代表者について</p>
+                <p class="nt-guidebox-title">Neutuft 事業案内</p>
+                <p>ワークショップのほか、クリエイティブ支援や講師の仕事、代表者の経歴や掲載・取材の実績を紹介しています。</p>
+                <span class="nt-link" data-module="P-02">事業案内を見る</span>
+              </div>
+            </a>
       </div>
     </section>
+  </div>
+  </div>
 
+  <div class="nt-wrap nt-onecol">
     <section class="nt-parent" data-module="C-01">
       <div class="nt-parent-head" id="contact"><h2>お問い合わせ</h2><span class="nt-word">contact</span></div>
       <div class="nt-parent-body">
