@@ -1061,3 +1061,8 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-wsbox .nt-next .nt-next-empty .nt-next-sub { font-size: 12px; }
 /* 1カラムの本文はリード文も全幅で組む（Hisato 2026-12-25） */
 .nt-parent.is-fullbody .nt-lead { max-width: none; }
+
+/* トップのアクセス：左の文の縦の流れ（Hisato 2026-12-25） */
+.nt-venue-text > * { margin: 0; }
+.nt-venue-text > * + * { margin-top: var(--space-3); }
+.nt-venue-text > .nt-linklist { margin-top: var(--space-5); }

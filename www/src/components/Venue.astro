@@ -5,10 +5,25 @@ import { venue } from '../data/site.js';
 const { head } = Astro.props;
 ---
 <h3 class="nt-subhead" data-module="C-02">{head ?? venue.name}</h3>
-{head && <p>{venue.name}</p>}
-<p>{venue.zip} {venue.address}</p>
-<ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
-<p>会場は建物の地下1階です。</p>
-<figure class="nt-figure" data-module="P-04"><img src="/images/venue.webp" alt="会場の工作室 もくもくはりねずみ" width="1600" height="1067" loading="lazy"></figure>
-<div class="nt-embed is-map" data-module="C-27"><iframe src={venue.embed} title="会場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-<ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={venue.map} target="_blank" rel="noopener">Google Map</a></li><li><a class="nt-link" data-module="P-02" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></li></ul>
+{head ? (
+  /* トップ：文と写真を2カラムに。地図は載せず Google Map へのリンクで案内する（Hisato 2026-12-25） */
+  <div class="nt-cols is-6-6" data-module="L-04">
+    <div class="nt-venue-text">
+      <p>{venue.name}</p>
+      <p>{venue.zip} {venue.address}</p>
+      <ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
+      <p>会場は建物の地下1階です。</p>
+      <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={venue.map} target="_blank" rel="noopener">Google Map</a></li><li><a class="nt-link" data-module="P-02" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></li></ul>
+    </div>
+    <figure class="nt-figure" data-module="P-04"><img src="/images/venue.webp" alt="会場の工作室 もくもくはりねずみ" width="1600" height="1067" loading="lazy"></figure>
+  </div>
+) : (
+  <Fragment>
+    <p>{venue.zip} {venue.address}</p>
+    <ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
+    <p>会場は建物の地下1階です。</p>
+    <figure class="nt-figure" data-module="P-04"><img src="/images/venue.webp" alt="会場の工作室 もくもくはりねずみ" width="1600" height="1067" loading="lazy"></figure>
+    <div class="nt-embed is-map" data-module="C-27"><iframe src={venue.embed} title="会場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={venue.map} target="_blank" rel="noopener">Google Map</a></li><li><a class="nt-link" data-module="P-02" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></li></ul>
+  </Fragment>
+)}
