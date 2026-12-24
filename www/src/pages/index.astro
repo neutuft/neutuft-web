@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import { getNews, fmtDate } from '../lib/cms.js';
 import NextSession from '../components/NextSession.astro';
+import { isSample } from '../lib/schedule.js';
 import Features from '../components/Features.astro';
 import MosaicMV from '../components/MosaicMV.astro';
 import { line, email } from '../data/site.js';
@@ -24,17 +25,21 @@ const news = (await getNews()).slice(0, 5);
     <MosaicMV />
   </div>
   <div class="nt-wrap nt-onecol">
-    <!-- 開催中のワークショップ：枠で囲んだコンパクトな案内。名前と日程だけを見せ、詳しくは /workshop へ（Hisato 2026-12-23） -->
-    <section class="nt-wsbox" id="workshop">
+    <!-- 開催中のワークショップ：上下に線を引いたコンパクトな案内。名前と日程だけを見せ、詳しくは /workshop へ（Hisato 2026-12-23）
+         テスト環境では「日程があるとき」と「日程がないとき」を実際の見え方で2つ並べる（Hisato 2026-12-25） -->
+    {(isSample ? [{ v: 'list', note: '日程があるとき' }, { v: 'empty', note: '日程がないとき' }] : [{ v: undefined, note: '' }]).map((w, i) => (
+    <section class="nt-wsbox" id={i === 0 ? 'workshop' : undefined}>
+      {w.note && <p class="nt-wsbox-sample"><span class="nt-chip is-muted">テスト環境だけの見本</span>{w.note}</p>}
       <div class="nt-wsbox-inner">
         <div class="nt-wsbox-head">
           <p class="nt-wsbox-label">開催中のワークショップ</p>
           <h2>絨毯づくりの技法で座布団をつくるワークショップ</h2>
         </div>
-        <NextSession showLine={false} dateOnly />
+        <NextSession showLine={false} dateOnly variant={w.v} />
         <ul class="nt-linklist nt-wsbox-more" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/workshop">ワークショップの詳細を見る</a></li></ul>
       </div>
     </section>
+    ))}
 
     <section class="nt-parent" data-module="C-01">
       <div class="nt-parent-head" id="news"><h2>おしらせ</h2><span class="nt-word">news</span></div>

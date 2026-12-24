@@ -987,3 +987,9 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 @media (min-width: 960px) { .nt-onecol .nt-parent-body { margin-left: 0; } }
 .nt-onecol .nt-split.nt-grid > .nt-side, .nt-onecol .nt-split.nt-grid > .nt-main { grid-column: 1 / -1; }
 .nt-onecol .nt-split > .nt-main { border-top: 0; padding-top: var(--space-4); }
+
+/* ===== 2026-12-25: www トップの「開催中のワークショップ」は枠で囲まず、上下に線を引く（Hisato） ===== */
+.nt-wsbox-inner { border: 0; border-top: var(--border-hairline) solid var(--line); border-bottom: var(--border-hairline) solid var(--line); padding: var(--space-4) 0; }
+.nt-wsbox + .nt-wsbox { padding-top: 0; }
+.nt-wsbox-sample { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
+@media (max-width: 959px) { .nt-wsbox-inner { padding: var(--space-3) 0; } }
