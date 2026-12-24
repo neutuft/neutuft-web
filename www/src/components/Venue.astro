@@ -1,8 +1,11 @@
 ---
 // 会場・アクセスの中身（トップとワークショップで共通）
 import { venue } from '../data/site.js';
+// head を渡すと見出しを差し替え、会場名は本文の1行目に出す（トップの「アクセス」用、Hisato 2026-12-25）
+const { head } = Astro.props;
 ---
-<h3 class="nt-subhead" data-module="C-02">{venue.name}</h3>
+<h3 class="nt-subhead" data-module="C-02">{head ?? venue.name}</h3>
+{head && <p>{venue.name}</p>}
 <p>{venue.zip} {venue.address}</p>
 <ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
 <p>会場は建物の地下1階です。</p>

@@ -5,6 +5,7 @@ import { getNews, fmtDate } from '../lib/cms.js';
 import NextSession from '../components/NextSession.astro';
 import { isSample } from '../lib/schedule.js';
 import MosaicMV from '../components/MosaicMV.astro';
+import Venue from '../components/Venue.astro';
 // トップの構成（Hisato 2026-12-23）：MV → 開催中のワークショップ（名前と日程を見せ、詳しくは /workshop へ）→ タフティングとは → Neutuftについて → 法人向け → お問い合わせ
 const news = (await getNews()).slice(0, 5);
 ---
@@ -97,6 +98,8 @@ const news = (await getNews()).slice(0, 5);
           <li><time datetime="2023-06">2023.6</time><p>個展「Pile EXTRA」を開催</p></li>
           <li><time datetime="2023-09">2023.9</time><p>文京区の工作室 もくもくはりねずみに移転</p></li>
         </ol>
+        <!-- Neutuftについて の中にアクセスと工作室の写真を入れる（Hisato 2026-12-25） -->
+        <Venue head="アクセス" />
       </Section>
     </div>
 
