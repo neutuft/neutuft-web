@@ -1038,3 +1038,11 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 /* 右下のワークショップの幅を8割に（Hisato 2026-12-25） */
 .nt-wsdock { width: min(288px, calc(100vw - var(--space-8))); }
 @media (max-width: 959px) { .nt-wsdock { left: auto; width: calc((100vw - var(--space-3) * 2) * .8); } }
+/* C-30 タイムライン：縦の線と点で年を追う（2026-12-25） */
+.nt-timeline { position: relative; list-style: none; margin: 0; padding: 0 0 0 var(--space-5); }
+.nt-timeline::before { content: ""; position: absolute; left: 3px; top: 8px; bottom: 8px; width: var(--border-hairline); background: var(--line); }
+.nt-timeline > li { position: relative; display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: var(--space-4); padding: var(--space-3) 0; }
+.nt-timeline > li::before { content: ""; position: absolute; left: calc(-1 * var(--space-5)); top: calc(var(--space-3) + .55em); width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.nt-timeline time { font-size: 14px; line-height: 1.8; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.nt-timeline p { margin: 0; font-size: 14px; line-height: 1.8; }
+@media (max-width: 639px) { .nt-timeline > li { grid-template-columns: minmax(0, 1fr); gap: 0; } }

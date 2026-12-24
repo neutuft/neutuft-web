@@ -4,7 +4,6 @@ import Section from '../components/Section.astro';
 import { getNews, fmtDate } from '../lib/cms.js';
 import NextSession from '../components/NextSession.astro';
 import { isSample } from '../lib/schedule.js';
-import Features from '../components/Features.astro';
 import MosaicMV from '../components/MosaicMV.astro';
 import { line, email } from '../data/site.js';
 // トップの構成（Hisato 2026-12-23）：MV → 開催中のワークショップ（名前と日程を見せ、詳しくは /workshop へ）→ タフティングとは → Neutuftについて → 法人向け → お問い合わせ
@@ -83,22 +82,30 @@ const news = (await getNews()).slice(0, 5);
 
     <div class="nt-wrap nt-onecol">
       <Section label="Neutuftについて" word="about" id="about">
-        <h3 class="nt-subhead" data-module="C-02">概要</h3>
-        <p class="nt-lead" data-module="C-03">Neutuft（ノイタフト）は、タフティングという技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
+        <!-- 目的：ほかのタフティングワークショップとの視座の違いを示し、ブランドに触れてもらう。構成は 考え方（3つ）／代表者について／活動の履歴（Hisato 2026-12-25）。文案と年表は biz.neutuft.jp の記載から -->
+        <h3 class="nt-subhead" data-module="C-02">考え方</h3>
         <p>「つくってみる」から始まるものづくりの場をつくること。そして、その場づくりから、運営する自分自身も生きていくための学びを得ること。このふたつを目標に活動しています。</p>
-        <h3 class="nt-subhead" data-module="C-02">特徴（強み）</h3>
-        <Features />
-        <h3 class="nt-subhead" data-module="C-02">実績</h3>
-        <dl class="nt-spec" data-module="C-09">
-          <dt>活動開始</dt><dd>2022年</dd>
-          <dt>ワークショップの参加者</dt><dd>200名以上</dd>
-          <dt>開催</dt><dd>毎月、文京区の工作室 もくもくはりねずみで開催</dd>
-        </dl>
-        <h3 class="nt-subhead" data-module="C-02">代表者</h3>
+        <ul class="nt-features is-3" data-module="C-12">
+          <li><span class="nt-n">01</span><h3>デザインの視点で、場をつくる</h3><p>内容や価格の企画から、告知物、ウェブサイト、当日の講師まで、一人で一貫して手がけます。デザインの仕事で培った感覚で、体験の全体を組み立てています。</p></li>
+          <li><span class="nt-n">02</span><h3>道具から、自分でつくる</h3><p>図案と色を選べるデザインシミュレーターを自作しました。準備や案内の手間を減らした分を、当日の制作にあてています。</p></li>
+          <li><span class="nt-n">03</span><h3>一度きりの体験で終わらせない</h3><p>つくることを暮らしに持ち帰ってほしいと考えています。ひとりでもまた始められるよう、道具や材料、進め方まで伝えています。</p></li>
+        </ul>
+        <h3 class="nt-subhead" data-module="C-02">代表者について</h3>
         <figure class="nt-figure" data-module="P-04"><img src="/images/profile.webp" alt="代表 土屋 恒人" width="1600" height="1067" loading="lazy" decoding="async" /><figcaption><a class="nt-link" data-module="P-02" href="https://t-mizunoya.com/home" target="_blank" rel="noopener">Photo：Tsunaki Mizunoya</a></figcaption></figure>
         <h4 class="nt-subhead" data-module="C-02">土屋 恒人<span class="nt-word">Tsuchiya Hisato</span></h4>
         <p>1991年生まれ。筑波大学芸術専門学群卒業。ワークショップの企画・運営のほか、デザインの受託制作や講師もしています。経歴やそのほかの事業は、Neutuft 事業案内で紹介しています。</p>
         <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="https://biz.neutuft.jp/" target="_blank" rel="noopener">Neutuft 事業案内</a></li></ul>
+        <h3 class="nt-subhead" data-module="C-02">活動の履歴</h3>
+        <ol class="nt-timeline" data-module="C-30">
+          <li><time>2022</time><p>タフティングの制作とワークショップを、趣味の延長として始める</p></li>
+          <li><time>2022.4</time><p>ABCテレビ「おはよう朝日 土曜日です」で紹介される</p></li>
+          <li><time>2022.6</time><p>NHK「ニュースＬＩＶＥ！ ゆう５時」で紹介される</p></li>
+          <li><time>2022</time><p>タフティングの道具や素材、制作の流れをまとめた本「Pile」を制作</p></li>
+          <li><time>2023</time><p>第1回個展「Pile EXTRA」を「meee」Gallery Tokyo で開く</p></li>
+          <li><time>2023</time><p>文京区の「文京クラフトフェスティバル」でワークショップを担当（以降毎年）</p></li>
+          <li><time>2026</time><p>文字表現の作家6名と絨毯を共同制作するZINEプロジェクト「文字と絨毯」</p></li>
+          <li><time>2026.6</time><p>Neutuftを個人事業として運営しはじめる</p></li>
+        </ol>
       </Section>
     </div>
 
