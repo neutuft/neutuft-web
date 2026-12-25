@@ -1099,3 +1099,10 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 a.nt-wsbox-inner { display: block; color: inherit; text-decoration: none; }
 .nt-wsdock .nt-wsbox h2 { font-size: 12px; letter-spacing: .12em; text-transform: lowercase; color: var(--text-secondary, inherit); margin-bottom: 6px; }
 .nt-wsdock .nt-next-list time { font-size: 16px; letter-spacing: .04em; }
+/* 押せるところは矢印だけを見せる（文字は font-size 0 で隠し、読み上げには残す。Hisato 2026-12-25） */
+.nt-link.is-icon { font-size: 0; letter-spacing: 0; text-decoration: none; line-height: 1; }
+.nt-link.is-icon::after { font-size: 22px; margin-left: 0; line-height: 1; }
+.nt-link.is-icon.is-ext::after { content: "\2197"; }
+.nt-wsdock a.nt-wsbox-inner { position: relative; }
+.nt-wsdock a.nt-wsbox-inner > .nt-link.is-icon { position: absolute; right: 16px; bottom: 14px; }
+.nt-wsdock a.nt-wsbox-inner:hover > .nt-link.is-icon::after { translate: 4px 0; }
