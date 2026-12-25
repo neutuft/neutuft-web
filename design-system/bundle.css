@@ -1284,3 +1284,15 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
   40%  { filter: blur(2px) drop-shadow(-3px 0 0 rgba(255, 0, 60, .5)) drop-shadow(3px 0 0 rgba(0, 200, 255, .5)); }
   to   { opacity: 0; filter: blur(24px) drop-shadow(-10px 0 0 rgba(255, 0, 60, .75)) drop-shadow(10px 0 0 rgba(0, 200, 255, .75)); }
 }
+
+/* ヘッダー・フッターにも同じ現れ方・消え方を当てる（Hisato 2026-12-26 07:23）。
+   固定表示のヘッダー自体ではなく中身にかける */
+@media (prefers-reduced-motion: no-preference) {
+  .nt-sitehead > .nt-wrap > *,
+  .nt-sitemenu-bar > *,
+  .nt-sitefoot > .nt-wrap > * { animation: nt-mist-in 1400ms var(--ease-out) both; }
+  .nt-sitefoot > .nt-wrap > * { animation-delay: 450ms; }
+  body.is-leaving .nt-sitehead > .nt-wrap > *,
+  body.is-leaving .nt-sitemenu-bar > *,
+  body.is-leaving .nt-sitefoot > .nt-wrap > * { animation: nt-mist-out 450ms var(--ease-in) both; }
+}
