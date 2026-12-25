@@ -13,7 +13,7 @@ const cat = Array.isArray(n.category) ? n.category[0] : n.category;
   <div class="nt-wrap">
     <header class="nt-pagetitle" data-module="H-03"><ol class="nt-crumb"><li><a href="/">home</a></li><li><a href="/news">news</a></li><li aria-current="page">{n.title}</li></ol><h1>{n.title}</h1><span class="nt-en"><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time>{cat && `　${cat}`}</span></header>
     <section class="nt-parent" data-module="C-01">
-      <div class="nt-parent-head"><h2>おしらせ</h2><span class="nt-word">news</span></div>
+      <div class="nt-parent-head"><h2>news<span class="nt-vh">おしらせ</span></h2></div>
       <div class="nt-parent-body">
         <div set:html={n.body} />
         <ul class="nt-linklist" data-module="C-08">{n.link && <li><a class="nt-link" data-module="P-02" href={n.link} target={n.link.startsWith('http') ? '_blank' : undefined} rel="noopener">{n.linkLabel || '詳しく見る'}</a></li>}<li><a class="nt-link" data-module="P-02" href="/news">おしらせの一覧</a></li></ul>
