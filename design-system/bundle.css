@@ -1272,3 +1272,15 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
   body.is-leaving .nt-wsdock > * { animation: nt-mist-out 450ms var(--ease-in) both; }
   body.is-immersive.is-leaving main > .nt-onecol > .nt-wsdock { animation: none; }
 }
+
+/* 現れるとき・消えるときに色収差（赤と青緑のずれ）を出す（Hisato 2026-12-26 07:21）。上の nt-mist-in / nt-mist-out を置き換える */
+@keyframes nt-mist-in {
+  from { opacity: 0; filter: blur(24px) drop-shadow(-10px 0 0 rgba(255, 0, 60, .75)) drop-shadow(10px 0 0 rgba(0, 200, 255, .75)); transform: scale(1.015); }
+  60%  { filter: blur(2px) drop-shadow(-3px 0 0 rgba(255, 0, 60, .5)) drop-shadow(3px 0 0 rgba(0, 200, 255, .5)); }
+  to   { opacity: 1; filter: none; transform: none; }
+}
+@keyframes nt-mist-out {
+  from { opacity: 1; filter: none; }
+  40%  { filter: blur(2px) drop-shadow(-3px 0 0 rgba(255, 0, 60, .5)) drop-shadow(3px 0 0 rgba(0, 200, 255, .5)); }
+  to   { opacity: 0; filter: blur(24px) drop-shadow(-10px 0 0 rgba(255, 0, 60, .75)) drop-shadow(10px 0 0 rgba(0, 200, 255, .75)); }
+}
