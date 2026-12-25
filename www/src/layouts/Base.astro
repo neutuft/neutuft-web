@@ -8,7 +8,8 @@ const { title, description = '文京区のタフティングワークショッ�
 // ボタンは「LINEお友だち追加」（予約はLINE登録後のフォームで行うため、Hisato 2026-12-26 01:37）
 // fixCta：スマホの画面下に固定する予約ボタン。トップはNeutuftの紹介ページなので出さない（Hisato 2026-12-23）
 // immersive：トップページ用。最初はヘッダーを隠し、スクロールしてから出す（Hisato 2026-12-23）
-const fullTitle = title ? `${title}｜Neutuft（ノイタフト）` : 'Neutuft（ノイタフト）｜文京区のタフティングワークショップ';
+// トップ以外は、ページ名のあとに全ページ共通の「｜文京区のタフティングワークショップ Neutuft（ノイタフト）」を付ける（Hisato 2026-12-26 06:09）
+const fullTitle = title ? `${title}｜文京区のタフティングワークショップ Neutuft（ノイタフト）` : 'Neutuft（ノイタフト）｜文京区のタフティングワークショップ';
 // 正規URLは拡張子なし（/guide）、トップは /
 const canonicalPath = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/') || '/';
 const canonical = new URL(canonicalPath, Astro.site);
