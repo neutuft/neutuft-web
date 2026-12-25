@@ -775,7 +775,6 @@ main section.nt-cols { padding-top: var(--space-10); }
 .nt-article-spec .is-summary dd { line-height: 1.9; color: var(--ink-muted); }
 .nt-article-spec time { font-family: var(--font-sans); letter-spacing: .04em; }
 .nt-article-mv { margin: 0; }
-.nt-article-mv + .nt-article-spec { position: relative; margin: calc(var(--space-7) * -1) var(--space-4) 0; }
 .nt-article-mv img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .nt-article-mv figcaption { margin-top: var(--space-2); font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); }
 /* スマホ・タブレット（959px 以下）：ラベルを小さく（Hisato 2026-12-16）。分類は縦書きをやめ、白地の一番上に小さいグレー文字で。左右の差し込み余白なし、タイトルのジャンプ率を下げる */
@@ -787,18 +786,9 @@ main section.nt-cols { padding-top: var(--space-10); }
   .nt-article-spec > .is-cat dd { font-family: var(--font-serif); font-size: 12px; line-height: 1.5; letter-spacing: .08em; color: var(--ink-muted); }
   .nt-article-spec h1 { font-size: 18px; line-height: 1.6; }
   .nt-article-spec dt { margin-bottom: var(--space-2); }
-  .nt-article-head > .nt-article-mv, .nt-article-mv + .nt-article-spec { margin-inline: calc(-1 * var(--page-margin)); } /* 写真とラベルは画面の端から端まで */
-  .nt-article-mv + .nt-article-spec { margin-top: 0; padding-inline: var(--page-margin); } /* 写真に重ねず、ぴったり接する */
 }
 @media (min-width: 960px) {
   .nt-article-spec { padding: var(--space-8) var(--space-6) var(--space-7); row-gap: var(--space-6); }
-  .nt-article-head:has(> .nt-article-mv) { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .nt-article-head:has(> .nt-article-mv) { grid-template-columns: 8fr minmax(360px, 4fr); column-gap: 0; }
-  .nt-article-head:has(> .nt-article-mv) > .nt-crumb { grid-column: 1 / -1; }
-  .nt-article-mv + .nt-article-spec { grid-area: 2 / 2; margin: 0; }
-  .nt-article-head > .nt-article-mv { grid-area: 2 / 1; }
-  .nt-article-head > .nt-article-mv img { height: 100%; aspect-ratio: auto; min-height: 100%; }
-  .nt-article-mv img { aspect-ratio: 4 / 3; }
 }
 
 /* ページ内リンクの着地位置：アンカー（id）は見出しに付け、見出しを画面上端から 48px の位置に揃える */
@@ -1210,3 +1200,22 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 /* フッター：サイト内リンク→サイト外リンクの並び（Hisato 2026-12-26） */
 .nt-foot-map .nt-foot-legal { margin-top: calc(var(--space-4) - var(--space-7)); }
 .nt-sitefoot .nt-foot-bottom { justify-content: flex-end; }
+
+/* H-04 記事タイトル：情報のラベルを先に置き、その下に画像を独立したエリアとして置く（Hisato 2026-12-26 06:48）。
+   PC のラベルは横長：左にタイトル、その下に Writer・Published、右に Summary、右端にカテゴリの縦書き */
+.nt-article-spec + .nt-article-mv { margin-top: var(--space-6); }
+@media (max-width: 959px) {
+  .nt-article-head > .nt-article-spec { margin-inline: calc(-1 * var(--page-margin)); padding-inline: var(--page-margin); }
+  .nt-article-spec + .nt-article-mv { margin-top: var(--space-5); }
+}
+@media (min-width: 960px) {
+  .nt-article-spec { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; column-gap: var(--space-6); align-items: start; }
+  .nt-article-spec > .is-title { grid-column: 1 / span 2; grid-row: 1; }
+  .nt-article-spec > .is-summary { grid-column: 3 / span 2; grid-row: 1 / span 2; }
+  .nt-article-spec > .is-writer { grid-column: 1; grid-row: 2; }
+  .nt-article-spec > .is-date { grid-row: 2; }
+  .nt-article-spec > .is-date ~ .is-date { grid-row: 3; grid-column: 2; }
+  .nt-article-spec > .is-cat { grid-column: 5; grid-row: 1 / span 3; }
+  .nt-article-spec h1 { font-size: 24px; }
+  .nt-article-mv img { aspect-ratio: 12 / 5; }
+}
