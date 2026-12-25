@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleTitle from '../../components/ArticleTitle.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
+import Section from '../../components/Section.astro';
+import Fig from '../../components/Fig.astro';
+import ArticleLd from '../../components/ArticleLd.astro';
+import TuftingSource from '../../components/TuftingSource.astro';
+import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
+import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
+import TuftingNote from '../../components/TuftingNote.astro';
+// note の記事「タフティングガン“以外”のタフティングツール」に対応する記事（note の構成どおりに分ける、Hisato 2026-12-26 07:05）
+import { notes } from '../../data/tufting.js';
+const title = 'タフティングガン以外のタフティングツール';
+const description = 'ニードルパンチ、手動のタフティングツール、ダネラなど、タフティングガン以外でパイルをつくる道具の特徴と、タフティングガンとの組み合わせ方を紹介します。';
+---
+<Base title={title} current="/tufting" description={description}>
+  <ArticleLd slot="head" title={title} description={description} path="/tufting/other" />
+  <div class="nt-wrap">
+    <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
+    <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/other-01.webp" mvAlt="ニードルパンチ" mvW={1200} mvH={1200} />
+    {/* 記事本文はコンテンツ幅の Paper テーマの背景エリアに載せる（Hisato 2026-12-26 06:52） */}
+    {/* 目次・本文・カードは別のエリアに分ける（Hisato 2026-12-26 06:55） */}
+    <div class="nt-article-body is-toc" data-theme="paper">
+      <ArticleToc items={[["s01", "01", "ガン以外の道具"], ["s02", "02", "道具の組み合わせ"], ["source", "03", "元になった note 記事"], ["workshop", "04", "まずはワークショップで体験"]]} />
+    </div>
+    <div class="nt-article-body" data-theme="paper">
+    <Section level={2} n="01" label="ガン以外の道具" id="s01" word="other tools">
+      <div class="nt-cols is-4-4-4" data-module="L-05"><Fig src="/images/tufting/other-01.webp" alt="ニードルパンチ" cap="ニードルパンチ" w={1200} h={1200} /><Fig src="/images/tufting/other-02.webp" alt="手動のタフティングツール（ループパイル用とカットパイル用）" cap="手動のタフティングツール" w={1200} h={1200} /><Fig src="/images/tufting/other-03.webp" alt="ダネラの道具" cap="ダネラ" w={1200} h={1200} /></div>
+      <dl class="nt-spec" data-module="C-09">
+            <dt>ニードルパンチ</dt><dd>筒状の針を、ピンと張った布に刺してパイルをつくります。できるのはループパイルで、先端を仕上げで切ればカットパイルになります。パイルの高さを簡単に変えられる商品が多く、小回りが利きます。制作には時間がかかりますが、音はほとんど出ず、けがの心配もないため、機械が苦手な方にも向いています。</dd>
+            <dt>手動のタフティングツール</dt><dd>仕組みはタフティングガンと同じで、ループパイル用とカットパイル用があります。進む速さを手で調整できるので、ニードルパンチほどではないものの小回りが利きます。振動は少ないものの、「パチン」という作業音が出ます（特にカットパイル）。</dd>
+            <dt>ダネラ</dt><dd>デンマークの工芸品です。ニードルパンチと同じく筒状の針でパイルをつくり、持ち手のリールを回して針を往復させます。</dd>
+          </dl>
+    </Section>
+    <Section level={2} n="02" label="道具の組み合わせ" id="s02" word="combining tools">
+      <p>タフティングガンは大きな作品を早くつくれる一方、作業台の振動も含めて音が出るうえ、道具も大がかりで、収納場所と防音を考えた環境が要ります。細かい作業にも向きません。</p>
+      <p>Neutuft の制作でも、細かい部分はニードルパンチで、広い面はタフティングガンで打ち込むなど、道具を組み合わせています。それぞれの得意・不得意を知っておくと、制作の環境や表現に合った道具を選べます。</p>
+    </Section>
+    <TuftingSource level={2} n="03" items={[notes.other]} />
+    </div>
+    {/* 並びは前後の記事 → note のマガジン → ワークショップ（Hisato 2026-12-26 06:58） */}
+    <TuftingPrevNext current="other" />
+    <TuftingNote />
+    <TuftingWorkshop level={2} n="04" />
+  </div>
+</Base>

@@ -3,9 +3,14 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Announce from '../components/Announce.astro';
 import Analytics from '../components/Analytics.astro';
-const { title, description = '文京区のタフティングワークショップ。初めての方向けの入門ワークショップを毎月開いています。', current = '', noindex = false, lang = 'ja' } = Astro.props;
-const fullTitle = title ? `${title}｜Neutuft（ノイタフト）` : 'Neutuft（ノイタフト）｜文京区のタフティングワークショップ';
-// 正規URLは拡張子なし（/workshop）、トップは /
+import { line } from '../data/site.js';
+const { title, description = '文京区のタフティングワークショップ。初めての方向けの入門ワークショップを毎月開いています。', current = '', noindex = false, lang = 'ja', immersive = false, fixCta = true } = Astro.props;
+// ボタンは「LINEお友だち追加」（予約はLINE登録後のフォームで行うため、Hisato 2026-12-26 01:37）
+// fixCta：スマホの画面下に固定する予約ボタン。トップはNeutuftの紹介ページなので出さない（Hisato 2026-12-23）
+// immersive：トップページ用。最初はヘッダーを隠し、スクロールしてから出す（Hisato 2026-12-23）
+// トップ以外は、ページ名のあとに全ページ共通の「｜文京区のタフティングワークショップ Neutuft（ノイタフト）」を付ける（Hisato 2026-12-26 06:09）
+const fullTitle = title ? `${title}｜文京区のタフティングワークショップ Neutuft（ノイタフト）` : 'Neutuft（ノイタフト）｜文京区のタフティングワークショップ';
+// 正規URLは拡張子なし（/guide）、トップは /
 const canonicalPath = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/') || '/';
 const canonical = new URL(canonicalPath, Astro.site);
 const staging = import.meta.env.PUBLIC_STAGING === 'true';
@@ -16,7 +21,7 @@ const v = Date.now().toString(36);
 <html lang={lang} data-theme="olive" style="color-scheme: dark">
 <head>
   <meta charset="utf-8">
-  <!-- www は Olive 固定（端末のライト／ダーク設定には連動しない。Hisato 2026-12-16） -->
+  <!-- www は Olive 固定（端末のライト／ダーク設定には連動しない。12-25に一度Neutralにしたが、同日Oliveに戻す：Hisato） -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
@@ -35,14 +40,34 @@ const v = Date.now().toString(36);
   <Analytics />
   <slot name="head" />
 </head>
-<body>
-  {staging && <div style="background:#c0392b;color:#fff;font-family:var(--font-sans);font-size:12px;text-align:center;padding:4px">テスト環境　公開前の確認用です</div>}
+<body class:list={[{ 'is-immersive': immersive }]}>
+  {/* テスト環境の赤帯は削除。テスト環境かどうかはドメインで判断する（Hisato 2026-12-26 05:52） */}
   <Announce />
-  <Header current={current} />
+  <Header current={current} pageLang={lang} />
   <main>
     <slot />
   </main>
   <Footer />
+  {immersive && <script is:inline>/* スクロールしたらヘッダーを出し、いちばん上に戻ったら隠す */
+(function () {
+  var b = document.body, on = null, tick = false;
+  function upd() { tick = false; var s = scrollY > 24; if (s !== on) { on = s; b.classList.toggle('is-scrolled', s); } }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();</script>}
+  {lang === 'ja' && fixCta && <div class="nt-fixcta"><a class="nt-btn nt-btn-primary" href={line} target="_blank" rel="noopener">LINEお友だち追加</a></div>}
+<script is:inline>/* スクロールで各ブロックをぼかしから表示（Hisato 2026-12-23）。最初から画面内にあるものと、動きを減らす設定ではそのまま表示 */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('main .nt-hero, main .nt-wsbox-inner, main .nt-parent > .nt-parent-head, main .nt-parent > .nt-parent-body');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  els.forEach(function (el) {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.classList.add('nt-reveal'); io.observe(el);
+  });
+})();</script>
 <script is:inline>/* ページ内リンク：一定時間（約0.7秒）でなめらかにスクロール。動きを減らす設定では即時 */
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');

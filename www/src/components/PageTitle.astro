@@ -1,13 +1,20 @@
 ---
+import { phrase } from '../lib/phrase.js';
+import { pageIdFor } from '../data/page-ids.js';
 // Page heading with breadcrumb. crumbs: [{label, href}] between トップ and the current page.
-const { title, en, crumbs = [] } = Astro.props;
+const { title, en, desc, crumbs = [], pid = pageIdFor(Astro.url.pathname) } = Astro.props;
 ---
 <header class="nt-pagetitle" data-module="H-03">
   <ol class="nt-crumb">
-    <li><a href="/">トップ</a></li>
+    <li><a href="/">home</a></li>
     {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
-    <li aria-current="page">{title}</li>
+    <li aria-current="page">{en || title}</li>
   </ol>
+  <!-- ページ名は日本語と英語の併記に戻す（Hisato 2026-12-25 21:31） -->
+  <!-- ページIDを装飾として、タイトルのすぐ上に見出し番号と同じ形で出す（トップ以外、Hisato 2026-12-26 06:23／06:33） -->
+  {pid && <span class="nt-pageid" aria-hidden="true">{pid}</span>}
   <h1>{title}</h1>
   {en && <span class="nt-en">{en}</span>}
+  <!-- 第2階層以降のページは、タイトルの下に概要文を必ず出す。中身は meta description と同じ文（Hisato 2026-12-26 06:16） -->
+  {desc && <p class="nt-pagetitle-desc" set:html={phrase(desc)} />}
 </header>

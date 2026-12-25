@@ -1,0 +1,20 @@
+---
+// このワークショップの強み（C-12 特徴カードの「写真つき1カラム」is-media）。トップの「Neutuftについて」で使う。
+// 他社との比較は根拠を調べていないため、他社名や比較の言い方は入れず、Neutuftの事実だけを書く（Hisato 2026-12-23：他社と比較した強み）。
+// 1項目ずつ写真と文を横に並べ、縦に積む（Hisato 2026-12-23：訴求する要素は写真と一緒に1カラムで見せる）。
+// 写真は MV と同じもの（public/images/mv/）。参加者が写っている写真は、掲載に同意をもらった範囲で使う。
+const items = [
+  { n: '01', title: '自作のデザインシミュレーターで、準備なし', text: '図案と配色は、Neutuftがつくったデザインシミュレーターで選びます。絵を描いたり下絵を用意したりする必要はなく、仕上がりを画面で確かめてから当日を迎えられます。', img: '/images/mv/sdim0638.webp', alt: 'シミュレーターで選んだ図案のカードと、仕上がった座布団' },
+  { n: '02', title: '仕上げと発送まで任せられる', text: '裏の処理などの仕上げはこちらで行い、1〜2週間ほどでご自宅へお送りします（送料1,200円）。道具と材料もこちらで用意するため、行きも帰りも手ぶらです。後日、工作室で受け取ることもできます。', img: '/images/mv/sdim1869.webp', alt: 'ワークショップでつくった作品を持つ参加者' },
+  { n: '03', title: '1回4名までの少人数、練習つき', text: '定員は1回4名です。最初の30分ほどで道具の使い方を練習してから、本番の制作に入ります。', img: '/images/mv/sdim1015.webp', alt: 'タフティングガンで制作する参加者' },
+  { n: '04', title: '2022年から続けている講師が教える', text: '代表の土屋が2022年からタフティングに取り組み、これまでに200名以上の方に教えてきました。', img: '/images/profile.webp', alt: '代表 土屋 恒人' },
+];
+---
+<ul class="nt-features is-media" data-module="C-12">
+  {items.map((it) => (
+    <li>
+      <figure class="nt-features-img"><img src={it.img} alt={it.alt} width="720" height="480" loading="lazy" decoding="async" /></figure>
+      <div class="nt-features-text"><span class="nt-n">{it.n}</span><h3>{it.title}</h3><p>{it.text}</p></div>
+    </li>
+  ))}
+</ul>

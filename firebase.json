@@ -36,18 +36,8 @@
       ],
       "redirects": [
         {
-          "source": "/guide",
-          "destination": "/workshop#faq",
-          "type": 301
-        },
-        {
           "source": "/access",
-          "destination": "/workshop#access",
-          "type": 301
-        },
-        {
-          "source": "/about",
-          "destination": "/#about",
+          "destination": "/guide#access",
           "type": 301
         },
         {
@@ -67,13 +57,18 @@
         },
         {
           "source": "/workshop/guide",
-          "destination": "/workshop#faq",
+          "destination": "/guide",
           "type": 301
         },
         {
           "source": "/forvisitors",
-          "destination": "/en",
-          "type": 301
+          "destination": "/",
+          "type": 302
+        },
+        {
+          "source": "/en",
+          "destination": "/",
+          "type": 302
         },
         {
           "source": "/tradelaw",

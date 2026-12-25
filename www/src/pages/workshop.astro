@@ -1,46 +1,63 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
 import Section from '../components/Section.astro';
 import Apply from '../components/Apply.astro';
-import Venue from '../components/Venue.astro';
-import { line, lineId, venue } from '../data/site.js';
+import NextSession from '../components/NextSession.astro';
+import { line } from '../data/site.js';
+// ワークショップの詳細（Hisato 2026-12-23：ワークショップのページは下層に持ち、トップの「開催中のワークショップ」から誘導する）。
+// 参加前に確かめる情報（ご注意・FAQ・キャンセル規定・アクセス）は /guide に分けている
+// meta description とページタイトルの概要文は同じ文（Hisato 2026-12-26 06:16）
+const description = '絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）をつくる、初めての方向けの3〜4時間のタフティングワークショップ。文京区・江戸川橋。';
 ---
-<Base title="絨毯づくりの技法で座布団をつくるワークショップ｜タフティング体験" current="/workshop" description="絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）をつくる、初めての方向けの3〜4時間のタフティングワークショップ。文京区・江戸川橋。">
-  <div class="nt-wrap">
-    <section class="nt-hero nt-grid" data-module="H-01">
+<Base title="絨毯づくりの技法で座布団をつくるワークショップ｜タフティング体験" current="/workshop" description={description}>
+  <!-- h2 見出しに 01／ の連番を振る（Hisato 2026-12-25 21:28） -->
+  <div class="nt-wrap is-numbered">
+    <!-- タイトルブロックまでは about・news と同じ形にそろえる（Hisato 2026-12-26 01:06） -->
+    <PageTitle title="絨毯づくりの技法で座布団をつくるワークショップ" en="workshop" desc={description} />
+    <!-- スマホでは文を先、動画を後に置く（Hisato 2026-12-26 00:49） -->
+    <section class="nt-hero nt-grid is-after-title" data-module="H-01">
       <div class="nt-hero-text">
-        <div class="nt-hero-head"><ol class="nt-crumb"><li><a href="/">トップ</a></li><li aria-current="page">ワークショップ</li></ol><span>初めての方向けのタフティングワークショップ</span></div>
-        <h1>絨毯づくりの技法で座布団をつくるワークショップ</h1>
         <ul class="nt-chips" data-module="P-03"><li class="nt-chip is-accent">毎月開催</li><li class="nt-chip">開催日リクエストOK</li><li class="nt-chip">初めての方向け</li></ul>
         <p>江戸川橋駅から徒歩10分の工作室で開く、初めての方向けのワークショップです。絨毯をつくる技法「タフティング」で、35cm角ほどのチェアラグを3〜4時間でつくります。</p>
         <p>デザインはシミュレーターで選ぶため、事前の準備はいりません。作品はお預かりして仕上げ、1〜2週間ほどでご自宅へお送りします。</p>
-        <div class="nt-hero-action"><a class="nt-btn" data-module="P-01" href="#apply">申し込み方法を見る</a></div>
+        <NextSession />
+        <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEお友だち追加</a><a class="nt-btn" data-module="P-01" href="#apply">申し込み方法を見る</a></div>
       </div>
-      <div class="nt-hero-media"><iframe src="https://www.youtube-nocookie.com/embed/cGrUK2KvYno?rel=0&amp;playsinline=1" title="タフティングワークショップの紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <!-- MVは紹介動画（Hisato 2026-12-25 21:39）。下にあった「ワークショップの様子」はここへ移した -->
+      <div class="nt-hero-media is-short"><iframe src="https://www.youtube-nocookie.com/embed/cGrUK2KvYno?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=cGrUK2KvYno&amp;rel=0&amp;playsinline=1" title="タフティングワークショップの紹介動画" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     </section>
-    <section class="nt-cols" data-module="L-01">
-      <ul class="nt-features is-3" data-module="C-12">
-        <li><span class="nt-n">01</span><h3>デザインシミュレーター／事前準備なし</h3><p>デザインは専用のシミュレーターで選びます。絵を描いたり図案を用意したりする必要はありません。</p></li>
-        <li><span class="nt-n">02</span><h3>手ぶらで参加／作品は後日お届け</h3><p>道具と材料はこちらで用意します。作品は仕上げてから後日お送りするため、帰りも手ぶらです（送料1,200円）。後日、工作室で受け取ることもできます。</p></li>
-        <li><span class="nt-n">03</span><h3>少人数制／練習つき</h3><p>定員は1回4名です。最初の30分ほどで道具の使い方を練習してから、制作に入ります。</p></li>
-      </ul>
-    </section>
-    <Section label="作品例" word="works">
-      <ul class="nt-gallery is-portrait nt-cols is-4-4-4" data-module="C-14">
-        <li><img data-module="P-04" src="/images/chairrug-1.webp" alt="チェアラグの作品例1" width="800" height="1200" loading="lazy"></li>
-        <li><img data-module="P-04" src="/images/chairrug-2.webp" alt="チェアラグの作品例2" width="800" height="1200" loading="lazy"></li>
-        <li><img data-module="P-04" src="/images/chairrug-3.webp" alt="チェアラグの作品例3" width="800" height="1200" loading="lazy"></li>
+    <Section label="こんな方におすすめ" word="for you" id="for-you">
+      <ul class="nt-features is-2" data-module="C-12">
+        <li><h3>絵や図案を考えるのが苦手</h3><p>デザインはシミュレーターで選ぶだけです。下絵を描く必要はありません。</p></li>
+        <li><h3>初めてなので、教わりながらつくりたい</h3><p>1回4名までの少人数で、最初に30分ほど練習してから制作に入ります。</p></li>
+        <li><h3>2人以上で一緒に参加したい</h3><p>人数が多いほど1人あたりの講習・材料費が下がり、4人で参加すると1人10,000円です。</p></li>
+        <li><h3>都内で、都合のよい日に参加したい</h3><p>会場は江戸川橋駅から徒歩10分です。毎月開催し、開催日のリクエストも受け付けています。</p></li>
       </ul>
     </Section>
-    <Apply />
-    <Section label="当日の流れ" word="flow">
+    <Section label="参加者の作品" word="works" id="works">
+      <ul class="nt-gallery is-portrait" data-module="C-14">
+        {/* 作例はHisato指定の8点（2026-12-25 添付順。★1〜3を先頭） */}
+        {[
+          ['sdim2296', '緑とオリーブの毛糸を組み合わせたチェアラグ'],
+          ['sdim1979', '茶色の地に白と黒の形を置いたチェアラグ'],
+          ['sdim0310', '緑とからし色のストライプのチェアラグ'],
+          ['sdim1880', 'オレンジとベージュを組み合わせたチェアラグ'],
+          ['sdim4006', 'オレンジのチェック柄のチェアラグ'],
+          ['sdim5544', 'ピンクの地に赤と黄色の水玉を置いたチェアラグ'],
+          ['sdim5374', '白とベージュのストライプに青を入れたチェアラグ'],
+          ['sdim2266', '茶色の地にベージュと水色の線を置いたチェアラグ'],
+        ].map(([n, alt]) => <li><img data-module="P-04" src={`/images/works-${n}.webp`} alt={alt} width="960" height="1440" loading="lazy" decoding="async" /></li>)}
+      </ul>
+    </Section>
+    <Section label="当日の流れ" word="flow" id="flow">
       <ol class="nt-flow" data-module="C-13">
         <li class="nt-flow-step"><span class="nt-n">01</span><h3>レクチャー・練習</h3><p>制作の流れと道具の使い方を説明し、30分ほど練習します。</p></li>
         <li class="nt-flow-step"><span class="nt-n">02</span><h3>本番の制作</h3><p>残りの時間で作品をつくります。</p></li>
         <li class="nt-flow-step"><span class="nt-n">03</span><h3>仕上げ・発送</h3><p>作品はお預かりして仕上げ、1〜2週間ほどで発送します。</p></li>
       </ol>
     </Section>
-    <Section label="料金" word="price">
+    <Section label="料金" word="price" id="price">
       <p>料金は［講習・材料費］＋［送料］＋［工作室利用料］の合計です（税込）。</p>
       <dl class="nt-spec" data-module="C-09">
           <dt>講習・材料費（1人あたり）</dt><dd>1人で参加 13,000円<br>2人で参加 12,000円<br>3人で参加 11,000円<br>4人で参加 10,000円</dd>
@@ -50,50 +67,7 @@ import { line, lineId, venue } from '../data/site.js';
       <p class="nt-muted" data-module="C-04">2回目以降の方は、講習・材料費が定価から2,000円引きになります（人数割引との併用はできません）。</p>
       <p>お支払いは当日、会場でお願いします。現金、クレジットカード、PayPay、交通系などの電子マネーが使えます。</p>
     </Section>
-    <Section label="ご注意" word="notes">
-      <ul>
-        <li>進み方には個人差があり、終わる時間が前後することがあります。</li>
-        <li>仕上げはワークショップの時間に含みません。</li>
-        <li>シミュレーターの色は、画面によって実物と違って見えることがあります。</li>
-        <li>当日にデザインを変更することはできません。</li>
-      </ul>
-    </Section>
-    <Section label="よくあるご質問" word="faq" id="faq">
-      <div class="nt-accordion" data-module="C-10">
-        <details><summary>どんな服装で行けばいいですか？</summary><div class="nt-a">汚れてもよく、動きやすい服装・髪型でお越しください。制作中の衣服の破損や汚れについては、責任を負いかねます。</div></details>
-        <details><summary>ほかの人も会場にいますか？</summary><div class="nt-a">会場はシェアスペースのため、ワークショップの参加者以外の方が作業していることがあります。</div></details>
-        <details><summary>遅れそうなとき、行けなくなったときは？</summary><div class="nt-a">必ずLINE公式アカウントでご連絡ください。開始時間に大幅に遅れた場合はワークショップを中止することがあり、その場合は返金や日程の振替はできません。お休みの場合はキャンセル規定をご確認ください。<ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li><li><a class="nt-link" data-module="P-02" href="#cancellation">キャンセル規定</a></li></ul></div></details>
-        <details><summary>子どもも参加できますか？</summary><div class="nt-a">中学生以下の方の参加は、LINE公式アカウントで個別にご相談ください。<ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul></div></details>
-        <details><summary>写真や動画を撮られることはありますか？</summary><div class="nt-a">ワークショップの様子や作品を写真・動画で撮影し、報道や広報などに使わせていただくことがあります。</div></details>
-        <details><summary>ワークショップが中止になることはありますか？</summary><div class="nt-a">天災などやむを得ない理由で中止することがあります。返金や日程の振替は、その都度ご相談します。</div></details>
-      </div>
-    </Section>
-    <Section label="キャンセル規定" word="cancellation" id="cancellation">
-      <p class="nt-spec-cap">キャンセル料（予約料金に対する割合）</p>
-<dl class="nt-spec is-justify" data-module="C-09">
-          <dt>7日前まで</dt><dd>無料</dd>
-          <dt>6日前〜2日前</dt><dd>50%</dd>
-          <dt>前日</dt><dd>80%</dd>
-          <dt>当日・無断キャンセル</dt><dd>100%</dd>
-        </dl>
-      <ul>
-        <li>キャンセルは、お早めにLINE公式アカウント（{lineId}）へご連絡ください。<ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul></li>
-        <li>開始時刻を30分過ぎてもご連絡がない場合は、無断キャンセルとして扱います。</li>
-        <li>災害、事故、急病など、やむを得ない事情の場合は個別に対応します。証明書類をお願いすることがあります。</li>
-        <li>返金は、キャンセル料を差し引いた金額を指定の口座にお振り込みします。1〜2週間ほどかかることがあります。</li>
-        <li>主催者の都合で中止する場合は、全額を返金します。</li>
-      </ul>
-    </Section>
-    <Section label="会場・アクセス" word="access" id="access">
-      <Venue />
-    </Section>
-    <section class="nt-parent nt-cta" data-module="C-01">
-      <div class="nt-parent-head" id="reserve"><h2>予約</h2><span class="nt-word">reservation</span></div>
-      <div class="nt-parent-body">
-        <p class="nt-cta-title" data-module="C-24">日程の確認と予約は、LINE公式アカウントで受け付けています。</p>
-        <a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a>
-        <p class="nt-cta-note">友だち登録すると、開催日程が自動で届きます。</p>
-      </div>
-    </section>
+    <!-- 並び順：おすすめ→作品→当日の流れ→料金→お申し込み（Hisato 2026-12-26 01:23）。参加案内と予約はお申し込みの中へ -->
+    <Apply />
   </div>
 </Base>

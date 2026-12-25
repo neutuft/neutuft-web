@@ -1,0 +1,75 @@
+---
+// トップの1画面目（MV）：作品と参加者の写真をタイル状に並べ、ランダムな間隔で1枚ずつ別の写真に切り替える。
+// 高さは1画面目（.nt-fv）の文字の下に残る分。枠の数は写真の部分の幅と高さに合わせて CSS が決め、はみ出した枠は隠れる。
+// 並びは揃った格子（Hisato 2026-12-23：列をばらばらにした版より、揃っていたほうが良い）。
+// 文字は置かず写真だけ（Hisato 2026-12-23）。サイト名とキャッチコピーは index.astro の導入にある。
+// 動きを減らす設定（prefers-reduced-motion）のときは切り替えない。
+import { mvPhotos } from '../data/mv.js';
+const src = (p) => `/images/mv/${p.n}.webp`;
+const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const pools = {
+  hero: shuffle(mvPhotos.filter((p) => p.k === 'hero')),
+  port: shuffle(mvPhotos.filter((p) => p.k === 'port')),
+  land: shuffle(mvPhotos.filter((p) => p.k === 'land')),
+};
+// 枠の並び（hero = 2x2、hero-pc = PCだけ2x2、land = 2x1、port = 1x1）
+const pattern = 'hero port port land port port port land port hero-pc port port land port port port port land port port port land port port port port land port port port port port port port land port port port port port port port port land port port port port'.split(' ');
+const used = { hero: 0, port: 0, land: 0 };
+const tiles = pattern.map((t, i) => {
+  const kind = t.startsWith('hero') ? 'hero' : t;
+  const p = pools[kind][used[kind]++ % pools[kind].length];
+  return { cls: t === 'hero' ? 'is-big' : t === 'hero-pc' ? 'is-big-pc' : t === 'land' ? 'is-wide' : '', kind, p, eager: i < 20 };
+});
+const poolSrc = Object.fromEntries(Object.entries(pools).map(([k, v]) => [k, v.map(src)]));
+---
+<section class="nt-mv" data-pool={JSON.stringify(poolSrc)}>
+  <div class="nt-mv-grid">
+  {tiles.map((t) => <div class={`nt-mv-tile ${t.cls}`} data-kind={t.kind} aria-hidden="true"><img src={src(t.p)} alt="" width={t.p.w} height={t.p.h} decoding="async" loading={t.eager ? 'eager' : 'lazy'} /></div>)}
+  </div>
+</section>
+
+<script>
+  const mv = document.querySelector<HTMLElement>('.nt-mv');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (mv && !reduce.matches) {
+    const pool: Record<string, string[]> = JSON.parse(mv.dataset.pool || '{}');
+    const tiles = [...mv.querySelectorAll<HTMLElement>('.nt-mv-tile')];
+    const recent: HTMLElement[] = [];
+    let inView = true;
+    let timer = 0;
+    const visible = () => tiles.filter((t) => t.offsetHeight > 0 && t.offsetTop + t.offsetHeight <= mv.clientHeight + 1);
+    const current = () => new Set(tiles.map((t) => t.querySelector('img:last-of-type')?.getAttribute('src')));
+    const swap = () => {
+      const cand = visible().filter((t) => !recent.includes(t) && !t.dataset.busy);
+      if (!cand.length) return;
+      const tile = cand[Math.floor(Math.random() * cand.length)];
+      const shown = current();
+      const options = (pool[tile.dataset.kind || 'port'] || []).filter((s) => !shown.has(s));
+      if (!options.length) return;
+      const next = options[Math.floor(Math.random() * options.length)];
+      const old = tile.querySelector('img');
+      const img = new Image();
+      img.alt = '';
+      img.decoding = 'async';
+      img.className = 'is-next';
+      img.onload = () => {
+        tile.dataset.busy = '1';
+        tile.appendChild(img);
+        requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add('is-in')));
+        setTimeout(() => { old?.remove(); img.classList.remove('is-next', 'is-in'); delete tile.dataset.busy; }, 1200);
+      };
+      img.src = next;
+      recent.push(tile);
+      if (recent.length > 6) recent.shift();
+    };
+    const loop = () => {
+      timer = window.setTimeout(() => {
+        if (inView && !document.hidden) swap();
+        loop();
+      }, 700 + Math.random() * 1600);
+    };
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; }).observe(mv);
+    reduce.addEventListener('change', (e) => { if (e.matches) clearTimeout(timer); });
+    loop();
+  }
+</script>

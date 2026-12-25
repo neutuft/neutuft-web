@@ -10,7 +10,8 @@ on:
   repository_dispatch:
     types: [microcms-update]
   schedule:
-    - cron: '0 20 * * *'
+    # 1時間ごとに作り直し、申込フォームの日程と受付状況を反映する（Hisato 2026-12-25）
+    - cron: '0 * * * *'
   workflow_dispatch:
 concurrency:
   group: deploy

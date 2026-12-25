@@ -1,0 +1,44 @@
+---
+// サイトマップ：このサイトの全ページと、store・biz など関連サイトへのリンク一覧（Hisato 2026-12-26 02:09）
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Section from '../components/Section.astro';
+import { articles, magazine } from '../data/tufting.js';
+import { footer, line, simulator } from '../data/site.js';
+const L = (href, label) => ({ href, label });
+const site = [
+  L('/', 'トップページ'),
+  L('/workshop', '絨毯づくりの技法で座布団をつくるワークショップ'),
+  L('/guide', 'ワークショップ参加案内'),
+  L(simulator, 'デザインシミュレーター'),
+  L('/news', 'おしらせ'),
+  L('/about', 'Neutuftについて'),
+  L('/tufting', '自宅ではじめるホームタフティング入門'),
+  ...articles.map((a) => L(`/tufting/${a.slug}`, a.title)),
+  L('/legal/tradelaw', '特定商取引法に基づく表示'),
+  L('/legal/sitepolicy', 'サイトポリシー'),
+];
+const related = [
+  ...footer.related,
+  L(line, 'LINE公式アカウント'),
+  ...footer.sns,
+  L(magazine.href, `note マガジン「${magazine.title}」`),
+];
+// meta description とページタイトルの概要文は同じ文（Hisato 2026-12-26 06:16）
+const description = '文京区のタフティングワークショップ Neutuft のサイトマップです。このサイトの全ページと、事業案内・オンラインストアなど関連サイトへのリンクをまとめています。';
+---
+<Base title="サイトマップ" current="/sitemap" description={description}>
+  <div class="nt-wrap">
+    <PageTitle title="サイトマップ" en="sitemap" desc={description} />
+    <Section label="このサイト" word="www.neutuft.jp">
+      <ul class="nt-linklist" data-module="C-08">
+        {site.map((p) => <li><a class="nt-link" data-module="P-02" href={p.href}>{p.label}</a></li>)}
+      </ul>
+    </Section>
+    <Section label="関連サイト" word="links">
+      <ul class="nt-linklist" data-module="C-08">
+        {related.map((p) => <li><a class="nt-link" data-module="P-02" href={p.href} target="_blank" rel="noopener">{p.label}</a></li>)}
+      </ul>
+    </Section>
+  </div>
+</Base>
