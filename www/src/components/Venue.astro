@@ -1,7 +1,7 @@
 ---
 // 会場・アクセスの中身（トップとワークショップで共通）
 import { venue } from '../data/site.js';
-// 地下1階の一文は住所の B1F で分かるので削除、写真は店内の1枚に統一（Hisato 2026-12-26 01:09）
+// 地下1階の一文は住所の B1F で分かるので削除、写真は店内の1枚に統一、駅からの所要時間も削除（Hisato 2026-12-26 01:09）
 // head を渡すと見出しを差し替え、会場名は本文の1行目に出す（トップの「アクセス」用、Hisato 2026-12-25）
 const { head } = Astro.props;
 ---
@@ -12,7 +12,6 @@ const { head } = Astro.props;
     <div class="nt-venue-text">
       <p>{venue.name}</p>
       <p>{venue.zip} {venue.address}</p>
-      <ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
       <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={venue.map} target="_blank" rel="noopener">Google Map</a></li><li><a class="nt-link" data-module="P-02" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></li></ul>
     </div>
     <figure class="nt-figure" data-module="P-04"><img src="/images/venue-studio.webp" alt="工作室 もくもくはりねずみの店内。木の棚と作業テーブルが並ぶ" width="1600" height="1066" loading="lazy" decoding="async"></figure>
@@ -20,7 +19,6 @@ const { head } = Astro.props;
 ) : (
   <Fragment>
     <p>{venue.zip} {venue.address}</p>
-    <ul>{venue.stations.map((s) => <li>{s}</li>)}</ul>
     <figure class="nt-figure" data-module="P-04"><img src="/images/venue-studio.webp" alt="工作室 もくもくはりねずみの店内。木の棚と作業テーブルが並ぶ" width="1600" height="1066" loading="lazy" decoding="async"></figure>
     <div class="nt-embed is-map" data-module="C-27"><iframe src={venue.embed} title="会場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={venue.map} target="_blank" rel="noopener">Google Map</a></li><li><a class="nt-link" data-module="P-02" href={venue.site} target="_blank" rel="noopener">もくもくはりねずみ 公式サイト</a></li></ul>
