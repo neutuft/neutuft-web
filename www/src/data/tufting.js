@@ -10,10 +10,9 @@ export const notes = {
   gun: { title: 'タフティングガンの解剖学', href: `${note}/n/n03bd936152ce` },
   loop: { title: 'タフティングガンをカット→ループパイルに換装', href: `${note}/n/n9c9a33108eff` },
 };
-// 並びは note のマガジンの表示順どおり。basics の元記事はマガジン外のため先頭に置く（Hisato 2026-12-26 07:08）
+// 並びは note のマガジンの表示順どおり。basics の元記事はマガジン外のため先頭に置く（Hisato 2026-12-26 07:08）。ループパイル換装は記事にしない（Hisato 2026-12-26 07:12）
 export const articles = [
   { slug: 'basics', img: 'basics-01', title: 'タフティングの特徴と制作の流れ', en: 'basics', desc: '布に毛糸を打ち込んでラグをつくる技法の仕組み、デザインから仕上げまでの5つの工程、魅力と向き・不向き、よくある質問。' },
-  { slug: 'loop', img: 'loop-card', title: 'タフティングガンをカット→ループパイルに換装', en: 'cut to loop', desc: 'カットパイル用のガンを、市販のループパイル用アタッチメントに付け替える手順と、未検証の項目。' },
   { slug: 'tools', img: 'tools-01', title: 'タフティングに必要な道具と材料', en: 'tools and materials', desc: 'タフティングガン、フレーム、タフティングクロス、接着剤など、自宅で始めるときに最低限そろえたい道具9点と材料4点。' },
   { slug: 'frame', img: 'frame-01', title: 'タフティングフレームの作り方', en: 'making a frame', desc: 'ホームセンターの材料、約3,000円でつくる卓上フレーム。設計のポイント、材料、組み立ての手順。' },
   { slug: 'other', img: 'other-card', title: 'タフティングガン以外のタフティングツール', en: 'other tufting tools', desc: 'ニードルパンチ、手動のタフティングツール、ダネラ。タフティングガン以外でパイルをつくる道具の特徴と組み合わせ方。' },
