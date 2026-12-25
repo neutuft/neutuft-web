@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
 import Section from '../components/Section.astro';
 import Apply from '../components/Apply.astro';
 import NextSession from '../components/NextSession.astro';
@@ -10,11 +11,11 @@ import { line } from '../data/site.js';
 <Base title="絨毯づくりの技法で座布団をつくるワークショップ｜タフティング体験" current="/workshop" description="絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）をつくる、初めての方向けの3〜4時間のタフティングワークショップ。文京区・江戸川橋。">
   <!-- h2 見出しに 01／ の連番を振る（Hisato 2026-12-25 21:28） -->
   <div class="nt-wrap is-numbered">
+    <!-- タイトルブロックまでは about・news と同じ形にそろえる（Hisato 2026-12-26 01:06） -->
+    <PageTitle title="絨毯づくりの技法で座布団をつくるワークショップ" en="workshop" />
     <!-- スマホでは文を先、動画を後に置く（Hisato 2026-12-26 00:49） -->
-    <section class="nt-hero nt-grid" data-module="H-01">
+    <section class="nt-hero nt-grid is-after-title" data-module="H-01">
       <div class="nt-hero-text">
-        <div class="nt-hero-head"><ol class="nt-crumb"><li><a href="/">home</a></li><li aria-current="page">workshop</li></ol><span>初めての方向けのタフティングワークショップ</span></div>
-        <h1>絨毯づくりの技法で座布団をつくるワークショップ</h1>
         <ul class="nt-chips" data-module="P-03"><li class="nt-chip is-accent">毎月開催</li><li class="nt-chip">開催日リクエストOK</li><li class="nt-chip">初めての方向け</li></ul>
         <p>江戸川橋駅から徒歩10分の工作室で開く、初めての方向けのワークショップです。絨毯をつくる技法「タフティング」で、35cm角ほどのチェアラグを3〜4時間でつくります。</p>
         <p>デザインはシミュレーターで選ぶため、事前の準備はいりません。作品はお預かりして仕上げ、1〜2週間ほどでご自宅へお送りします。</p>

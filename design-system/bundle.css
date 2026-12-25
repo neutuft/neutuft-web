@@ -1149,3 +1149,6 @@ a.nt-wsbox-inner { display: block; color: inherit; text-decoration: none; }
   .nt-fv-text.is-layer .nt-fv-logo img { width: 28px; height: 28px; }
   .nt-fv-text.is-layer h1 { font-size: 28px; }
 }
+
+/* workshop：タイトルブロックの下に置くヒーロー（Hisato 2026-12-26 01:06） */
+.nt-hero.is-after-title { padding-top: var(--space-8); }
