@@ -3,10 +3,12 @@ import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import { getNews, fmtDate } from '../lib/cms.js';
 import NextSession from '../components/NextSession.astro';
-import { isSample } from '../lib/schedule.js';
+import { isSample, accepting } from '../lib/schedule.js';
 import BlurMV from '../components/BlurMV.astro';
 // トップの構成（Hisato 2026-12-23）：MV → 開催中のワークショップ（名前と日程を見せ、詳しくは /workshop へ）→ タフティングとは → Neutuftについて → 法人向け → お問い合わせ
 const news = (await getNews()).slice(0, 5);
+// 右下の案内は日程があるときだけ出す。受付期間外は何も出さない（Hisato 2026-12-25 21:00）
+const docks = isSample ? [{ v: 'list', note: '' }] : accepting ? [{ v: undefined, note: '' }] : [];
 ---
 <Base current="/" immersive fixCta={false} description="文京区・江戸川橋のタフティングワークショップ。絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）を3〜4時間でつくる、初めての方向けのワークショップを毎月開いています。">
   <div class="nt-fv">
@@ -24,8 +26,8 @@ const news = (await getNews()).slice(0, 5);
     <!-- 開催中のワークショップ：上下に線を引いたコンパクトな案内。名前と日程だけを見せ、詳しくは /workshop へ（Hisato 2026-12-23）
          テスト環境では「日程があるとき」と「日程がないとき」を実際の見え方で2つ並べる（Hisato 2026-12-25） -->
     <!-- 画面の右下に固定し、半透明の白い背景の上に出す（Hisato 2026-12-25） -->
-    <div class="nt-wsdock" data-theme="neutral">
-    {(isSample ? [{ v: 'list', note: '日程があるとき' }, { v: 'empty', note: '日程がないとき' }] : [{ v: undefined, note: '' }]).map((w, i) => (
+    {docks.length > 0 && <div class="nt-wsdock" data-theme="neutral">
+    {docks.map((w, i) => (
     <section class="nt-wsbox" id={i === 0 ? 'workshop' : undefined}>
       {w.note && <p class="nt-wsbox-sample"><span class="nt-chip is-muted">テスト環境だけの見本</span>{w.note}</p>}
       <!-- ワークショップ名・「開催日程」・詳細リンクの文字は外し、見出しは workshop information、日付は「1.12 sun」の形。枠全体を /workshop へのリンクにする（Hisato 2026-12-25） -->
@@ -38,7 +40,7 @@ const news = (await getNews()).slice(0, 5);
       </a>
     </section>
     ))}
-    </div>
+    </div>}
 
     <!-- おしらせは h2 の大見出しにせず、左カラムの h3 見出しで組む（Hisato 2026-12-25） -->
     <section class="nt-split nt-grid is-news" data-module="L-03">
