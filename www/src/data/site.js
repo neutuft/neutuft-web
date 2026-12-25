@@ -19,8 +19,8 @@ export const footer = {
   ],
   // Legal links: small, next to the copyright, set apart from the main links.
   legal: [
-    { label: '特定商取引法に基づく表示', href: '/legal/tradelaw' },
-    { label: 'サイトポリシー', href: '/legal/sitepolicy' },
+    { label: 'legal notice', href: '/legal/tradelaw' },
+    { label: 'site policy', href: '/legal/sitepolicy' },
   ],
   related: [
     { label: 'Neutuft 事業案内', href: 'https://biz.neutuft.jp/' },
