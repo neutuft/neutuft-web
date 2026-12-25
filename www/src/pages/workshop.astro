@@ -20,7 +20,8 @@ import { line } from '../data/site.js';
         <NextSession />
         <div class="nt-hero-action"><a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a><a class="nt-btn" data-module="P-01" href="#apply">申し込み方法を見る</a></div>
       </div>
-      <div class="nt-hero-media"><img src="/images/chairrug-1.webp" alt="ワークショップでつくったチェアラグを椅子に敷いたところ" width="800" height="1200" fetchpriority="high" decoding="async" style="object-position: 50% 62%"></div>
+      <!-- MVは紹介動画（Hisato 2026-12-25 21:39）。下にあった「ワークショップの様子」はここへ移した -->
+      <div class="nt-hero-media is-short"><iframe src="https://www.youtube-nocookie.com/embed/cGrUK2KvYno?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=cGrUK2KvYno&amp;rel=0&amp;playsinline=1" title="タフティングワークショップの紹介動画" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     </section>
     <Section label="こんな方におすすめ" word="for you" id="for-you">
       <ul class="nt-features is-2" data-module="C-12">
@@ -34,9 +35,6 @@ import { line } from '../data/site.js';
       <ul class="nt-gallery is-portrait" data-module="C-14">
         {['sdim1475','sdim4257','sdim1641','sdim4260','sdim5372','sdim5544','sdim0482','sdim4006'].map((n) => <li><img data-module="P-04" src={`/images/mv/${n}.webp`} alt="ワークショップでつくったチェアラグ" width="480" height="720" loading="lazy" decoding="async" /></li>)}
       </ul>
-    </Section>
-    <Section label="ワークショップの様子" word="movie">
-      <div class="nt-embed is-short" data-module="C-27"><iframe src="https://www.youtube-nocookie.com/embed/cGrUK2KvYno?rel=0&amp;playsinline=1" title="タフティングワークショップの紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     </Section>
     <Apply />
     <Section label="当日の流れ" word="flow" id="flow">
