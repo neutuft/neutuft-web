@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getNews, fmtDate } from '../../lib/cms.js';
+import { phrase } from '../../lib/phrase.js';
 export async function getStaticPaths() {
   // getNews() は新しい順。前の記事 = ひとつ古い記事、次の記事 = ひとつ新しい記事
   const list = await getNews();
@@ -14,7 +15,7 @@ const cat = Array.isArray(n.category) ? n.category[0] : n.category;
 ---
 <Base title={n.title} current="/news" description={description || undefined}>
   <div class="nt-wrap">
-    <header class="nt-pagetitle" data-module="H-03"><ol class="nt-crumb"><li><a href="/">home</a></li><li><a href="/news">news</a></li><li aria-current="page">{n.title}</li></ol><h1>{n.title}</h1><span class="nt-en"><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time>{cat && `　${cat}`}</span>{description && <p class="nt-pagetitle-desc">{description}</p>}</header>
+    <header class="nt-pagetitle" data-module="H-03"><ol class="nt-crumb"><li><a href="/">home</a></li><li><a href="/news">news</a></li><li aria-current="page">{n.title}</li></ol><h1>{n.title}</h1><span class="nt-en"><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time>{cat && `　${cat}`}</span>{description && <p class="nt-pagetitle-desc" set:html={phrase(description)} />}</header>
     <section class="nt-parent" data-module="C-01">
       <div class="nt-parent-head"><h2>おしらせ</h2><span class="nt-word">news</span></div>
       <div class="nt-parent-body">

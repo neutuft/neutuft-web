@@ -1,4 +1,5 @@
 ---
+import { phrase } from '../lib/phrase.js';
 // Page heading with breadcrumb. crumbs: [{label, href}] between トップ and the current page.
 const { title, en, desc, crumbs = [] } = Astro.props;
 ---
@@ -12,5 +13,5 @@ const { title, en, desc, crumbs = [] } = Astro.props;
   <h1>{title}</h1>
   {en && <span class="nt-en">{en}</span>}
   <!-- 第2階層以降のページは、タイトルの下に概要文を必ず出す。中身は meta description と同じ文（Hisato 2026-12-26 06:16） -->
-  {desc && <p class="nt-pagetitle-desc">{desc}</p>}
+  {desc && <p class="nt-pagetitle-desc" set:html={phrase(desc)} />}
 </header>
