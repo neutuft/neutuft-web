@@ -37,7 +37,17 @@ const description = '絨毯づくりの技法“タフティング”で35cm角�
     </Section>
     <Section label="参加者の作品" word="works" id="works">
       <ul class="nt-gallery is-portrait" data-module="C-14">
-        {['sdim1475','sdim4257','sdim1641','sdim4260','sdim5372','sdim5544','sdim0482','sdim4006'].map((n) => <li><img data-module="P-04" src={`/images/mv/${n}.webp`} alt="ワークショップでつくったチェアラグ" width="480" height="720" loading="lazy" decoding="async" /></li>)}
+        {/* 作例はHisato指定の8点（2026-12-25 添付順。★1〜3を先頭） */}
+        {[
+          ['sdim2296', '緑とオリーブの毛糸を組み合わせたチェアラグ'],
+          ['sdim1979', '茶色の地に白と黒の形を置いたチェアラグ'],
+          ['sdim0310', '緑とからし色のストライプのチェアラグ'],
+          ['sdim1880', 'オレンジとベージュを組み合わせたチェアラグ'],
+          ['sdim4006', 'オレンジのチェック柄のチェアラグ'],
+          ['sdim5544', 'ピンクの地に赤と黄色の水玉を置いたチェアラグ'],
+          ['sdim5374', '白とベージュのストライプに青を入れたチェアラグ'],
+          ['sdim2266', '茶色の地にベージュと水色の線を置いたチェアラグ'],
+        ].map(([n, alt]) => <li><img data-module="P-04" src={`/images/works-${n}.webp`} alt={alt} width="960" height="1440" loading="lazy" decoding="async" /></li>)}
       </ul>
     </Section>
     <Section label="当日の流れ" word="flow" id="flow">
