@@ -1158,3 +1158,17 @@ a.nt-wsbox-inner { display: block; color: inherit; text-decoration: none; }
 .nt-apply-reserve { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); margin-top: var(--space-7); padding-top: var(--space-6); border-top: var(--border-hairline) solid var(--line); }
 .nt-apply-reserve-title { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.7; letter-spacing: .04em; }
 .nt-apply-reserve-note { margin: 0; font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); }
+
+/* 本文を左3カラム空けずに全幅で組むページ（tufting、Hisato 2026-12-26 01:39） */
+@media (min-width: 960px) { .is-onecol .nt-parent-body { margin-left: 0; } }
+/* 枠で囲んだ押せるカード：枠・番号・「記事を読む→」。ホバーで枠が濃くなり、写真が少し拡大、矢印が動く（Hisato 2026-12-26 01:39） */
+.nt-cards.is-framed .nt-card { gap: 0; border: var(--border-hairline) solid var(--line); transition: border-color 200ms; overflow: hidden; }
+.nt-cards.is-framed .nt-card img { transition: transform 500ms var(--ease-out, ease-out); }
+.nt-cards.is-framed .nt-card-body { padding: var(--space-4) var(--space-4) var(--space-5); gap: var(--space-2); position: relative; background: var(--surface); }
+.nt-cards.is-framed .nt-card-n { font-family: var(--font-sans); font-size: 12px; letter-spacing: .12em; color: var(--ink-muted); }
+.nt-cards.is-framed .nt-card-more { align-self: flex-start; margin-top: auto; padding-top: var(--space-3); }
+.nt-cards.is-framed .nt-card-more::after { transition: transform 300ms var(--ease-out, ease-out); }
+.nt-cards.is-framed .nt-card:is(:hover, :focus-visible) { border-color: var(--ink); }
+.nt-cards.is-framed .nt-card:is(:hover, :focus-visible) img { transform: scale(1.05); }
+.nt-cards.is-framed .nt-card:is(:hover, :focus-visible) .nt-card-more { color: var(--accent-ink); }
+.nt-cards.is-framed .nt-card:is(:hover, :focus-visible) .nt-card-more::after { transform: translateX(4px); }
