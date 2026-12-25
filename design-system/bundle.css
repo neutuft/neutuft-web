@@ -1084,8 +1084,5 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-wsdock .nt-wsbox-more .nt-link { font-size: 13px; }
 .nt-wsdock .nt-wsbox .nt-next .nt-next-label { font-size: 11px; }
 .nt-wsdock .nt-wsbox .nt-next .nt-next-empty { font-size: 12px; }
-/* トップの1画面目：ロゴの4つの形を色面に置いた図形（Hisato 2026-12-25）。PCは横4枚、スマホは2×2 */
-.nt-symbol-mv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 0; }
-.nt-symbol-tile { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; overflow: hidden; }
-.nt-symbol-tile svg { width: 62%; height: 62%; display: block; }
-@media (max-width: 959px) { .nt-symbol-mv { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); } }
+/* トップの1画面目：ぼかした写真1枚（Hisato 2026-12-25） */
+.nt-blur-mv img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
