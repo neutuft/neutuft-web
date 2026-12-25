@@ -1153,3 +1153,8 @@ a.nt-wsbox-inner { display: block; color: inherit; text-decoration: none; }
 
 /* workshop：タイトルブロックの下に置くヒーロー（Hisato 2026-12-26 01:06） */
 .nt-hero.is-after-title { padding-top: var(--space-8); }
+
+/* お申し込みの中の予約ボタン（Hisato 2026-12-26 01:23） */
+.nt-apply-reserve { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); margin-top: var(--space-7); padding-top: var(--space-6); border-top: var(--border-hairline) solid var(--line); }
+.nt-apply-reserve-title { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.7; letter-spacing: .04em; }
+.nt-apply-reserve-note { margin: 0; font-family: var(--font-sans); font-size: 12px; color: var(--ink-subtle); }

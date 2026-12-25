@@ -4,14 +4,20 @@ import Simulator from './Simulator.astro';
 import { line, simulator } from '../data/site.js';
 ---
 <Section label="お申し込み" word="apply" id="apply">
+  <!-- STEP 2 を「ワークショップ参加案内を確認」にし、予約ボタンをこの中に置く（Hisato 2026-12-26 01:23） -->
   <ol class="nt-flow" data-module="C-13">
     <li class="nt-flow-step"><span class="nt-n">01</span><h3>デザインを選ぶ</h3><p>デザインシミュレーターで、つくりたいデザインと配色を選びます。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={simulator} data-open-simulator>デザインシミュレーターを開く</a></li></ul></li>
-    <li class="nt-flow-step"><span class="nt-n">02</span><h3>LINEで申し込む</h3><p>LINE公式アカウントを友だち登録すると、開催日程と申し込み手順が自動で届きます。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul></li>
+    <li class="nt-flow-step"><span class="nt-n">02</span><h3>ワークショップ参加案内を確認</h3><p>ご注意、よくあるご質問、キャンセル規定、会場へのアクセスをまとめています。お申し込みの前にご確認ください。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/guide">ワークショップ参加案内</a></li><li><a class="nt-link" data-module="P-02" href="/guide#faq">よくあるご質問</a></li><li><a class="nt-link" data-module="P-02" href="/guide#cancellation">キャンセル規定</a></li><li><a class="nt-link" data-module="P-02" href="/guide#access">会場・アクセス</a></li></ul></li>
+    <li class="nt-flow-step"><span class="nt-n">03</span><h3>LINEで申し込む</h3><p>LINE公式アカウントを友だち登録すると、開催日程と申し込み手順が自動で届きます。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul></li>
   </ol>
   <ul class="nt-notes" data-module="C-04">
     <li>お名前・ご住所・電話番号は正しく入力してください。事実と異なる場合は、参加をお断りすることがあります。</li>
     <li>電動工具と刃物を使います。ワークショップ中の事故やけがについては、責任を負いかねます。</li>
-    <li>お申し込みの前に、ワークショップ参加案内のページでよくあるご質問とキャンセル規定をご確認ください。<ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/guide">ワークショップ参加案内</a></li><li><a class="nt-link" data-module="P-02" href="/guide#faq">よくあるご質問</a></li><li><a class="nt-link" data-module="P-02" href="/guide#cancellation">キャンセル規定</a></li></ul></li>
   </ul>
+  <div class="nt-apply-reserve" id="reserve">
+    <p class="nt-apply-reserve-title">日程の確認と予約は、LINE公式アカウントで受け付けています。</p>
+    <a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a>
+    <p class="nt-apply-reserve-note">友だち登録すると、開催日程が自動で届きます。</p>
+  </div>
   <Simulator />
 </Section>

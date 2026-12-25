@@ -38,7 +38,6 @@ import { line } from '../data/site.js';
         {['sdim1475','sdim4257','sdim1641','sdim4260','sdim5372','sdim5544','sdim0482','sdim4006'].map((n) => <li><img data-module="P-04" src={`/images/mv/${n}.webp`} alt="ワークショップでつくったチェアラグ" width="480" height="720" loading="lazy" decoding="async" /></li>)}
       </ul>
     </Section>
-    <Apply />
     <Section label="当日の流れ" word="flow" id="flow">
       <ol class="nt-flow" data-module="C-13">
         <li class="nt-flow-step"><span class="nt-n">01</span><h3>レクチャー・練習</h3><p>制作の流れと道具の使い方を説明し、30分ほど練習します。</p></li>
@@ -56,17 +55,7 @@ import { line } from '../data/site.js';
       <p class="nt-muted" data-module="C-04">2回目以降の方は、講習・材料費が定価から2,000円引きになります（人数割引との併用はできません）。</p>
       <p>お支払いは当日、会場でお願いします。現金、クレジットカード、PayPay、交通系などの電子マネーが使えます。</p>
     </Section>
-    <Section label="ワークショップ参加案内" word="guide" id="guide">
-      <p>ご注意、よくあるご質問、キャンセル規定、会場へのアクセスは、ワークショップ参加案内のページにまとめています。お申し込みの前にご確認ください。</p>
-      <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/guide">ワークショップ参加案内</a></li><li><a class="nt-link" data-module="P-02" href="/guide#faq">よくあるご質問</a></li><li><a class="nt-link" data-module="P-02" href="/guide#cancellation">キャンセル規定</a></li><li><a class="nt-link" data-module="P-02" href="/guide#access">会場・アクセス</a></li></ul>
-    </Section>
-    <section class="nt-parent nt-cta" data-module="C-01">
-      <div class="nt-parent-head" id="reserve"><h2>予約</h2><span class="nt-word">reservation</span></div>
-      <div class="nt-parent-body">
-        <p class="nt-cta-title" data-module="C-24">日程の確認と予約は、LINE公式アカウントで受け付けています。</p>
-        <a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a>
-        <p class="nt-cta-note">友だち登録すると、開催日程が自動で届きます。</p>
-      </div>
-    </section>
+    <!-- 並び順：おすすめ→作品→当日の流れ→料金→お申し込み（Hisato 2026-12-26 01:23）。参加案内と予約はお申し込みの中へ -->
+    <Apply />
   </div>
 </Base>
