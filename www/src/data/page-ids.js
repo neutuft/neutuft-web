@@ -20,5 +20,13 @@ export const pageIds = [
   { id: 'S03-02', path: '/legal/sitepolicy' },
   { id: 'S04',   path: '/sitemap' },
   { id: 'S05',   path: '/simulator/clothoid' },
+  { id: 'S06',   path: '/preview', note: 'ナビに出さないツール（noindex）' },
   { id: 'S99',   path: '404' },
 ];
+
+// ページのパスからIDを引く。トップ以外の画面に装飾として出す（Hisato 2026-12-26 06:23）
+export const pageIdFor = (pathname = '') => {
+  const p = pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  const hit = pageIds.find((x) => x.path === p || (p === '/404' && x.path === '404'));
+  return hit ? hit.id : '';
+};

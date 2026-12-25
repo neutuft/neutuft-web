@@ -1200,3 +1200,8 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 .nt-pagetitle .nt-pagetitle-desc { margin: var(--space-2) 0 0; max-width: var(--container-text); font-size: 14px; line-height: 1.9; color: var(--ink-muted); }
 /* 概要文は語句の途中で折り返さない（Hisato 2026-12-26 06:19「改行位置が変」） */
 .nt-pagetitle .nt-pagetitle-desc, .nt-article-spec .is-summary dd { word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+.nt-pagetitle .nt-pagetitle-desc { text-wrap: balance; }
+
+/* ページID：トップ以外の画面に装飾として、タイトル枠の右上に出す（Hisato 2026-12-26 06:23） */
+.nt-pagetitle, .nt-article-head { position: relative; }
+.nt-pageid { position: absolute; top: var(--space-8); right: 0; font-family: var(--font-sans); font-size: 12px; line-height: 1.5; letter-spacing: .12em; color: var(--ink-muted); pointer-events: none; }

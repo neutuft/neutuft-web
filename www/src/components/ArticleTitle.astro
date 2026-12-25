@@ -1,10 +1,13 @@
 ---
 import { phrase } from '../lib/phrase.js';
+import { pageIdFor } from '../data/page-ids.js';
 // H-04 記事タイトル：罫線の項目表（パンくず＋ Title / Summary / Writer / Published / Updated）＋ MV。渡さない項目は出さない
 const { title, cat, catHref, lead, writer, published, updated, mv, mvAlt = '', mvW = 1200, mvH = 795 } = Astro.props;
+const pid = pageIdFor(Astro.url.pathname);
 const fmt = (d) => d.replaceAll('-', '.');
 ---
 <header class="nt-article-head" data-module="H-04">
+  {pid && <span class="nt-pageid" aria-hidden="true">{pid}</span>}
   <ol class="nt-crumb">
       <li><a href="/">home</a></li>
       {catHref && <li><a href={catHref}>{cat}</a></li>}
