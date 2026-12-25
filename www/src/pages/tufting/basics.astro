@@ -30,6 +30,9 @@ const faqLd = {
   <div class="nt-wrap">
     <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/basics-01.webp" mvAlt="タフティングガンで布に毛糸を打ち込んでいる様子" mvW={1200} mvH={795} />
+  </div>
+  {/* 記事本文は Paper テーマの背景のセクションに載せる（Hisato 2026-12-26 06:49） */}
+  <div class="nt-paperband nt-article-body" data-theme="paper"><div class="nt-wrap">
     <ArticleToc items={[["s01", "01", "タフティングとは"], ["s02", "02", "制作の流れ"], ["s03", "03", "魅力と向き・不向き"], ["s04", "04", "よくあるご質問"], ["source", "05", "元になった note 記事"], ["workshop", "06", "まずはワークショップで体験"]]} />
     <Section level={2} n="01" label="タフティングとは" id="s01" word="tufting">
       <p>タフティング（tufting）は、布に繊維を植え込んで房（パイル）をつくる、ファブリックの製造技法です。ラグやカーペット、マットの多くはこの製法でつくられています。</p>
@@ -73,6 +76,8 @@ const faqLd = {
       </div>
     </Section>
     <TuftingSource level={2} n="05" items={[notes.about]} />
+  </div></div>
+  <div class="nt-wrap">
     <TuftingWorkshop level={2} n="06" />
     <TuftingPrevNext current="basics" />
   </div>

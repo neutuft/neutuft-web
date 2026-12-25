@@ -17,6 +17,9 @@ const description = 'タフティングに使う毛糸を市販品から選ぶ�
   <div class="nt-wrap">
     <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/tools-09.webp" mvAlt="タフティングに使う毛糸" mvW={1200} mvH={795} />
+  </div>
+  {/* 記事本文は Paper テーマの背景のセクションに載せる（Hisato 2026-12-26 06:49） */}
+  <div class="nt-paperband nt-article-body" data-theme="paper"><div class="nt-wrap">
     <ArticleToc items={[["s01", "01", "選ぶ前に知っておくこと"], ["s02", "02", "選び方"], ["s03", "03", "素材ごとの特徴"], ["source", "04", "元になった note 記事"], ["workshop", "05", "まずはワークショップで体験"]]} />
     <Section level={2} n="01" label="選ぶ前に知っておくこと" id="s01" word="basics">
       <p>市販の毛糸から選ぶときに見るのは、次の3つです。</p>
@@ -46,6 +49,8 @@ const description = 'タフティングに使う毛糸を市販品から選ぶ�
       <p>実際に試した市販の毛糸の商品名と感想は、元になった note 記事で紹介しています。</p>
     </Section>
     <TuftingSource level={2} n="04" items={[notes.yarn]} />
+  </div></div>
+  <div class="nt-wrap">
     <TuftingWorkshop level={2} n="05" />
     <TuftingPrevNext current="yarn" />
   </div>

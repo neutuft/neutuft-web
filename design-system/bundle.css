@@ -1219,3 +1219,7 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
   .nt-article-spec h1 { font-size: 24px; }
   .nt-article-mv img { aspect-ratio: 12 / 5; }
 }
+
+/* 記事本文の Paper テーマの帯（Hisato 2026-12-26 06:49） */
+.nt-paperband.nt-article-body { margin-top: 0; padding: var(--space-8) 0 var(--space-9); }
+.nt-article-body > .nt-wrap > :first-child { margin-top: 0; padding-top: 0; }

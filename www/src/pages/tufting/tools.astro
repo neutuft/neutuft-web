@@ -17,6 +17,9 @@ const description = 'タフティングを自宅で始めるときに最低限�
   <div class="nt-wrap">
     <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/tools-01.webp" mvAlt="タフティングガン" mvW={1200} mvH={795} />
+  </div>
+  {/* 記事本文は Paper テーマの背景のセクションに載せる（Hisato 2026-12-26 06:49） */}
+  <div class="nt-paperband nt-article-body" data-theme="paper"><div class="nt-wrap">
     <ArticleToc items={[["s01", "01", "必要な道具"], ["s02", "02", "必要な材料"], ["source", "03", "元になった note 記事"], ["workshop", "04", "まずはワークショップで体験"]]} />
     <Section level={2} n="01" label="必要な道具" id="s01" word="tools">
       <div class="nt-cols is-6-6" data-module="L-04">
@@ -44,6 +47,8 @@ const description = 'タフティングを自宅で始めるときに最低限�
       <p>打ち込んだパイルを固定し、第1基布と第2基布を貼り合わせます。柔らかさと耐水性から、ラテックスがよく使われます。</p>
     </Section>
     <TuftingSource level={2} n="03" items={[notes.tools]} />
+  </div></div>
+  <div class="nt-wrap">
     <TuftingWorkshop level={2} n="04" />
     <TuftingPrevNext current="tools" />
   </div>

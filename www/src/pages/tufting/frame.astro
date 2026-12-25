@@ -17,6 +17,9 @@ const description = 'タフティングに欠かせないフレームを、ホ�
   <div class="nt-wrap">
     <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/frame-01.webp" mvAlt="布を張ったタフティングフレーム" mvW={1200} mvH={795} />
+  </div>
+  {/* 記事本文は Paper テーマの背景のセクションに載せる（Hisato 2026-12-26 06:49） */}
+  <div class="nt-paperband nt-article-body" data-theme="paper"><div class="nt-wrap">
     <ArticleToc items={[["s01", "01", "寸法"], ["s02", "02", "設計のポイント"], ["s03", "03", "材料"], ["s04", "04", "つくり方"], ["source", "05", "元になった note 記事"], ["workshop", "06", "まずはワークショップで体験"]]} />
     <Section level={2} n="01" label="寸法" id="s01" word="size">
       <dl class="nt-spec" data-module="C-09">
@@ -56,6 +59,8 @@ const description = 'タフティングに欠かせないフレームを、ホ�
       <div class="nt-cols is-4-4-4" data-module="L-05"><Fig src="/images/tufting/frame-06.webp" alt="SPF材の端に取り付けたL字アングル" cap="L字アングルを付ける" w={1200} h={795} /><Fig src="/images/tufting/frame-07.webp" alt="枠の形に組んだSPF材" cap="枠に組む" w={1200} h={795} /><Fig src="/images/tufting/frame-08.webp" alt="枠の周りに打ったパネルピン" cap="パネルピンを打つ" w={1200} h={795} /><Fig src="/images/tufting/frame-09.webp" alt="パネルピンの高さを定規で確かめる様子" cap="ピンは5mmほど出す" w={1200} h={795} /><Fig src="/images/tufting/frame-11.webp" alt="クランプで作業台に固定したフレーム" cap="クランプで作業台に固定" w={1200} h={795} /><Fig src="/images/tufting/frame-14.webp" alt="L字金具とカラビナでつくった毛糸のガイド" cap="毛糸のガイドを付けた例" w={1170} h={1586} /></div>
     </Section>
     <TuftingSource level={2} n="05" items={[notes.frame]} />
+  </div></div>
+  <div class="nt-wrap">
     <TuftingWorkshop level={2} n="06" />
     <TuftingPrevNext current="frame" />
   </div>

@@ -25,6 +25,9 @@ const parts = [
   <div class="nt-wrap">
     <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/gun-01.webp" mvAlt="タフティングガン各部の名称" mvW={1200} mvH={1200} />
+  </div>
+  {/* 記事本文は Paper テーマの背景のセクションに載せる（Hisato 2026-12-26 06:49） */}
+  <div class="nt-paperband nt-article-body" data-theme="paper"><div class="nt-wrap">
     <ArticleToc items={[["s01", "01", "カットパイルとループパイル"], ["s02", "02", "各部の名称"], ["s03", "03", "ガン以外の道具"], ["s04", "04", "道具の組み合わせ"], ["source", "05", "元になった note 記事"], ["workshop", "06", "まずはワークショップで体験"]]} />
     <Section level={2} n="01" label="カットパイルとループパイル" id="s01" word="cut and loop">
       <p>タフティングガンには、毛糸の先を切りそろえる「カットパイル」用と、輪のまま残す「ループパイル」用があります。カットパイル用のガンの部品を、市販のループパイル用アタッチメントに付け替えて使う方法もあります。ループパイルは、打ち間違えて抜いた毛糸を使い回せるのが利点です。</p>
@@ -58,6 +61,8 @@ const parts = [
       <p>Neutuft の制作でも、細かい部分はニードルパンチで、広い面はタフティングガンで打ち込むなど、道具を組み合わせています。それぞれの得意・不得意を知っておくと、制作の環境や表現に合った道具を選べます。</p>
     </Section>
     <TuftingSource level={2} n="05" items={[notes.gun, notes.other, notes.loop]} />
+  </div></div>
+  <div class="nt-wrap">
     <TuftingWorkshop level={2} n="06" />
     <TuftingPrevNext current="gun" />
   </div>
