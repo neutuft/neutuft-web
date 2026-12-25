@@ -15,5 +15,7 @@ export const articles = [
   { slug: 'tools', img: 'tools-01', title: 'タフティングに必要な道具と材料', en: 'tools and materials', desc: 'タフティングガン、フレーム、タフティングクロス、接着剤など、自宅で始めるときに最低限そろえたい道具9点と材料4点。' },
   { slug: 'yarn', img: 'tools-09', title: 'タフティングに適した毛糸の選び方', en: 'choosing yarn', desc: '市販の毛糸を選ぶときに見る、太さ（番手）・色数・素材の構成の3点。2本どりなら2.3〜2.7番手が目安です。' },
   { slug: 'frame', img: 'frame-01', title: 'タフティングフレームの作り方', en: 'making a frame', desc: 'ホームセンターの材料、約3,000円でつくる卓上フレーム。設計のポイント、材料、組み立ての手順。' },
-  { slug: 'gun', img: 'gun-card', title: 'タフティングガンの仕組みとほかの道具', en: 'tufting gun and other tools', desc: 'タフティングガン各部の名称とはたらき、カットパイルとループパイル、ニードルパンチなど電源を使わない道具との違い。' },
+  // ガンの記事とガン以外の道具の記事は note の構成どおり別の記事にする（Hisato 2026-12-26 07:05）
+  { slug: 'other', img: 'other-card', title: 'タフティングガン以外のタフティングツール', en: 'other tufting tools', desc: 'ニードルパンチ、手動のタフティングツール、ダネラ。タフティングガン以外でパイルをつくる道具の特徴と組み合わせ方。' },
+  { slug: 'gun', img: 'gun-card', title: 'タフティングガンの解剖学', en: 'anatomy of the tufting gun', desc: 'タフティングガン各部の名称とはたらき、カットパイルとループパイルの違い。' },
 ];
