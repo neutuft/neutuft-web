@@ -5,11 +5,11 @@ import { line, simulator } from '../data/site.js';
 ---
 <Section label="お申し込み" word="apply" id="apply">
   <!-- STEP 2 を「ワークショップ参加案内を確認」にし、予約ボタンをこの中に置く（Hisato 2026-12-26 01:23） -->
+  <!-- 順番：LINE登録→デザイン→参加案内→フォーム（Hisato 2026-12-26 01:34）。参加案内のリンクはページへの1本だけ -->
   <ol class="nt-flow" data-module="C-13">
-    <li class="nt-flow-step"><span class="nt-n">01</span><h3>デザインを選ぶ</h3><p>デザインシミュレーターで、つくりたいデザインと配色を選びます。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={simulator} data-open-simulator>デザインシミュレーターを開く</a></li></ul></li>
-    <li class="nt-flow-step"><span class="nt-n">02</span><h3>ワークショップ参加案内を確認</h3><p>ご注意、よくあるご質問、キャンセル規定、会場へのアクセスをまとめています。お申し込みの前にご確認ください。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/guide">ワークショップ参加案内</a></li><li><a class="nt-link" data-module="P-02" href="/guide#faq">よくあるご質問</a></li><li><a class="nt-link" data-module="P-02" href="/guide#cancellation">キャンセル規定</a></li><li><a class="nt-link" data-module="P-02" href="/guide#access">会場・アクセス</a></li></ul></li>
-    <!-- 申し込みの流れ：LINE公式アカウントで毎月20日ごろに翌々月の受付開始を案内し、そこに付けたフォームで申し込み完了（Hisato 2026-12-26 01:27） -->
-    <li class="nt-flow-step"><span class="nt-n">03</span><h3>LINE公式アカウントを友だち登録</h3><p>毎月20日ごろに、翌々月のワークショップの受付開始をお知らせします。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul></li>
+    <li class="nt-flow-step"><span class="nt-n">01</span><h3>LINE公式アカウントを友だち登録</h3><p>毎月20日ごろに、翌々月のワークショップの受付開始をお知らせします。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul></li>
+    <li class="nt-flow-step"><span class="nt-n">02</span><h3>デザインを選ぶ</h3><p>デザインシミュレーターで、つくりたいデザインと配色を選びます。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={simulator} data-open-simulator>デザインシミュレーターを開く</a></li></ul></li>
+    <li class="nt-flow-step"><span class="nt-n">03</span><h3>ワークショップ参加案内を確認</h3><p>ご注意、よくあるご質問、キャンセル規定、会場へのアクセスをまとめています。お申し込みの前にご確認ください。</p><ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/guide">ワークショップ参加案内</a></li></ul></li>
     <li class="nt-flow-step"><span class="nt-n">04</span><h3>フォームから申し込む</h3><p>受付開始のお知らせに付いているフォームに入力すると、お申し込みが完了します。</p></li>
   </ol>
   <ul class="nt-notes" data-module="C-04">
