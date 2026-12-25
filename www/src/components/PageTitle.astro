@@ -4,10 +4,10 @@ const { title, en, crumbs = [] } = Astro.props;
 ---
 <header class="nt-pagetitle" data-module="H-03">
   <ol class="nt-crumb">
-    <li><a href="/">トップ</a></li>
+    <li><a href="/">home</a></li>
     {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
-    <li aria-current="page">{title}</li>
+    <li aria-current="page">{en || title}</li>
   </ol>
-  <h1>{title}</h1>
-  {en && <span class="nt-en">{en}</span>}
+  <!-- ページ名は英語（en）だけを見せ、日本語は隠して残す（Hisato 2026-12-25） -->
+  <h1>{en ? <Fragment>{en}<span class="nt-vh">{title}</span></Fragment> : title}</h1>
 </header>

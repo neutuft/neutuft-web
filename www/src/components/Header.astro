@@ -14,7 +14,7 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
       <li><a class="nt-lang" href={lang.href} lang="en">{lang.label}</a></li>
     </ul>
   </nav>
-  {pageLang === 'ja' && <a class="nt-btn nt-btn-primary nt-sitehead-cta" href={line} target="_blank" rel="noopener">LINEで予約する</a>}
+  {pageLang === 'ja' && <a class="nt-btn nt-btn-primary nt-sitehead-cta" href={line} target="_blank" rel="noopener">Book on LINE</a>}
   <SnsIcons />
 </div></header>
 <div class="nt-sitemenu" data-module="G-02">
@@ -24,7 +24,7 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
   </div>
   <nav id="nt-sitemenu-nav" aria-label="メイン" hidden>
     <ul class="nt-sitemenu-list">
-      <li><a href="/">トップ</a></li>
+      <li><a href="/">home</a></li>
       {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       <li><a href={lang.href} lang="en">{lang.label}</a></li>
     </ul>

@@ -5,7 +5,7 @@ const news = await getNews();
 ---
 <Base title="おしらせ" current="/news">
   <div class="nt-wrap">
-    <header class="nt-pagetitle" data-module="H-03"><ol class="nt-crumb"><li><a href="/">トップ</a></li><li aria-current="page">おしらせ</li></ol><h1>おしらせ</h1><span class="nt-en">news</span></header>
+    <header class="nt-pagetitle" data-module="H-03"><ol class="nt-crumb"><li><a href="/">home</a></li><li aria-current="page">news</li></ol><h1>news<span class="nt-vh">おしらせ</span></h1></header>
     <section class="nt-cols" data-module="L-01">
       <dl class="nt-spec" data-module="C-09">
         {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}

@@ -1,9 +1,10 @@
 // Site-wide navigation and shared facts. URL structure decided 2026-12-15 (old STUDIO URLs are 301-redirected in firebase.json).
+// ナビゲーションの表記は英語（Hisato 2026-12-25「見出しとかページ名とかナビゲーション」を英語に）
 export const nav = [
-  { label: 'ワークショップ', href: '/workshop' },
-  { label: '参加案内', href: '/guide' },
-  { label: 'タフティングとは', href: '/tufting' },
-  { label: 'おしらせ', href: '/news' },
+  { label: 'workshop', href: '/workshop' },
+  { label: 'guide', href: '/guide' },
+  { label: 'tufting', href: '/tufting' },
+  { label: 'news', href: '/news' },
 ];
 export const lang = { label: 'English', href: '/en' };
 
