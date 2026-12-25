@@ -1225,14 +1225,7 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 .nt-article-body > :first-child { margin-top: 0; padding-top: 0; }
 @media (max-width: 959px) { .nt-article-body { margin-inline: calc(-1 * var(--page-margin)); padding: var(--space-6) var(--page-margin) var(--space-8); } }
 
-/* 記事本文は基本1カラム（見出しの下に本文）。目次だけ見出しと本文の2カラム（Hisato 2026-12-26 06:53） */
-@media (min-width: 960px) {
-  .nt-article-body .nt-parent-body { margin-left: 0; }
-  .nt-article-body .nt-parent:has(.nt-toc) .nt-parent-body { margin-left: calc((100% + var(--grid-gutter)) / 12 * 3); }
-  .nt-article-body .nt-parent-body > .nt-block > h4 { position: static; width: auto; margin: 0 0 var(--space-5); }
-}
-.nt-article-body .nt-split.nt-grid > .nt-side, .nt-article-body .nt-split.nt-grid > .nt-main { grid-column: 1 / -1; }
-.nt-article-body .nt-split > .nt-main { border-top: 0; padding-top: var(--space-4); }
+/* 記事本文は見出しと本文の2カラムに戻す（1カラム案は Hisato 2026-12-26 06:59 に取りやめ） */
 /* 目次のエリアと本文のエリアの間をあける（Hisato 2026-12-26 06:55） */
 .nt-article-body.is-toc { padding-top: var(--space-6); padding-bottom: var(--space-6); }
 .nt-article-body + .nt-article-body { margin-top: var(--space-6); }
