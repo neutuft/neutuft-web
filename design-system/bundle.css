@@ -1185,8 +1185,9 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 .nt-fv-sub { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 12px; max-width: 34em; pointer-events: auto; }
 .nt-fv-sub p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
 @media (max-width: 959px) {
-  .nt-fv { --fv-under: 230px; }
-  .nt-fv-text.is-layer { bottom: 0; gap: 10px; }
+  /* スマホはコピーを写真の下端にまたがらせ、下の余白は右下の受付中の枠ぶん空ける */
+  .nt-fv { --fv-under: 250px; }
+  .nt-fv-text.is-layer { bottom: 104px; gap: 10px; }
   .nt-fv-eyebrow { font-size: 12px; }
   .nt-fv-sub { margin-top: 8px; }
   .nt-fv-sub p { font-size: 13px; line-height: 1.7; }
