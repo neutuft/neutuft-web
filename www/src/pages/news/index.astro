@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getNews, fmtDate } from '../../lib/cms.js';
 const news = await getNews();
 ---
-<Base title="おしらせ" current="/news">
+<Base title="おしらせ" current="/news" description="文京区のタフティングワークショップ Neutuft のおしらせです。ワークショップの受付開始、特別講座やイベントの案内などを掲載しています。">
   <div class="nt-wrap">
     <header class="nt-pagetitle" data-module="H-03"><ol class="nt-crumb"><li><a href="/">home</a></li><li aria-current="page">news</li></ol><h1>おしらせ</h1><span class="nt-en">news</span></header>
     <section class="nt-cols" data-module="L-01">
