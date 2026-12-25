@@ -1,27 +1,33 @@
 // Site-wide navigation and shared facts. URL structure decided 2026-12-15 (old STUDIO URLs are 301-redirected in firebase.json).
 // ナビゲーションの表記は英語（Hisato 2026-12-25「見出しとかページ名とかナビゲーション」を英語に）
-export const nav = [
+// 全ページの一覧。トップのリンク集はこれを使う
+export const pages = [
   { label: 'workshop', href: '/workshop' },
   { label: 'guide', href: '/guide' },
   { label: 'tufting', href: '/tufting' },
   { label: 'news', href: '/news' },
   { label: 'about', href: '/about' },
 ];
+// グローバルナビ：guide と tufting は外し、フッターの規約系リンクと並べる（Hisato 2026-12-25 21:16）
+export const nav = [pages[0], pages[3], pages[4]];
 export const lang = { label: 'English', href: '/en' };
 
 export const footer = {
   columns: [
-    [nav[0], nav[1]],
-    [nav[2], nav[3], nav[4], { label: 'English', href: '/en' }],
+    [pages[0], pages[3]],
+    [pages[4], { label: 'English', href: '/en' }],
   ],
   // SNS: shown as icons in their own area (Hisato 2026-12-15).
   sns: [
     { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/neutuft/' },
   ],
   // Legal links: small, next to the copyright, set apart from the main links.
+  // guide・tufting も規約系と同じ行に置く。規約系は日本語の表記（Hisato 2026-12-25 21:16）
   legal: [
-    { label: 'legal notice', href: '/legal/tradelaw' },
-    { label: 'site policy', href: '/legal/sitepolicy' },
+    pages[1],
+    pages[2],
+    { label: '特定商取引法に基づく表示', href: '/legal/tradelaw' },
+    { label: 'サイトポリシー', href: '/legal/sitepolicy' },
   ],
   related: [
     { label: 'Neutuft 事業案内', href: 'https://biz.neutuft.jp/' },
