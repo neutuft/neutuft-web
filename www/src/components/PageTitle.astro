@@ -8,6 +8,7 @@ const { title, en, crumbs = [] } = Astro.props;
     {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
     <li aria-current="page">{en || title}</li>
   </ol>
-  <!-- ページ名は英語（en）だけを見せ、日本語は隠して残す（Hisato 2026-12-25） -->
-  <h1>{en ? <Fragment>{en}<span class="nt-vh">{title}</span></Fragment> : title}</h1>
+  <!-- ページ名は日本語と英語の併記に戻す（Hisato 2026-12-25 21:31） -->
+  <h1>{title}</h1>
+  {en && <span class="nt-en">{en}</span>}
 </header>

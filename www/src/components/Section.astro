@@ -2,13 +2,13 @@
 // C-01：ページを区切る大見出し（h2・コンテンツ幅いっぱい）。
 // 本文に小見出し（h3.nt-subhead）があれば、それを左カラムの見出しにした L-03 の行で組む。
 import { splitBySubheads } from '../lib/split.js';
-// 見出しは英語（word）だけを見せ、日本語（label）は読み上げと検索用に隠して残す（Hisato 2026-12-25）
+// 見出しは日本語（label）と英語（word）の併記に戻す（Hisato 2026-12-25 21:31）
 const { label, word, id, n } = Astro.props;
 const html = await Astro.slots.render('default');
 const { intro, rows } = splitBySubheads(html);
 ---
 <section class="nt-parent" data-module="C-01">
-  {label && <div class="nt-parent-head" id={id}><h2>{n && <span class="nt-split-n">{n}</span>}{word ? <Fragment>{word}<span class="nt-vh">{label}</span></Fragment> : label}</h2></div>}
+  {label && <div class="nt-parent-head" id={id}><h2>{n && <span class="nt-split-n">{n}</span>}{label}</h2>{word && <span class="nt-word">{word}</span>}</div>}
   {intro && <div class="nt-parent-body" set:html={intro} />}
   {rows.length > 0 && <div class="nt-parent-body is-split">
     {rows.map((r) => <section class="nt-split nt-grid" data-module="L-03">
