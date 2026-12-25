@@ -7,11 +7,14 @@ export async function getStaticPaths() {
   return list.map((n, i) => ({ params: { id: n.id }, props: { n, prev: list[i + 1], next: list[i - 1] } }));
 }
 const { n, prev, next } = Astro.props;
+// 概要文と meta description は本文の書き出しから作る（Hisato 2026-12-26 06:16）
+const plain = (n.body || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const description = plain.length > 110 ? plain.slice(0, 110) + '…' : plain;
 const cat = Array.isArray(n.category) ? n.category[0] : n.category;
 ---
-<Base title={n.title} current="/news">
+<Base title={n.title} current="/news" description={description || undefined}>
   <div class="nt-wrap">
-    <header class="nt-pagetitle" data-module="H-03"><ol class="nt-crumb"><li><a href="/">home</a></li><li><a href="/news">news</a></li><li aria-current="page">{n.title}</li></ol><h1>{n.title}</h1><span class="nt-en"><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time>{cat && `　${cat}`}</span></header>
+    <header class="nt-pagetitle" data-module="H-03"><ol class="nt-crumb"><li><a href="/">home</a></li><li><a href="/news">news</a></li><li aria-current="page">{n.title}</li></ol><h1>{n.title}</h1><span class="nt-en"><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time>{cat && `　${cat}`}</span>{description && <p class="nt-pagetitle-desc">{description}</p>}</header>
     <section class="nt-parent" data-module="C-01">
       <div class="nt-parent-head"><h2>おしらせ</h2><span class="nt-word">news</span></div>
       <div class="nt-parent-body">

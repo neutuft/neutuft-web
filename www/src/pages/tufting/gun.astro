@@ -10,7 +10,6 @@ import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
 import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングガンの仕組みとほかの道具';
-const lead = 'タフティングというと、多くの人は「タフティングガン」と呼ばれる手持ちの電動工具での制作を思い浮かべます。ただ、タフティングは本来、繊維を布に植え込んでファブリックをつくる製法全般を指す言葉で、ガン以外にも同じ製法を再現できる道具があります。この記事では、タフティングガンの仕組みと、電源を使わない道具を紹介します。';
 const description = 'タフティングガン（AK-1カットパイルタイプ）の各部の名称とはたらき、カットパイルとループパイル、ニードルパンチやダネラなど電源を使わないタフティングの道具との違いを紹介します。';
 const partImgs = { '全体': ['gun-01'], '電気系': ['gun-02'], '動力系': ['gun-03'], 'ピストン機構': ['gun-04', 'gun-05'], 'シザース開閉機構': ['gun-06'] };
 const parts = [
@@ -24,7 +23,8 @@ const parts = [
 <Base title={title} current="/tufting" description={description}>
   <ArticleLd slot="head" title={title} description={description} path="/tufting/gun" />
   <div class="nt-wrap">
-    <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={lead} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/gun-01.webp" mvAlt="タフティングガン各部の名称" mvW={1200} mvH={1200} />
+    <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
+    <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/gun-01.webp" mvAlt="タフティングガン各部の名称" mvW={1200} mvH={1200} />
     <ArticleToc items={[["s01", "01", "カットパイルとループパイル"], ["s02", "02", "各部の名称"], ["s03", "03", "ガン以外の道具"], ["s04", "04", "道具の組み合わせ"], ["source", "05", "元になった note 記事"], ["workshop", "06", "まずはワークショップで体験"]]} />
     <Section level={2} n="01" label="カットパイルとループパイル" id="s01" word="cut and loop">
       <p>タフティングガンには、毛糸の先を切りそろえる「カットパイル」用と、輪のまま残す「ループパイル」用があります。カットパイル用のガンの部品を、市販のループパイル用アタッチメントに付け替えて使う方法もあります。ループパイルは、打ち間違えて抜いた毛糸を使い回せるのが利点です。</p>

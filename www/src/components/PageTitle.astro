@@ -1,6 +1,6 @@
 ---
 // Page heading with breadcrumb. crumbs: [{label, href}] between トップ and the current page.
-const { title, en, crumbs = [] } = Astro.props;
+const { title, en, desc, crumbs = [] } = Astro.props;
 ---
 <header class="nt-pagetitle" data-module="H-03">
   <ol class="nt-crumb">
@@ -11,4 +11,6 @@ const { title, en, crumbs = [] } = Astro.props;
   <!-- ページ名は日本語と英語の併記に戻す（Hisato 2026-12-25 21:31） -->
   <h1>{title}</h1>
   {en && <span class="nt-en">{en}</span>}
+  <!-- 第2階層以降のページは、タイトルの下に概要文を必ず出す。中身は meta description と同じ文（Hisato 2026-12-26 06:16） -->
+  {desc && <p class="nt-pagetitle-desc">{desc}</p>}
 </header>

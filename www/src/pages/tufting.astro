@@ -6,15 +6,17 @@ import TuftingWorkshop from '../components/TuftingWorkshop.astro';
 import TuftingArticles from '../components/TuftingArticles.astro';
 import { magazine } from '../data/tufting.js';
 // 「タフティングとは」のトップ：下層の記事と note への振り分けが役割。技法の説明は /tufting/basics に書く
+// meta description とページタイトルの概要文は同じ文（Hisato 2026-12-26 06:16）
+const description = 'タフティングは、布に毛糸を打ち込んでラグやマットをつくる技法です。技法の特徴と制作の流れ、必要な道具と材料、毛糸の選び方、タフティングフレームの作り方を、東京・文京区でワークショップを開くNeutuftが記事にまとめています。';
 ---
 <Base
   title="自宅ではじめるホームタフティング入門｜タフティングのやり方・必要な道具と材料・毛糸の選び方"
   current="/tufting"
-  description="タフティングは、布に毛糸を打ち込んでラグやマットをつくる技法です。技法の特徴と制作の流れ、必要な道具と材料、毛糸の選び方、タフティングフレームの作り方を、東京・文京区でワークショップを開くNeutuftが記事にまとめています。"
+  description={description}
 >
   <div class="nt-wrap is-onecol">
     <!-- ナビでは「タフティングとは」、ページ自体の名前は「自宅ではじめるホームタフティング入門」（Hisato 2026-12-25） -->
-    <PageTitle title="自宅ではじめるホームタフティング入門" en="what is tufting" />
+    <PageTitle title="自宅ではじめるホームタフティング入門" en="what is tufting" desc={description} />
     <!-- 本文は左を空けず全幅（2カラムにしない、Hisato 2026-12-26 01:39） -->
     <!-- このページの見出しには番号を振らない（Hisato 2026-12-26 01:38） -->
     <!-- 冒頭にマガジン自体の概要を置く（Hisato 2026-12-26 01:14）。文は既存の情報（活動実績の 2021.6、note マガジン、記事5本）から -->

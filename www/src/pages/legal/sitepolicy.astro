@@ -2,10 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import PageTitle from '../../components/PageTitle.astro';
 import Section from '../../components/Section.astro';
+// meta description とページタイトルの概要文は同じ文（Hisato 2026-12-26 06:16）
+const description = 'Neutuft のウェブサイト（www.neutuft.jp）のサイトポリシーです。著作権、免責事項、Cookie の利用、アクセス情報の収集について記載しています。';
 ---
-<Base title="サイトポリシー" current="/legal/sitepolicy" description="Neutuft のウェブサイト（www.neutuft.jp）のサイトポリシーです。著作権、免責事項、Cookie の利用、アクセス情報の収集について記載しています。">
+<Base title="サイトポリシー" current="/legal/sitepolicy" description={description}>
   <div class="nt-wrap">
-    <PageTitle title="サイトポリシー" en="site policy" />
+    <PageTitle title="サイトポリシー" en="site policy" desc={description} />
     <Section label="サイトポリシー" word="policy">
       <p>当サイト（www.neutuft.jp）をご利用いただくにあたって、ご了承いただきたい内容をご案内します。</p>
       <div class="nt-subblock" data-module="C-01"><h5>1. 著作権</h5><p>当サイトに掲載している文章、イラスト、ロゴ、写真、動画、ソフトウエアなど、すべてのコンテンツの著作権は当方に帰属します。個人的な利用など著作権法で認められる範囲を超えて、著作権者の事前の許可なく利用（複製、改変、配布、公衆送信などを含みます）することはできません。</p></div>

@@ -5,11 +5,13 @@ import Base from '../layouts/Base.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Section from '../components/Section.astro';
 import Venue from '../components/Venue.astro';
+// meta description とページタイトルの概要文は同じ文（Hisato 2026-12-26 06:16）
+const description = '文京区のタフティングワークショップ Neutuft について。考え方、タフティングという技法、活動実績、会場とアクセス、法人・団体の方への案内をまとめています。';
 ---
-<Base title="Neutuftについて" current="/about" description="文京区のタフティングワークショップ Neutuft について。考え方、タフティングという技法、活動実績、会場とアクセス、法人・団体の方への案内をまとめています。">
+<Base title="Neutuftについて" current="/about" description={description}>
   <!-- h2 見出しに 01／ の連番を振る（Hisato 2026-12-25 21:28）。h3 には番号を振らない（12-26 01:09） -->
   <div class="nt-wrap is-numbered">
-    <PageTitle title="Neutuftについて" en="about" />
+    <PageTitle title="Neutuftについて" en="about" desc={description} />
     <Section label="Neutuftについて" word="about" id="about">
         <p>「つくってみる」から始まるものづくりの場をつくること。そして、その場づくりから、運営する自分自身も生きていくための学びを得ること。このふたつを目標に活動しています。</p>
         <ul class="nt-features is-3" data-module="C-12">

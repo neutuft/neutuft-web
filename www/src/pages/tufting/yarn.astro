@@ -10,13 +10,13 @@ import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
 import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングに適した毛糸の選び方';
-const lead = '毛糸を使う表現には、色の制限があります。絵の具なら混色で色をつくれますが、毛糸は自分で染めない限り、メーカーの色展開の中で配色するしかありません。この記事では、タフティングに向く毛糸を市販品から選ぶときに見るポイントを紹介します。';
 const description = 'タフティングに使う毛糸を市販品から選ぶときのポイントを、太さ（番手）・色数・素材の構成の3点で解説します。2本どりなら2.3〜2.7番手、1本どりなら1.2〜1.3番手前後が目安です。';
 ---
 <Base title={title} current="/tufting" description={description}>
   <ArticleLd slot="head" title={title} description={description} path="/tufting/yarn" />
   <div class="nt-wrap">
-    <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={lead} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/tools-09.webp" mvAlt="タフティングに使う毛糸" mvW={1200} mvH={795} />
+    <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
+    <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/tools-09.webp" mvAlt="タフティングに使う毛糸" mvW={1200} mvH={795} />
     <ArticleToc items={[["s01", "01", "選ぶ前に知っておくこと"], ["s02", "02", "選び方"], ["s03", "03", "素材ごとの特徴"], ["source", "04", "元になった note 記事"], ["workshop", "05", "まずはワークショップで体験"]]} />
     <Section level={2} n="01" label="選ぶ前に知っておくこと" id="s01" word="basics">
       <p>市販の毛糸から選ぶときに見るのは、次の3つです。</p>

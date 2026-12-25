@@ -6,12 +6,14 @@ import PageTitle from '../components/PageTitle.astro';
 import Section from '../components/Section.astro';
 import Venue from '../components/Venue.astro';
 import { line, lineId } from '../data/site.js';
+// meta description とページタイトルの概要文は同じ文（Hisato 2026-12-26 06:16）
+const description = 'Neutuftのタフティングワークショップに参加する前に確かめていただきたいこと（ご注意、よくあるご質問、キャンセル規定、会場とアクセス）をまとめています。';
 ---
-<Base title="ワークショップ参加案内｜タフティングワークショップ" current="/guide" description="Neutuftのタフティングワークショップに参加する前に確かめていただきたいこと（ご注意、よくあるご質問、キャンセル規定、会場とアクセス）をまとめています。">
+<Base title="ワークショップ参加案内｜タフティングワークショップ" current="/guide" description={description}>
   <!-- h2 見出しに 01／ の連番を振る（Hisato 2026-12-25 21:28） -->
   <div class="nt-wrap is-numbered">
     <!-- guide のページは見出しを日本語に戻す（Hisato 2026-12-25 21:21） -->
-    <PageTitle title="ワークショップ参加案内" en="guide" />
+    <PageTitle title="ワークショップ参加案内" en="guide" desc={description} />
     <!-- 冒頭に概要（Hisato 2026-12-26 01:17）。申し込み時と当日の注意事項を伝えるページで、リマインドメール・申し込みフォーム・LINE公式アカウントから直接リンクしている -->
     <Section label="このページについて" word="about this page" id="about">
       <p>Neutuftのタフティングワークショップにお申し込みいただく前と、ワークショップの当日に確かめていただきたいことをまとめたページです。</p>

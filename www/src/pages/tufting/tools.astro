@@ -10,13 +10,13 @@ import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
 import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングに必要な道具と材料';
-const lead = '自宅やアトリエで個人的にタフティングを楽しむ、いわゆる「ホームタフティング」を始める人が増えています。この記事では、始めるときに最低限必要な道具と材料を紹介します。材料は作りたいものによって変わるため、ここでは代表的なものに絞っています。';
 const description = 'タフティングを自宅で始めるときに最低限そろえたい道具9点（タフティングガン、フレーム、プロジェクターなど）と材料4点（タフティングクロス、裏地、毛糸、接着剤）を、用途とあわせて紹介します。';
 ---
 <Base title={title} current="/tufting" description={description}>
   <ArticleLd slot="head" title={title} description={description} path="/tufting/tools" />
   <div class="nt-wrap">
-    <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={lead} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/tools-01.webp" mvAlt="タフティングガン" mvW={1200} mvH={795} />
+    <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
+    <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/tools-01.webp" mvAlt="タフティングガン" mvW={1200} mvH={795} />
     <ArticleToc items={[["s01", "01", "必要な道具"], ["s02", "02", "必要な材料"], ["source", "03", "元になった note 記事"], ["workshop", "04", "まずはワークショップで体験"]]} />
     <Section level={2} n="01" label="必要な道具" id="s01" word="tools">
       <div class="nt-cols is-6-6" data-module="L-04">

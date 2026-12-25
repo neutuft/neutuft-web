@@ -7,12 +7,14 @@ import NextSession from '../components/NextSession.astro';
 import { line } from '../data/site.js';
 // ワークショップの詳細（Hisato 2026-12-23：ワークショップのページは下層に持ち、トップの「開催中のワークショップ」から誘導する）。
 // 参加前に確かめる情報（ご注意・FAQ・キャンセル規定・アクセス）は /guide に分けている
+// meta description とページタイトルの概要文は同じ文（Hisato 2026-12-26 06:16）
+const description = '絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）をつくる、初めての方向けの3〜4時間のタフティングワークショップ。文京区・江戸川橋。';
 ---
-<Base title="絨毯づくりの技法で座布団をつくるワークショップ｜タフティング体験" current="/workshop" description="絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）をつくる、初めての方向けの3〜4時間のタフティングワークショップ。文京区・江戸川橋。">
+<Base title="絨毯づくりの技法で座布団をつくるワークショップ｜タフティング体験" current="/workshop" description={description}>
   <!-- h2 見出しに 01／ の連番を振る（Hisato 2026-12-25 21:28） -->
   <div class="nt-wrap is-numbered">
     <!-- タイトルブロックまでは about・news と同じ形にそろえる（Hisato 2026-12-26 01:06） -->
-    <PageTitle title="絨毯づくりの技法で座布団をつくるワークショップ" en="workshop" />
+    <PageTitle title="絨毯づくりの技法で座布団をつくるワークショップ" en="workshop" desc={description} />
     <!-- スマホでは文を先、動画を後に置く（Hisato 2026-12-26 00:49） -->
     <section class="nt-hero nt-grid is-after-title" data-module="H-01">
       <div class="nt-hero-text">

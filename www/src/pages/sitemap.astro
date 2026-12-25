@@ -24,10 +24,12 @@ const related = [
   ...footer.sns,
   L(magazine.href, `note マガジン「${magazine.title}」`),
 ];
+// meta description とページタイトルの概要文は同じ文（Hisato 2026-12-26 06:16）
+const description = '文京区のタフティングワークショップ Neutuft のサイトマップです。このサイトの全ページと、事業案内・オンラインストアなど関連サイトへのリンクをまとめています。';
 ---
-<Base title="サイトマップ" current="/sitemap" description="文京区のタフティングワークショップ Neutuft のサイトマップです。このサイトの全ページと、事業案内・オンラインストアなど関連サイトへのリンクをまとめています。">
+<Base title="サイトマップ" current="/sitemap" description={description}>
   <div class="nt-wrap">
-    <PageTitle title="サイトマップ" en="sitemap" />
+    <PageTitle title="サイトマップ" en="sitemap" desc={description} />
     <Section label="このサイト" word="www.neutuft.jp">
       <ul class="nt-linklist" data-module="C-08">
         {site.map((p) => <li><a class="nt-link" data-module="P-02" href={p.href}>{p.label}</a></li>)}

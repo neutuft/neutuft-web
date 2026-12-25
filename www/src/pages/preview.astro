@@ -4,10 +4,11 @@ import Base from '../layouts/Base.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Section from '../components/Section.astro';
 import { simulator } from '../data/site.js';
+const description = 'タフティングのデザインと毛糸の色をシミュレーターで試せるツールです。';
 ---
-<Base title="デザインプレビュー・ツール" noindex>
+<Base title="デザインプレビュー・ツール" noindex description={description}>
   <div class="nt-wrap">
-    <PageTitle title="デザインプレビュー・ツール" en="preview" />
+    <PageTitle title="デザインプレビュー・ツール" en="preview" desc={description} />
     <Section label="プレビュー" word="preview">
       <div class="nt-embed is-tall" data-module="C-27"><iframe src={simulator} title="デザインシミュレーター" loading="lazy"></iframe></div>
     </Section>
