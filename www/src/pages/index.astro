@@ -70,11 +70,12 @@ const docks = isSample ? [{ v: 'list', note: '' }] : accepting ? [{ v: undefined
   <!-- お問い合わせのパートはサービスサイトには置かない（Hisato 2026-12-25） -->
 
 </Base>
-<!-- フッターが見えたら右下の「受付中」の枠を隠し、フッターのリンクにかぶらないようにする（Hisato 2026-12-26 02:16） -->
+<!-- 右下の「受付中」の枠がフッターのリンクにかぶらないよう、枠の高さぶんフッターの下に余白をとる（Hisato 2026-12-26 02:22） -->
 <script>
   const dock = document.querySelector('.nt-wsdock');
-  const foot = document.querySelector('.nt-sitefoot');
-  if (dock && foot && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => dock.classList.toggle('is-hidden', e.isIntersecting)).observe(foot);
+  if (dock) {
+    const set = () => document.documentElement.style.setProperty('--wsdock-h', dock.offsetHeight + 'px');
+    set();
+    if ('ResizeObserver' in window) new ResizeObserver(set).observe(dock);
   }
 </script>
