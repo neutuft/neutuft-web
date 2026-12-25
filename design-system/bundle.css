@@ -1273,20 +1273,20 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
   body.is-immersive.is-leaving main > .nt-onecol > .nt-wsdock { animation: none; }
 }
 
-/* 現れるとき・消えるときに色収差を出す（Hisato 2026-12-26 07:21）。色はピンクとオレンジ（Hisato 2026-12-26 07:27）。
+/* 現れるとき・消えるときに色収差を出す（Hisato 2026-12-26 07:21）。色はキーカラーの緑（#74ff77）と青緑（Hisato 2026-12-26 07:33）。
    左右にずれた色の像が中心へ寄って重なっていく。収差はかすかに、ぼけは広めに（Hisato 2026-12-26 07:28）。上の nt-mist-in / nt-mist-out を置き換える */
 @keyframes nt-mist-in {
-  0%   { opacity: 0; filter: blur(28px) drop-shadow(-12px 0 0 rgba(255, 70, 160, 0.45)) drop-shadow(12px 0 0 rgba(255, 120, 0, 0.45)); transform: scale(1.015); }
-  35%  { opacity: 1; filter: blur(6px) drop-shadow(-7px 0 0 rgba(255, 70, 160, 0.4)) drop-shadow(7px 0 0 rgba(255, 120, 0, 0.4)); }
-  65%  { filter: blur(1px) drop-shadow(-3px 0 0 rgba(255, 70, 160, 0.3)) drop-shadow(3px 0 0 rgba(255, 120, 0, 0.3)); }
-  85%  { filter: blur(0px) drop-shadow(-1px 0 0 rgba(255, 70, 160, 0.2)) drop-shadow(1px 0 0 rgba(255, 120, 0, 0.2)); }
+  0%   { opacity: 0; filter: blur(28px) drop-shadow(-12px 0 0 rgba(116, 255, 119, 0.45)) drop-shadow(12px 0 0 rgba(0, 220, 200, 0.45)); transform: scale(1.015); }
+  35%  { opacity: 1; filter: blur(6px) drop-shadow(-7px 0 0 rgba(116, 255, 119, 0.4)) drop-shadow(7px 0 0 rgba(0, 220, 200, 0.4)); }
+  65%  { filter: blur(1px) drop-shadow(-3px 0 0 rgba(116, 255, 119, 0.3)) drop-shadow(3px 0 0 rgba(0, 220, 200, 0.3)); }
+  85%  { filter: blur(0px) drop-shadow(-1px 0 0 rgba(116, 255, 119, 0.2)) drop-shadow(1px 0 0 rgba(0, 220, 200, 0.2)); }
   100% { opacity: 1; filter: none; transform: none; }
 }
 @keyframes nt-mist-out {
   0%   { opacity: 1; filter: none; }
-  25%  { filter: blur(1px) drop-shadow(-3px 0 0 rgba(255, 70, 160, 0.3)) drop-shadow(3px 0 0 rgba(255, 120, 0, 0.3)); }
-  60%  { opacity: .9; filter: blur(6px) drop-shadow(-7px 0 0 rgba(255, 70, 160, 0.4)) drop-shadow(7px 0 0 rgba(255, 120, 0, 0.4)); }
-  100% { opacity: 0; filter: blur(28px) drop-shadow(-12px 0 0 rgba(255, 70, 160, 0.45)) drop-shadow(12px 0 0 rgba(255, 120, 0, 0.45)); }
+  25%  { filter: blur(1px) drop-shadow(-3px 0 0 rgba(116, 255, 119, 0.3)) drop-shadow(3px 0 0 rgba(0, 220, 200, 0.3)); }
+  60%  { opacity: .9; filter: blur(6px) drop-shadow(-7px 0 0 rgba(116, 255, 119, 0.4)) drop-shadow(7px 0 0 rgba(0, 220, 200, 0.4)); }
+  100% { opacity: 0; filter: blur(28px) drop-shadow(-12px 0 0 rgba(116, 255, 119, 0.45)) drop-shadow(12px 0 0 rgba(0, 220, 200, 0.45)); }
 }
 
 /* ヘッダー・フッターにも同じ現れ方・消え方を当てる（Hisato 2026-12-26 07:23）。
