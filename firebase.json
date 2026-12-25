@@ -81,11 +81,6 @@
           "type": 301
         },
         {
-          "source": "/sitemap",
-          "destination": "/",
-          "type": 301
-        },
-        {
           "source": "/project",
           "destination": "https://biz.neutuft.jp/#creative",
           "type": 301
