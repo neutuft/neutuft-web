@@ -1234,3 +1234,25 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 .nt-foot-site { display: block; }
 @media (min-width: 640px) { .nt-foot-site { display: block; } }
 .nt-foot-site .nt-foot-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+
+/* トップを開いたときの演出：すべての要素がもやの中からじわっと現れる（Hisato 2026-12-26 07:15）。
+   写真 → コピーまわり → 下の要素の順に少しずつずらす。動きを減らす設定では出さない。
+   右下の案内（position: fixed）を含む .nt-onecol 自体には filter / transform をかけない（固定位置が崩れるため） */
+@keyframes nt-mist-in {
+  from { opacity: 0; filter: blur(24px); transform: scale(1.015); }
+  to   { opacity: 1; filter: none; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-immersive .nt-fv .nt-mv,
+  .is-immersive .nt-fv-text > *,
+  .is-immersive .nt-onecol > *,
+  .is-immersive .nt-wsdock > * { animation: nt-mist-in 1400ms var(--ease-out) both; }
+  .is-immersive .nt-onecol > .nt-wsdock { animation: none; }
+  .is-immersive .nt-fv .nt-mv { animation-duration: 1800ms; }
+  .is-immersive .nt-fv-text > :nth-child(1) { animation-delay: 350ms; }
+  .is-immersive .nt-fv-text > :nth-child(2) { animation-delay: 450ms; }
+  .is-immersive .nt-fv-text > :nth-child(3) { animation-delay: 550ms; }
+  .is-immersive .nt-fv-text > :nth-child(n+4) { animation-delay: 650ms; }
+  .is-immersive .nt-onecol > *,
+  .is-immersive .nt-wsdock > * { animation-delay: 800ms; }
+}
