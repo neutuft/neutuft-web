@@ -18,8 +18,11 @@ const description = 'タフティングに使う毛糸を市販品から選ぶ�
     <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/tools-09.webp" mvAlt="タフティングに使う毛糸" mvW={1200} mvH={795} />
     {/* 記事本文はコンテンツ幅の Paper テーマの背景エリアに載せる（Hisato 2026-12-26 06:52） */}
+    {/* 目次・本文・カードは別のエリアに分ける（Hisato 2026-12-26 06:55） */}
+    <div class="nt-article-body is-toc" data-theme="paper">
+      <ArticleToc items={[["s01", "01", "選ぶ前に知っておくこと"], ["s02", "02", "選び方"], ["s03", "03", "素材ごとの特徴"], ["source", "04", "元になった note 記事"], ["workshop", "05", "まずはワークショップで体験"]]} />
+    </div>
     <div class="nt-article-body" data-theme="paper">
-    <ArticleToc items={[["s01", "01", "選ぶ前に知っておくこと"], ["s02", "02", "選び方"], ["s03", "03", "素材ごとの特徴"], ["source", "04", "元になった note 記事"], ["workshop", "05", "まずはワークショップで体験"]]} />
     <Section level={2} n="01" label="選ぶ前に知っておくこと" id="s01" word="basics">
       <p>市販の毛糸から選ぶときに見るのは、次の3つです。</p>
       <div class="nt-cols is-4-4-4" data-module="L-05"><Fig src="/images/tufting/yarn-01.webp" alt="太さ（番手）の違いを示す図" cap="太さ（番手）" w={1200} h={628} /><Fig src="/images/tufting/yarn-02.webp" alt="色展開を示す図" cap="色数" w={1200} h={628} /><Fig src="/images/tufting/yarn-03.webp" alt="ウールとアクリルの混紡比を示す図" cap="素材の構成" w={1200} h={628} /></div>

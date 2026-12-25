@@ -18,8 +18,11 @@ const description = 'タフティングに欠かせないフレームを、ホ�
     <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/frame-01.webp" mvAlt="布を張ったタフティングフレーム" mvW={1200} mvH={795} />
     {/* 記事本文はコンテンツ幅の Paper テーマの背景エリアに載せる（Hisato 2026-12-26 06:52） */}
+    {/* 目次・本文・カードは別のエリアに分ける（Hisato 2026-12-26 06:55） */}
+    <div class="nt-article-body is-toc" data-theme="paper">
+      <ArticleToc items={[["s01", "01", "寸法"], ["s02", "02", "設計のポイント"], ["s03", "03", "材料"], ["s04", "04", "つくり方"], ["source", "05", "元になった note 記事"], ["workshop", "06", "まずはワークショップで体験"]]} />
+    </div>
     <div class="nt-article-body" data-theme="paper">
-    <ArticleToc items={[["s01", "01", "寸法"], ["s02", "02", "設計のポイント"], ["s03", "03", "材料"], ["s04", "04", "つくり方"], ["source", "05", "元になった note 記事"], ["workshop", "06", "まずはワークショップで体験"]]} />
     <Section level={2} n="01" label="寸法" id="s01" word="size">
       <dl class="nt-spec" data-module="C-09">
             <dt>横の材（上下）</dt><dd>920mm（SPF材をカットせずに使用）</dd>

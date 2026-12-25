@@ -26,8 +26,11 @@ const parts = [
     <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->
     <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/gun-01.webp" mvAlt="タフティングガン各部の名称" mvW={1200} mvH={1200} />
     {/* 記事本文はコンテンツ幅の Paper テーマの背景エリアに載せる（Hisato 2026-12-26 06:52） */}
+    {/* 目次・本文・カードは別のエリアに分ける（Hisato 2026-12-26 06:55） */}
+    <div class="nt-article-body is-toc" data-theme="paper">
+      <ArticleToc items={[["s01", "01", "カットパイルとループパイル"], ["s02", "02", "各部の名称"], ["s03", "03", "ガン以外の道具"], ["s04", "04", "道具の組み合わせ"], ["source", "05", "元になった note 記事"], ["workshop", "06", "まずはワークショップで体験"]]} />
+    </div>
     <div class="nt-article-body" data-theme="paper">
-    <ArticleToc items={[["s01", "01", "カットパイルとループパイル"], ["s02", "02", "各部の名称"], ["s03", "03", "ガン以外の道具"], ["s04", "04", "道具の組み合わせ"], ["source", "05", "元になった note 記事"], ["workshop", "06", "まずはワークショップで体験"]]} />
     <Section level={2} n="01" label="カットパイルとループパイル" id="s01" word="cut and loop">
       <p>タフティングガンには、毛糸の先を切りそろえる「カットパイル」用と、輪のまま残す「ループパイル」用があります。カットパイル用のガンの部品を、市販のループパイル用アタッチメントに付け替えて使う方法もあります。ループパイルは、打ち間違えて抜いた毛糸を使い回せるのが利点です。</p>
       <p>付け替えには、シャフトの間隔の調整などの知識が要ります。作業するときは、必ず電源を切ってプラグを抜いてください。</p>

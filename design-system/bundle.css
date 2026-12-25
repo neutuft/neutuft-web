@@ -1233,3 +1233,6 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 }
 .nt-article-body .nt-split.nt-grid > .nt-side, .nt-article-body .nt-split.nt-grid > .nt-main { grid-column: 1 / -1; }
 .nt-article-body .nt-split > .nt-main { border-top: 0; padding-top: var(--space-4); }
+/* 目次のエリアと本文のエリアの間をあける（Hisato 2026-12-26 06:55） */
+.nt-article-body.is-toc { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.nt-article-body + .nt-article-body { margin-top: var(--space-6); }
