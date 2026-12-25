@@ -5,7 +5,7 @@ import Announce from '../components/Announce.astro';
 import Analytics from '../components/Analytics.astro';
 import { line } from '../data/site.js';
 const { title, description = '文京区のタフティングワークショップ。初めての方向けの入門ワークショップを毎月開いています。', current = '', noindex = false, lang = 'ja', immersive = false, fixCta = true } = Astro.props;
-// ボタンは「LINE公式アカウントに登録する」（予約はLINE登録後のフォームで行うため、Hisato 2026-12-26 01:36）
+// ボタンは「LINEお友だち追加」（予約はLINE登録後のフォームで行うため、Hisato 2026-12-26 01:37）
 // fixCta：スマホの画面下に固定する予約ボタン。トップはNeutuftの紹介ページなので出さない（Hisato 2026-12-23）
 // immersive：トップページ用。最初はヘッダーを隠し、スクロールしてから出す（Hisato 2026-12-23）
 const fullTitle = title ? `${title}｜Neutuft（ノイタフト）` : 'Neutuft（ノイタフト）｜文京区のタフティングワークショップ';
@@ -54,7 +54,7 @@ const v = Date.now().toString(36);
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();</script>}
-  {lang === 'ja' && fixCta && <div class="nt-fixcta"><a class="nt-btn nt-btn-primary" href={line} target="_blank" rel="noopener">LINE公式アカウントに登録する</a></div>}
+  {lang === 'ja' && fixCta && <div class="nt-fixcta"><a class="nt-btn nt-btn-primary" href={line} target="_blank" rel="noopener">LINEお友だち追加</a></div>}
 <script is:inline>/* スクロールで各ブロックをぼかしから表示（Hisato 2026-12-23）。最初から画面内にあるものと、動きを減らす設定ではそのまま表示 */
 (function () {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
