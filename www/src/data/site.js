@@ -10,12 +10,13 @@ export const pages = [
 ];
 // グローバルナビ：guide と tufting は外し、フッターの規約系リンクと並べる（Hisato 2026-12-25 21:16）
 export const nav = [pages[0], pages[3], pages[4]];
+// 英語のページ（/en）は一旦削除（Hisato 2026-12-25 21:19）。戻すときは git の履歴から en.astro を戻し、ヘッダーとフッターにリンクを足す
 export const lang = { label: 'English', href: '/en' };
 
 export const footer = {
   columns: [
     [pages[0], pages[3]],
-    [pages[4], { label: 'English', href: '/en' }],
+    [pages[4]],
   ],
   // SNS: shown as icons in their own area (Hisato 2026-12-15).
   sns: [

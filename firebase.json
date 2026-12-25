@@ -62,8 +62,13 @@
         },
         {
           "source": "/forvisitors",
-          "destination": "/en",
-          "type": 301
+          "destination": "/",
+          "type": 302
+        },
+        {
+          "source": "/en",
+          "destination": "/",
+          "type": 302
         },
         {
           "source": "/tradelaw",

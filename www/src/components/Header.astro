@@ -5,13 +5,13 @@ import SnsIcons from './SnsIcons.astro';
 import Logo from './Logo.astro';
 const { current = '', pageLang = 'ja' } = Astro.props;
 const isCur = (href) => current === href || current.startsWith(href + '/');
+// 英語のページは一旦削除したので English のリンクは出さない（Hisato 2026-12-25 21:19）
 ---
 <header class="nt-sitehead" data-module="G-01"><div class="nt-wrap">
   <Logo />
   <nav aria-label="メイン">
     <ul class="nt-nav">
       {nav.map((item) => <li><a href={item.href} aria-current={isCur(item.href) ? 'page' : undefined}>{item.label}</a></li>)}
-      <li><a class="nt-lang" href={lang.href} lang="en">{lang.label}</a></li>
     </ul>
   </nav>
   {pageLang === 'ja' && <a class="nt-btn nt-btn-primary nt-sitehead-cta" href={line} target="_blank" rel="noopener">Book on LINE</a>}
@@ -26,7 +26,6 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
     <ul class="nt-sitemenu-list">
       <li><a href="/">home</a></li>
       {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      <li><a href={lang.href} lang="en">{lang.label}</a></li>
     </ul>
     <SnsIcons />
   </nav>
