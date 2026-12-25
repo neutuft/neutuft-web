@@ -1029,7 +1029,8 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-guidebox .nt-link::after { display: inline-block; transition: transform 300ms var(--ease-out, ease-out); }
 .nt-guidebox:hover img, .nt-guidebox:focus-visible img { transform: scale(1.05); }
 .nt-guidebox:hover .nt-link::after, .nt-guidebox:focus-visible .nt-link::after { transform: translateX(6px); }
-.nt-guidebox:hover .nt-guidebox-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+/* タイトルの下線はなし。カード全体のホバーで矢印が動き、リンクの文字色も変わる（Hisato 2026-12-26 01:11） */
+.nt-guidebox:hover .nt-link, .nt-guidebox:focus-visible .nt-link { color: var(--accent-ink); }
 @media (min-width: 960px) {
   .nt-guidebox { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
   .nt-guidebox-body { grid-column: 1 / span 7; grid-row: 1; }
