@@ -1256,3 +1256,19 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
   .is-immersive .nt-onecol > *,
   .is-immersive .nt-wsdock > * { animation-delay: 800ms; }
 }
+
+/* 下層ページも開いたときに同じ演出、ページを移るときは逆にもやの中へ消える（Hisato 2026-12-26 07:18） */
+@keyframes nt-mist-out {
+  from { opacity: 1; filter: none; }
+  to   { opacity: 0; filter: blur(24px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.is-immersive) main > * > * { animation: nt-mist-in 1400ms var(--ease-out) both; }
+  body:not(.is-immersive) main > * > :nth-child(2) { animation-delay: 150ms; }
+  body:not(.is-immersive) main > * > :nth-child(3) { animation-delay: 300ms; }
+  body:not(.is-immersive) main > * > :nth-child(n+4) { animation-delay: 450ms; }
+  body.is-leaving main > :not(.nt-onecol),
+  body.is-leaving main > * > *,
+  body.is-leaving .nt-wsdock > * { animation: nt-mist-out 450ms var(--ease-in) both; }
+  body.is-immersive.is-leaving main > .nt-onecol > .nt-wsdock { animation: none; }
+}

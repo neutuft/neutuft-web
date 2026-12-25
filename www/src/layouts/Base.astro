@@ -68,6 +68,23 @@ const v = Date.now().toString(36);
     el.classList.add('nt-reveal'); io.observe(el);
   });
 })();</script>
+<script is:inline>/* ほかのページへ移るときは、内容をもやの中へ消してから移る（Hisato 2026-12-26 07:18）。動きを減らす設定、新しいタブ、外部サイト、同じページ内のリンクではそのまま */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var b = document.body;
+  addEventListener('pageshow', function () { b.classList.remove('is-leaving'); });
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin) return;
+    if (u.pathname === location.pathname && u.search === location.search) return;
+    e.preventDefault();
+    b.classList.add('is-leaving');
+    setTimeout(function () { location.href = u.href; }, 420);
+  });
+})();</script>
 <script is:inline>/* ページ内リンク：一定時間（約0.7秒）でなめらかにスクロール。動きを減らす設定では即時 */
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
