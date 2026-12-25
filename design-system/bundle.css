@@ -1221,5 +1221,6 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 }
 
 /* 記事本文の Paper テーマの帯（Hisato 2026-12-26 06:49） */
-.nt-paperband.nt-article-body { margin-top: 0; padding: var(--space-8) 0 var(--space-9); }
-.nt-article-body > .nt-wrap > :first-child { margin-top: 0; padding-top: 0; }
+.nt-article-body { background: var(--surface); color: var(--ink); color-scheme: light; padding: var(--space-8) var(--space-7) var(--space-9); }
+.nt-article-body > :first-child { margin-top: 0; padding-top: 0; }
+@media (max-width: 959px) { .nt-article-body { margin-inline: calc(-1 * var(--page-margin)); padding: var(--space-6) var(--page-margin) var(--space-8); } }
