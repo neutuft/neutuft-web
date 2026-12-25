@@ -31,6 +31,8 @@ export const footer = {
     { label: '自宅ではじめるホームタフティング入門', href: '/tufting' },
     { label: '特定商取引法に基づく表示', href: '/legal/tradelaw' },
     { label: 'サイトポリシー', href: '/legal/sitepolicy' },
+    // サイトマップ（Hisato 2026-12-26 02:09）
+    { label: 'サイトマップ', href: '/sitemap' },
   ],
   related: [
     { label: 'Neutuft 事業案内', href: 'https://biz.neutuft.jp/' },
