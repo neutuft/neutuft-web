@@ -4,9 +4,8 @@ import PageTitle from '../components/PageTitle.astro';
 import Section from '../components/Section.astro';
 import TuftingWorkshop from '../components/TuftingWorkshop.astro';
 import TuftingArticles from '../components/TuftingArticles.astro';
-import { magazine, notes } from '../data/tufting.js';
+import { magazine } from '../data/tufting.js';
 // 「タフティングとは」のトップ：下層の記事と note への振り分けが役割。技法の説明は /tufting/basics に書く
-const noteList = [notes.about, notes.tools, notes.frame, notes.yarn, notes.other, notes.gun, notes.loop];
 ---
 <Base
   title="自宅ではじめるホームタフティング入門｜タフティングのやり方・必要な道具と材料・毛糸の選び方"
@@ -26,13 +25,18 @@ const noteList = [notes.about, notes.tools, notes.frame, notes.yarn, notes.other
     <Section label="記事" word="articles" id="articles">
       <TuftingArticles />
     </Section>
-    <Section label="note で読む" word="note">
-      <p>記事の元になった note のマガジン「{magazine.title}」です。写真つきの手順や、試した商品の感想などを読めます。</p>
-      <ul class="nt-linklist" data-module="C-08">
-        <li><a class="nt-link" data-module="P-02" href={magazine.href} target="_blank" rel="noopener">マガジン「{magazine.title}」</a></li>
-        {noteList.map((i) => <li><a class="nt-link" data-module="P-02" href={i.href} target="_blank" rel="noopener">{i.title}</a></li>)}
-      </ul>
-    </Section>
+    <!-- note は見出しを立てず、誘導の枠（Raised）でマガジンのトップにだけ案内する（Hisato 2026-12-26 02:08） -->
+    <section class="nt-parent" aria-label="note のマガジン" id="note">
+      <a class="nt-guidebox" href={magazine.href} target="_blank" rel="noopener">
+        <span class="nt-guidebox-media"><img src="/images/tufting/hometuft-kv.webp" alt="" width="646" height="338" loading="lazy" decoding="async" /></span>
+        <div class="nt-guidebox-body">
+          <p class="nt-guidebox-label">note で読む</p>
+          <p class="nt-guidebox-title">{magazine.title}</p>
+          <p>記事の元になった note のマガジンです。写真つきの手順や、試した商品の感想などを読めます。</p>
+          <span class="nt-link is-external" data-module="P-02">note で読む</span>
+        </div>
+      </a>
+    </section>
     <TuftingWorkshop />
   </div>
 </Base>
