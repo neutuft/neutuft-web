@@ -8,6 +8,7 @@ import { line } from '../data/site.js';
 // variant：'list'（日程があるとき）か 'empty'（日程がないとき）を指定すると、その見え方だけを出す。テスト環境の見本を2つ並べるのに使う（Hisato 2026-12-25）
 // label：見出しの文言。トップ右下の枠は「開催日程」（Hisato 2026-12-25）
 // short：日付を「1.12 sun」の形で出す。label を空にすると見出しを出さない（Hisato 2026-12-25）
+// short のとき（トップ右下の案内）は、日程がないときの文も英語にする（Hisato 2026-12-25「全部英語にする」）
 const { showLine = true, dateOnly = false, variant, label = '次回の開催', short = false } = Astro.props;
 // dateOnly のときは、同じ日に2つの回（昼と夜など）があっても日付は1回だけ出す
 const base = dateOnly ? sessions.filter((s, i) => sessions.findIndex((t) => t.date === s.date) === i) : sessions;
@@ -24,7 +25,7 @@ const preview = isSample && !variant;
       ))}
     </ul>
   ) : (
-    <Fragment><p class="nt-next-empty">現在受け付け期間外です。<span class="nt-next-sub">2名以上のご参加で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</span></p>{showLine && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul>}</Fragment>
+    <Fragment>{short ? <p class="nt-next-empty">No sessions open now.<span class="nt-next-sub">Groups of 2 or more can request a date via LINE.</span></p> : <p class="nt-next-empty">現在受け付け期間外です。<span class="nt-next-sub">2名以上のご参加で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</span></p>}{showLine && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul>}</Fragment>
   )}
   {preview && <Fragment><p class="nt-next-label">日程がないときの表示<span class="nt-chip is-muted">テスト環境だけの見本</span></p><p class="nt-next-empty">現在受け付け期間外です。<span class="nt-next-sub">2名以上のご参加で、開催日のリクエストができます。LINE公式アカウントまでご連絡ください。</span></p>{showLine && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={line} target="_blank" rel="noopener">LINE公式アカウント</a></li></ul>}</Fragment>}
 </div>
