@@ -9,8 +9,9 @@ import { line, lineId } from '../data/site.js';
 ---
 <Base title="参加案内｜タフティングワークショップ" current="/guide" description="Neutuftのタフティングワークショップに参加する前に確かめていただきたいこと（ご注意、よくあるご質問、キャンセル規定、会場とアクセス）をまとめています。">
   <div class="nt-wrap">
-    <PageTitle title="参加案内" en="guide" />
-    <Section label="ご注意" word="notes" id="notes">
+    <!-- guide のページは見出しを日本語に戻す（Hisato 2026-12-25 21:21） -->
+    <PageTitle title="参加案内" />
+    <Section label="ご注意" id="notes">
       <ul>
         <li>電動工具と刃物を使います。ワークショップ中の事故やけがについては、責任を負いかねます。</li>
         <li>進み方には個人差があり、終わる時間が前後することがあります。</li>
@@ -20,7 +21,7 @@ import { line, lineId } from '../data/site.js';
       </ul>
       <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/workshop">ワークショップの内容</a></li><li><a class="nt-link" data-module="P-02" href="/workshop#price">料金</a></li><li><a class="nt-link" data-module="P-02" href="/workshop#apply">申し込み方法</a></li></ul>
     </Section>
-    <Section label="よくあるご質問" word="faq" id="faq">
+    <Section label="よくあるご質問" id="faq">
       <div class="nt-accordion" data-module="C-10">
         <details><summary>どんな服装で行けばいいですか？</summary><div class="nt-a">汚れてもよく、動きやすい服装・髪型でお越しください。制作中の衣服の破損や汚れについては、責任を負いかねます。</div></details>
         <details><summary>ほかの人も会場にいますか？</summary><div class="nt-a">会場はシェアスペースのため、ワークショップの参加者以外の方が作業していることがあります。</div></details>
@@ -30,7 +31,7 @@ import { line, lineId } from '../data/site.js';
         <details><summary>ワークショップが中止になることはありますか？</summary><div class="nt-a">天災などやむを得ない理由で中止することがあります。返金や日程の振替は、その都度ご相談します。</div></details>
       </div>
     </Section>
-    <Section label="キャンセル規定" word="cancellation" id="cancellation">
+    <Section label="キャンセル規定" id="cancellation">
       <p class="nt-spec-cap">キャンセル料（予約料金に対する割合）</p>
 <dl class="nt-spec is-justify" data-module="C-09">
           <dt>7日前まで</dt><dd>無料</dd>
@@ -46,11 +47,11 @@ import { line, lineId } from '../data/site.js';
         <li>主催者の都合で中止する場合は、全額を返金します。</li>
       </ul>
     </Section>
-    <Section label="会場・アクセス" word="access" id="access">
+    <Section label="会場・アクセス" id="access">
       <Venue />
     </Section>
     <section class="nt-parent nt-cta" data-module="C-01">
-      <div class="nt-parent-head" id="reserve"><h2>reservation<span class="nt-vh">予約</span></h2></div>
+      <div class="nt-parent-head" id="reserve"><h2>予約</h2></div>
       <div class="nt-parent-body">
         <p class="nt-cta-title" data-module="C-24">日程の確認と予約は、LINE公式アカウントで受け付けています。</p>
         <a class="nt-btn nt-btn-primary" data-module="P-01" href={line} target="_blank" rel="noopener">LINEで予約する</a>
