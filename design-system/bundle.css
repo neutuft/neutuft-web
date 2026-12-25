@@ -1106,3 +1106,4 @@ a.nt-wsbox-inner { display: block; color: inherit; text-decoration: none; }
 .nt-wsdock a.nt-wsbox-inner { position: relative; }
 .nt-wsdock a.nt-wsbox-inner > .nt-link.is-icon { position: absolute; right: 16px; bottom: 14px; }
 .nt-wsdock a.nt-wsbox-inner:hover > .nt-link.is-icon::after { translate: 4px 0; }
+.nt-wsdock a.nt-wsbox-inner { padding-right: 48px; }
