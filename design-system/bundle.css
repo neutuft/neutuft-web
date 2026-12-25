@@ -1192,3 +1192,6 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
   .nt-fv-sub { margin-top: 8px; }
   .nt-fv-sub p { font-size: 13px; line-height: 1.7; }
 }
+/* KVのキャッチコピーは半分くらいの大きさに（Hisato 2026-12-26 06:00） */
+.nt-fv-text.is-layer h1 { font-size: 24px; }
+@media (max-width: 959px) { .nt-fv-text.is-layer h1 { font-size: 16px; } .nt-fv { --fv-under: 236px; } }
