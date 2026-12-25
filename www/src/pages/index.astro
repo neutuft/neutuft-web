@@ -13,6 +13,8 @@ const news = (await getNews()).slice(0, 5);
   <div class="nt-fv">
     <!-- 1画面目は写真1枚とキャッチコピーだけ。ラベルとサイト名は置かない（Hisato 2026-12-25、vuild.co.jp を参考に） -->
     <div class="nt-fv-text is-overlay">
+      <!-- KVにロゴを入れる（Hisato 2026-12-25） -->
+      <p class="nt-fv-logo"><img src="/ds/logos/neutuft-symbol-white.svg" alt="" width="48" height="48"><span>Neutuft</span></p>
       <h1>“つくってみる”からはじめよう。</h1>
     </div>
     <BlurMV />
@@ -26,14 +28,13 @@ const news = (await getNews()).slice(0, 5);
     {(isSample ? [{ v: 'list', note: '日程があるとき' }, { v: 'empty', note: '日程がないとき' }] : [{ v: undefined, note: '' }]).map((w, i) => (
     <section class="nt-wsbox" id={i === 0 ? 'workshop' : undefined}>
       {w.note && <p class="nt-wsbox-sample"><span class="nt-chip is-muted">テスト環境だけの見本</span>{w.note}</p>}
-      <div class="nt-wsbox-inner">
+      <!-- ワークショップ名・「開催日程」・詳細リンクの文字は外し、見出しは workshop information、日付は「1.12 sun」の形。枠全体を /workshop へのリンクにする（Hisato 2026-12-25） -->
+      <a class="nt-wsbox-inner" href="/workshop" aria-label="ワークショップの詳細">
         <div class="nt-wsbox-head">
-          
-          <h2>絨毯づくりの技法で座布団をつくるワークショップ</h2>
+          <h2>workshop information</h2>
         </div>
-        <NextSession showLine={false} dateOnly variant={w.v} label="開催日程" />
-        <ul class="nt-linklist nt-wsbox-more" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/workshop">ワークショップの詳細を見る</a></li></ul>
-      </div>
+        <NextSession showLine={false} dateOnly short variant={w.v} label="" />
+      </a>
     </section>
     ))}
     </div>

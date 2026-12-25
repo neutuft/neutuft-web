@@ -60,6 +60,12 @@ export const sessions = isSample ? sample : upcoming;
 export const accepting = sessions.length > 0;
 
 const wd = ['日', '月', '火', '水', '木', '金', '土'];
+// トップ右下の案内用：「1.12 sun」の形（Hisato 2026-12-25）
+const wdEn = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+export function fmtShort(date) {
+  const [y, m, d] = date.split('-').map(Number);
+  return `${m}.${d} ${wdEn[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}`;
+}
 export function fmtSession(date) {
   const [y, m, d] = date.split('-').map(Number);
   return `${m}月${d}日（${wd[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}）`;

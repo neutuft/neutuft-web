@@ -1,13 +1,14 @@
 ---
 // 次回の開催日（H-01 の中に置く）。日程は申込のGoogleフォームの選択肢から読む（lib/schedule.js）。
-import { sessions, isSample, fmtSession } from '../lib/schedule.js';
+import { sessions, isSample, fmtSession, fmtShort } from '../lib/schedule.js';
 import { line } from '../data/site.js';
 // showLine：日程がないときにLINE公式へのリンクを出すか。トップの枠では出さない（Hisato 2026-12-23）
 // 受付状況（受付中・満席など）は表示しない（Hisato 2026-12-25）。
 // dateOnly：日付だけを出し、時間は出さない。トップの枠で使う（Hisato 2026-12-23）
 // variant：'list'（日程があるとき）か 'empty'（日程がないとき）を指定すると、その見え方だけを出す。テスト環境の見本を2つ並べるのに使う（Hisato 2026-12-25）
 // label：見出しの文言。トップ右下の枠は「開催日程」（Hisato 2026-12-25）
-const { showLine = true, dateOnly = false, variant, label = '次回の開催' } = Astro.props;
+// short：日付を「1.12 sun」の形で出す。label を空にすると見出しを出さない（Hisato 2026-12-25）
+const { showLine = true, dateOnly = false, variant, label = '次回の開催', short = false } = Astro.props;
 // dateOnly のときは、同じ日に2つの回（昼と夜など）があっても日付は1回だけ出す
 const base = dateOnly ? sessions.filter((s, i) => sessions.findIndex((t) => t.date === s.date) === i) : sessions;
 const shown = variant === 'empty' ? [] : base;
@@ -15,11 +16,11 @@ const preview = isSample && !variant;
 // 日程がないとき：「現在受け付け期間外です。」と、2名以上なら開催日をリクエストできることを出し、LINE公式へ誘導する（Hisato 2026-12-23）
 ---
 <div class="nt-next">
-  <p class="nt-next-label">{label}{preview && <span class="nt-chip is-muted">テスト環境だけの見本</span>}</p>
+  {(label || preview) && <p class="nt-next-label">{label}{preview && <span class="nt-chip is-muted">テスト環境だけの見本</span>}</p>}
   {shown.length > 0 ? (
     <ul class="nt-next-list">
       {shown.slice(0, 3).map((s) => (
-        <li><time datetime={s.date}>{fmtSession(s.date)}</time>{!dateOnly && <Fragment><span class="nt-next-time">{s.time}</span></Fragment>}</li>
+        <li><time datetime={s.date}>{short ? fmtShort(s.date) : fmtSession(s.date)}</time>{!dateOnly && <Fragment><span class="nt-next-time">{s.time}</span></Fragment>}</li>
       ))}
     </ul>
   ) : (
