@@ -1,7 +1,7 @@
 // sitemap.xml：公開ページとおしらせ詳細（/preview と 404 は除く）
 import { getNews } from '../lib/cms.js';
 const SITE = 'https://www.neutuft.jp';
-const pages = ['/', '/workshop', '/guide', '/tufting', '/tufting/basics', '/tufting/tools', '/tufting/yarn', '/tufting/frame', '/tufting/gun', '/news', '/en', '/legal/tradelaw', '/legal/sitepolicy'];
+const pages = ['/', '/workshop', '/guide', '/tufting', '/tufting/basics', '/tufting/tools', '/tufting/yarn', '/tufting/frame', '/tufting/gun', '/news', '/about', '/en', '/legal/tradelaw', '/legal/sitepolicy'];
 export async function GET() {
   const news = await getNews();
   const urls = [...pages.map((p) => ({ loc: SITE + p })), ...news.map((n) => ({ loc: `${SITE}/news/${n.id}`, lastmod: (n.updatedAt || n.publishedAt || '').slice(0, 10) }))];

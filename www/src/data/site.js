@@ -5,13 +5,14 @@ export const nav = [
   { label: 'guide', href: '/guide' },
   { label: 'tufting', href: '/tufting' },
   { label: 'news', href: '/news' },
+  { label: 'about', href: '/about' },
 ];
 export const lang = { label: 'English', href: '/en' };
 
 export const footer = {
   columns: [
     [nav[0], nav[1]],
-    [nav[2], nav[3], { label: 'English', href: '/en' }],
+    [nav[2], nav[3], nav[4], { label: 'English', href: '/en' }],
   ],
   // SNS: shown as icons in their own area (Hisato 2026-12-15).
   sns: [
