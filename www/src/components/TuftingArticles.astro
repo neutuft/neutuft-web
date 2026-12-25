@@ -1,10 +1,10 @@
 ---
-// 「タフティングとは」の記事一覧（C-11 カード 1カラム）。current の記事は除く。
+// 「タフティングとは」の記事一覧（C-11 カード 3カラム、Hisato 2026-12-26 01:14）。current の記事は除く。
 import { articles } from '../data/tufting.js';
 const { current } = Astro.props;
 const list = articles.filter((a) => a.slug !== current);
 ---
-<ul class="nt-cards is-1" data-module="C-11">
+<ul class="nt-cards is-3" data-module="C-11">
   {list.map((a) => (
     <li><a class="nt-card" href={`/tufting/${a.slug}`}>
       <img data-module="P-04" src={`/images/tufting/${a.img}.webp`} alt="" width="1200" height="795" loading="lazy">

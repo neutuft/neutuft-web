@@ -16,17 +16,21 @@ const noteList = [notes.about, notes.tools, notes.frame, notes.yarn, notes.other
   <div class="nt-wrap">
     <!-- ナビでは「タフティングとは」、ページ自体の名前は「自宅ではじめるホームタフティング入門」（Hisato 2026-12-25） -->
     <PageTitle title="自宅ではじめるホームタフティング入門" en="what is tufting" />
-    <Section n="01" label="記事" word="articles" id="articles">
-      <p>タフティングは、布に毛糸を打ち込んでラグやマットをつくる技法です。技法の特徴から、道具・材料の選び方、フレームのつくり方まで、自宅でタフティングを始めるための情報を記事にまとめています。</p>
+    <!-- 冒頭にマガジン自体の概要を置く（Hisato 2026-12-26 01:14）。文は既存の情報（活動実績の 2021.6、note マガジン、記事5本）から -->
+    <Section n="01" label="このマガジンについて" word="about this magazine" id="about">
+      <p>「自宅ではじめるホームタフティング入門」は、自宅やアトリエでタフティングを始めたい人に向けた記事のシリーズです。東京・文京区でタフティングワークショップを開くNeutuftの土屋恒人が書いています。</p>
+      <p>2021年6月に note のマガジンとして掲載を始め、その内容をこのサイトの記事にまとめ直しました。タフティングは、布に毛糸を打ち込んでラグやマットをつくる技法です。技法の特徴から、道具と材料、毛糸の選び方、フレームのつくり方、タフティングガンの仕組みまでを扱っています。</p>
+    </Section>
+    <Section n="02" label="記事" word="articles" id="articles">
       <TuftingArticles />
     </Section>
-    <Section n="02" label="note で読む" word="note">
+    <Section n="03" label="note で読む" word="note">
       <p>記事の元になった note のマガジン「{magazine.title}」です。写真つきの手順や、試した商品の感想などを読めます。</p>
       <ul class="nt-linklist" data-module="C-08">
         <li><a class="nt-link" data-module="P-02" href={magazine.href} target="_blank" rel="noopener">マガジン「{magazine.title}」</a></li>
         {noteList.map((i) => <li><a class="nt-link" data-module="P-02" href={i.href} target="_blank" rel="noopener">{i.title}</a></li>)}
       </ul>
     </Section>
-    <TuftingWorkshop n="03" />
+    <TuftingWorkshop n="04" />
   </div>
 </Base>
