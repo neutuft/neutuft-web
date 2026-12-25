@@ -40,7 +40,7 @@ const v = Date.now().toString(36);
   <slot name="head" />
 </head>
 <body class:list={[{ 'is-immersive': immersive }]}>
-  {staging && <div style="background:#c0392b;color:#fff;font-family:var(--font-sans);font-size:12px;text-align:center;padding:4px">テスト環境　公開前の確認用です</div>}
+  {/* テスト環境の赤帯は削除。テスト環境かどうかはドメインで判断する（Hisato 2026-12-26 05:52） */}
   <Announce />
   <Header current={current} pageLang={lang} />
   <main>
