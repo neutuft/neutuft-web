@@ -556,7 +556,7 @@ def render(reg, samples, comps, tokens):
     out.append(f'<div class="dg-text">{md(sec["アイコン"])}</div>')
 
     out.append(h3("layout", "レイアウト"))
-    grid_md = "\n".join(l for l in sec["段組と形"].splitlines() if any(k in l for k in ("12列", "セクションは")))
+    grid_md = "\n".join(l for l in sec["段組と形"].splitlines() if any(k in l for k in ("12列", "セクションは", "左3列を空けず", "ページID", "連番", "カードは")))
     out.append(f'<div class="dg-text">{md(grid_md)}</div>')
     rows = "".join(f'<tr><td><code>--{esc(t["name"])}</code></td><td>{esc(t["value"])}</td><td>{esc(t.get("usage", ""))}</td></tr>'
                    for k in ("layout", "breakpoint") for t in tokens[k]["tokens"])
@@ -571,7 +571,7 @@ def render(reg, samples, comps, tokens):
                '<li>部品は P-02 テキストリンクを用います。</li></ul></div>')
 
     out.append(h3("spacing", "余白"))
-    sp_md = "\n".join(l for l in sec["段組と形"].splitlines() if "余白は" in l)
+    sp_md = "\n".join(l for l in sec["段組と形"].splitlines() if "余白は" in l and "カードは" not in l)
     out.append(f'<div class="dg-text">{md(sp_md)}</div>')
     out.append('<ul class="sps">' + "".join(
         f'<li class="sp"><span><span class="sp-bar" style="width:{t["value"]}"></span></span><b>--{esc(t["name"])}</b><span>{t["value"]}</span><span>{esc(t.get("usage", ""))}</span></li>'
