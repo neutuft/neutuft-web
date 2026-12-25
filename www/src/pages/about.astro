@@ -13,7 +13,11 @@ const description = '文京区のタフティングワークショップ Neutuft
   <div class="nt-wrap is-numbered">
     <PageTitle title="Neutuftについて" en="about" desc={description} />
     <Section label="Neutuftについて" word="about" id="about">
-        <p>「つくってみる」から始まるものづくりの場をつくること。そして、その場づくりから、運営する自分自身も生きていくための学びを得ること。このふたつを目標に活動しています。</p>
+        <!-- 冒頭の文と写真を2カラムで並べる（Hisato 2026-12-26 06:24、rugdesign_09.png） -->
+        <div class="nt-cols is-6-6" data-module="L-04">
+          <p>「つくってみる」から始まるものづくりの場をつくること。そして、その場づくりから、運営する自分自身も生きていくための学びを得ること。このふたつを目標に活動しています。</p>
+          <figure class="nt-figure" data-module="P-04"><img src="/images/about-rugdesign-09.webp" alt="Neutuftのロゴの図形をタフティングでつくった、スツール用の丸い座布団" width="1600" height="994" loading="lazy" decoding="async" /></figure>
+        </div>
         <ul class="nt-features is-3" data-module="C-12">
           <li><h3>デザインの視点で、場をつくる</h3><p>内容や価格の企画から、告知物、ウェブサイト、当日の講師まで、一人で一貫して手がけます。デザインの仕事で培った感覚で、体験の全体を組み立てています。</p></li>
           <li><h3>道具から、自分でつくる</h3><p>図案と色を選べるデザインシミュレーターを自作しました。準備や案内の手間を減らした分を、当日の制作にあてています。</p></li>
