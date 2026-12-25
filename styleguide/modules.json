@@ -226,11 +226,6 @@
       "use": [
         {
           "site": "www",
-          "page": "index.html",
-          "sel": "[data-module=\"H-01\"]"
-        },
-        {
-          "site": "www",
           "page": "workshop.html",
           "sel": "[data-module=\"H-01\"]"
         }
@@ -318,7 +313,7 @@
       "use": [
         {
           "site": "www",
-          "page": "index.html",
+          "page": "tufting/tools.html",
           "sel": "[data-module=\"C-02\"]"
         },
         {
@@ -337,12 +332,6 @@
       "name": "本文",
       "note": "標準の本文。",
       "use": [
-        {
-          "site": "www",
-          "page": "index.html",
-          "sel": "[data-module=\"C-03\"]",
-          "nth": 0
-        },
         {
           "site": "works",
           "page": "index.html",
@@ -433,11 +422,6 @@
           "page": "workshop.html",
           "sel": "dl.nt-spec",
           "nth": 0
-        },
-        {
-          "site": "www",
-          "page": "index.html",
-          "sel": "#news ~ .nt-parent-body"
         }
       ],
       "ds": [
@@ -452,7 +436,7 @@
       "use": [
         {
           "site": "www",
-          "page": "workshop.html",
+          "page": "guide.html",
           "sel": ".nt-accordion"
         }
       ],
@@ -665,7 +649,7 @@
       "use": [
         {
           "site": "www",
-          "page": "workshop.html",
+          "page": "guide.html",
           "sel": "[data-module=\"C-27\"]",
           "noshot": true
         }
@@ -673,6 +657,20 @@
       "ds": [
         "Embed"
       ],
+      "group": "content"
+    },
+    {
+      "id": "C-30",
+      "name": "タイムライン",
+      "note": "縦の線と点で年を追う沿革。ol.nt-timeline に li（time と p）を並べる。2026-12-25 www の about で新設。",
+      "use": [
+        {
+          "site": "www",
+          "page": "about.html",
+          "sel": "[data-module=\"C-30\"]"
+        }
+      ],
+      "ds": [],
       "group": "content"
     },
     {
@@ -721,7 +719,7 @@
       "use": [
         {
           "site": "www",
-          "page": "index.html",
+          "page": "workshop.html",
           "sel": "ul.nt-chips"
         },
         {
@@ -793,13 +791,7 @@
       "id": "P-08",
       "name": "言語切替",
       "note": "日本語ページと英語ページの切り替えリンク。",
-      "use": [
-        {
-          "site": "www",
-          "page": "index.html",
-          "sel": "a.nt-lang"
-        }
-      ],
+      "use": [],
       "ds": [
         "LanguageSwitch"
       ],

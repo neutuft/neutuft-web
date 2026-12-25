@@ -160,7 +160,8 @@ def build_from_site(mid, u):
     soup = load(u["site"], u["page"])
     found = soup.select(u["sel"])
     if not found:
-        raise SystemExit(f"{mid} {u['site']}: {u['sel']} が見つからない")
+        print(f"[skip] {mid} {u['site']} {u['page']}: {u['sel']} が見つからない")
+        return None
     el = found[u.get("nth", 0)]
     el["data-sg-target"] = ""
     frag = wrap_chain(el)
@@ -244,10 +245,13 @@ def main():
                     continue
                 frag = t.decode_contents()
                 mobile = t.has_attr("data-mobile")
-                html_attrs = {"lang": "ja", "data-theme": "paper"}
+                html_attrs = {"lang": "ja", "data-theme": "neutral"}  # store のライトモードは Neutral（2026-12-20）
                 body_attrs = {"id": t.get("data-body-id", "shopTopPage"), "class": "shop"}
             else:
-                frag, html_attrs, body_attrs = build_from_site(mid, u)
+                r = build_from_site(mid, u)
+                if r is None:
+                    continue
+                frag, html_attrs, body_attrs = r
             sid = f"{mid}-{site}"
             fn = f"{sid}.html"
             (OUT / "sg" / fn).write_text(sample_page(sid, site, frag, html_attrs, body_attrs, mobile), encoding="utf-8")

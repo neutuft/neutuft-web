@@ -91,3 +91,29 @@ body.shop h2, body.shop h3 { font-weight: 500; }
 #shopDetailPage #slideImgPager { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; }
 #shopDetailPage #slideImgPager .smallImgBox { aspect-ratio: 1 / 1; overflow: hidden; background: var(--surface-sunken); }
 #shopDetailPage #slideImgPager img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ===== 2026-12-26 案：www.neutuft.jp のリニューアルを store に反映する（BASE のテーマ CSS の末尾に貼る分。まだ本番には入れていない） ===== */
+/* 1. フッター：www と同じ並び（サイト内 → サイト外）、サイト内のリンクは横1列。HTML の書き換えとセット */
+.pp-footer .nt-sns { margin-top: var(--space-3); }
+.pp-footer .nt-foot-site .nt-foot-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.pp-footer.nt-sitefoot .nt-foot-bottom { grid-column: 4 / span 9; display: flex; justify-content: flex-end; padding-top: var(--space-4); border-top: var(--border-hairline) solid var(--line-soft); margin-top: var(--space-5); }
+@media (max-width: 959px) { .pp-footer.nt-sitefoot .nt-foot-bottom { grid-column: 1 / -1; } }
+/* 2. 商品カード：www のカードと同じく上下の線で区切る（左右の線・余白なし） */
+.itemList .item { border-bottom: var(--border-hairline) solid var(--line-soft); padding-bottom: var(--space-3); }
+/* 3. 開いたときの演出：ヘッダー・本文・フッターの中身がもやの中から現れる（www と同じキーフレーム。色収差は accent の緑と青緑）。動きを減らす設定では出さない */
+@keyframes nt-mist-in {
+  0%   { opacity: 0; filter: blur(28px) drop-shadow(-12px 0 0 rgba(116, 255, 119, 0.45)) drop-shadow(12px 0 0 rgba(0, 220, 200, 0.45)); transform: scale(1.015); }
+  35%  { opacity: 1; filter: blur(6px) drop-shadow(-7px 0 0 rgba(116, 255, 119, 0.4)) drop-shadow(7px 0 0 rgba(0, 220, 200, 0.4)); }
+  65%  { filter: blur(1px) drop-shadow(-3px 0 0 rgba(116, 255, 119, 0.3)) drop-shadow(3px 0 0 rgba(0, 220, 200, 0.3)); }
+  85%  { filter: blur(0px) drop-shadow(-1px 0 0 rgba(116, 255, 119, 0.2)) drop-shadow(1px 0 0 rgba(0, 220, 200, 0.2)); }
+  100% { opacity: 1; filter: none; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.shop .pp-header > .pp-wrap > *,
+  body.shop #mainContent > *,
+  body.shop .pp-wrap > .itemList > *,
+  body.shop .pp-footer > .pp-wrap > * { animation: nt-mist-in 1000ms var(--ease-out) both; }
+  body.shop #mainContent > :nth-child(2), body.shop .pp-wrap > .itemList > :nth-child(2) { animation-delay: 100ms; }
+  body.shop #mainContent > :nth-child(n+3), body.shop .pp-wrap > .itemList > :nth-child(n+3) { animation-delay: 200ms; }
+  body.shop .pp-footer > .pp-wrap > * { animation-delay: 300ms; }
+}
