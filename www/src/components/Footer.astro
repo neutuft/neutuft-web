@@ -15,6 +15,8 @@ const year = new Date().getFullYear();
         </ul>
       ))}
     </nav>
+    {/* 並びはサイト内→サイト外（Hisato 2026-12-26 06:46）。規約などのリンクを外部リンクより前に置く */}
+    <ul class="nt-foot-legal">{footer.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     <div class="nt-foot-ext">
       <p class="nt-foot-label">links</p>
       {footer.related.map((r) => (
@@ -23,7 +25,6 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="nt-foot-bottom">
-    <ul class="nt-foot-legal">{footer.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     <small>© {year} Neutuft</small>
   </div>
 </div></div></footer>

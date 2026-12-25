@@ -1206,3 +1206,7 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 /* ページIDはセクション見出しの「01 ／」と混同しない形：斜線なし、細い枠の小さなタグ（Hisato 2026-12-26） */
 .nt-pageid { display: inline-block; align-self: flex-start; width: auto; margin-bottom: calc(var(--space-4) * -1 + 12px); padding: 2px 7px; border: 1px solid var(--line); border-radius: 2px; font-size: 10px; line-height: 14px; letter-spacing: .08em; font-feature-settings: "tnum"; color: var(--ink-muted); }
 .nt-article-spec .is-title .nt-pageid { margin-bottom: 12px; }
+
+/* フッター：サイト内リンク→サイト外リンクの並び（Hisato 2026-12-26） */
+.nt-foot-map .nt-foot-legal { margin-top: calc(var(--space-4) - var(--space-7)); }
+.nt-sitefoot .nt-foot-bottom { justify-content: flex-end; }
