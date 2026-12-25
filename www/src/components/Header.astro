@@ -14,7 +14,7 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
       {nav.map((item) => <li><a href={item.href} aria-current={isCur(item.href) ? 'page' : undefined}>{item.label}</a></li>)}
     </ul>
   </nav>
-  {pageLang === 'ja' && <a class="nt-btn nt-btn-primary nt-sitehead-cta" href={line} target="_blank" rel="noopener">LINE</a>}
+  {pageLang === 'ja' && <a class="nt-btn nt-btn-primary nt-sitehead-cta" href={line} target="_blank" rel="noopener">LINE official account</a>}
   <SnsIcons />
 </div></header>
 <div class="nt-sitemenu" data-module="G-02">
