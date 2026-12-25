@@ -1120,3 +1120,7 @@ a.nt-wsbox-inner { display: block; color: inherit; text-decoration: none; }
   .nt-pagelinks li + li { border-left: 0; }
   .nt-pagelinks a { padding: 20px 4px; font-size: 18px; }
 }
+
+/* about・workshop・参加案内：h2 見出しに「01／」の連番（Hisato 2026-12-25） */
+.is-numbered { counter-reset: nt-h2; }
+.is-numbered .nt-parent-head h2::before { counter-increment: nt-h2; content: counter(nt-h2, decimal-leading-zero) "／"; margin-right: .4em; color: var(--ink-muted); font-weight: 400; }
