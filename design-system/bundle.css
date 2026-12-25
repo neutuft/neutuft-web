@@ -1110,7 +1110,7 @@ a.nt-wsbox-inner { display: block; color: inherit; text-decoration: none; }
 
 /* トップ：ニュースの上の下層ページへのリンク集（Hisato 2026-12-25） */
 .nt-pagelinks { margin: var(--space-8, 64px) 0 0; }
-.nt-pagelinks ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid currentColor; }
+.nt-pagelinks ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid currentColor; }
 .nt-pagelinks li { border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
 .nt-pagelinks li + li { border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
 .nt-pagelinks a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 28px 20px; color: inherit; text-decoration: none; font-size: 20px; letter-spacing: .04em; }
