@@ -1172,3 +1172,5 @@ a.nt-wsbox-inner { display: block; color: inherit; text-decoration: none; }
 .nt-cards.is-framed .nt-card:is(:hover, :focus-visible) img { transform: scale(1.05); }
 .nt-cards.is-framed .nt-card:is(:hover, :focus-visible) .nt-card-more { color: var(--accent-ink); }
 .nt-cards.is-framed .nt-card:is(:hover, :focus-visible) .nt-card-more::after { transform: translateX(4px); }
+/* スマホ下部の固定ボタンが右にはみ出していたので、幅に余白と枠線を含める（Hisato 2026-12-26 01:46） */
+.nt-fixcta, .nt-fixcta .nt-btn { box-sizing: border-box; }
