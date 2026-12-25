@@ -14,9 +14,9 @@ export const nav = [pages[0], pages[3], pages[4]];
 export const lang = { label: 'English', href: '/en' };
 
 export const footer = {
+  // グロナビのリンクは1つのブロックに同じ粒度で横1列に並べる（Hisato 2026-12-26 07:02）
   columns: [
-    [pages[0], pages[3]],
-    [pages[4]],
+    [pages[0], pages[3], pages[4]],
   ],
   // SNS: shown as icons in their own area (Hisato 2026-12-15).
   sns: [

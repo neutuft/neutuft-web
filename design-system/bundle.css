@@ -1229,3 +1229,8 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 /* 目次のエリアと本文のエリアの間をあける（Hisato 2026-12-26 06:55） */
 .nt-article-body.is-toc { padding-top: var(--space-6); padding-bottom: var(--space-6); }
 .nt-article-body + .nt-article-body { margin-top: var(--space-6); }
+
+/* フッターのグロナビは1ブロック・横1列（Hisato 2026-12-26 07:02） */
+.nt-foot-site { display: block; }
+@media (min-width: 640px) { .nt-foot-site { display: block; } }
+.nt-foot-site .nt-foot-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
