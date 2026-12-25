@@ -1078,3 +1078,9 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .nt-wsbox .nt-next-list { line-height: 1.5; }
 /* 右下の案内のワークショップ名は日付と同じ大きさ・字間にする（Hisato 2026-12-25） */
 .nt-wsdock .nt-wsbox h2 { font-size: 15px; line-height: 1.5; letter-spacing: .04em; }
+/* 右下の案内：上下の線をなくし、文字を一段階小さくする（Hisato 2026-12-25） */
+.nt-wsdock .nt-wsbox-inner { border-top: 0; border-bottom: 0; }
+.nt-wsdock .nt-wsbox h2, .nt-wsdock .nt-next-list time, .nt-wsdock .nt-next-list li:not(:last-child)::after { font-size: 14px; }
+.nt-wsdock .nt-wsbox-more .nt-link { font-size: 13px; }
+.nt-wsdock .nt-wsbox .nt-next .nt-next-label { font-size: 11px; }
+.nt-wsdock .nt-wsbox .nt-next .nt-next-empty { font-size: 12px; }
