@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja" data-theme="olive" style="color-scheme: dark" data-sg-id="H-06-www">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>H-06-www</title>
+<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=5af30bd0">
+<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=5da32ac5">
+<link rel="stylesheet" href="/design-assets/www/base.css">
+<style>
+html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
+.nt-hero.is-type,.pt-kv{min-height:560px!important}
+.nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
+dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
+.site-staging{display:none!important}
+.nt-wsdock{position:relative!important;inset:auto!important;right:auto!important;bottom:auto!important;margin:24px!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
+</style>
+</head>
+<body class="is-immersive">
+<div id="sg-root" class="" style="display:flow-root">
+<main><div class="nt-fv" data-module="H-06" data-sg-target=""><!-- 1画面目は写真1枚とキャッチコピーだけ。ラベルとサイト名は置かない（Hisato 2026-12-25、vuild.co.jp を参考に） --><!-- 写真は左だけ余白を空けて右へはみ出させ、角丸と右下の切り欠きでトリミング。コピーは写真の下端にまたがるように重ねる（Hisato 2026-12-26、参考画像2枚） --><div class="nt-fv-text is-layer"><!-- KVにロゴを入れる（Hisato 2026-12-25） --><!-- ロゴの上にラベル、コピーの下に説明文と about への導線を足す（Hisato 2026-12-26 05:56、boel の KV のように説明文は写真の下に置く） --><p class="nt-fv-eyebrow">文京区のタフティングワークショップ</p><p class="nt-fv-logo"><img alt="" height="48" src="/design-assets/ds/logos/neutuft-symbol-white.svg" width="48"/><span>Neutuft</span></p><h1>“つくってみる”からはじめよう。</h1><div class="nt-fv-sub"><p>“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p><a class="nt-link" data-module="P-02" href="/about">Neutuftについて</a></div></div><section aria-hidden="true" class="nt-mv nt-blur-mv"><img alt="" decoding="async" fetchpriority="high" height="1185" src="https://placehold.jp/e8e5dc/6b6d66/1920x1185.png" width="1920"/></section></div></main>
+</div>
+<script>
+(function(){
+  var id=document.documentElement.getAttribute('data-sg-id');
+  function h(){
+    var r=document.getElementById('sg-root'); if(!r) return;
+    var b=r.getBoundingClientRect(); var cs=getComputedStyle(r);
+    var v=Math.ceil(b.bottom+window.scrollY+parseFloat(cs.marginBottom||0));
+    parent.postMessage({sg:id,h:v},'*');
+  }
+  addEventListener('load',h); setTimeout(h,300); setTimeout(h,1500);
+  if(window.ResizeObserver) new ResizeObserver(h).observe(document.body);
+  document.addEventListener('click',function(e){var a=e.target.closest('a,button[type=submit]'); if(a) e.preventDefault();},true);
+  document.addEventListener('submit',function(e){e.preventDefault();},true);
+  var orig=null;
+  addEventListener('message',function(e){
+    var m=e.data&&e.data.sgMode; if(!m) return;
+    var els=[document.documentElement].concat([].slice.call(document.querySelectorAll('[data-theme]')));
+    if(!orig) orig=els.map(function(x){return x.getAttribute('data-theme');});
+    els.forEach(function(x,i){ if(m==='site'){ if(orig[i]===null) x.removeAttribute('data-theme'); else x.setAttribute('data-theme',orig[i]); } else x.setAttribute('data-theme',m); });
+    setTimeout(h,50);
+  });
+})();
+</script>
+</body>
+</html>

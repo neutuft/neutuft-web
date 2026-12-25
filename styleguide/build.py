@@ -41,6 +41,7 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+.nt-wsdock{position:relative!important;inset:auto!important;right:auto!important;bottom:auto!important;margin:24px!important}
 """
 
 REPORT = """<script>
@@ -217,6 +218,12 @@ def main():
     assert 'href="deck.css"' in st
     sp.write_text(st.replace('href="deck.css"', f'href="{A}/templates/slides/deck.css?v={hashlib.md5(deck.read_bytes()).hexdigest()[:8]}"'), encoding="utf-8")
     shutil.copy(ROOT / "design-system" / "bundle.css", OUT / "ds" / "bundle.css")  # このブランチの原本を使う
+    # biz（このページ）と store には演出を入れない（Hisato 2026-12-26）。www の「ページの出入り」の演出を、写しの末尾で打ち消す
+    with open(OUT / "ds" / "bundle.css", "a", encoding="utf-8") as f:
+        f.write("\n/* biz・store の見本では演出を出さない（build.py が追加。原本の design-system/bundle.css には入れない） */\n"
+                "@keyframes nt-mist-in { from { opacity: 1; } to { opacity: 1; } }\n"
+                "@keyframes nt-mist-out { from { opacity: 1; } to { opacity: 1; } }\n"
+                ".nt-reveal { opacity: 1 !important; filter: none !important; transform: none !important; }\n")
     subprocess.run(["node", str(ROOT / "scripts" / "build-tokens.mjs")], check=True, capture_output=True)
     shutil.copy(ROOT / "design-system" / "tokens.css", OUT / "ds" / "tokens.css")
     (OUT / "www").mkdir()

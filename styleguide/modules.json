@@ -297,6 +297,20 @@
       "group": "hero"
     },
     {
+      "id": "H-06",
+      "name": "トップの1画面目",
+      "note": "www トップだけのヒーロー。ぼかした写真1枚の上に、ラベル・ロゴ・キャッチコピー・説明文と about への導線を重ねる（div.nt-fv）。1ページ1か所。2026-12-26 登録。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "[data-module=\"H-06\"]"
+        }
+      ],
+      "ds": [],
+      "group": "hero"
+    },
+    {
       "id": "C-01",
       "name": "大見出し",
       "note": "ページを大きく区切る見出し（h2）。上罫線と日本語の見出し、英語表記は任意。直下の内容は S のカラムパターン（主に L-03）で組む。",
@@ -668,6 +682,34 @@
           "site": "www",
           "page": "about.html",
           "sel": "[data-module=\"C-30\"]"
+        }
+      ],
+      "ds": [],
+      "group": "content"
+    },
+    {
+      "id": "C-31",
+      "name": "右下の案内",
+      "note": "画面の右下に固定する、開催中のワークショップの案内（div.nt-wsdock）。半透明の白い地に Neutral の文字色で、見出し workshop information と日付（1.12 sun）を出し、全体を /workshop へのリンクにする。日程があるときだけ出す。www トップのみ。2026-12-26 登録。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "[data-module=\"C-31\"]"
+        }
+      ],
+      "ds": [],
+      "group": "content"
+    },
+    {
+      "id": "C-32",
+      "name": "押せるカード",
+      "note": "全体がリンクになる、枠で囲んだカード。1枚の誘導枠（a.nt-guidebox：PC は文7・画像5）と、記事の一覧（ul.nt-cards.is-framed：番号と「記事を読む →」）の2形。ホバーで枠が濃くなり、写真が 1.05倍、矢印が動く。2026-12-26 登録。",
+      "use": [
+        {
+          "site": "www",
+          "page": "tufting.html",
+          "sel": "[data-module=\"C-32\"]"
         }
       ],
       "ds": [],

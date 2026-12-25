@@ -5,7 +5,7 @@ import { articles } from '../data/tufting.js';
 const { current } = Astro.props;
 const list = articles.map((a, i) => ({ ...a, n: String(i + 1).padStart(2, '0') })).filter((a) => a.slug !== current);
 ---
-<ul class="nt-cards is-3 is-framed" data-module="C-11">
+<ul class="nt-cards is-3 is-framed" data-module="C-32">
   {list.map((a) => (
     <li><a class="nt-card" href={`/tufting/${a.slug}`}>
       <img data-module="P-04" src={`/images/tufting/${a.img}.webp`} alt="" width="1200" height="795" loading="lazy">

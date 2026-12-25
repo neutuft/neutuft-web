@@ -100,20 +100,4 @@ body.shop h2, body.shop h3 { font-weight: 500; }
 @media (max-width: 959px) { .pp-footer.nt-sitefoot .nt-foot-bottom { grid-column: 1 / -1; } }
 /* 2. 商品カード：www のカードと同じく上下の線で区切る（左右の線・余白なし） */
 .itemList .item { border-bottom: var(--border-hairline) solid var(--line-soft); padding-bottom: var(--space-3); }
-/* 3. 開いたときの演出：ヘッダー・本文・フッターの中身がもやの中から現れる（www と同じキーフレーム。色収差は accent の緑と青緑）。動きを減らす設定では出さない */
-@keyframes nt-mist-in {
-  0%   { opacity: 0; filter: blur(28px) drop-shadow(-12px 0 0 rgba(116, 255, 119, 0.45)) drop-shadow(12px 0 0 rgba(0, 220, 200, 0.45)); transform: scale(1.015); }
-  35%  { opacity: 1; filter: blur(6px) drop-shadow(-7px 0 0 rgba(116, 255, 119, 0.4)) drop-shadow(7px 0 0 rgba(0, 220, 200, 0.4)); }
-  65%  { filter: blur(1px) drop-shadow(-3px 0 0 rgba(116, 255, 119, 0.3)) drop-shadow(3px 0 0 rgba(0, 220, 200, 0.3)); }
-  85%  { filter: blur(0px) drop-shadow(-1px 0 0 rgba(116, 255, 119, 0.2)) drop-shadow(1px 0 0 rgba(0, 220, 200, 0.2)); }
-  100% { opacity: 1; filter: none; transform: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  body.shop .pp-header > .pp-wrap > *,
-  body.shop #mainContent > *,
-  body.shop .pp-wrap > .itemList > *,
-  body.shop .pp-footer > .pp-wrap > * { animation: nt-mist-in 1000ms var(--ease-out) both; }
-  body.shop #mainContent > :nth-child(2), body.shop .pp-wrap > .itemList > :nth-child(2) { animation-delay: 100ms; }
-  body.shop #mainContent > :nth-child(n+3), body.shop .pp-wrap > .itemList > :nth-child(n+3) { animation-delay: 200ms; }
-  body.shop .pp-footer > .pp-wrap > * { animation-delay: 300ms; }
-}
+/* 演出（ページの出入り）は store には入れない（Hisato 2026-12-26） */
