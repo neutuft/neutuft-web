@@ -24,9 +24,10 @@ export const footer = {
   ],
   // Legal links: small, next to the copyright, set apart from the main links.
   // guide・tufting も規約系と同じ行に置く。規約系は日本語の表記（Hisato 2026-12-25 21:16）
+  // guide・tufting はフッターではページの日本語タイトルで出す（Hisato 2026-12-26）
   legal: [
-    pages[1],
-    pages[2],
+    { label: '参加案内', href: '/guide' },
+    { label: '自宅ではじめるホームタフティング入門', href: '/tufting' },
     { label: '特定商取引法に基づく表示', href: '/legal/tradelaw' },
     { label: 'サイトポリシー', href: '/legal/sitepolicy' },
   ],
