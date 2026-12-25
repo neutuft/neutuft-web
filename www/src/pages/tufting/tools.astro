@@ -8,6 +8,7 @@ import ArticleLd from '../../components/ArticleLd.astro';
 import TuftingSource from '../../components/TuftingSource.astro';
 import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
 import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
+import TuftingNote from '../../components/TuftingNote.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングに必要な道具と材料';
 const description = 'タフティングを自宅で始めるときに最低限そろえたい道具9点（タフティングガン、フレーム、プロジェクターなど）と材料4点（タフティングクロス、裏地、毛糸、接着剤）を、用途とあわせて紹介します。';
@@ -50,7 +51,9 @@ const description = 'タフティングを自宅で始めるときに最低限�
     </Section>
     <TuftingSource level={2} n="03" items={[notes.tools]} />
     </div>
-    <TuftingWorkshop level={2} n="04" />
+    {/* 並びは前後の記事 → note のマガジン → ワークショップ（Hisato 2026-12-26 06:58） */}
     <TuftingPrevNext current="tools" />
+    <TuftingNote />
+    <TuftingWorkshop level={2} n="04" />
   </div>
 </Base>

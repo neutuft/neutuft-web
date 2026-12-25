@@ -8,6 +8,7 @@ import ArticleLd from '../../components/ArticleLd.astro';
 import TuftingSource from '../../components/TuftingSource.astro';
 import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
 import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
+import TuftingNote from '../../components/TuftingNote.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングの特徴と制作の流れ';
 const description = 'タフティングとは、タフティングガンで布に毛糸を打ち込み、ラグやマットをつくる技法です。仕組み、制作の5つの工程（デザイン・下書き・打ち込み・裏の仕上げ・カット）、魅力と向き・不向き、よくある質問をまとめました。';
@@ -79,7 +80,9 @@ const faqLd = {
     </Section>
     <TuftingSource level={2} n="05" items={[notes.about]} />
     </div>
-    <TuftingWorkshop level={2} n="06" />
+    {/* 並びは前後の記事 → note のマガジン → ワークショップ（Hisato 2026-12-26 06:58） */}
     <TuftingPrevNext current="basics" />
+    <TuftingNote />
+    <TuftingWorkshop level={2} n="06" />
   </div>
 </Base>

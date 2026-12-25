@@ -4,6 +4,7 @@ import PageTitle from '../components/PageTitle.astro';
 import Section from '../components/Section.astro';
 import TuftingWorkshop from '../components/TuftingWorkshop.astro';
 import TuftingArticles from '../components/TuftingArticles.astro';
+import TuftingNote from '../components/TuftingNote.astro';
 import { magazine } from '../data/tufting.js';
 // 「タフティングとは」のトップ：下層の記事と note への振り分けが役割。技法の説明は /tufting/basics に書く
 // meta description とページタイトルの概要文は同じ文（Hisato 2026-12-26 06:16）
@@ -28,17 +29,7 @@ const description = 'タフティングは、布に毛糸を打ち込んでラ�
       <TuftingArticles />
     </Section>
     <!-- note は見出しを立てず、誘導の枠（Raised）でマガジンのトップにだけ案内する（Hisato 2026-12-26 02:08） -->
-    <section class="nt-parent" aria-label="note のマガジン" id="note">
-      <a class="nt-guidebox" href={magazine.href} target="_blank" rel="noopener">
-        <span class="nt-guidebox-media"><img src="/images/tufting/hometuft-kv.webp" alt="" width="646" height="338" loading="lazy" decoding="async" /></span>
-        <div class="nt-guidebox-body">
-          <p class="nt-guidebox-label">note で読む</p>
-          <p class="nt-guidebox-title">{magazine.title}</p>
-          <p>記事の元になった note のマガジンです。写真つきの手順や、試した商品の感想などを読めます。</p>
-          <span class="nt-link is-external" data-module="P-02">note で読む</span>
-        </div>
-      </a>
-    </section>
+    <TuftingNote />
     <TuftingWorkshop />
   </div>
 </Base>

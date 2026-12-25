@@ -8,6 +8,7 @@ import ArticleLd from '../../components/ArticleLd.astro';
 import TuftingSource from '../../components/TuftingSource.astro';
 import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
 import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
+import TuftingNote from '../../components/TuftingNote.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングフレームの作り方';
 const description = 'タフティングに欠かせないフレームを、ホームセンターで買える材料（SPF材、パネルピン、L字アングル）で自作する方法。材料費は約3,000円。設計のポイント、材料、手順を紹介します。';
@@ -62,7 +63,9 @@ const description = 'タフティングに欠かせないフレームを、ホ�
     </Section>
     <TuftingSource level={2} n="05" items={[notes.frame]} />
     </div>
-    <TuftingWorkshop level={2} n="06" />
+    {/* 並びは前後の記事 → note のマガジン → ワークショップ（Hisato 2026-12-26 06:58） */}
     <TuftingPrevNext current="frame" />
+    <TuftingNote />
+    <TuftingWorkshop level={2} n="06" />
   </div>
 </Base>

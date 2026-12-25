@@ -8,6 +8,7 @@ import ArticleLd from '../../components/ArticleLd.astro';
 import TuftingSource from '../../components/TuftingSource.astro';
 import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
 import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
+import TuftingNote from '../../components/TuftingNote.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングに適した毛糸の選び方';
 const description = 'タフティングに使う毛糸を市販品から選ぶときのポイントを、太さ（番手）・色数・素材の構成の3点で解説します。2本どりなら2.3〜2.7番手、1本どりなら1.2〜1.3番手前後が目安です。';
@@ -52,7 +53,9 @@ const description = 'タフティングに使う毛糸を市販品から選ぶ�
     </Section>
     <TuftingSource level={2} n="04" items={[notes.yarn]} />
     </div>
-    <TuftingWorkshop level={2} n="05" />
+    {/* 並びは前後の記事 → note のマガジン → ワークショップ（Hisato 2026-12-26 06:58） */}
     <TuftingPrevNext current="yarn" />
+    <TuftingNote />
+    <TuftingWorkshop level={2} n="05" />
   </div>
 </Base>

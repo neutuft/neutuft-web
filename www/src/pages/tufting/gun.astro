@@ -8,6 +8,7 @@ import ArticleLd from '../../components/ArticleLd.astro';
 import TuftingSource from '../../components/TuftingSource.astro';
 import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
 import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
+import TuftingNote from '../../components/TuftingNote.astro';
 import { notes } from '../../data/tufting.js';
 const title = 'タフティングガンの仕組みとほかの道具';
 const description = 'タフティングガン（AK-1カットパイルタイプ）の各部の名称とはたらき、カットパイルとループパイル、ニードルパンチやダネラなど電源を使わないタフティングの道具との違いを紹介します。';
@@ -64,7 +65,9 @@ const parts = [
     </Section>
     <TuftingSource level={2} n="05" items={[notes.gun, notes.other, notes.loop]} />
     </div>
-    <TuftingWorkshop level={2} n="06" />
+    {/* 並びは前後の記事 → note のマガジン → ワークショップ（Hisato 2026-12-26 06:58） */}
     <TuftingPrevNext current="gun" />
+    <TuftingNote />
+    <TuftingWorkshop level={2} n="06" />
   </div>
 </Base>
