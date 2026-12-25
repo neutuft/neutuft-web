@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleTitle from '../../components/ArticleTitle.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
+import Section from '../../components/Section.astro';
+import Fig from '../../components/Fig.astro';
+import ArticleLd from '../../components/ArticleLd.astro';
+import TuftingSource from '../../components/TuftingSource.astro';
+import TuftingWorkshop from '../../components/TuftingWorkshop.astro';
+import TuftingPrevNext from '../../components/TuftingPrevNext.astro';
+import TuftingNote from '../../components/TuftingNote.astro';
+// note の記事「タフティングガンをカット→ループパイルに換装」に対応する記事。内容は note の記事どおり（Hisato 2026-12-26 07:08）
+import { notes } from '../../data/tufting.js';
+const title = 'タフティングガンをカット→ループパイルに換装';
+const description = 'カットパイル用のタフティングガンを、市販のループパイル用アタッチメントに付け替えてループパイルを打つ手順。準備するもの、作業の手順、未検証の項目をまとめています。';
+---
+<Base title={title} current="/tufting" description={description}>
+  <ArticleLd slot="head" title={title} description={description} path="/tufting/loop" />
+  <div class="nt-wrap">
+    <ArticleTitle title={title} cat="タフティングとは" catHref="/tufting" lead={description} writer="土屋 恒人" published="2026-12-16" mv="/images/tufting/loop-15.webp" mvAlt="カットパイル用のガンを付け替えて打ち込んだループパイル" mvW={1200} mvH={900} />
+    <div class="nt-article-body is-toc" data-theme="paper">
+      <ArticleToc items={[["s01", "01", "準備するもの"], ["s02", "02", "作業内容"], ["s03", "03", "手順"], ["s04", "04", "未検証項目"], ["source", "05", "元になった note 記事"], ["workshop", "06", "まずはワークショップで体験"]]} />
+    </div>
+    <div class="nt-article-body" data-theme="paper">
+    <Section level={2} n="01" label="準備するもの" id="s01" word="tools">
+      <p>スパナ、アーレンキー、ドライバー、ループパイル用アタッチメント。</p>
+    </Section>
+    <Section level={2} n="02" label="作業内容" id="s02" word="overview">
+      <p>カットパイル用のガンの下部スライダーユニットを外し、カットパイル用のアタッチメントをループパイル用に付け替えます。ループパイル用のアタッチメントは市販品で、元に戻すこともできますが、シャフトの間隔（シャフトスパン）を調整する知識が要ります。</p>
+      <p>作業するときは、必ず電源を切ってプラグを抜いてください。</p>
+    </Section>
+    <Section level={2} n="03" label="手順" id="s03" word="steps">
+      <dl class="nt-spec" data-module="C-09">
+        <dt>01</dt><dd><h4>下部スライダーユニットを取り外す</h4><p>下部シャフトのボルトをレンチで外し、スライダーユニットからシャフトを抜きます。4つのボルトをアーレンキーで外して、ハンドルユニットを外します。</p></dd>
+        <dt>02</dt><dd><h4>アタッチメントを付け替える</h4><p>ドライバーでねじを外してカットパイル用のアタッチメントを外し、ループパイル用のアタッチメントをねじで取り付けます。</p></dd>
+        <dt>03</dt><dd><h4>組み上げる</h4><p>01の手順を逆にたどって、下部スライダーユニットを元に戻します。フットの位置は、ニードルの穴が少し飛び出る程度にします。アタッチメントの先端とキャンバススプリング、キャンバススプリングとニードルの穴の間隔が同じから＋1〜2mmになるように、上下のシャフトスパンを調整します。</p></dd>
+        <dt>04</dt><dd><h4>打ち込んでみる</h4><p>ループパイルで打ち込めることを確かめます。</p></dd>
+      </dl>
+      <Fig src="/images/tufting/loop-15.webp" alt="カットパイル用のガンを付け替えて打ち込んだループパイル" cap="付け替えたガンで打ち込んだループパイル" w={1200} h={900} />
+    </Section>
+    <Section level={2} n="04" label="未検証項目" id="s04" word="untested">
+      <h3 class="nt-subhead" data-module="C-02">ループパイル用のガンとの使用感の違い</h3>
+      <p>専用のループパイル用のガンは使っていないため、同じ感覚で打ち込めているかは確かめていません。</p>
+      <h3 class="nt-subhead" data-module="C-02">パイルの高さを調整できるか</h3>
+      <p>まだ確かめていません。カットパイルと同じくキャンバススプリングで調整できると考えていますが、調整できる幅はカットパイルより狭いと予想しています。</p>
+    </Section>
+    <TuftingSource level={2} n="05" items={[notes.loop]} />
+    </div>
+    <TuftingPrevNext current="loop" />
+    <TuftingNote />
+    <TuftingWorkshop level={2} n="06" />
+  </div>
+</Base>
