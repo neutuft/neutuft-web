@@ -1274,19 +1274,19 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 }
 
 /* 現れるとき・消えるときに色収差を出す（Hisato 2026-12-26 07:21）。色はピンクとオレンジ（Hisato 2026-12-26 07:27）。
-   ぼけを早めに引き、左右にずれた色の像が中心へ寄って重なっていく動きにする。上の nt-mist-in / nt-mist-out を置き換える */
+   左右にずれた色の像が中心へ寄って重なっていく。収差はかすかに、ぼけは広めに（Hisato 2026-12-26 07:28）。上の nt-mist-in / nt-mist-out を置き換える */
 @keyframes nt-mist-in {
-  0%   { opacity: 0; filter: blur(16px) drop-shadow(-22px 0 0 rgba(255, 70, 160, 0.85)) drop-shadow(22px 0 0 rgba(255, 120, 0, 0.85)); transform: scale(1.015); }
-  35%  { opacity: 1; filter: blur(3px) drop-shadow(-12px 0 0 rgba(255, 70, 160, 0.8)) drop-shadow(12px 0 0 rgba(255, 120, 0, 0.8)); }
-  65%  { filter: blur(0.5px) drop-shadow(-5px 0 0 rgba(255, 70, 160, 0.65)) drop-shadow(5px 0 0 rgba(255, 120, 0, 0.65)); }
-  85%  { filter: blur(0px) drop-shadow(-1.5px 0 0 rgba(255, 70, 160, 0.4)) drop-shadow(1.5px 0 0 rgba(255, 120, 0, 0.4)); }
+  0%   { opacity: 0; filter: blur(28px) drop-shadow(-12px 0 0 rgba(255, 70, 160, 0.45)) drop-shadow(12px 0 0 rgba(255, 120, 0, 0.45)); transform: scale(1.015); }
+  35%  { opacity: 1; filter: blur(6px) drop-shadow(-7px 0 0 rgba(255, 70, 160, 0.4)) drop-shadow(7px 0 0 rgba(255, 120, 0, 0.4)); }
+  65%  { filter: blur(1px) drop-shadow(-3px 0 0 rgba(255, 70, 160, 0.3)) drop-shadow(3px 0 0 rgba(255, 120, 0, 0.3)); }
+  85%  { filter: blur(0px) drop-shadow(-1px 0 0 rgba(255, 70, 160, 0.2)) drop-shadow(1px 0 0 rgba(255, 120, 0, 0.2)); }
   100% { opacity: 1; filter: none; transform: none; }
 }
 @keyframes nt-mist-out {
   0%   { opacity: 1; filter: none; }
-  25%  { filter: blur(0px) drop-shadow(-4px 0 0 rgba(255, 70, 160, 0.6)) drop-shadow(4px 0 0 rgba(255, 120, 0, 0.6)); }
-  60%  { opacity: .9; filter: blur(3px) drop-shadow(-12px 0 0 rgba(255, 70, 160, 0.8)) drop-shadow(12px 0 0 rgba(255, 120, 0, 0.8)); }
-  100% { opacity: 0; filter: blur(16px) drop-shadow(-22px 0 0 rgba(255, 70, 160, 0.85)) drop-shadow(22px 0 0 rgba(255, 120, 0, 0.85)); }
+  25%  { filter: blur(1px) drop-shadow(-3px 0 0 rgba(255, 70, 160, 0.3)) drop-shadow(3px 0 0 rgba(255, 120, 0, 0.3)); }
+  60%  { opacity: .9; filter: blur(6px) drop-shadow(-7px 0 0 rgba(255, 70, 160, 0.4)) drop-shadow(7px 0 0 rgba(255, 120, 0, 0.4)); }
+  100% { opacity: 0; filter: blur(28px) drop-shadow(-12px 0 0 rgba(255, 70, 160, 0.45)) drop-shadow(12px 0 0 rgba(255, 120, 0, 0.45)); }
 }
 
 /* ヘッダー・フッターにも同じ現れ方・消え方を当てる（Hisato 2026-12-26 07:23）。
@@ -1299,4 +1299,23 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
   body.is-leaving .nt-sitehead > .nt-wrap > *,
   body.is-leaving .nt-sitemenu-bar > *,
   body.is-leaving .nt-sitefoot > .nt-wrap > * { animation: nt-mist-out 450ms var(--ease-in) both; }
+}
+
+/* 演出の時間を短く（Hisato 2026-12-26 07:28）。現れる 1.4秒→1.0秒、消える 0.45秒→0.35秒、ずらし幅も約7割に */
+@media (prefers-reduced-motion: no-preference) {
+  .is-immersive .nt-fv .nt-mv, .is-immersive .nt-fv-text > *, .is-immersive .nt-onecol > *, .is-immersive .nt-wsdock > *,
+  body:not(.is-immersive) main > * > *,
+  .nt-sitehead > .nt-wrap > *, .nt-sitemenu-bar > *, .nt-sitefoot > .nt-wrap > * { animation-duration: 1000ms; }
+  .is-immersive .nt-fv .nt-mv { animation-duration: 1300ms; }
+  .is-immersive .nt-fv-text > :nth-child(1) { animation-delay: 250ms; }
+  .is-immersive .nt-fv-text > :nth-child(2) { animation-delay: 320ms; }
+  .is-immersive .nt-fv-text > :nth-child(3) { animation-delay: 390ms; }
+  .is-immersive .nt-fv-text > :nth-child(n+4) { animation-delay: 450ms; }
+  .is-immersive .nt-onecol > *, .is-immersive .nt-wsdock > * { animation-delay: 550ms; }
+  body:not(.is-immersive) main > * > :nth-child(2) { animation-delay: 100ms; }
+  body:not(.is-immersive) main > * > :nth-child(3) { animation-delay: 200ms; }
+  body:not(.is-immersive) main > * > :nth-child(n+4) { animation-delay: 300ms; }
+  .nt-sitefoot > .nt-wrap > * { animation-delay: 300ms; }
+  body.is-leaving main > :not(.nt-onecol), body.is-leaving main > * > *, body.is-leaving .nt-wsdock > *,
+  body.is-leaving .nt-sitehead > .nt-wrap > *, body.is-leaving .nt-sitemenu-bar > *, body.is-leaving .nt-sitefoot > .nt-wrap > * { animation-duration: 350ms; animation-delay: 0ms; }
 }
