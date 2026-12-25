@@ -17,8 +17,14 @@ const docks = isSample ? [{ v: 'list', note: '' }] : accepting ? [{ v: undefined
     <!-- 写真は左だけ余白を空けて右へはみ出させ、角丸と右下の切り欠きでトリミング。コピーは写真の下端にまたがるように重ねる（Hisato 2026-12-26、参考画像2枚） -->
     <div class="nt-fv-text is-layer">
       <!-- KVにロゴを入れる（Hisato 2026-12-25） -->
+      <!-- ロゴの上にラベル、コピーの下に説明文と about への導線を足す（Hisato 2026-12-26 05:56、boel の KV のように説明文は写真の下に置く） -->
+      <p class="nt-fv-eyebrow">文京区のタフティングワークショップ</p>
       <p class="nt-fv-logo"><img src="/ds/logos/neutuft-symbol-white.svg" alt="" width="48" height="48"><span>Neutuft</span></p>
       <h1>“つくってみる”からはじめよう。</h1>
+      <div class="nt-fv-sub">
+        <p>“タフティング”という技術を中心に、「つくることをより身近に」という思いではじめた創作支援活動です。</p>
+        <a class="nt-link" data-module="P-02" href="/about">Neutuftについて</a>
+      </div>
     </div>
     <BlurMV />
   </div>

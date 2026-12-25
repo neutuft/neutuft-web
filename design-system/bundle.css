@@ -1178,3 +1178,16 @@ a.nt-wsbox-inner { display: block; color: inherit; text-decoration: none; }
 /* 「受付中」の枠があるページは、枠の高さ＋下の余白ぶんフッターの下にパディングをとる（Hisato 2026-12-26 02:22） */
 body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-h, 120px) + var(--space-5) * 2); }
 @media (max-width: 959px) { body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-h, 120px) + var(--space-3) * 2); } }
+/* KV：ロゴの上のラベルと、コピーの下の説明文・about への導線。説明文は写真の下の余白に置く（Hisato 2026-12-26 05:56） */
+.nt-fv { --fv-under: 150px; }
+.nt-fv-text.is-layer { bottom: 0; gap: 16px; }
+.nt-fv-eyebrow { margin: 0; font-family: var(--font-sans); font-size: 13px; letter-spacing: .08em; color: var(--ink); }
+.nt-fv-sub { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 12px; max-width: 34em; pointer-events: auto; }
+.nt-fv-sub p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
+@media (max-width: 959px) {
+  .nt-fv { --fv-under: 230px; }
+  .nt-fv-text.is-layer { bottom: 0; gap: 10px; }
+  .nt-fv-eyebrow { font-size: 12px; }
+  .nt-fv-sub { margin-top: 8px; }
+  .nt-fv-sub p { font-size: 13px; line-height: 1.7; }
+}
