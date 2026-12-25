@@ -4,7 +4,7 @@ import Section from '../components/Section.astro';
 import { getNews, fmtDate } from '../lib/cms.js';
 import NextSession from '../components/NextSession.astro';
 import { isSample } from '../lib/schedule.js';
-import MosaicMV from '../components/MosaicMV.astro';
+import SymbolMV from '../components/SymbolMV.astro';
 import Venue from '../components/Venue.astro';
 // トップの構成（Hisato 2026-12-23）：MV → 開催中のワークショップ（名前と日程を見せ、詳しくは /workshop へ）→ タフティングとは → Neutuftについて → 法人向け → お問い合わせ
 const news = (await getNews()).slice(0, 5);
@@ -20,7 +20,7 @@ const news = (await getNews()).slice(0, 5);
         <h1>“つくってみる”からはじめよう。</h1>
       </div>
     </div>
-    <MosaicMV />
+    <SymbolMV />
   </div>
   <!-- 言葉を減らす：pammpamm.store を参考に、説明文を削り見出しと写真で見せる（Hisato 2026-12-25） -->
   <div class="nt-wrap nt-onecol">
@@ -57,9 +57,6 @@ const news = (await getNews()).slice(0, 5);
     <Section label="タフティングとは？" word="what is tufting" id="tufting">
       <!-- 見出しは中身をそのまま言う形、本文はHisato作（2026-12-25） -->
       <h3 class="nt-subhead" data-module="C-02">布に毛糸を植え込んで、ラグをつくる技法です</h3>
-      <div class="nt-cols is-6-6" data-module="L-04">
-        <figure class="nt-figure" data-module="P-04"><img src="/images/tufting/workshop-15.webp" alt="タフティングガンで布に毛糸を植え込んでいる様子" width="1600" height="994" loading="lazy" decoding="async" /></figure>
-      </div>
       <!-- 技法の特徴をカードで。タフティングを始めたくなってもらい、/tufting へ誘導する（Hisato 2026-12-25）。中身は /tufting/basics から。3カラム、見出しなし。3は打ち込む気持ちよさ（12-25） -->
       <ul class="nt-features is-3" data-module="C-12">
         <li><span class="nt-n">01</span><h3>絵を、毎日使えるラグにできる</h3></li>
@@ -67,8 +64,7 @@ const news = (await getNews()).slice(0, 5);
         <li><span class="nt-n">03</span><h3>毛糸を打ち込む、手ごたえが気持ちいい</h3></li>
       </ul>
       <!-- タフティングとは？の記事へ誘導する。コンテンツ名・概要・キービジュアルを枠で囲む（Hisato 2026-12-25） -->
-      <a class="nt-guidebox" href="/tufting">
-        <span class="nt-guidebox-media"><img src="/images/tufting/hometuft-kv.webp" alt="自宅ではじめるホームタフティング入門" width="646" height="338" loading="lazy" decoding="async" /></span>
+      <a class="nt-guidebox is-textonly" href="/tufting">
         <div class="nt-guidebox-body">
           <p class="nt-guidebox-title">自宅ではじめるホームタフティング入門</p>
           <span class="nt-link" data-module="P-02">記事を読む</span>
