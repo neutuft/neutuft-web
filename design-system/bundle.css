@@ -1069,7 +1069,9 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 /* 右下の案内のラベル（申込受付中・開催日程）の前に短い罫線を引いて目立たせる（Hisato 2026-12-25） */
 .nt-wsbox .nt-wsbox-label, .nt-wsbox .nt-next .nt-next-label { display: flex; align-items: center; gap: var(--space-2); }
 .nt-wsbox .nt-wsbox-label::before, .nt-wsbox .nt-next .nt-next-label::before { content: ""; flex: none; width: 16px; height: 1px; background: var(--ink); }
-/* トップ右下の案内：複数の日程は全角スラッシュで区切って並べる（Hisato 2026-12-25） */
-.nt-wsbox .nt-next-list { column-gap: 0; }
-.nt-wsbox .nt-next-list li + li::before { content: "／"; font-family: var(--font-serif); font-size: 16px; line-height: 1.5; }
-.nt-wsdock .nt-next-list li + li::before { font-size: 15px; }
+/* トップ右下の案内：複数の日程は全角スラッシュで区切って文章のように並べる。スラッシュは前の日付の後ろにつけ、行頭に来ないようにする（Hisato 2026-12-25） */
+.nt-wsbox .nt-next-list { display: block; }
+.nt-wsbox .nt-next-list li { display: inline; }
+.nt-wsbox .nt-next-list time { white-space: nowrap; }
+.nt-wsbox .nt-next-list li:not(:last-child)::after { content: "／"; font-family: var(--font-serif); font-size: 16px; line-height: 1.5; }
+.nt-wsdock .nt-next-list li:not(:last-child)::after { font-size: 15px; }
