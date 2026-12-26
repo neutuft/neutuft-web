@@ -8,7 +8,7 @@ const { title, description = '文京区のタフティングワークショッ�
 // crumbs：パンくず { items, label, name }。フッターのすぐ上に出す（トップと404は出さない）
 // ボタンは「LINEお友だち追加」（予約はLINE登録後のフォームで行うため、Hisato 2026-12-26 01:37）
 // fixCta：スマホの画面下に固定する予約ボタン。トップはNeutuftの紹介ページなので出さない（Hisato 2026-12-23）
-// immersive：トップページ用。最初はヘッダーを隠し、スクロールしてから出す（Hisato 2026-12-23）
+// immersive：トップページ用（1画面目の組み方と演出）。ヘッダーを最初は隠しスクロールで出す動きは、12-26から全ページ共通（Hisato 2026-12-26 12:48）
 // トップ以外は、ページ名のあとに全ページ共通の「｜文京区のタフティングワークショップ Neutuft（ノイタフト）」を付ける（Hisato 2026-12-26 06:09）
 const fullTitle = title ? `${title}｜文京区のタフティングワークショップ Neutuft（ノイタフト）` : 'Neutuft（ノイタフト）｜文京区のタフティングワークショップ';
 // 正規URLは拡張子なし（/guide）、トップは /
@@ -50,13 +50,14 @@ const v = Date.now().toString(36);
   </main>
   {crumbs && <Breadcrumb {...crumbs} />}
   <Footer />
-  {immersive && <script is:inline>/* スクロールしたらヘッダーを出し、いちばん上に戻ったら隠す */
+  {/* スクロールしたらヘッダー（お知らせバーとナビゲーション）を出し、いちばん上に戻ったら隠す。全ページ共通（Hisato 2026-12-26 12:48） */}
+  <script is:inline>/* スクロールしたらヘッダーを出し、いちばん上に戻ったら隠す */
 (function () {
   var b = document.body, on = null, tick = false;
   function upd() { tick = false; var s = scrollY > 24; if (s !== on) { on = s; b.classList.toggle('is-scrolled', s); } }
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
-})();</script>}
+})();</script>
   {lang === 'ja' && fixCta && <div class="nt-fixcta"><a class="nt-btn nt-btn-primary" href={line} target="_blank" rel="noopener">LINEお友だち追加</a></div>}
 <script is:inline>/* スクロールで各ブロックをぼかしから表示（Hisato 2026-12-23）。最初から画面内にあるものと、動きを減らす設定ではそのまま表示 */
 (function () {
