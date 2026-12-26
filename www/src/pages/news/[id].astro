@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
+import NewsLatest from '../../components/NewsLatest.astro';
 import { getNews, fmtDate } from '../../lib/cms.js';
 export async function getStaticPaths() {
-  // getNews() は新しい順。前の記事 = ひとつ古い記事、次の記事 = ひとつ新しい記事
   const list = await getNews();
-  return list.map((n, i) => ({ params: { id: n.id }, props: { n, prev: list[i + 1], next: list[i - 1] } }));
+  return list.map((n) => ({ params: { id: n.id }, props: { n } }));
 }
-const { n, prev, next } = Astro.props;
+const { n } = Astro.props;
 // meta description は本文の書き出しから作る（Hisato 2026-12-26 06:16）
 // 詳細ページにはページIDと概要文を出さない（本文と重複するため。Hisato 2026-12-26 12:13）
 const plain = (n.body || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -20,14 +20,10 @@ const cat = Array.isArray(n.category) ? n.category[0] : n.category;
     <section class="nt-parent is-fullbody" data-module="C-01">
       <div class="nt-parent-body">
         <div set:html={n.body} />
-        <ul class="nt-linklist" data-module="C-08">{n.link && <li><a class="nt-link" data-module="P-02" href={n.link} target={n.link.startsWith('http') ? '_blank' : undefined} rel="noopener">{n.linkLabel || '詳しく見る'}</a></li>}<li><a class="nt-link" data-module="P-02" href="/news">おしらせの一覧</a></li></ul>
+        {n.link && <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href={n.link} target={n.link.startsWith('http') ? '_blank' : undefined} rel="noopener">{n.linkLabel || '詳しく見る'}</a></li></ul>}
       </div>
     </section>
-    <section class="nt-cols" data-module="L-01">
-      <nav class="nt-prevnext" data-module="C-21" aria-label="前後のおしらせ">
-        {prev ? <a href={`/news/${prev.id}`}><small>前の記事</small><span>{prev.title}</span></a> : <a href="/news"><small>おしらせの一覧</small><span>おしらせ</span></a>}
-        {next ? <a href={`/news/${next.id}`}><small>次の記事</small><span>{next.title}</span></a> : <a href="/news"><small>おしらせの一覧</small><span>おしらせ</span></a>}
-      </nav>
-    </section>
+    <!-- 末尾の「おしらせの一覧」リンクと前後の記事は削除し、トップと同じ直近5件＋一覧リンクを置く（Hisato 2026-12-26 12:20） -->
+    <NewsLatest />
   </div>
 </Base>
