@@ -925,16 +925,14 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
    キーボードでヘッダー内にフォーカスが入ったとき、スマホでメニューを開いているときは出したまま。
    ============================================================ */
 /* 出るときは、ほかのブロックと同じくぼかしの中からふわっと出す（Hisato 2026-12-23）。移動は --motion-distance（8px）以内 */
-/* お知らせバーは出したまま、その下にナビゲーションを隠しておく（Hisato 2026-12-26 12:23） */
-.is-immersive .nt-sitehead, .is-immersive .nt-sitemenu {
-  position: absolute; top: 100%; left: 0; right: 0; z-index: 60;
+/* お知らせバーはナビゲーションのボックス（.nt-sitetop）の子要素なので、ボックスごと隠し、いっしょに出す（Hisato 2026-12-26 12:26／12:46） */
+.is-immersive .nt-sitetop {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
   opacity: 0; filter: blur(12px); translate: 0 calc(var(--motion-distance) * -1); pointer-events: none;
   transition: opacity 600ms var(--ease-out), filter 600ms var(--ease-out), translate 600ms var(--ease-out);
 }
-.is-immersive.is-scrolled .nt-sitehead, .is-immersive.is-scrolled .nt-sitemenu,
-.is-immersive .nt-sitehead:focus-within, .is-immersive .nt-sitemenu:focus-within,
-.is-immersive .nt-sitemenu.is-open { opacity: 1; filter: none; translate: 0 0; pointer-events: auto; }
-@media (prefers-reduced-motion: reduce) { .is-immersive .nt-sitehead, .is-immersive .nt-sitemenu { transition: none; } }
+.is-immersive.is-scrolled .nt-sitetop, .is-immersive .nt-sitetop:focus-within, .is-immersive .nt-sitetop:has(.nt-sitemenu.is-open) { opacity: 1; filter: none; translate: 0 0; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .is-immersive .nt-sitetop { transition: none; } }
 
 /* ============================================================
    2026-12-23: スクロールでブロックをぼかしから表示（Hisato 2026-12-23。最低限の動きの範囲として本人が承認）
@@ -1325,7 +1323,7 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 /* ============================================================
    2026-12-26: お知らせバーとナビゲーションは、全ページでスクロールについてくる（Hisato 2026-12-26 12:23）
    www の Header で G-05 お知らせバーと G-01／G-02 を .nt-sitetop で囲み、画面の上に固定する。
-   お知らせバーは G-01 ヘッダーのボックスの子要素として扱う（Hisato 2026-12-26 12:26）。バーはお知らせで「バナーに表示」を選んだときだけナビゲーションの上に出し、ないときは出さない（12:27）。トップ（is-immersive）は、最初はお知らせバーだけを出し、スクロールするとその下にナビゲーションが出る。
+   お知らせバーは G-01 ヘッダーのボックスの子要素として扱う（Hisato 2026-12-26 12:26）。バーはお知らせで「バナーに表示」を選んだときだけナビゲーションの上に出し、ないときは出さない（12:27）。トップ（is-immersive）は、お知らせバーとナビゲーションをボックスごと最初は隠し、スクロールするといっしょに出る（12:46）。
    ページ内リンクの飛び先は、固定した分だけ下にずらす。
    ============================================================ */
 .nt-sitetop { position: sticky; top: 0; z-index: 60; }
