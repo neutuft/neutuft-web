@@ -1323,57 +1323,6 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 /* ID｜スラッグはタイトルの上に置き、タイトルとの間を詰める（Hisato 2026-12-26 11:26） */
 .nt-pagetitle .nt-en + h1 { margin-top: calc(var(--space-2) - var(--space-4)); }
 
-/* 版ズレ（Hisato 2026-12-26 11:17〜11:30、試作）。描画を RGB の3つの版に分けて重ね、ずれていない間は元の色に見える。
-   スクロール中は版が少しずれ、止めるとぴったり重なる。ページの出入りのぼかしと色収差もこの版ズレに置き換える（ぼかしと版のずれは JS が #nt-plates に入れる）。
-   右下の案内など position: fixed を含む要素には filter をかけない（固定位置が崩れるため） */
-@keyframes nt-mist-in {
-  0%   { opacity: 0; transform: scale(1.015); }
-  35%  { opacity: 1; }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes nt-mist-out {
-  0%   { opacity: 1; }
-  100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .is-plates .nt-sitehead > .nt-wrap > *,
-  .is-plates .nt-sitemenu-bar > *,
-  .is-plates .nt-sitefoot > .nt-wrap > *,
-  .is-plates body:not(.is-immersive) main > * > *,
-  .is-plates .is-immersive main > :not(.nt-onecol),
-  .is-plates .is-immersive .nt-onecol > :not(.nt-wsdock),
-  .is-plates .nt-wsdock > * { filter: url(#nt-plates) !important;
-  .is-plates [data-theme="paper"] .nt-sitehead > .nt-wrap > *,
-  .is-plates .nt-sitehead > .nt-wrap > *[data-theme="paper"],
-  .is-plates [data-theme="neutral"] .nt-sitehead > .nt-wrap > *,
-  .is-plates .nt-sitehead > .nt-wrap > *[data-theme="neutral"],
-  .is-plates [data-theme="paper"] .nt-sitemenu-bar > *,
-  .is-plates .nt-sitemenu-bar > *[data-theme="paper"],
-  .is-plates [data-theme="neutral"] .nt-sitemenu-bar > *,
-  .is-plates .nt-sitemenu-bar > *[data-theme="neutral"],
-  .is-plates [data-theme="paper"] .nt-sitefoot > .nt-wrap > *,
-  .is-plates .nt-sitefoot > .nt-wrap > *[data-theme="paper"],
-  .is-plates [data-theme="neutral"] .nt-sitefoot > .nt-wrap > *,
-  .is-plates .nt-sitefoot > .nt-wrap > *[data-theme="neutral"],
-  .is-plates [data-theme="paper"] body:not(.is-immersive) main > * > *,
-  .is-plates body:not(.is-immersive) main > * > *[data-theme="paper"],
-  .is-plates [data-theme="neutral"] body:not(.is-immersive) main > * > *,
-  .is-plates body:not(.is-immersive) main > * > *[data-theme="neutral"],
-  .is-plates [data-theme="paper"] .is-immersive main > :not(.nt-onecol),
-  .is-plates .is-immersive main > :not(.nt-onecol)[data-theme="paper"],
-  .is-plates [data-theme="neutral"] .is-immersive main > :not(.nt-onecol),
-  .is-plates .is-immersive main > :not(.nt-onecol)[data-theme="neutral"],
-  .is-plates [data-theme="paper"] .is-immersive .nt-onecol > :not(.nt-wsdock),
-  .is-plates .is-immersive .nt-onecol > :not(.nt-wsdock)[data-theme="paper"],
-  .is-plates [data-theme="neutral"] .is-immersive .nt-onecol > :not(.nt-wsdock),
-  .is-plates .is-immersive .nt-onecol > :not(.nt-wsdock)[data-theme="neutral"],
-  .is-plates [data-theme="paper"] .nt-wsdock > *,
-  .is-plates .nt-wsdock > *[data-theme="paper"],
-  .is-plates [data-theme="neutral"] .nt-wsdock > *,
-  .is-plates .nt-wsdock > *[data-theme="neutral"] { filter: url(#nt-plates-light) !important; }
-}
-}
-
 /* biz・store の見本では演出を出さない（build.py が追加。原本の design-system/bundle.css には入れない） */
 @keyframes nt-mist-in { from { opacity: 1; } to { opacity: 1; } }
 @keyframes nt-mist-out { from { opacity: 1; } to { opacity: 1; } }
