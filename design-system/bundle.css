@@ -932,7 +932,12 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
   opacity: 0; filter: blur(12px); translate: 0 calc(var(--motion-distance) * -1); pointer-events: none;
   transition: opacity 600ms var(--ease-out), filter 600ms var(--ease-out), translate 600ms var(--ease-out);
 }
-.is-scrolled .nt-sitetop, .nt-sitetop:focus-within, .nt-sitetop:has(.nt-sitemenu.is-open) { opacity: 1; filter: none; translate: 0 0; pointer-events: auto; }
+/* 2026-12-26 12:53（Hisato）：全ページ、下にスクロールすると出し（is-navshown）、上にスクロールすると隠す。
+   下層はページのいちばん上（is-attop）では出したまま。トップはいちばん上では隠す */
+.is-navshown .nt-sitetop, body:not(.is-immersive).is-attop .nt-sitetop, .nt-sitetop:focus-within, .nt-sitetop:has(.nt-sitemenu.is-open) { opacity: 1; filter: none; translate: 0 0; pointer-events: auto; }
+/* 下層はヘッダーが最初から出ているので、その分だけ本文を下げる */
+body:not(.is-immersive):has(.nt-sitetop) { padding-top: calc(var(--header-height) + var(--nt-announce-h, 0px)); }
+@media (max-width: 959px) { body:not(.is-immersive):has(.nt-sitetop) { padding-top: calc(56px + var(--nt-announce-h, 0px)); } }
 @media (prefers-reduced-motion: reduce) { .nt-sitetop { transition: none; } }
 
 /* ============================================================
