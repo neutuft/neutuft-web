@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja" data-theme="olive" data-sg-id="ds-Table">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>ds-Table</title>
+<link rel="stylesheet" href="/design-assets/ds/tokens.css?v=80598aa5">
+<link rel="stylesheet" href="/design-assets/ds/bundle.css?v=e8b218ad">
+
+<style>
+html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
+.nt-hero.is-type,.pt-kv{min-height:420px!important}
+.nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
+dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
+.site-staging{display:none!important}
+.nt-wsdock{position:relative!important;inset:auto!important;right:auto!important;bottom:auto!important;margin:24px!important}
+
+/* C・A・F の見本は2カラムの右列に入る前提：祖先のレイアウト余白を消す */
+.sg-flat [data-sg-target] { margin-left: 0 !important; }
+.sg-flat :has([data-sg-target]) { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-left: 0 !important; border-top: 0 !important; min-height: 0 !important; }
+.sg-flat .nt-grid:has([data-sg-target]) > *, .sg-flat [class*="grid"]:has([data-sg-target]) > * { grid-column: 1 / -1 !important; }
+</style>
+</head>
+<body >
+<div id="sg-root" class="" style="display:flow-root">
+
+<div class="nt-stage col">
+<p class="nt-spec-cap">既定：左列は最も長い項目に合わせる</p>
+<dl class="nt-spec">
+<dt>講習・材料費</dt><dd><p>13,000円／人</p></dd>
+<dt>送料（発送先1か所あたり）</dt><dd><p>1,200円</p><p>工作室で受け取る場合はかかりません。</p></dd>
+<dt>キャンセル規定</dt><dd><p>7日前まで無料</p><a class="nt-link" href="#">キャンセル規定</a></dd>
+</dl>
+<p class="nt-spec-cap" style="margin-top:40px">.is-equal：等幅</p>
+<dl class="nt-spec is-equal">
+<dt><p class="nt-spec-h">筑波大学 芸術専門学群</p><p>2010.4 – 2016.3</p></dt><dd><h4>情報デザイン領域</h4><p>見出しと本文を入れた例。</p></dd>
+<dt><p class="nt-spec-h">Neutuft（ノイタフト）</p><p>2022.9 –</p></dt><dd><p>本文だけの例。</p><a class="nt-link" href="#">詳しく見る</a></dd>
+</dl>
+<p class="nt-spec-cap" style="margin-top:40px">.is-justify：両端寄せ</p>
+<dl class="nt-spec is-justify">
+<dt>7日前まで</dt><dd>無料</dd>
+<dt>6日前〜2日前</dt><dd>50%</dd>
+<dt>前日</dt><dd>80%</dd>
+</dl>
+<p class="nt-spec-cap" style="margin-top:40px">番号つきの手順</p>
+<dl class="nt-spec">
+<dt>01</dt><dd><h4>図案を決める</h4><p>シミュレーターで図案と糸の色を決めます。</p></dd>
+<dt>02</dt><dd><h4>打ちこむ</h4><p>フレームに張った布に、タフティングガンで糸を打ちこみます。</p></dd>
+</dl>
+<p class="nt-spec-cap" style="margin-top:40px">右上にリンクを置く例（おしらせ一覧）</p>
+<div class="nt-spec-head"><a class="nt-link" href="#">おしらせ一覧</a></div>
+<dl class="nt-spec">
+<dt><time>2026.12.01</time></dt><dd><a href="#">12月のワークショップ日程を公開しました</a></dd>
+<dt><time>2026.11.15</time></dt><dd><a href="#">年末年始の営業について</a></dd>
+</dl>
+</div>
+
+</div>
+<script>
+(function(){
+  var id=document.documentElement.getAttribute('data-sg-id');
+  function h(){
+    var r=document.getElementById('sg-root'); if(!r) return;
+    var b=r.getBoundingClientRect(); var cs=getComputedStyle(r);
+    var v=Math.ceil(b.bottom+window.scrollY+parseFloat(cs.marginBottom||0));
+    parent.postMessage({sg:id,h:v},'*');
+  }
+  addEventListener('load',h); setTimeout(h,300); setTimeout(h,1500);
+  if(window.ResizeObserver) new ResizeObserver(h).observe(document.body);
+  document.addEventListener('click',function(e){var a=e.target.closest('a,button[type=submit]'); if(a) e.preventDefault();},true);
+  document.addEventListener('submit',function(e){e.preventDefault();},true);
+  var orig=null;
+  addEventListener('message',function(e){
+    var m=e.data&&e.data.sgMode; if(!m) return;
+    var els=[document.documentElement].concat([].slice.call(document.querySelectorAll('[data-theme]')));
+    if(!orig) orig=els.map(function(x){return x.getAttribute('data-theme');});
+    els.forEach(function(x,i){ if(m==='site'){ if(orig[i]===null) x.removeAttribute('data-theme'); else x.setAttribute('data-theme',orig[i]); } else x.setAttribute('data-theme',m); });
+    setTimeout(h,50);
+  });
+})();
+</script>
+</body>
+</html>
