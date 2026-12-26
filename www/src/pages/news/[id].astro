@@ -13,9 +13,9 @@ const plain = (n.body || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').rep
 const description = plain.length > 110 ? plain.slice(0, 110) + '…' : plain;
 const cat = Array.isArray(n.category) ? n.category[0] : n.category;
 ---
-<Base title={n.title} current="/news" description={description || undefined}>
+<Base title={n.title} current="/news" description={description || undefined} crumbs={{ items: [{ label: 'news', href: '/news', name: 'おしらせ' }], label: n.title }}>
   <div class="nt-wrap">
-    <header class="nt-pagetitle" data-module="H-03"><ol class="nt-crumb"><li><a href="/">home</a></li><li><a href="/news">news</a></li><li aria-current="page">{n.title}</li></ol><span class="nt-en"><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time>{cat && `　${cat}`}</span><h1>{n.title}</h1></header>
+    <header class="nt-pagetitle" data-module="H-03"><span class="nt-en"><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time>{cat && `　${cat}`}</span><h1>{n.title}</h1></header>
     <!-- 見出し（おしらせ news）を置かず、本文を1カラムで組む（Hisato 2026-12-26 12:13） -->
     <section class="nt-parent is-fullbody" data-module="C-01">
       <div class="nt-parent-body">

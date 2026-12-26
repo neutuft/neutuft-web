@@ -6,7 +6,7 @@ import Section from '../components/Section.astro';
 import { simulator } from '../data/site.js';
 const description = 'タフティングのデザインと毛糸の色をシミュレーターで試せるツールです。';
 ---
-<Base title="デザインプレビュー・ツール" noindex description={description}>
+<Base title="デザインプレビュー・ツール" noindex description={description} crumbs={{ label: 'preview', name: 'デザインプレビュー・ツール' }}>
   <div class="nt-wrap">
     <PageTitle title="デザインプレビュー・ツール" en="preview" desc={description} />
     <Section label="プレビュー" word="preview">

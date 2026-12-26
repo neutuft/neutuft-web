@@ -5,7 +5,7 @@ import Section from '../../components/Section.astro';
 // meta description とページタイトルの概要文は同じ文（Hisato 2026-12-26 06:16）
 const description = 'Neutuft のウェブサイト（www.neutuft.jp）のサイトポリシーです。著作権、免責事項、Cookie の利用、アクセス情報の収集について記載しています。';
 ---
-<Base title="サイトポリシー" current="/legal/sitepolicy" description={description}>
+<Base title="サイトポリシー" current="/legal/sitepolicy" description={description} crumbs={{ label: 'site policy', name: 'サイトポリシー' }}>
   <div class="nt-wrap">
     <PageTitle title="サイトポリシー" en="site policy" desc={description} />
     <Section label="サイトポリシー" word="policy">
