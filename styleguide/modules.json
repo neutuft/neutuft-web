@@ -226,11 +226,6 @@
       "use": [
         {
           "site": "www",
-          "page": "index.html",
-          "sel": "[data-module=\"H-01\"]"
-        },
-        {
-          "site": "www",
           "page": "workshop.html",
           "sel": "[data-module=\"H-01\"]"
         }
@@ -302,6 +297,20 @@
       "group": "hero"
     },
     {
+      "id": "H-06",
+      "name": "トップの1画面目",
+      "note": "www トップだけのヒーロー。ぼかした写真1枚の上に、ラベル・ロゴ・キャッチコピー・説明文と about への導線を重ねる（div.nt-fv）。1ページ1か所。2026-12-26 登録。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "[data-module=\"H-06\"]"
+        }
+      ],
+      "ds": [],
+      "group": "hero"
+    },
+    {
       "id": "C-01",
       "name": "大見出し",
       "note": "ページを大きく区切る見出し（h2）。上罫線と日本語の見出し、英語表記は任意。直下の内容は S のカラムパターン（主に L-03）で組む。",
@@ -318,7 +327,7 @@
       "use": [
         {
           "site": "www",
-          "page": "index.html",
+          "page": "tufting/tools.html",
           "sel": "[data-module=\"C-02\"]"
         },
         {
@@ -337,12 +346,6 @@
       "name": "本文",
       "note": "標準の本文。",
       "use": [
-        {
-          "site": "www",
-          "page": "index.html",
-          "sel": "[data-module=\"C-03\"]",
-          "nth": 0
-        },
         {
           "site": "works",
           "page": "index.html",
@@ -433,11 +436,6 @@
           "page": "workshop.html",
           "sel": "dl.nt-spec",
           "nth": 0
-        },
-        {
-          "site": "www",
-          "page": "index.html",
-          "sel": "#news ~ .nt-parent-body"
         }
       ],
       "ds": [
@@ -452,7 +450,7 @@
       "use": [
         {
           "site": "www",
-          "page": "workshop.html",
+          "page": "guide.html",
           "sel": ".nt-accordion"
         }
       ],
@@ -665,7 +663,7 @@
       "use": [
         {
           "site": "www",
-          "page": "workshop.html",
+          "page": "guide.html",
           "sel": "[data-module=\"C-27\"]",
           "noshot": true
         }
@@ -673,6 +671,48 @@
       "ds": [
         "Embed"
       ],
+      "group": "content"
+    },
+    {
+      "id": "C-30",
+      "name": "タイムライン",
+      "note": "縦の線と点で年を追う沿革。ol.nt-timeline に li（time と p）を並べる。2026-12-25 www の about で新設。",
+      "use": [
+        {
+          "site": "www",
+          "page": "about.html",
+          "sel": "[data-module=\"C-30\"]"
+        }
+      ],
+      "ds": [],
+      "group": "content"
+    },
+    {
+      "id": "C-31",
+      "name": "右下の案内",
+      "note": "画面の右下に固定する、開催中のワークショップの案内（div.nt-wsdock）。半透明の白い地に Neutral の文字色で、見出し workshop information と日付（1.12 sun）を出し、全体を /workshop へのリンクにする。日程があるときだけ出す。www トップのみ。2026-12-26 登録。",
+      "use": [
+        {
+          "site": "www",
+          "page": "index.html",
+          "sel": "[data-module=\"C-31\"]"
+        }
+      ],
+      "ds": [],
+      "group": "content"
+    },
+    {
+      "id": "C-32",
+      "name": "押せるカード",
+      "note": "全体がリンクになる、枠で囲んだカード。1枚の誘導枠（a.nt-guidebox：PC は文7・画像5）と、記事の一覧（ul.nt-cards.is-framed：番号と「記事を読む →」）の2形。ホバーで枠が濃くなり、写真が 1.05倍、矢印が動く。2026-12-26 登録。",
+      "use": [
+        {
+          "site": "www",
+          "page": "tufting.html",
+          "sel": "[data-module=\"C-32\"]"
+        }
+      ],
+      "ds": [],
       "group": "content"
     },
     {
@@ -721,7 +761,7 @@
       "use": [
         {
           "site": "www",
-          "page": "index.html",
+          "page": "workshop.html",
           "sel": "ul.nt-chips"
         },
         {
@@ -793,13 +833,7 @@
       "id": "P-08",
       "name": "言語切替",
       "note": "日本語ページと英語ページの切り替えリンク。",
-      "use": [
-        {
-          "site": "www",
-          "page": "index.html",
-          "sel": "a.nt-lang"
-        }
-      ],
+      "use": [],
       "ds": [
         "LanguageSwitch"
       ],

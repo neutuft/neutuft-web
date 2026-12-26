@@ -41,6 +41,7 @@ html,body{min-height:0!important;height:auto!important;overflow-x:hidden}
 .nt-header,.pt-head,.pp-header{position:relative!important;top:auto!important}
 dialog[open]{position:relative!important;inset:auto!important;margin:24px auto!important;max-height:none!important}
 .site-staging{display:none!important}
+.nt-wsdock{position:relative!important;inset:auto!important;right:auto!important;bottom:auto!important;margin:24px!important}
 """
 
 REPORT = """<script>
@@ -160,7 +161,8 @@ def build_from_site(mid, u):
     soup = load(u["site"], u["page"])
     found = soup.select(u["sel"])
     if not found:
-        raise SystemExit(f"{mid} {u['site']}: {u['sel']} が見つからない")
+        print(f"[skip] {mid} {u['site']} {u['page']}: {u['sel']} が見つからない")
+        return None
     el = found[u.get("nth", 0)]
     el["data-sg-target"] = ""
     frag = wrap_chain(el)
@@ -216,6 +218,12 @@ def main():
     assert 'href="deck.css"' in st
     sp.write_text(st.replace('href="deck.css"', f'href="{A}/templates/slides/deck.css?v={hashlib.md5(deck.read_bytes()).hexdigest()[:8]}"'), encoding="utf-8")
     shutil.copy(ROOT / "design-system" / "bundle.css", OUT / "ds" / "bundle.css")  # このブランチの原本を使う
+    # biz（このページ）と store には演出を入れない（Hisato 2026-12-26）。www の「ページの出入り」の演出を、写しの末尾で打ち消す
+    with open(OUT / "ds" / "bundle.css", "a", encoding="utf-8") as f:
+        f.write("\n/* biz・store の見本では演出を出さない（build.py が追加。原本の design-system/bundle.css には入れない） */\n"
+                "@keyframes nt-mist-in { from { opacity: 1; } to { opacity: 1; } }\n"
+                "@keyframes nt-mist-out { from { opacity: 1; } to { opacity: 1; } }\n"
+                ".nt-reveal { opacity: 1 !important; filter: none !important; transform: none !important; }\n")
     subprocess.run(["node", str(ROOT / "scripts" / "build-tokens.mjs")], check=True, capture_output=True)
     shutil.copy(ROOT / "design-system" / "tokens.css", OUT / "ds" / "tokens.css")
     (OUT / "www").mkdir()
@@ -244,10 +252,13 @@ def main():
                     continue
                 frag = t.decode_contents()
                 mobile = t.has_attr("data-mobile")
-                html_attrs = {"lang": "ja", "data-theme": "paper"}
+                html_attrs = {"lang": "ja", "data-theme": "neutral"}  # store のライトモードは Neutral（2026-12-20）
                 body_attrs = {"id": t.get("data-body-id", "shopTopPage"), "class": "shop"}
             else:
-                frag, html_attrs, body_attrs = build_from_site(mid, u)
+                r = build_from_site(mid, u)
+                if r is None:
+                    continue
+                frag, html_attrs, body_attrs = r
             sid = f"{mid}-{site}"
             fn = f"{sid}.html"
             (OUT / "sg" / fn).write_text(sample_page(sid, site, frag, html_attrs, body_attrs, mobile), encoding="utf-8")
@@ -552,7 +563,7 @@ def render(reg, samples, comps, tokens):
     out.append(f'<div class="dg-text">{md(sec["アイコン"])}</div>')
 
     out.append(h3("layout", "レイアウト"))
-    grid_md = "\n".join(l for l in sec["段組と形"].splitlines() if any(k in l for k in ("12列", "セクションは")))
+    grid_md = "\n".join(l for l in sec["段組と形"].splitlines() if any(k in l for k in ("12列", "セクションは", "左3列を空けず", "ページID", "連番", "カードは")))
     out.append(f'<div class="dg-text">{md(grid_md)}</div>')
     rows = "".join(f'<tr><td><code>--{esc(t["name"])}</code></td><td>{esc(t["value"])}</td><td>{esc(t.get("usage", ""))}</td></tr>'
                    for k in ("layout", "breakpoint") for t in tokens[k]["tokens"])
@@ -567,7 +578,7 @@ def render(reg, samples, comps, tokens):
                '<li>部品は P-02 テキストリンクを用います。</li></ul></div>')
 
     out.append(h3("spacing", "余白"))
-    sp_md = "\n".join(l for l in sec["段組と形"].splitlines() if "余白は" in l)
+    sp_md = "\n".join(l for l in sec["段組と形"].splitlines() if "余白は" in l and "カードは" not in l)
     out.append(f'<div class="dg-text">{md(sp_md)}</div>')
     out.append('<ul class="sps">' + "".join(
         f'<li class="sp"><span><span class="sp-bar" style="width:{t["value"]}"></span></span><b>--{esc(t["name"])}</b><span>{t["value"]}</span><span>{esc(t.get("usage", ""))}</span></li>'
@@ -583,6 +594,12 @@ def render(reg, samples, comps, tokens):
     out.append(h3("elevation", "エレベーション"))
     el_md = "\n".join(l for l in sec["色"].splitlines() if "影" in l)
     out.append(f'<div class="dg-text">{md(el_md)}</div>')
+
+    # グラデーション：定義したものだけを使う（Hisato 2026-12-26）
+    out.append(h3("gradient", "グラデーション"))
+    gr_md = "\n".join(l for l in sec["色"].splitlines() if "グラデーション" in l)
+    grows = "".join(f'<tr><td><code>--{esc(t["name"])}</code></td><td>{esc(t["usage"])}</td></tr>' for t in tokens["gradient"]["tokens"])
+    out.append(f'<div class="dg-text">{md(gr_md)}</div><table class="tk">{grows}</table>')
 
     out.append(h3("motion", "モーション"))
     out.append(f'<div class="dg-text">{md(sec["モーション"])}</div>')
@@ -745,7 +762,7 @@ main{{padding:32px 0 160px;min-width:0}}
 .st-badge{{display:inline-block;font-family:var(--font-sans);font-size:11px;font-weight:400;line-height:1;padding:4px 6px;margin-right:8px;vertical-align:.2em;border:1px solid var(--line-soft);letter-spacing:.04em}}
 .st-badge.is-draft{{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}} .st-badge.is-open{{color:var(--ink-subtle)}}
 .ba-note{{padding:12px 16px;border:1px solid var(--line);font-size:14px}} .ba-links{{list-style:none;padding:0!important;margin:8px 0 16px;display:flex;flex-wrap:wrap;gap:8px 24px}} .ba-links a::after{{content:none}} .dg-split.nt-split > .nt-main > h4.ba-h{{font-size:16px;font-weight:500;margin:72px 0 12px}} .ba-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin:16px 0 8px}} .ba-grid figure{{margin:0}} .ba-logo div{{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px solid var(--line-soft)}} .ba-logo img{{max-width:60%;max-height:40%}} .ba-photo img{{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}} .ba-grid figcaption{{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding-top:8px;color:var(--ink-muted)}} .ba-grid figcaption span{{display:flex;gap:12px;font-family:var(--font-sans);white-space:nowrap}} .ba-texts{{display:grid;gap:16px}} .dg-split.nt-split > .nt-main > h5.ba-sub{{font-size:15px;font-weight:500;margin:48px 0 12px}} .dg-split.nt-split > .nt-main > h4.ba-h + *, .dg-split.nt-split > .nt-main > h5.ba-sub + *{{margin-top:0}} .ba-table .ba-body{{margin:0;font-size:14px;line-height:1.9}} .ba-meta{{display:flex;align-items:center;gap:12px;margin:8px 0 0;font:12px var(--font-sans);color:var(--ink-subtle)}} .ba-meta .ba-copy{{margin-left:0}} .ba-text{{border-top:1px solid var(--line-soft);padding-top:12px}} .ba-text-head{{display:flex;align-items:baseline;gap:12px}} .ba-text-head span{{font-family:var(--font-sans);font-size:12px;color:var(--ink-subtle)}} .ba-copy{{margin-left:auto;font:12px var(--font-sans);background:none;color:var(--ink);border:1px solid var(--line-soft);padding:2px 10px;cursor:pointer}} .ba-use{{margin:4px 0;font-size:13px;color:var(--ink-muted)}} .ba-body{{margin:8px 0 0;font-size:15px;line-height:1.9}}
-.dg-text{{font-size:15px;line-height:1.9}} .dg-text ul{{padding-left:1.2em}} .dg-text li{{margin:4px 0}}
+.dg-text{{font-size:14px;line-height:1.9}} .dg-text ul{{padding-left:1.2em}} .dg-text li{{margin:4px 0}}
 .dg-text code,.tk code{{font-family:ui-monospace,monospace;font-size:.86em;background:var(--surface-sunken);padding:1px 4px}}
 details.dg-fold{{margin:16px 0}} details.dg-fold > summary{{cursor:pointer;font-family:var(--font-sans);font-size:14px;color:var(--ink-muted)}}
 ul.sws,ul.tys,ul.sps{{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px}}

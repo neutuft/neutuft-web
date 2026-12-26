@@ -5,7 +5,7 @@ a { color: inherit; }
 img { border: 0; vertical-align: top; }
 small { font-size: 100%; }
 html, body { height: auto; background: var(--surface) !important; }
-body.shop { margin: 0; font-family: var(--font-serif); font-variant-numeric: lining-nums; color: var(--ink); font-size: 16px; line-height: 1.9; letter-spacing: .04em; -webkit-font-smoothing: antialiased; }
+body.shop { margin: 0; font-family: var(--font-serif); font-variant-numeric: lining-nums; color: var(--ink); font-size: 14px; line-height: 1.9; letter-spacing: .04em; -webkit-font-smoothing: antialiased; }
 body.shop *, body.shop ::before, body.shop ::after { border-radius: 0 !important; box-shadow: none !important; text-shadow: none !important; }
 body.shop h2, body.shop h3 { font-weight: 500; }
 .pp-wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-5); box-sizing: border-box; }
@@ -91,3 +91,13 @@ body.shop h2, body.shop h3 { font-weight: 500; }
 #shopDetailPage #slideImgPager { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; }
 #shopDetailPage #slideImgPager .smallImgBox { aspect-ratio: 1 / 1; overflow: hidden; background: var(--surface-sunken); }
 #shopDetailPage #slideImgPager img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ===== 2026-12-26 案：www.neutuft.jp のリニューアルを store に反映する（BASE のテーマ CSS の末尾に貼る分。まだ本番には入れていない） ===== */
+/* 1. フッター：www と同じ並び（サイト内 → サイト外）、サイト内のリンクは横1列。HTML の書き換えとセット */
+.pp-footer .nt-sns { margin-top: var(--space-3); }
+.pp-footer .nt-foot-site .nt-foot-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.pp-footer.nt-sitefoot .nt-foot-bottom { grid-column: 4 / span 9; display: flex; justify-content: flex-end; padding-top: var(--space-4); border-top: var(--border-hairline) solid var(--line-soft); margin-top: var(--space-5); }
+@media (max-width: 959px) { .pp-footer.nt-sitefoot .nt-foot-bottom { grid-column: 1 / -1; } }
+/* 2. 商品カード：www のカードと同じく上下の線で区切る（左右の線・余白なし） */
+.itemList .item { border-bottom: var(--border-hairline) solid var(--line-soft); padding-bottom: var(--space-3); }
+/* 演出（ページの出入り）は store には入れない（Hisato 2026-12-26） */

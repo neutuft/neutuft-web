@@ -12,7 +12,7 @@ const news = (await getNews()).slice(0, 5);
 const docks = isSample ? [{ v: 'list', note: '' }] : accepting ? [{ v: undefined, note: '' }] : [];
 ---
 <Base current="/" immersive fixCta={false} description="文京区・江戸川橋のタフティングワークショップ。絨毯づくりの技法“タフティング”で35cm角の座布団（チェアラグ）を3〜4時間でつくる、初めての方向けのワークショップを毎月開いています。">
-  <div class="nt-fv">
+  <div class="nt-fv" data-module="H-06">
     <!-- 1画面目は写真1枚とキャッチコピーだけ。ラベルとサイト名は置かない（Hisato 2026-12-25、vuild.co.jp を参考に） -->
     <!-- 写真は左だけ余白を空けて右へはみ出させ、角丸と右下の切り欠きでトリミング。コピーは写真の下端にまたがるように重ねる（Hisato 2026-12-26、参考画像2枚） -->
     <div class="nt-fv-text is-layer">
@@ -34,7 +34,7 @@ const docks = isSample ? [{ v: 'list', note: '' }] : accepting ? [{ v: undefined
     <!-- 開催中のワークショップ：上下に線を引いたコンパクトな案内。名前と日程だけを見せ、詳しくは /workshop へ（Hisato 2026-12-23）
          テスト環境では「日程があるとき」と「日程がないとき」を実際の見え方で2つ並べる（Hisato 2026-12-25） -->
     <!-- 画面の右下に固定し、半透明の白い背景の上に出す（Hisato 2026-12-25） -->
-    {docks.length > 0 && <div class="nt-wsdock" data-theme="neutral">
+    {docks.length > 0 && <div class="nt-wsdock" data-theme="neutral" data-module="C-31">
     {docks.map((w, i) => (
     <section class="nt-wsbox" id={i === 0 ? 'workshop' : undefined}>
       {w.note && <p class="nt-wsbox-sample"><span class="nt-chip is-muted">テスト環境だけの見本</span>{w.note}</p>}
@@ -66,7 +66,7 @@ const docks = isSample ? [{ v: 'list', note: '' }] : accepting ? [{ v: undefined
         <dl class="nt-spec" data-module="C-09">
           {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
         </dl>
-        <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link is-icon" data-module="P-02" href="/news">おしらせ一覧</a></li></ul>
+        <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/news">おしらせ一覧</a></li></ul>
       </div>
     </section>
 
