@@ -44,8 +44,11 @@ const v = Date.now().toString(36);
 </head>
 <body class:list={[{ 'is-immersive': immersive }]}>
   {/* テスト環境の赤帯は削除。テスト環境かどうかはドメインで判断する（Hisato 2026-12-26 05:52） */}
-  <Announce />
-  <Header current={current} pageLang={lang} />
+  {/* お知らせバーとナビゲーションはスクロールについてくる（全ページ共通、Hisato 2026-12-26 12:23） */}
+  <div class="nt-sitetop">
+    <Announce />
+    <Header current={current} pageLang={lang} />
+  </div>
   <main>
     <slot />
   </main>

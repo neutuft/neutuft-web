@@ -926,7 +926,7 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
    ============================================================ */
 /* 出るときは、ほかのブロックと同じくぼかしの中からふわっと出す（Hisato 2026-12-23）。移動は --motion-distance（8px）以内 */
 .is-immersive .nt-sitehead, .is-immersive .nt-sitemenu {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 60; /* .nt-sitetop（お知らせバー）の下にぶら下げる（Hisato 2026-12-26 12:23） */
   opacity: 0; filter: blur(12px); translate: 0 calc(var(--motion-distance) * -1); pointer-events: none;
   transition: opacity 600ms var(--ease-out), filter 600ms var(--ease-out), translate 600ms var(--ease-out);
 }
@@ -934,8 +934,6 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
 .is-immersive .nt-sitehead:focus-within, .is-immersive .nt-sitemenu:focus-within,
 .is-immersive .nt-sitemenu.is-open { opacity: 1; filter: none; translate: 0 0; pointer-events: auto; }
 .is-immersive .nt-sitemenu.is-open { max-height: 100vh; max-height: 100svh; overflow-y: auto; }
-.is-immersive main [id] { scroll-margin-top: var(--header-height); }
-@media (max-width: 959px) { .is-immersive main [id] { scroll-margin-top: 56px; } }
 @media (prefers-reduced-motion: reduce) { .is-immersive .nt-sitehead, .is-immersive .nt-sitemenu { transition: none; } }
 
 /* ============================================================
@@ -1323,3 +1321,15 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 /* 本文は 14px（標準の文字サイズ、Hisato 2026-12-26 11:23）。文字サイズは 8・10・12・14・16・18・20・24・32・36・42・48px の段階に寄せた（Hisato 2026-12-26 11:12） */
 /* ID｜スラッグはタイトルの上に置き、タイトルとの間を詰める（Hisato 2026-12-26 11:26） */
 .nt-pagetitle .nt-en + h1 { margin-top: calc(var(--space-2) - var(--space-4)); }
+
+/* ============================================================
+   2026-12-26: お知らせバーとナビゲーションは、全ページでスクロールについてくる（Hisato 2026-12-26 12:23）
+   www の Base で G-05 お知らせバーと G-01／G-02 を .nt-sitetop で囲み、画面の上に固定する。
+   トップ（is-immersive）は、最初はお知らせバーだけを出し、スクロールするとその下にナビゲーションが出る。
+   ページ内リンクの飛び先は、固定した分だけ下にずらす。
+   ============================================================ */
+.nt-sitetop { position: sticky; top: 0; z-index: 60; }
+html:has(.nt-sitetop .nt-announce) { --nt-announce-h: 34px; }
+html:has(.nt-sitetop) { scroll-padding-top: calc(var(--header-height) + var(--nt-announce-h, 0px)); }
+@media (max-width: 959px) { html:has(.nt-sitetop) { scroll-padding-top: calc(56px + var(--nt-announce-h, 0px)); } }
+.nt-sitetop .nt-sitemenu.is-open { max-height: calc(100vh - var(--nt-announce-h, 0px)); max-height: calc(100svh - var(--nt-announce-h, 0px)); overflow-y: auto; }
