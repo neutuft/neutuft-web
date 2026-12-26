@@ -1,15 +1,10 @@
 ---
-// Article + BreadcrumbList の構造化データ
+// Article の構造化データ（BreadcrumbList は Breadcrumb.astro が出す）
 const { title, description, path } = Astro.props;
 const site = Astro.site;
 const url = new URL(path, site).href;
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, mainEntityOfPage: url, author: { '@type': 'Person', name: '土屋 恒人' }, publisher: { '@type': 'Organization', name: 'Neutuft（ノイタフト）' }, inLanguage: 'ja' },
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'トップ', item: new URL('/', site).href },
-    { '@type': 'ListItem', position: 2, name: 'タフティングとは', item: new URL('/tufting', site).href },
-    { '@type': 'ListItem', position: 3, name: title, item: url },
-  ] },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, mainEntityOfPage: url, author: { '@type': 'Person', name: '土屋 恒人' }, publisher: { '@type': 'Organization', name: 'Neutuft（ノイタフト）' }, inLanguage: 'ja' }
 ];
 ---
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />

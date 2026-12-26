@@ -38,9 +38,10 @@ img { max-width: 100%; display: block; }
 .nt-lang { font-family: var(--font-serif); font-size: 14px; text-decoration: none; }
 
 /* Announcement bar */
-.nt-announce { display: flex; align-items: baseline; gap: var(--space-4); background: var(--accent); color: var(--on-accent); font-family: var(--font-sans); font-size: 12px; line-height: 1.5; letter-spacing: .04em; padding: var(--space-2) var(--space-6); text-decoration: none; }
+/* 帯は全幅、文字はコンテンツ幅（.nt-wrap の内側）の左端に面合わせ（Hisato 2026-12-26 12:20） */
+.nt-announce { display: flex; align-items: baseline; gap: var(--space-4); background: var(--accent); color: var(--on-accent); font-family: var(--font-sans); font-size: 12px; line-height: 1.5; letter-spacing: .04em; padding-block: var(--space-2); padding-inline: max(var(--page-margin), calc((100% - var(--container-max)) / 2)); text-decoration: none; }
 .nt-announce time { font-family: var(--font-serif); }
-@media (max-width: 639px) { .nt-announce { padding-inline: var(--page-margin); } }
+@media (min-width: 1280px) { .nt-announce { padding-inline: max(var(--space-8), calc((100% - var(--container-max)) / 2)); } }
 
 /* Section header: rule, label at left, lead at right */
 .nt-section-head { border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); row-gap: var(--space-4); }
@@ -924,17 +925,15 @@ main > .nt-parent:last-of-type, main > :is(div, section):last-of-type > .nt-pare
    キーボードでヘッダー内にフォーカスが入ったとき、スマホでメニューを開いているときは出したまま。
    ============================================================ */
 /* 出るときは、ほかのブロックと同じくぼかしの中からふわっと出す（Hisato 2026-12-23）。移動は --motion-distance（8px）以内 */
+/* お知らせバーは出したまま、その下にナビゲーションを隠しておく（Hisato 2026-12-26 12:23） */
 .is-immersive .nt-sitehead, .is-immersive .nt-sitemenu {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 60;
   opacity: 0; filter: blur(12px); translate: 0 calc(var(--motion-distance) * -1); pointer-events: none;
   transition: opacity 600ms var(--ease-out), filter 600ms var(--ease-out), translate 600ms var(--ease-out);
 }
 .is-immersive.is-scrolled .nt-sitehead, .is-immersive.is-scrolled .nt-sitemenu,
 .is-immersive .nt-sitehead:focus-within, .is-immersive .nt-sitemenu:focus-within,
 .is-immersive .nt-sitemenu.is-open { opacity: 1; filter: none; translate: 0 0; pointer-events: auto; }
-.is-immersive .nt-sitemenu.is-open { max-height: 100vh; max-height: 100svh; overflow-y: auto; }
-.is-immersive main [id] { scroll-margin-top: var(--header-height); }
-@media (max-width: 959px) { .is-immersive main [id] { scroll-margin-top: 56px; } }
 @media (prefers-reduced-motion: reduce) { .is-immersive .nt-sitehead, .is-immersive .nt-sitemenu { transition: none; } }
 
 /* ============================================================
@@ -1322,3 +1321,18 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 /* 本文は 14px（標準の文字サイズ、Hisato 2026-12-26 11:23）。文字サイズは 8・10・12・14・16・18・20・24・32・36・42・48px の段階に寄せた（Hisato 2026-12-26 11:12） */
 /* ID｜スラッグはタイトルの上に置き、タイトルとの間を詰める（Hisato 2026-12-26 11:26） */
 .nt-pagetitle .nt-en + h1 { margin-top: calc(var(--space-2) - var(--space-4)); }
+
+/* ============================================================
+   2026-12-26: お知らせバーとナビゲーションは、全ページでスクロールについてくる（Hisato 2026-12-26 12:23）
+   www の Header で G-05 お知らせバーと G-01／G-02 を .nt-sitetop で囲み、画面の上に固定する。
+   お知らせバーは G-01 ヘッダーのボックスの子要素として扱う（Hisato 2026-12-26 12:26）。バーはお知らせで「バナーに表示」を選んだときだけナビゲーションの上に出し、ないときは出さない（12:27）。トップ（is-immersive）は、最初はお知らせバーだけを出し、スクロールするとその下にナビゲーションが出る。
+   ページ内リンクの飛び先は、固定した分だけ下にずらす。
+   ============================================================ */
+.nt-sitetop { position: sticky; top: 0; z-index: 60; }
+html:has(.nt-sitetop .nt-announce) { --nt-announce-h: 34px; }
+html:has(.nt-sitetop) { scroll-padding-top: calc(var(--header-height) + var(--nt-announce-h, 0px)); }
+@media (max-width: 959px) { html:has(.nt-sitetop) { scroll-padding-top: calc(56px + var(--nt-announce-h, 0px)); } }
+.nt-sitetop .nt-sitemenu.is-open { max-height: calc(100vh - var(--nt-announce-h, 0px)); max-height: calc(100svh - var(--nt-announce-h, 0px)); overflow-y: auto; }
+/* フッターの上のパンくずは、フッターとの間をあける（Hisato 2026-12-26 12:25） */
+.nt-crumbbar { padding-top: var(--space-7); padding-bottom: var(--space-8); }
+.nt-crumbbar .nt-crumb { margin-bottom: 0; }

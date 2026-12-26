@@ -38,9 +38,10 @@ img { max-width: 100%; display: block; }
 .nt-lang { font-family: var(--font-serif); font-size: 14px; text-decoration: none; }
 
 /* Announcement bar */
-.nt-announce { display: flex; align-items: baseline; gap: var(--space-4); background: var(--accent); color: var(--on-accent); font-family: var(--font-sans); font-size: 12px; line-height: 1.5; letter-spacing: .04em; padding: var(--space-2) var(--space-6); text-decoration: none; }
+/* 帯は全幅、文字はコンテンツ幅（.nt-wrap の内側）の左端に面合わせ（Hisato 2026-12-26 12:20） */
+.nt-announce { display: flex; align-items: baseline; gap: var(--space-4); background: var(--accent); color: var(--on-accent); font-family: var(--font-sans); font-size: 12px; line-height: 1.5; letter-spacing: .04em; padding-block: var(--space-2); padding-inline: max(var(--page-margin), calc((100% - var(--container-max)) / 2)); text-decoration: none; }
 .nt-announce time { font-family: var(--font-serif); }
-@media (max-width: 639px) { .nt-announce { padding-inline: var(--page-margin); } }
+@media (min-width: 1280px) { .nt-announce { padding-inline: max(var(--space-8), calc((100% - var(--container-max)) / 2)); } }
 
 /* Section header: rule, label at left, lead at right */
 .nt-section-head { border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); row-gap: var(--space-4); }

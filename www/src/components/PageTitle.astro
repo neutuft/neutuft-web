@@ -1,15 +1,10 @@
 ---
 import { phrase } from '../lib/phrase.js';
 import { pageIdFor } from '../data/page-ids.js';
-// Page heading with breadcrumb. crumbs: [{label, href}] between トップ and the current page.
-const { title, en, desc, crumbs = [], pid = pageIdFor(Astro.url.pathname) } = Astro.props;
+// Page heading. パンくずはフッターの上（Base の crumbs）に移した（Hisato 2026-12-26 12:17）
+const { title, en, desc, pid = pageIdFor(Astro.url.pathname) } = Astro.props;
 ---
 <header class="nt-pagetitle" data-module="H-03">
-  <ol class="nt-crumb">
-    <li><a href="/">home</a></li>
-    {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
-    <li aria-current="page">{en || title}</li>
-  </ol>
   <!-- ページ名は日本語と英語の併記に戻す（Hisato 2026-12-25 21:31） -->
   <!-- ページIDは英語のページ名の横に「G01｜workshop」の形で出し、タイトルの上に置く（トップ以外、Hisato 2026-12-26 11:12／11:26） -->
   {(en || pid) && <span class="nt-en">{pid && <span class="nt-pageid" aria-hidden="true">{pid}{en && '｜'}</span>}{en}</span>}

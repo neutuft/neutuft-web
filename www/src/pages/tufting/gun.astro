@@ -23,7 +23,7 @@ const parts = [
   ['シザース開閉機構', [['シザースクローザー', 'シザースを閉じる。閉じる位置と具合を調整する。'], ['シザースオープナー', 'シザースを開く。開く位置と具合を調整する。']]],
 ];
 ---
-<Base title={title} current="/tufting" description={description}>
+<Base title={title} current="/tufting" description={description} crumbs={{ items: [{ label: 'タフティングとは', href: '/tufting' }], label: title }}>
   <ArticleLd slot="head" title={title} description={description} path="/tufting/gun" />
   <div class="nt-wrap">
     <!-- Summary（概要文）は meta description と同じ文（Hisato 2026-12-26 06:16） -->

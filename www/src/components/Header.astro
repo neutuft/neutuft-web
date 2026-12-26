@@ -3,10 +3,14 @@
 import { nav, lang, line } from '../data/site.js';
 import SnsIcons from './SnsIcons.astro';
 import Logo from './Logo.astro';
+import Announce from './Announce.astro';
 const { current = '', pageLang = 'ja' } = Astro.props;
 const isCur = (href) => current === href || current.startsWith(href + '/');
 // 英語のページは一旦削除したので English のリンクは出さない（Hisato 2026-12-25 21:19）
 ---
+<!-- お知らせバーはナビゲーションのボックスの子要素。いっしょにスクロールについてくる（Hisato 2026-12-26 12:23／12:26） -->
+<div class="nt-sitetop">
+<Announce />
 <header class="nt-sitehead" data-module="G-01"><div class="nt-wrap">
   <Logo />
   <nav aria-label="メイン">
@@ -37,3 +41,4 @@ const isCur = (href) => current === href || current.startsWith(href + '/');
   b.addEventListener('click', function () { set(n.hidden); });
   n.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
 })();</script>
+</div>

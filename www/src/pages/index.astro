@@ -1,13 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import { getNews, fmtDate } from '../lib/cms.js';
+import NewsLatest from '../components/NewsLatest.astro';
 import NextSession from '../components/NextSession.astro';
 import { isSample, accepting } from '../lib/schedule.js';
 import { nav } from '../data/site.js';
 import BlurMV from '../components/BlurMV.astro';
 // トップの構成（Hisato 2026-12-23）：MV → 開催中のワークショップ（名前と日程を見せ、詳しくは /workshop へ）→ タフティングとは → Neutuftについて → 法人向け → お問い合わせ
-const news = (await getNews()).slice(0, 5);
 // 右下の案内は日程があるときだけ出す。受付期間外は何も出さない（Hisato 2026-12-25 21:00）
 const docks = isSample ? [{ v: 'list', note: '' }] : accepting ? [{ v: undefined, note: '' }] : [];
 ---
@@ -59,16 +58,7 @@ const docks = isSample ? [{ v: 'list', note: '' }] : accepting ? [{ v: undefined
       </ul>
     </nav>
 
-    <!-- おしらせは h2 の大見出しにせず、左カラムの h3 見出しで組む（Hisato 2026-12-25） -->
-    <section class="nt-split nt-grid is-news" data-module="L-03">
-      <div class="nt-side"><h3 class="nt-split-head" id="news">news<span class="nt-vh">おしらせ</span></h3></div>
-      <div class="nt-main">
-        <dl class="nt-spec" data-module="C-09">
-          {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
-        </dl>
-        <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/news">おしらせ一覧</a></li></ul>
-      </div>
-    </section>
+    <NewsLatest />
 
   </div>
   <!-- トップはKV・右下の案内・おしらせだけ。タフティングとは／about／アクセス／法人向けは /about に移した（Hisato 2026-12-25） -->

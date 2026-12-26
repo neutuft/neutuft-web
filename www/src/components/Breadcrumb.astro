@@ -1,0 +1,23 @@
+---
+// P-07 パンくず。フッターのすぐ上に置き、同じ内容の BreadcrumbList 構造化データを出す
+// （パンくずはフッターの上に表示、構造化データは全ページに入れる：Hisato 2026-12-26 12:16／12:17）
+// items: トップと今のページの間の階層 [{ label, href, name }]。label は表示名、name は構造化データ用の日本語名（省略時は label）
+// label / name: 今のページの表示名と日本語名
+const { items = [], label, name = label } = Astro.props;
+const site = Astro.site;
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/') || '/';
+const list = [{ name: 'トップ', href: '/' }, ...items.map((c) => ({ name: c.name || c.label, href: c.href })), { name, href: here }];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, site).href })),
+};
+---
+<nav class="nt-wrap nt-crumbbar" aria-label="パンくずリスト" data-module="P-07">
+  <ol class="nt-crumb">
+    <li><a href="/">home</a></li>
+    {items.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+    <li aria-current="page">{label}</li>
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
