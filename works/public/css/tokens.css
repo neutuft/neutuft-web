@@ -29,8 +29,12 @@
   --space-9: 96px;
   --space-10: 128px;
   --radius-none: 0;
+  --radius-circle: 50%;
   --border-hairline: 1px;
   --border-strong: 2px;
+  --gradient-slash: linear-gradient(to top left, transparent calc(50% - .5px), currentColor calc(50% - .5px), currentColor calc(50% + .5px), transparent calc(50% + .5px));
+  --gradient-chevron: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  --gradient-line: linear-gradient(currentColor, currentColor);
   --motion-fast: 120ms;
   --motion-base: 200ms;
   --motion-slow: 320ms;

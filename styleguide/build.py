@@ -595,6 +595,12 @@ def render(reg, samples, comps, tokens):
     el_md = "\n".join(l for l in sec["色"].splitlines() if "影" in l)
     out.append(f'<div class="dg-text">{md(el_md)}</div>')
 
+    # グラデーション：定義したものだけを使う（Hisato 2026-12-26）
+    out.append(h3("gradient", "グラデーション"))
+    gr_md = "\n".join(l for l in sec["色"].splitlines() if "グラデーション" in l)
+    grows = "".join(f'<tr><td><code>--{esc(t["name"])}</code></td><td>{esc(t["usage"])}</td></tr>' for t in tokens["gradient"]["tokens"])
+    out.append(f'<div class="dg-text">{md(gr_md)}</div><table class="tk">{grows}</table>')
+
     out.append(h3("motion", "モーション"))
     out.append(f'<div class="dg-text">{md(sec["モーション"])}</div>')
 

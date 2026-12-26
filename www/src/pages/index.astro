@@ -66,7 +66,7 @@ const docks = isSample ? [{ v: 'list', note: '' }] : accepting ? [{ v: undefined
         <dl class="nt-spec" data-module="C-09">
           {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
         </dl>
-        <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link is-icon" data-module="P-02" href="/news">おしらせ一覧</a></li></ul>
+        <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/news">おしらせ一覧</a></li></ul>
       </div>
     </section>
 

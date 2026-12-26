@@ -7,7 +7,7 @@ const description = '文京区のタフティングワークショップ Neutuft
 ---
 <Base title="おしらせ" current="/news" description={description}>
   <div class="nt-wrap">
-    <header class="nt-pagetitle" data-module="H-03"><ol class="nt-crumb"><li><a href="/">home</a></li><li aria-current="page">news</li></ol><span class="nt-pageid" aria-hidden="true">G02</span><h1>おしらせ</h1><span class="nt-en">news</span><p class="nt-pagetitle-desc" set:html={phrase(description)} /></header>
+    <header class="nt-pagetitle" data-module="H-03"><ol class="nt-crumb"><li><a href="/">home</a></li><li aria-current="page">news</li></ol><h1>おしらせ</h1><span class="nt-en"><span class="nt-pageid" aria-hidden="true">G02｜</span>news</span><p class="nt-pagetitle-desc" set:html={phrase(description)} /></header>
     <section class="nt-cols" data-module="L-01">
       <dl class="nt-spec" data-module="C-09">
         {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
