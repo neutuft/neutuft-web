@@ -1,10 +1,10 @@
 ---
-import { getNews, fmtDate, usingSample } from '../lib/cms.js';
+import { getNews, fmtDate, isoDate, usingSample } from '../lib/cms.js';
 // The newest news item with 「バナーに表示」 (showInBanner) checked. No bar when none is checked.
 // On sample data (no microCMS env) the newest item is shown so the bar can be previewed.
 const news = await getNews();
 const item = news.find((n) => n.showInBanner) ?? (usingSample ? news[0] : undefined);
 ---
 {item && (
-  <a class="nt-announce" data-module="G-05" href={`/news/${item.id}`}><time datetime={item.publishedAt.slice(0, 10)}>{fmtDate(item.publishedAt)}</time><span>{item.title}</span></a>
+  <a class="nt-announce" data-module="G-05" href={`/news/${item.id}`}><time datetime={isoDate(item.publishedAt)}>{fmtDate(item.publishedAt)}</time><span>{item.title}</span></a>
 )}
