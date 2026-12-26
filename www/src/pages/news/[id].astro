@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import NewsLatest from '../../components/NewsLatest.astro';
-import { getNews, fmtDate } from '../../lib/cms.js';
+import { getNews, fmtDate, isoDate } from '../../lib/cms.js';
 export async function getStaticPaths() {
   const list = await getNews();
   return list.map((n) => ({ params: { id: n.id }, props: { n } }));
@@ -15,7 +15,7 @@ const cat = Array.isArray(n.category) ? n.category[0] : n.category;
 ---
 <Base title={n.title} current="/news" description={description || undefined} crumbs={{ items: [{ label: 'news', href: '/news', name: 'おしらせ' }], label: n.title }}>
   <div class="nt-wrap">
-    <header class="nt-pagetitle" data-module="H-03"><span class="nt-en"><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time>{cat && `　${cat}`}</span><h1>{n.title}</h1></header>
+    <header class="nt-pagetitle" data-module="H-03"><span class="nt-en"><time datetime={isoDate(n.publishedAt)}>{fmtDate(n.publishedAt)}</time>{cat && `　${cat}`}</span><h1>{n.title}</h1></header>
     <!-- 見出し（おしらせ news）を置かず、本文を1カラムで組む（Hisato 2026-12-26 12:13） -->
     <section class="nt-parent is-fullbody" data-module="C-01">
       <div class="nt-parent-body">

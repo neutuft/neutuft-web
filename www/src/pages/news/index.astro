@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getNews, fmtDate } from '../../lib/cms.js';
+import { getNews, fmtDate, isoDate } from '../../lib/cms.js';
 import { phrase } from '../../lib/phrase.js';
 const news = await getNews();
 const description = '文京区のタフティングワークショップ Neutuft のおしらせです。ワークショップの受付開始、特別講座やイベントの案内などを掲載しています。';
@@ -10,7 +10,7 @@ const description = '文京区のタフティングワークショップ Neutuft
     <header class="nt-pagetitle" data-module="H-03"><span class="nt-en"><span class="nt-pageid" aria-hidden="true">G02｜</span>news</span><h1>おしらせ</h1><p class="nt-pagetitle-desc" set:html={phrase(description)} /></header>
     <section class="nt-cols" data-module="L-01">
       <dl class="nt-spec" data-module="C-09">
-        {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
+        {news.map((n) => <Fragment><dt><time datetime={isoDate(n.publishedAt)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
       </dl>
     </section>
   </div>

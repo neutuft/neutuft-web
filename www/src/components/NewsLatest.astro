@@ -1,14 +1,14 @@
 ---
 // 直近5件のおしらせと一覧へのリンク。トップとおしらせ詳細の末尾で共用（Hisato 2026-12-26 12:20）
 // おしらせは h2 の大見出しにせず、左カラムの h3 見出しで組む（Hisato 2026-12-25）
-import { getNews, fmtDate } from '../lib/cms.js';
+import { getNews, fmtDate, isoDate } from '../lib/cms.js';
 const news = (await getNews()).slice(0, 5);
 ---
 <section class="nt-split nt-grid is-news" data-module="L-03">
   <div class="nt-side"><h3 class="nt-split-head" id="news">news<span class="nt-vh">おしらせ</span></h3></div>
   <div class="nt-main">
     <dl class="nt-spec" data-module="C-09">
-      {news.map((n) => <Fragment><dt><time datetime={n.publishedAt.slice(0, 10)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
+      {news.map((n) => <Fragment><dt><time datetime={isoDate(n.publishedAt)}>{fmtDate(n.publishedAt)}</time></dt><dd><a href={`/news/${n.id}`}>{n.title}</a></dd></Fragment>)}
     </dl>
     <ul class="nt-linklist" data-module="C-08"><li><a class="nt-link" data-module="P-02" href="/news">おしらせ一覧</a></li></ul>
   </div>

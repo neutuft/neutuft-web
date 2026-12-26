@@ -32,4 +32,8 @@ export const getNews = async () => {
     .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
 };
 
-export const fmtDate = (iso) => { const d = new Date(iso); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; };
+// microCMS の日時は UTC（例：2027-01-01 0:00 JST は 2026-12-31T15:00:00Z）。ビルドは UTC で動くので、日本時間に直してから日付にする（Hisato 2026-12-26 12:44）
+const jstParts = (iso) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+export const fmtDate = (iso) => { const d = jstParts(iso); return `${d.year}.${d.month}.${d.day}`; };
+// <time datetime> 用の YYYY-MM-DD（日本時間）
+export const isoDate = (iso) => { const d = jstParts(iso); return `${d.year}-${d.month.padStart(2, '0')}-${d.day.padStart(2, '0')}`; };
