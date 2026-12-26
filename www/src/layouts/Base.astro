@@ -51,10 +51,18 @@ const v = Date.now().toString(36);
   {crumbs && <Breadcrumb {...crumbs} />}
   <Footer />
   {/* スクロールしたらヘッダー（お知らせバーとナビゲーション）を出し、いちばん上に戻ったら隠す。全ページ共通（Hisato 2026-12-26 12:48） */}
-  <script is:inline>/* スクロールしたらヘッダーを出し、いちばん上に戻ったら隠す */
+  <script is:inline>/* 下にスクロールしたらヘッダーを出し、上にスクロールしたら隠す（全ページ共通。Hisato 2026-12-26 12:53） */
 (function () {
-  var b = document.body, on = null, tick = false;
-  function upd() { tick = false; var s = scrollY > 24; if (s !== on) { on = s; b.classList.toggle('is-scrolled', s); } }
+  var b = document.body, last = scrollY, tick = false;
+  function upd() {
+    tick = false;
+    var y = scrollY, d = y - last, top = y <= 24;
+    b.classList.toggle('is-attop', top);
+    if (top) b.classList.remove('is-navshown');
+    else if (d > 4) b.classList.add('is-navshown');
+    else if (d < -4) b.classList.remove('is-navshown');
+    if (Math.abs(d) > 4 || top) last = y;
+  }
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();</script>
