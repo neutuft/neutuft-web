@@ -13,7 +13,7 @@ const ld = {
   itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, site).href })),
 };
 ---
-<nav class="nt-wrap" aria-label="パンくずリスト" data-module="P-07">
+<nav class="nt-wrap nt-crumbbar" aria-label="パンくずリスト" data-module="P-07">
   <ol class="nt-crumb">
     <li><a href="/">home</a></li>
     {items.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
