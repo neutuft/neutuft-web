@@ -5,7 +5,7 @@ a { color: inherit; }
 img { border: 0; vertical-align: top; }
 small { font-size: 100%; }
 html, body { height: auto; background: var(--surface) !important; }
-body.shop { margin: 0; font-family: var(--font-serif); font-variant-numeric: lining-nums; color: var(--ink); font-size: 16px; line-height: 1.9; letter-spacing: .04em; -webkit-font-smoothing: antialiased; }
+body.shop { margin: 0; font-family: var(--font-serif); font-variant-numeric: lining-nums; color: var(--ink); font-size: 14px; line-height: 1.9; letter-spacing: .04em; -webkit-font-smoothing: antialiased; }
 body.shop *, body.shop ::before, body.shop ::after { border-radius: 0 !important; box-shadow: none !important; text-shadow: none !important; }
 body.shop h2, body.shop h3 { font-weight: 500; }
 .pp-wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-5); box-sizing: border-box; }
