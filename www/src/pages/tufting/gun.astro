@@ -14,6 +14,7 @@ import { notes } from '../../data/tufting.js';
 const title = 'タフティングガンの解剖学';
 const description = 'タフティングガン（AK-1カットパイルタイプ）の各部の名称とはたらきを紹介します。';
 const partImgs = { '全体': ['gun-01'], '電気系': ['gun-02'], '動力系': ['gun-03'], 'ピストン機構': ['gun-04', 'gun-05'], 'シザース開閉機構': ['gun-06'] };
+const words = { '全体': 'overview', '電気系': 'electrical', '動力系': 'drive', 'ピストン機構': 'piston', 'シザース開閉機構': 'scissors' };
 const parts = [
   ['全体', [['ハンドル', 'ガンの先端を安定させ、角度を調整する。'], ['グリップ', 'ガンの向きを操作し、角度を調整する。'], ['ヤーンガイド', '毛糸がガンに巻き込まれないように誘導する。'], ['フット', 'ガンの先端を布に当てるときの止め。パイルの高さの基準になる。']]],
   ['電気系', [['通電・電源インジケーター', '通電の状態と、電源スイッチのオン／オフを示す。'], ['出力調整ねじ', '基本の出力（速さ）を調整する。'], ['電源スイッチ', '電源を入れる・切る。']]],
@@ -30,28 +31,28 @@ const parts = [
     {/* 記事本文はコンテンツ幅の Paper テーマの背景エリアに載せる（Hisato 2026-12-26 06:52） */}
     {/* 目次・本文・カードは別のエリアに分ける（Hisato 2026-12-26 06:55） */}
     <div class="nt-article-body is-toc" data-theme="paper">
-      <ArticleToc items={[["s01", "01", "各部の名称"], ["source", "02", "元になった note 記事"], ["workshop", "03", "まずはワークショップで体験"]]} />
+      {/* 大見出しが1つしかなかったため、部位ごとの小見出し（h3）を大見出し（h2）に上げて目次に出す（Hisato 2026-12-26 11:34） */}
+      <ArticleToc items={[...parts.map(([group], i) => [`s0${i + 1}`, `0${i + 1}`, group]), ["source", "06", "元になった note 記事"], ["workshop", "07", "まずはワークショップで体験"]]} />
     </div>
     <div class="nt-article-body" data-theme="paper">
-    <Section level={2} n="01" label="各部の名称" id="s01" word="parts">
+    <Section>
       <p>AK-1カットパイルタイプのタフティングガンを例に、各部の名称とはたらきをまとめます。名称は取扱説明書を参考にしつつ、Neutuft で直感的にわかりやすい呼び方に統一したもので、メーカーの正式名称とは異なる部分があります。</p>
-      {parts.map(([group, rows]) => (
-        <>
-          <h3 class="nt-subhead" data-module="C-02">{group}</h3>
-          <div class="nt-cols is-6-6" data-module="L-04">
+    </Section>
+    {parts.map(([group, rows], i) => (
+      <Section level={2} n={`0${i + 1}`} label={group} id={`s0${i + 1}`} word={words[group]}>
+        <div class="nt-cols is-6-6" data-module="L-04">
           <div>{partImgs[group].map((src) => <Fig src={`/images/tufting/${src}.webp`} alt={`タフティングガンの${group}の各部名称`} w={1200} h={1200} />)}</div>
           <dl class="nt-spec" data-module="C-09">
-              {rows.map(([name, role]) => <Fragment><dt>{name}</dt><dd>{role}</dd></Fragment>)}
-            </dl>
-          </div>
-        </>
-      ))}
-    </Section>
-    <TuftingSource level={2} n="02" items={[notes.gun]} />
+            {rows.map(([name, role]) => <Fragment><dt>{name}</dt><dd>{role}</dd></Fragment>)}
+          </dl>
+        </div>
+      </Section>
+    ))}
+    <TuftingSource level={2} n="06" items={[notes.gun]} />
     </div>
     {/* 並びは前後の記事 → note のマガジン → ワークショップ（Hisato 2026-12-26 06:58） */}
     <TuftingPrevNext current="gun" />
     <TuftingNote />
-    <TuftingWorkshop level={2} n="03" />
+    <TuftingWorkshop level={2} n="07" />
   </div>
 </Base>

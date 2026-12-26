@@ -50,15 +50,26 @@ const v = Date.now().toString(36);
   <Footer />
   {/* 版ズレ：描画をRGBの3つの版に分けて重ねる。ずれていない間は元の色、スクロール中とページの出入りで版がずれる（Hisato 2026-12-26 11:17〜11:30、試作） */}
   <svg class="nt-plates-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <!-- 版ズレ（CMY）：シアン・マゼンタ・イエローの3つの版に分けて重ねる。暗い面（Olive）は光の版（lighten）、明るい面（Paper・Neutral）はインクの版（darken）。ずれが0のときは元の色と同じ -->
     <filter id="nt-plates" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="nt-pl-blur" in="SourceGraphic" stdDeviation="0" result="s" />
-      <feColorMatrix in="s" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r0" />
-      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g0" />
-      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b0" />
-      <feOffset id="nt-pl-r" in="r0" dx="0" dy="0" result="r" />
-      <feOffset id="nt-pl-b" in="b0" dx="0" dy="0" result="b" />
-      <feBlend in="r" in2="g0" mode="screen" result="rg" />
-      <feBlend in="rg" in2="b" mode="screen" />
+      <feGaussianBlur data-pl="blur" in="SourceGraphic" stdDeviation="0" result="s" />
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="c0" />
+      <feColorMatrix in="s" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="m" />
+      <feColorMatrix in="s" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="y0" />
+      <feOffset data-pl="c" in="c0" dx="0" dy="0" result="c" />
+      <feOffset data-pl="y" in="y0" dx="0" dy="0" result="y" />
+      <feBlend in="c" in2="m" mode="lighten" result="cm" />
+      <feBlend in="cm" in2="y" mode="lighten" />
+    </filter>
+    <filter id="nt-plates-light" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur data-pl="blur" in="SourceGraphic" stdDeviation="0" result="s" />
+      <feColorMatrix in="s" type="matrix" values="1 0 0 0 0  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" result="c0" />
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 1  0 1 0 0 0  0 0 0 0 1  0 0 0 1 0" result="m" />
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 1 0 0  0 0 0 1 0" result="y0" />
+      <feOffset data-pl="c" in="c0" dx="0" dy="0" result="c" />
+      <feOffset data-pl="y" in="y0" dx="0" dy="0" result="y" />
+      <feBlend in="c" in2="m" mode="darken" result="cm" />
+      <feBlend in="cm" in2="y" mode="darken" />
     </filter>
   </svg>
   {immersive && <script is:inline>/* スクロールしたらヘッダーを出し、いちばん上に戻ったら隠す */
@@ -99,25 +110,27 @@ const v = Date.now().toString(36);
   });
 })();</script>
 <script is:inline>/* 版ズレ（Hisato 2026-12-26 11:17〜11:30、試作）
-   スクロールの速さに合わせて赤と青の版が上下にずれ、止めるとぴったり重なる。
+   スクロールの速さに合わせてシアンとイエローの版がかすかにずれてぼけ（12:34 CMY に変更、ずれを小さく、ぼかしを追加）、止めるとぴったり重なる。
    ページの出入りのぼかしも同じ版ズレで表す（開くとき：ずれた版とぼかしが寄って重なる、移るとき：その逆）。動きを減らす設定では使わない */
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var root = document.documentElement, b = document.body;
-  var fr = document.getElementById('nt-pl-r'), fb = document.getElementById('nt-pl-b'), fbl = document.getElementById('nt-pl-blur');
-  if (!fr || !fb || !fbl) return;
+  var fc = document.querySelectorAll('[data-pl="c"]'), fy = document.querySelectorAll('[data-pl="y"]'), fbl = document.querySelectorAll('[data-pl="blur"]');
+  if (!fc.length || !fy.length || !fbl.length) return;
   var MAX = 12, BLUR = 28;           // 出入りのいちばん大きなずれ幅とぼかし（px）
+  var SMAX = 3;                      // スクロール中のいちばん大きなずれ幅（px、かすかに）
   var d = 0, blur = 0, on = false, raf = 0;
   var scrollD = 0, target = 0, lastY = scrollY, lastT = performance.now(), idle = 0;
   var trans = null;                  // { from, dur, dir: 1 = 開く（寄る）, -1 = 移る（離れる） }
+  function set(list, k, v) { for (var i = 0; i < list.length; i++) list[i].setAttribute(k, v); }
   function apply() {
-    var sd = d + scrollD;
-    var need = Math.abs(sd) > .05 || blur > .05;
+    var sd = d + scrollD, bl = blur + Math.abs(scrollD) * 1.2;   // スクロール中もずれに合わせて少しぼかす
+    var need = Math.abs(sd) > .05 || bl > .05;
     if (need !== on) { on = need; root.classList.toggle('is-plates', need); }
     if (!need) return;
-    fr.setAttribute('dx', (-.5 * sd).toFixed(2)); fr.setAttribute('dy', (-sd).toFixed(2));
-    fb.setAttribute('dx', (.5 * sd).toFixed(2));  fb.setAttribute('dy', sd.toFixed(2));
-    fbl.setAttribute('stdDeviation', (blur / 2).toFixed(2));
+    set(fc, 'dx', (-.5 * sd).toFixed(2)); set(fc, 'dy', (-sd).toFixed(2));   // シアン：左上へ
+    set(fy, 'dx', (.5 * sd).toFixed(2));  set(fy, 'dy', sd.toFixed(2));      // イエロー：右下へ（マゼンタは動かさない）
+    set(fbl, 'stdDeviation', (bl / 2).toFixed(2));
   }
   function frame(now) {
     raf = 0;
@@ -137,7 +150,7 @@ const v = Date.now().toString(36);
   addEventListener('scroll', function () {
     var now = performance.now(), y = scrollY, dt = Math.max(16, now - lastT);
     var v = (y - lastY) / dt;                               // px/ms
-    target = Math.max(-8, Math.min(8, v * 6));              // 速く動かすほど大きくずれる（最大 8px）
+    target = Math.max(-SMAX, Math.min(SMAX, v * 2));        // 速く動かすほど大きくずれる（最大 3px）
     lastY = y; lastT = now; kick();
   }, { passive: true });
   // 開くとき

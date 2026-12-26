@@ -1342,7 +1342,36 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
   .is-plates body:not(.is-immersive) main > * > *,
   .is-plates .is-immersive main > :not(.nt-onecol),
   .is-plates .is-immersive .nt-onecol > :not(.nt-wsdock),
-  .is-plates .nt-wsdock > * { filter: url(#nt-plates) !important; }
+  .is-plates .nt-wsdock > * { filter: url(#nt-plates) !important;
+  .is-plates [data-theme="paper"] .nt-sitehead > .nt-wrap > *,
+  .is-plates .nt-sitehead > .nt-wrap > *[data-theme="paper"],
+  .is-plates [data-theme="neutral"] .nt-sitehead > .nt-wrap > *,
+  .is-plates .nt-sitehead > .nt-wrap > *[data-theme="neutral"],
+  .is-plates [data-theme="paper"] .nt-sitemenu-bar > *,
+  .is-plates .nt-sitemenu-bar > *[data-theme="paper"],
+  .is-plates [data-theme="neutral"] .nt-sitemenu-bar > *,
+  .is-plates .nt-sitemenu-bar > *[data-theme="neutral"],
+  .is-plates [data-theme="paper"] .nt-sitefoot > .nt-wrap > *,
+  .is-plates .nt-sitefoot > .nt-wrap > *[data-theme="paper"],
+  .is-plates [data-theme="neutral"] .nt-sitefoot > .nt-wrap > *,
+  .is-plates .nt-sitefoot > .nt-wrap > *[data-theme="neutral"],
+  .is-plates [data-theme="paper"] body:not(.is-immersive) main > * > *,
+  .is-plates body:not(.is-immersive) main > * > *[data-theme="paper"],
+  .is-plates [data-theme="neutral"] body:not(.is-immersive) main > * > *,
+  .is-plates body:not(.is-immersive) main > * > *[data-theme="neutral"],
+  .is-plates [data-theme="paper"] .is-immersive main > :not(.nt-onecol),
+  .is-plates .is-immersive main > :not(.nt-onecol)[data-theme="paper"],
+  .is-plates [data-theme="neutral"] .is-immersive main > :not(.nt-onecol),
+  .is-plates .is-immersive main > :not(.nt-onecol)[data-theme="neutral"],
+  .is-plates [data-theme="paper"] .is-immersive .nt-onecol > :not(.nt-wsdock),
+  .is-plates .is-immersive .nt-onecol > :not(.nt-wsdock)[data-theme="paper"],
+  .is-plates [data-theme="neutral"] .is-immersive .nt-onecol > :not(.nt-wsdock),
+  .is-plates .is-immersive .nt-onecol > :not(.nt-wsdock)[data-theme="neutral"],
+  .is-plates [data-theme="paper"] .nt-wsdock > *,
+  .is-plates .nt-wsdock > *[data-theme="paper"],
+  .is-plates [data-theme="neutral"] .nt-wsdock > *,
+  .is-plates .nt-wsdock > *[data-theme="neutral"] { filter: url(#nt-plates-light) !important; }
+}
 }
 
 /* biz・store の見本では演出を出さない（build.py が追加。原本の design-system/bundle.css には入れない） */
