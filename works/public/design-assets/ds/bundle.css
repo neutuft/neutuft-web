@@ -1194,7 +1194,7 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 
 /* ページID：英語のページ名の横に「G01｜workshop」の形で出す。枠は付けず、英語名と同じ文字で組む（Hisato 2026-12-26 11:12） */
 .nt-pageid { font-feature-settings: "tnum"; }
-.nt-article-spec .is-title .nt-en { display: block; margin-top: var(--space-2); font-size: 14px; color: var(--ink-muted); }
+.nt-article-spec .is-title .nt-en { display: block; margin-bottom: var(--space-2); font-size: 14px; color: var(--ink-muted); }
 
 /* フッター：サイト内リンク→サイト外リンクの並び（Hisato 2026-12-26） */
 .nt-foot-map .nt-foot-legal { margin-top: calc(var(--space-4) - var(--space-7)); }
@@ -1320,6 +1320,8 @@ body:has(.nt-wsdock) .nt-footer.nt-sitefoot { padding-bottom: calc(var(--wsdock-
 }
 
 /* 本文は 14px（標準の文字サイズ、Hisato 2026-12-26 11:23）。文字サイズは 8・10・12・14・16・18・20・24・32・36・42・48px の段階に寄せた（Hisato 2026-12-26 11:12） */
+/* ID｜スラッグはタイトルの上に置き、タイトルとの間を詰める（Hisato 2026-12-26 11:26） */
+.nt-pagetitle .nt-en + h1 { margin-top: calc(var(--space-2) - var(--space-4)); }
 
 /* biz・store の見本では演出を出さない（build.py が追加。原本の design-system/bundle.css には入れない） */
 @keyframes nt-mist-in { from { opacity: 1; } to { opacity: 1; } }

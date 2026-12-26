@@ -16,7 +16,7 @@ const fmt = (d) => d.replaceAll('-', '.');
   {/* タイトルブロックは Olive テーマ（Hisato 2026-12-26 06:51） */}
   <dl class="nt-article-spec" data-theme="olive">
     {cat && <div class="is-cat"><dt>Category</dt><dd>{cat}</dd></div>}
-    <div class="is-title"><dt>Title</dt><dd><h1>{title}</h1>{pid && <span class="nt-en"><span class="nt-pageid" aria-hidden="true">{pid}｜</span>{slug}</span>}</dd></div>
+    <div class="is-title"><dt>Title</dt><dd>{pid && <span class="nt-en"><span class="nt-pageid" aria-hidden="true">{pid}｜</span>{slug}</span>}<h1>{title}</h1></dd></div>
     {lead && <div class="is-summary"><dt>Summary</dt><dd set:html={phrase(lead)} /></div>}
     {writer && <div class="is-writer"><dt>Writer</dt><dd>{writer}</dd></div>}
     {published && <div class="is-date"><dt>Published</dt><dd><time datetime={published}>{fmt(published)}</time></dd></div>}
