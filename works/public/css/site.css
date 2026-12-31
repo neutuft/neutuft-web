@@ -466,7 +466,9 @@ html { scroll-behavior: smooth; }
 .pt-svc-cards > li { margin: 0; padding: 0; }
 .pt-svc-cards .nt-card-body > :is(h3, p) { margin: 0; }
 @media (max-width: 959px) { .pt-svc-cards.is-3 { --cols: 1; } }
-.pt-svc-cards a.nt-card { border: var(--border-hairline) solid var(--line); padding: var(--space-5); }
+.pt-svc-cards a.nt-card { box-sizing: border-box; border: var(--border-hairline) solid var(--line); padding: var(--space-5); }
+.pt-svc-cards .nt-card-meta { margin-top: auto; }
+@media (max-width: 959px) { .pt-svc-cards a.nt-card { height: auto; } .pt-svc-cards .nt-card-meta { margin-top: var(--space-2); } }
 .pt-svc-cards a.nt-card:hover h3 { color: var(--accent-ink); }
 .pt-svc-cards a.nt-card:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .pt-biz-media { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--grid-gutter); align-items: start; margin-bottom: var(--space-6); }
