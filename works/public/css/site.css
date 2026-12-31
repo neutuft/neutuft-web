@@ -488,7 +488,7 @@ html { scroll-behavior: smooth; }
 .pt-svc-cards .pt-svc-n { display: block; margin-bottom: var(--space-3); font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
 .pt-svc-cards .nt-card-meta { justify-content: flex-end; }
 /* 2027-01-01 02 対応制作物：箇条書き（PCは2列） */
-.pt-deliverables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--grid-gutter); max-width: var(--container-text); margin: 0; padding: 0; list-style: none; border-top: var(--border-hairline) solid var(--line); font-size: 14px; line-height: 1.8; }
+.pt-deliverables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--grid-gutter); max-width: none; margin: 0; padding: 0; list-style: none; border-top: var(--border-hairline) solid var(--line); font-size: 14px; line-height: 1.8; }
 .pt-deliverables > li { position: relative; padding: var(--space-3) 0 var(--space-3) 1.25em; border-bottom: var(--border-hairline) solid var(--line-soft); }
 .pt-deliverables > li::before { content: ""; position: absolute; left: 0.25em; top: calc(var(--space-3) + 0.9em - 2.5px); width: 5px; height: 5px; border-radius: 50%; background: var(--ink-muted); }
 @media (max-width: 599px) { .pt-deliverables { grid-template-columns: 1fr; } }
