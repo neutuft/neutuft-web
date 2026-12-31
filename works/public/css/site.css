@@ -462,7 +462,10 @@ html { scroll-behavior: smooth; }
 .nt-figure > .pt-photo { margin-bottom: 0; }
 
 /* 2027-01-01 事業内容：3本柱の目次カード、01の写真をテキストと2カラムに */
-.pt-svc-cards { margin-bottom: var(--space-7); }
+.pt-svc-cards { gap: var(--grid-gutter); margin-bottom: var(--space-7); }
+.pt-svc-cards > li { margin: 0; padding: 0; }
+.pt-svc-cards .nt-card-body > :is(h3, p) { margin: 0; }
+@media (max-width: 959px) { .pt-svc-cards.is-3 { --cols: 1; } }
 .pt-svc-cards a.nt-card { border: var(--border-hairline) solid var(--line); padding: var(--space-5); }
 .pt-svc-cards a.nt-card:hover h3 { color: var(--accent-ink); }
 .pt-svc-cards a.nt-card:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
