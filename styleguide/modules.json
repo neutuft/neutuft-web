@@ -467,7 +467,7 @@
         {
           "site": "works",
           "page": "index.html",
-          "sel": "section:has(#creative) .nt-cards"
+          "sel": "section:has(#design) .nt-cards"
         }
       ],
       "ds": [
