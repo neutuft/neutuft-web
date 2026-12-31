@@ -460,3 +460,16 @@ html { scroll-behavior: smooth; }
 /* 2026-12-16: 代表者の肖像はクレジットつきの P-04 写真（figure）で置く */
 .nt-figure:has(> .pt-photo) { margin-bottom: var(--space-5); }
 .nt-figure > .pt-photo { margin-bottom: 0; }
+
+/* 2027-01-01 事業内容：3本柱の目次カード、01の写真をテキストと2カラムに */
+.pt-svc-cards { margin-bottom: var(--space-7); }
+.pt-svc-cards a.nt-card:hover h3 { color: var(--accent-ink); }
+.pt-svc-cards a.nt-card:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.pt-biz-media { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--grid-gutter); align-items: start; margin-bottom: var(--space-6); }
+.pt-biz-media > .pt-biz-img { grid-column: 1 / span 4; grid-row: 1 / span 2; margin: 0; }
+.pt-biz-media > p { grid-column: 5 / span 5; margin: 0; }
+.pt-biz-media > p + p { margin-top: var(--space-4); }
+@media (max-width: 959px) {
+  .pt-biz-media { display: block; }
+  .pt-biz-media > .pt-biz-img { margin-bottom: var(--space-5); }
+}
