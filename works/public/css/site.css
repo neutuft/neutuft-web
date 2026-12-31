@@ -484,3 +484,6 @@ html { scroll-behavior: smooth; }
 .pt-biz-media > .pt-subblock { grid-column: 5 / span 5; margin: 0; }
 .pt-subblock > .pt-subhead-s { margin-top: var(--space-6); }
 .pt-subblock > .pt-biz-link { margin-top: var(--space-4); }
+/* 2027-01-01 目次カードの番号を左上に */
+.pt-svc-cards .pt-svc-n { display: block; margin-bottom: var(--space-3); font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
+.pt-svc-cards .nt-card-meta { justify-content: flex-end; }
