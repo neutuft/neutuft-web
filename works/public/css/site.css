@@ -463,6 +463,7 @@ html { scroll-behavior: smooth; }
 
 /* 2027-01-01 事業内容：3本柱の目次カード、01の写真をテキストと2カラムに */
 .pt-svc-cards { margin-bottom: var(--space-7); }
+.pt-svc-cards a.nt-card { border: var(--border-hairline) solid var(--line); padding: var(--space-5); }
 .pt-svc-cards a.nt-card:hover h3 { color: var(--accent-ink); }
 .pt-svc-cards a.nt-card:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .pt-biz-media { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--grid-gutter); align-items: start; margin-bottom: var(--space-6); }
