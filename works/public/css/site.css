@@ -480,3 +480,6 @@ html { scroll-behavior: smooth; }
   .pt-biz-media > .pt-biz-img { margin-bottom: var(--space-5); }
 }
 .pt-subblock > .pt-body + .pt-fit { margin-top: var(--space-4); }
+/* 2027-01-01 01を2軸に：写真の横に小見出しブロック */
+.pt-biz-media > .pt-subblock { grid-column: 5 / span 5; margin: 0; }
+.pt-subblock > .pt-subhead-s { margin-top: var(--space-6); }
