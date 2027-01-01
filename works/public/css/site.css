@@ -513,3 +513,5 @@ html { scroll-behavior: smooth; }
   .pt-spec-stack dt { padding-right: 0; padding-bottom: 0; border-bottom: 0; }
   .pt-spec-stack dd { padding-top: var(--space-1); }
 }
+/* 2027-01-01 資格：経歴の下に1カラム。行は経歴の組織名と同じ14px・500、同じ罫線と余白 */
+.pt-license li { padding: var(--space-3) 0; font-weight: 500; color: var(--ink); }
