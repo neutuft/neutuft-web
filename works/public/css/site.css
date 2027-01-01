@@ -504,3 +504,12 @@ html { scroll-behavior: smooth; }
 /* 2027-01-01 経歴：年＝左の細字グレー、組織名＝本文色、所属・役職＝その下の行に細字グレー */
 .pt-career dd > h4 { font-size: 14px; font-weight: 500; }
 .pt-career dd > h4 small { display: block; margin: 0; font-size: 14px; font-weight: 400; color: var(--ink-muted); }
+/* 2027-01-01 経歴：写真｜氏名の2カラムの下に全幅1カラムで置く */
+.pt-career-block { margin-top: var(--space-7); }
+.pt-career-block > .pt-career { max-width: none; }
+/* 2027-01-01 対応可能業務：スマホは項目名の下にリストを置く1カラム */
+@media (max-width: 639px) {
+  .pt-spec-stack { display: block; }
+  .pt-spec-stack dt { padding-right: 0; padding-bottom: 0; border-bottom: 0; }
+  .pt-spec-stack dd { padding-top: var(--space-1); }
+}
